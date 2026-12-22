@@ -1,0 +1,328 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "okulGO registered user private profile for students, teachers, and admins",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Server-assigned user ID or Firebase UID" },
+        "firebaseUid": { "type": "string", "description": "Firebase Authentication UID" },
+        "name": { "type": "string", "description": "Display name" },
+        "username": { "type": "string", "description": "Unique normalized handle" },
+        "email": { "type": "string", "format": "email", "description": "Normalized email address" },
+        "grade": { "type": "string", "description": "Class level (5. Sınıf - 8. Sınıf or Tüm Sınıflar)" },
+        "section": { "type": "string", "description": "Class section" },
+        "school": { "type": "string", "description": "Optional school name" },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "branch": { "type": "string", "description": "Teacher subject branch" },
+        "subscriptionTier": { "type": "string", "enum": ["free", "plus", "pro"] },
+        "avatarConfig": {
+          "type": "object",
+          "description": "Robi mascot customization options (colorPreset, accessory, aura, frame)",
+          "properties": {
+            "colorPreset": { "type": "string" },
+            "accessory": { "type": "string" },
+            "aura": { "type": "string" },
+            "frame": { "type": "string" }
+          }
+        },
+        "bio": { "type": "string", "maxLength": 160 },
+        "currentStreak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "lastActiveDate": { "type": "string" },
+        "streakDates": { "type": "array" },
+        "streakFreezes": { "type": "number" },
+        "frozenDates": { "type": "array" },
+        "totalStudyMinutes": { "type": "number" },
+        "pomodoroCount": { "type": "number" },
+        "gamesPlayedCount": { "type": "number" },
+        "testsCompletedCount": { "type": "number" },
+        "opticalReportsCount": { "type": "number" },
+        "dailyQuestionTarget": { "type": "number" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "authProvider": { "type": "string", "enum": ["password", "google"] },
+        "emailVerified": { "type": "boolean" },
+        "emailVerifiedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastLoginAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "grade", "role", "subscriptionTier", "createdAt"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-PII public user card used for DM/Social search, Leaderboard, and Profile modal (no email)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "nameLower": { "type": "string" },
+        "username": { "type": "string" },
+        "grade": { "type": "string" },
+        "section": { "type": "string" },
+        "school": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "branch": { "type": "string" },
+        "subscriptionTier": { "type": "string", "enum": ["free", "plus", "pro"] },
+        "avatarConfig": { "type": "object" },
+        "bio": { "type": "string" },
+        "currentStreak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "totalStudyMinutes": { "type": "number" },
+        "pomodoroCount": { "type": "number" },
+        "gamesPlayedCount": { "type": "number" },
+        "testsCompletedCount": { "type": "number" },
+        "opticalReportsCount": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "followersCount": { "type": "number" },
+        "followingCount": { "type": "number" },
+        "lastSeenAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "grade", "role", "subscriptionTier", "totalScore"]
+    },
+    "FollowEdge": {
+      "title": "FollowEdge",
+      "description": "Follower to following relationship edge",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "followerId", "followingId", "createdAt"]
+    },
+    "SocialPost": {
+      "title": "SocialPost",
+      "description": "Social Tunnel achievement post with bounded likes and comments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorUsername": { "type": "string" },
+        "authorGrade": { "type": "string" },
+        "authorRole": { "type": "string" },
+        "authorTier": { "type": "string" },
+        "authorAvatarConfig": { "type": "object" },
+        "achievementId": { "type": "string" },
+        "achievementTitle": { "type": "string" },
+        "achievementDescription": { "type": "string" },
+        "achievementCategory": { "type": "string", "enum": ["streak", "study", "exam", "league", "social"] },
+        "statHighlight": { "type": "string" },
+        "caption": { "type": "string" },
+        "likedBy": { "type": "array" },
+        "likesCount": { "type": "number" },
+        "comments": { "type": "array" },
+        "commentsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "authorId", "authorName", "achievementId", "achievementTitle", "createdAt"]
+    },
+    "DmConversation": {
+      "title": "DmConversation",
+      "description": "Private 2-user direct message conversation metadata",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "participantIds": { "type": "array" },
+        "participants": { "type": "object" },
+        "lastMessageText": { "type": "string" },
+        "lastMessageHasImage": { "type": "boolean" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageAt": { "type": "string", "format": "date-time" },
+        "unreadBy": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "participantIds", "createdAt"]
+    },
+    "DmMessage": {
+      "title": "DmMessage",
+      "description": "Individual message inside a direct message conversation",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "conversationId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "recipientId": { "type": "string" },
+        "text": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "imageName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "readAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "conversationId", "senderId", "recipientId", "createdAt"]
+    },
+    "TeacherResource": {
+      "title": "TeacherResource",
+      "description": "Shared homework, class note, or study file published by a verified teacher or admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["homework", "note", "file"] },
+        "title": { "type": "string" },
+        "subject": { "type": "string" },
+        "grade": { "type": "string" },
+        "section": { "type": "string" },
+        "school": { "type": "string" },
+        "dueDate": { "type": "string" },
+        "description": { "type": "string" },
+        "content": { "type": "string" },
+        "attachmentName": { "type": "string" },
+        "attachmentMimeType": { "type": "string" },
+        "attachmentSize": { "type": "number" },
+        "attachmentUrl": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorBranch": { "type": "string" },
+        "completedBy": { "type": "array" },
+        "completedCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "title", "subject", "grade", "authorId", "authorName", "createdAt"]
+    },
+    "PhotoMistake": {
+      "title": "PhotoMistake",
+      "description": "Captured question photo, Robi AI analysis, and weekly review schedule synced per user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "studentNote": { "type": "string" },
+        "imageDataUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "lastReviewedAt": { "type": "string", "format": "date-time" },
+        "nextReviewAt": { "type": "string", "format": "date-time" },
+        "reviewCount": { "type": "number" },
+        "solved": { "type": "boolean" },
+        "analysis": { "type": "object" },
+        "analysisError": { "type": "string" }
+      },
+      "required": ["id", "userId", "grade", "subject", "imageDataUrl", "createdAt", "solved"]
+    },
+    "GameMistake": {
+      "title": "GameMistake",
+      "description": "Auto-recorded game or test mistake synced across devices per user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "itemKey": { "type": "string" },
+        "grade": { "type": "string" },
+        "subject": { "type": "string" },
+        "topicName": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["game", "test"] },
+        "sourceTitle": { "type": "string" },
+        "prompt": { "type": "string" },
+        "options": { "type": "array" },
+        "correctIndex": { "type": "number" },
+        "userWrongAnswer": { "type": "string" },
+        "explanation": { "type": "string" },
+        "wrongCount": { "type": "number" },
+        "lastMissedAt": { "type": "string", "format": "date-time" },
+        "nextReviewAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "itemKey", "grade", "subject", "sourceType", "prompt", "options", "correctIndex", "wrongCount", "lastMissedAt"]
+    },
+    "WeeklyChallenge": {
+      "title": "WeeklyChallenge",
+      "description": "7-day friendly competition between followed okulGO friends",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "challengerId": { "type": "string" },
+        "challengerName": { "type": "string" },
+        "challengerUsername": { "type": "string" },
+        "challengerAvatarConfig": { "type": "object" },
+        "opponentId": { "type": "string" },
+        "opponentName": { "type": "string" },
+        "opponentUsername": { "type": "string" },
+        "opponentAvatarConfig": { "type": "object" },
+        "metric": { "type": "string", "enum": ["pomodoro", "score", "tests"] },
+        "targetAmount": { "type": "number" },
+        "weekKey": { "type": "string" },
+        "weekStartIso": { "type": "string", "format": "date-time" },
+        "weekEndIso": { "type": "string", "format": "date-time" },
+        "challengerBaseline": { "type": "number" },
+        "opponentBaseline": { "type": "number" },
+        "challengerCurrent": { "type": "number" },
+        "opponentCurrent": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "active", "completed", "declined"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "challengerId", "challengerName", "opponentId", "opponentName", "metric", "targetAmount", "weekKey", "weekStartIso", "weekEndIso", "status", "createdAt", "updatedAt"]
+    },
+    "FriendActivity": {
+      "title": "FriendActivity",
+      "description": "Live study activity notification published for friends in Social Tunnel",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userUsername": { "type": "string" },
+        "userGrade": { "type": "string" },
+        "userSection": { "type": "string" },
+        "userAvatarConfig": { "type": "object" },
+        "activityType": { "type": "string", "enum": ["pomodoro", "streak", "challenge", "test", "game", "checkin"] },
+        "title": { "type": "string" },
+        "detail": { "type": "string" },
+        "statBadge": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "userName", "userGrade", "activityType", "title", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile with PII (email); readable/writable only by owner or admin"
+    },
+    "/users/{userId}/photo_mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/PhotoMistake" },
+      "description": "User-owned captured question photos with Robi analysis and weekly review schedule"
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/GameMistake" },
+      "description": "User-owned automatic game and test mistakes synced across devices"
+    },
+    "/public_profiles/{userId}": {
+      "schema": { "$ref": "#/entities/PublicProfile" },
+      "description": "Non-PII public profile card for user search, leaderboard, and profile modal"
+    },
+    "/follows/{followId}": {
+      "schema": { "$ref": "#/entities/FollowEdge" },
+      "description": "Follower-following edges for Social Tunnel"
+    },
+    "/social_posts/{postId}": {
+      "schema": { "$ref": "#/entities/SocialPost" },
+      "description": "Shared achievements feed for Social Tunnel"
+    },
+    "/teacher_resources/{resourceId}": {
+      "schema": { "$ref": "#/entities/TeacherResource" },
+      "description": "Teacher-published homework, class notes, and files readable by signed-in members"
+    },
+    "/dm_conversations/{convId}": {
+      "schema": { "$ref": "#/entities/DmConversation" },
+      "description": "Direct message conversation threads accessible only to participants"
+    },
+    "/dm_conversations/{convId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/DmMessage" },
+      "description": "Messages inside a direct message conversation"
+    },
+    "/weekly_challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/WeeklyChallenge" },
+      "description": "Weekly friend study challenges accessible only to participants or admin"
+    },
+    "/friend_activities/{activityId}": {
+      "schema": { "$ref": "#/entities/FriendActivity" },
+      "description": "Live study notifications broadcast to friends in Social Tunnel"
+    }
+  }
+}

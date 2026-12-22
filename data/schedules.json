@@ -1,0 +1,806 @@
+[
+  {
+    "id": "sch_1794545348327_gze8m",
+    "userId": "usr_admin_seed",
+    "title": "8. Sınıf LGS Hızlandırma ve Konu Eksiklerini Tamamlama Programı",
+    "grade": "8. Sınıf (LGS)",
+    "createdAt": "2026-11-13T04:49:08.327Z",
+    "timetableData": {
+      "dailyStudyHours": 2.5,
+      "studyMode": "LGS Hızlandırma"
+    },
+    "aiSchedule": {
+      "programTitle": "8. Sınıf LGS Hızlandırma ve Konu Eksiklerini Tamamlama Programı",
+      "studentGrade": "8. Sınıf (LGS)",
+      "summaryAdvice": "LGS sürecinde düzenli soru çözümü ve yanlış analizi başarının anahtarıdır. Matematik ve Fen Bilimlerindeki yeni nesil soruları kavrayabilmek adına her güne yaydığımız paragraf pratiklerini aksatmamalı, haftalık deneme sınavıyla zaman yönetimini sürekli test etmelisin.",
+      "totalWeeklyHours": 17.5,
+      "weeklyDays": [
+        {
+          "dayName": "Pazartesi",
+          "dailyMotivation": "Haftaya güçlü bir başlangıç, zihnindeki tüm hedefleri gerçeğe yaklaştırır!",
+          "timeSlots": [
+            {
+              "timeRange": "18:00 - 18:25",
+              "subject": "Türkçe",
+              "mebTopic": "Paragrafta Anlam ve Yeni Nesil Yorumlama",
+              "activityType": "Soru Çözümü (20 Soru)",
+              "durationMinutes": 25,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "18:30 - 18:55",
+              "subject": "Matematik",
+              "mebTopic": "Çarpanlar ve Katlar / EBOB-EKOK Problemleri",
+              "activityType": "Konu Tekrarı ve Kavrama Soruları",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "19:00 - 19:25",
+              "subject": "Matematik",
+              "mebTopic": "Çarpanlar ve Katlar",
+              "activityType": "Yeni Nesil Beceri Temelli Soru Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "19:30 - 19:55",
+              "subject": "İnkılap Tarihi ve Atatürkçülük",
+              "mebTopic": "Bir Kahraman Doğuyor / Uyanan Avrupa ve Tükenen Osmanlı",
+              "activityType": "Kavram Haritası Çıkarma ve Özet",
+              "durationMinutes": 25,
+              "badgeColor": "orange"
+            },
+            {
+              "timeRange": "20:00 - 20:25",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Mevsimler ve İklim / Dünyanın Dönme Ekseni",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "green"
+            },
+            {
+              "timeRange": "20:30 - 20:55",
+              "subject": "Rehberlik & Analiz",
+              "mebTopic": "Gün Sonu Yanlış Analizi ve Eksik Tespiti",
+              "activityType": "Yanlış Soru Defteri Analizi",
+              "durationMinutes": 25,
+              "badgeColor": "purple"
+            }
+          ]
+        },
+        {
+          "dayName": "Salı",
+          "dailyMotivation": "Zorluklar seni yıldırmasın, her çözülen yeni nesil soru seni zirveye taşır.",
+          "timeSlots": [
+            {
+              "timeRange": "18:00 - 18:25",
+              "subject": "Türkçe",
+              "mebTopic": "Sözcükte ve Cümlede Anlam",
+              "activityType": "Paragraf Soru Kampı (20 Soru)",
+              "durationMinutes": 25,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "18:30 - 18:55",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "DNA ve Genetik Kod / Nükleotid Yapısı",
+              "activityType": "Konu Pekiştirme ve Şema Çizimi",
+              "durationMinutes": 25,
+              "badgeColor": "green"
+            },
+            {
+              "timeRange": "19:00 - 19:25",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "DNA ve Genetik Kod",
+              "activityType": "LGS Çıkmış ve Örnek Soru Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "green"
+            },
+            {
+              "timeRange": "19:30 - 19:55",
+              "subject": "İngilizce",
+              "mebTopic": "Unit 1: Friendship / Making and Responding to Invitations",
+              "activityType": "Kelime Kartı Çalışması ve Soru Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "teal"
+            },
+            {
+              "timeRange": "20:00 - 20:25",
+              "subject": "Matematik",
+              "mebTopic": "Üslü İfadeler / Temel Kurallar ve Negatif Üs",
+              "activityType": "Kazanım Kavrama Testi",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "20:30 - 20:55",
+              "subject": "Matematik",
+              "mebTopic": "Üslü İfadeler / Çözümleme ve Bilimsel Gösterim",
+              "activityType": "Yeni Nesil Problem Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            }
+          ]
+        },
+        {
+          "dayName": "Çarşamba",
+          "dailyMotivation": "Sabır ve istikrarla çalışılan her saat, LGS'de net olarak geri döner.",
+          "timeSlots": [
+            {
+              "timeRange": "18:00 - 18:25",
+              "subject": "Türkçe",
+              "mebTopic": "Fiilimsiler (İsim-fiil, Sıfat-fiil, Zarf-fiil)",
+              "activityType": "Kural Tekrarı ve Paragraf Denemesi",
+              "durationMinutes": 25,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "18:30 - 18:55",
+              "subject": "Matematik",
+              "mebTopic": "Kareköklü İfadeler / Tam Kare Sayılar",
+              "activityType": "Konu Özeti ve Giriş Soruları",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "19:00 - 19:25",
+              "subject": "Matematik",
+              "mebTopic": "Kareköklü İfadeler / Çarpma ve Bölme İşlemleri",
+              "activityType": "Yeni Nesil Beceri Temelli Sorular",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "19:30 - 19:55",
+              "subject": "Din Kültürü ve Ahlak Bilgisi",
+              "mebTopic": "Kader ve Kaza İnancı / İnsanın İradesi",
+              "activityType": "Kavram Eşleştirme ve Soru Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "yellow"
+            },
+            {
+              "timeRange": "20:00 - 20:25",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Basınç / Katı Basıncı Değişkenleri",
+              "activityType": "Kavramsal Pekiştirme ve Deney Soruları",
+              "durationMinutes": 25,
+              "badgeColor": "green"
+            },
+            {
+              "timeRange": "20:30 - 20:55",
+              "subject": "Rehberlik & Analiz",
+              "mebTopic": "Akıl Yürütme ve Yanlış Analizi",
+              "activityType": "Günün Hatalı Sorularının Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "purple"
+            }
+          ]
+        },
+        {
+          "dayName": "Perşembe",
+          "dailyMotivation": "Bugün attığın sağlam adımlar, yarın gurur duyacağın başarının temelidir.",
+          "timeSlots": [
+            {
+              "timeRange": "18:00 - 18:25",
+              "subject": "Türkçe",
+              "mebTopic": "Grafik ve Tablo Yorumlama, Sözel Mantık",
+              "activityType": "Mantık Muhakeme Soruları Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "18:30 - 18:55",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Madde ve Endüstri / Periyodik Sistem",
+              "activityType": "Konu Tekrarı ve Özellik Kodlama",
+              "durationMinutes": 25,
+              "badgeColor": "green"
+            },
+            {
+              "timeRange": "19:00 - 19:25",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Madde ve Endüstri / Fiziksel ve Kimyasal Değişimler",
+              "activityType": "Beceri Temelli Yeni Nesil Sorular",
+              "durationMinutes": 25,
+              "badgeColor": "green"
+            },
+            {
+              "timeRange": "19:30 - 19:55",
+              "subject": "İnkılap Tarihi ve Atatürkçülük",
+              "mebTopic": "Milli Uyanış: Bağımsızlık Yolunda Atılan Adımlar",
+              "activityType": "Kronolojik Sıralama ve Soru Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "orange"
+            },
+            {
+              "timeRange": "20:00 - 20:25",
+              "subject": "Matematik",
+              "mebTopic": "Veri Analizi / Çizgi ve Sütun Grafiği Dönüşümleri",
+              "activityType": "Yeni Nesil Yorumlama Soruları",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "20:30 - 20:55",
+              "subject": "Matematik",
+              "mebTopic": "Olasılık / Basit Olayların Olma Olasılığı",
+              "activityType": "Yeni Nesil Problem Tarama Testi",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            }
+          ]
+        },
+        {
+          "dayName": "Cuma",
+          "dailyMotivation": "Hafta sonu hedeflerine zihnen ve ruhen hazır ol! Cuma disiplini fark yaratır.",
+          "timeSlots": [
+            {
+              "timeRange": "18:00 - 18:25",
+              "subject": "Türkçe",
+              "mebTopic": "Metin Türleri ve Söz Sanatları / Paragraf",
+              "activityType": "Paragraf Hız Denemesi (20 Soru)",
+              "durationMinutes": 25,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "18:30 - 18:55",
+              "subject": "Matematik",
+              "mebTopic": "Cebirsel İfadeler ve Özdeşlikler / Modelleme",
+              "activityType": "Kavram Pekiştirme ve Yeni Nesil Çözüm",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "19:00 - 19:25",
+              "subject": "Matematik",
+              "mebTopic": "Cebirsel İfadeler ve Özdeşlikler",
+              "activityType": "Örnek MEB Soruları Analizi",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "19:30 - 19:55",
+              "subject": "İngilizce",
+              "mebTopic": "Unit 2: Teen Life / Preferences and Daily Routines",
+              "activityType": "Okuma Parçaları ve Kalıp Çalışması",
+              "durationMinutes": 25,
+              "badgeColor": "teal"
+            },
+            {
+              "timeRange": "20:00 - 20:25",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Basınç / Sıvı ve Gaz Basıncı Deneyleri",
+              "activityType": "Grafik ve Deney Düzenekli Soru Kampı",
+              "durationMinutes": 25,
+              "badgeColor": "green"
+            },
+            {
+              "timeRange": "20:30 - 20:55",
+              "subject": "Rehberlik & Planlama",
+              "mebTopic": "Haftalık Soru Analizi ve Hafta Sonu Deneme Hazırlığı",
+              "activityType": "Eksik Liste Güncelleme",
+              "durationMinutes": 25,
+              "badgeColor": "purple"
+            }
+          ]
+        },
+        {
+          "dayName": "Cumartesi",
+          "dailyMotivation": "Gerçek sınav provası seni şampiyon yapacak en değerli antrenmandır!",
+          "timeSlots": [
+            {
+              "timeRange": "10:00 - 11:15",
+              "subject": "LGS Genel Deneme",
+              "mebTopic": "LGS Sözel Bölüm Simülasyonu (Türkçe, İnkılap, Din, İngilizce)",
+              "activityType": "Süreye Dayalı Gerçek Zamanlı Sözel Deneme (75 Dk)",
+              "durationMinutes": 75,
+              "badgeColor": "indigo"
+            },
+            {
+              "timeRange": "11:45 - 13:05",
+              "subject": "LGS Genel Deneme",
+              "mebTopic": "LGS Sayısal Bölüm Simülasyonu (Matematik, Fen Bilimleri)",
+              "activityType": "Süreye Dayalı Gerçek Zamanlı Sayısal Deneme (80 Dk)",
+              "durationMinutes": 80,
+              "badgeColor": "indigo"
+            },
+            {
+              "timeRange": "18:00 - 18:25",
+              "subject": "Rehberlik & Analiz",
+              "mebTopic": "Deneme Sınavı Sözel Bölüm Analizi",
+              "activityType": "Boş ve Yanlış Soruların Konu Tespiti",
+              "durationMinutes": 25,
+              "badgeColor": "purple"
+            },
+            {
+              "timeRange": "18:30 - 18:55",
+              "subject": "Rehberlik & Analiz",
+              "mebTopic": "Deneme Sınavı Sayısal Bölüm Analizi",
+              "activityType": "Matematik ve Fen Yanlış Çözüm Çıkarımı",
+              "durationMinutes": 25,
+              "badgeColor": "purple"
+            }
+          ]
+        },
+        {
+          "dayName": "Pazar",
+          "dailyMotivation": "Hatalarını öğrenme fırsatına dönüştüren öğrenci mutlaka kazanır!",
+          "timeSlots": [
+            {
+              "timeRange": "18:00 - 18:25",
+              "subject": "Türkçe",
+              "mebTopic": "Söz Öbeklerinde Anlam ve Paragraf Hızlanma",
+              "activityType": "20 Paragraf Sorusu Zaman Tutularak Çözüm",
+              "durationMinutes": 25,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "18:30 - 18:55",
+              "subject": "Matematik",
+              "mebTopic": "Haftalık Denemede Yanlış Yapılan Matematik Konuları",
+              "activityType": "Eksik Konu Odaklı 15 Yeni Nesil Soru",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "19:00 - 19:25",
+              "subject": "Matematik",
+              "mebTopic": "MEB Örnek Soruları İnceleme",
+              "activityType": "Aylık Örnek Soruların Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "red"
+            },
+            {
+              "timeRange": "19:30 - 19:55",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Haftalık Denemede Yanlış Yapılan Fen Konuları",
+              "activityType": "Kazanım Pekiştirme ve Çıkmış Soru Çözümü",
+              "durationMinutes": 25,
+              "badgeColor": "green"
+            },
+            {
+              "timeRange": "20:00 - 20:25",
+              "subject": "Din Kültürü ve Ahlak Bilgisi",
+              "mebTopic": "Zekât ve Sadaka İbadeti / Temel İlkeler",
+              "activityType": "Kavram Testi ve Ayet Yorumlama",
+              "durationMinutes": 25,
+              "badgeColor": "yellow"
+            },
+            {
+              "timeRange": "20:30 - 20:55",
+              "subject": "Rehberlik & Motivasyon",
+              "mebTopic": "Haftalık Hedef Kontrolü ve Gelecek Hafta Planlaması",
+              "activityType": "Haftalık İlerleme Raporu Hazırlama",
+              "durationMinutes": 25,
+              "badgeColor": "purple"
+            }
+          ]
+        }
+      ],
+      "subjectBreakdown": [
+        {
+          "subjectName": "Matematik",
+          "weeklyHours": 5,
+          "focusedMebTopics": [
+            "Çarpanlar ve Katlar",
+            "Üslü İfadeler",
+            "Kareköklü İfadeler",
+            "Veri Analizi",
+            "Basit Olayların Olasılığı",
+            "Cebirsel İfadeler ve Özdeşlikler"
+          ],
+          "importanceNotice": "Yeni nesil soruların uzunluğuna alışmak için sorunun kökünü önce okuyup görsel ve tablo ipuçlarını iyi değerlendirmelisin."
+        },
+        {
+          "subjectName": "Fen Bilimleri",
+          "weeklyHours": 4,
+          "focusedMebTopics": [
+            "Mevsimler ve İklim",
+            "DNA ve Genetik Kod",
+            "Basınç (Katı, Sıvı, Gaz)",
+            "Madde ve Endüstri (Periyodik Sistem, Fiziksel-Kimyasal Değişim)"
+          ],
+          "importanceNotice": "Deney düzeneklerinde bağımlı, bağımsız ve kontrol edilen değişkenleri doğru tespit etmek soruların çözüm süresini yarıya indirir."
+        },
+        {
+          "subjectName": "Türkçe",
+          "weeklyHours": 3,
+          "focusedMebTopics": [
+            "Paragrafta Anlam ve Yorumlama",
+            "Fiilimsiler",
+            "Sözel Mantık ve Muhakeme",
+            "Grafik-Tablo Okuma"
+          ],
+          "importanceNotice": "Günde en az 20 paragraf çözmeyi ilke edin; sözel mantık sorularında tablo kurarak ihtimalleri somutlaştır."
+        },
+        {
+          "subjectName": "T.C. İnkılap Tarihi ve Atatürkçülük",
+          "weeklyHours": 1,
+          "focusedMebTopics": [
+            "Bir Kahraman Doğuyor",
+            "Milli Uyanış: Bağımsızlık Yolunda Atılan Adımlar"
+          ],
+          "importanceNotice": "Tarihsel olaylar arasındaki neden-sonuç ilişkilerine ve harita yorumlama becerilerine odaklan."
+        },
+        {
+          "subjectName": "İngilizce",
+          "weeklyHours": 1,
+          "focusedMebTopics": [
+            "Unit 1: Friendship",
+            "Unit 2: Teen Life"
+          ],
+          "importanceNotice": "Ünite kelimelerini diyalog bağlamında öğren; soru köklerindeki olumsuz ifadeleri ('is NOT mentioned') gözden kaçırma."
+        },
+        {
+          "subjectName": "Din Kültürü ve Ahlak Bilgisi",
+          "weeklyHours": 1,
+          "focusedMebTopics": [
+            "Kader ve Kaza İnancı",
+            "Zekât ve Sadaka"
+          ],
+          "importanceNotice": "Kavram tanımlarını doğru öğrenip ayet ve hadislerle ilişkilendirme pratiklerine ağırlık ver."
+        },
+        {
+          "subjectName": "LGS Genel Deneme & Analiz",
+          "weeklyHours": 2.5,
+          "focusedMebTopics": [
+            "Tüm 1. Dönem MEB Kazanımları Karma Soru Havuzu",
+            "Sınav Süresi ve Stres Yönetimi"
+          ],
+          "importanceNotice": "Deneme sonrası doğru çıkan soruları değil, boş bırakılan ve yanlış yapılan soruları tek tek analiz etmelisin."
+        }
+      ],
+      "lgsOrStudyTips": [
+        "Her sabah ya da çalışma başlangıcında 20 yeni nesil paragraf sorusunu süre tutarak çöz (hedef: soru başına 1-1.2 dakika).",
+        "Matematik ve Fen Bilimlerinde yanlış çözdüğün veya boş bıraktığın sorular için bir 'Hata Defteri' tut; pazar günleri sadece bu defteri tara.",
+        "25 dakika ders + 5 dakika mola düzenine sadık kal; mola anında ekran (telefon/tablet) yerine zihnini dinlendiren fiziksel hareketler yap.",
+        "Cumartesi günleri yapılan denemeyi gerçek sınav saatinde (sözel 09:30, sayısal 11:30 gibi) masa başında ve optik form kodlayarak çöz."
+      ],
+      "pomodoroPattern": "25 dk Ders + 5 dk Mola (Akşam 6 Pomodoro Bloğu)",
+      "studyMode": "LGS Hızlandırma"
+    }
+  },
+  {
+    "id": "sch_1794545397687_buonp",
+    "userId": "usr_admin_seed",
+    "title": "Çınar Çetin - 7. Sınıf Ara Tatil Kampı Programı",
+    "grade": "7. Sınıf",
+    "createdAt": "2026-11-13T04:49:57.687Z",
+    "timetableData": {
+      "timetableText": "Matematik, Fen Bilimleri, Türkçe, Sosyal Bilgiler",
+      "preferredTimeSlots": [
+        "Sabah (08:30 - 12:00)"
+      ],
+      "dailyStudyHours": 2,
+      "weakSubjects": [
+        "Matematik"
+      ],
+      "studyMode": "Ara Tatil Kampı"
+    },
+    "aiSchedule": {
+      "programTitle": "Çınar Çetin - 7. Sınıf Ara Tatil Kampı Programı",
+      "studentGrade": "7. Sınıf",
+      "studyMode": "Ara Tatil Kampı",
+      "summaryAdvice": "Çınar Çetin, \"Ara Tatil Kampı\" modunda günlük 2 saat (4 blok x 30 dk) ve 25 dk Ders + 5 dk Mola düzeni ile yüklediğin okul ders programıyla eşleştirilmiş haftalık planın hazırlandı. Öncelikli derslerin (Matematik) yoğunlaştırıldı.",
+      "totalWeeklyHours": 14,
+      "pomodoroPattern": "25 dk Ders + 5 dk Mola",
+      "weeklyDays": [
+        {
+          "dayName": "Pazartesi",
+          "dailyMotivation": "Ara tatilde günde birkaç verimli blok, dönem boyunca seni öne taşır.",
+          "timeSlots": [
+            {
+              "timeRange": "09:00 - 09:30",
+              "subject": "Matematik",
+              "mebTopic": "Tam Sayılarla İşlemler",
+              "activityType": "Konu Eksiği Kapatma",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "09:35 - 10:05",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Hücre ve Bölünmeler",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "emerald"
+            },
+            {
+              "timeRange": "10:10 - 10:40",
+              "subject": "Türkçe",
+              "mebTopic": "Anlatım Bozuklukları",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "amber"
+            },
+            {
+              "timeRange": "10:45 - 11:15",
+              "subject": "Matematik",
+              "mebTopic": "Oran, Orantı ve Yüzdeler",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            }
+          ]
+        },
+        {
+          "dayName": "Salı",
+          "dailyMotivation": "Ara tatilde günde birkaç verimli blok, dönem boyunca seni öne taşır.",
+          "timeSlots": [
+            {
+              "timeRange": "09:00 - 09:30",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Hücre ve Bölünmeler",
+              "activityType": "Konu Eksiği Kapatma",
+              "durationMinutes": 30,
+              "badgeColor": "emerald"
+            },
+            {
+              "timeRange": "09:35 - 10:05",
+              "subject": "Türkçe",
+              "mebTopic": "Anlatım Bozuklukları",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "amber"
+            },
+            {
+              "timeRange": "10:10 - 10:40",
+              "subject": "Sosyal Bilgiler",
+              "mebTopic": "Zaman İçinde Bilim",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "rose"
+            },
+            {
+              "timeRange": "10:45 - 11:15",
+              "subject": "Matematik",
+              "mebTopic": "Doğrular, Açılar ve Çokgenler",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            }
+          ]
+        },
+        {
+          "dayName": "Çarşamba",
+          "dailyMotivation": "Ara tatilde günde birkaç verimli blok, dönem boyunca seni öne taşır.",
+          "timeSlots": [
+            {
+              "timeRange": "09:00 - 09:30",
+              "subject": "Türkçe",
+              "mebTopic": "Anlatım Bozuklukları",
+              "activityType": "Konu Eksiği Kapatma",
+              "durationMinutes": 30,
+              "badgeColor": "amber"
+            },
+            {
+              "timeRange": "09:35 - 10:05",
+              "subject": "Sosyal Bilgiler",
+              "mebTopic": "Zaman İçinde Bilim",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "rose"
+            },
+            {
+              "timeRange": "10:10 - 10:40",
+              "subject": "Matematik",
+              "mebTopic": "Doğrular, Açılar ve Çokgenler",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "10:45 - 11:15",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Güneş Sistemi ve Ötesi",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "emerald"
+            }
+          ]
+        },
+        {
+          "dayName": "Perşembe",
+          "dailyMotivation": "Ara tatilde günde birkaç verimli blok, dönem boyunca seni öne taşır.",
+          "timeSlots": [
+            {
+              "timeRange": "09:00 - 09:30",
+              "subject": "Sosyal Bilgiler",
+              "mebTopic": "Zaman İçinde Bilim",
+              "activityType": "Konu Eksiği Kapatma",
+              "durationMinutes": 30,
+              "badgeColor": "rose"
+            },
+            {
+              "timeRange": "09:35 - 10:05",
+              "subject": "Matematik",
+              "mebTopic": "Doğrular, Açılar ve Çokgenler",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "10:10 - 10:40",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Güneş Sistemi ve Ötesi",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "emerald"
+            },
+            {
+              "timeRange": "10:45 - 11:15",
+              "subject": "Matematik",
+              "mebTopic": "Rasyonel Sayılar ve İşlemler",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            }
+          ]
+        },
+        {
+          "dayName": "Cuma",
+          "dailyMotivation": "Ara tatilde günde birkaç verimli blok, dönem boyunca seni öne taşır.",
+          "timeSlots": [
+            {
+              "timeRange": "09:00 - 09:30",
+              "subject": "Matematik",
+              "mebTopic": "Doğrular, Açılar ve Çokgenler",
+              "activityType": "Konu Eksiği Kapatma",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "09:35 - 10:05",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Güneş Sistemi ve Ötesi",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "emerald"
+            },
+            {
+              "timeRange": "10:10 - 10:40",
+              "subject": "Türkçe",
+              "mebTopic": "Zarflar (Belirteçler)",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "amber"
+            },
+            {
+              "timeRange": "10:45 - 11:15",
+              "subject": "Matematik",
+              "mebTopic": "Cebirsel İfadeler ve Denklemler",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            }
+          ]
+        },
+        {
+          "dayName": "Cumartesi",
+          "dailyMotivation": "Ara tatilde günde birkaç verimli blok, dönem boyunca seni öne taşır.",
+          "timeSlots": [
+            {
+              "timeRange": "09:00 - 09:30",
+              "subject": "Matematik",
+              "mebTopic": "Tam Sayılarla İşlemler",
+              "activityType": "Konu Eksiği Kapatma",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "09:35 - 10:05",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Hücre ve Bölünmeler",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "emerald"
+            },
+            {
+              "timeRange": "10:10 - 10:40",
+              "subject": "Türkçe",
+              "mebTopic": "Anlatım Bozuklukları",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "amber"
+            },
+            {
+              "timeRange": "10:45 - 11:15",
+              "subject": "Sosyal Bilgiler",
+              "mebTopic": "Zaman İçinde Bilim",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "rose"
+            }
+          ]
+        },
+        {
+          "dayName": "Pazar",
+          "dailyMotivation": "Ara tatilde günde birkaç verimli blok, dönem boyunca seni öne taşır.",
+          "timeSlots": [
+            {
+              "timeRange": "09:00 - 09:30",
+              "subject": "Matematik",
+              "mebTopic": "Rasyonel Sayılar ve İşlemler",
+              "activityType": "Konu Eksiği Kapatma",
+              "durationMinutes": 30,
+              "badgeColor": "blue"
+            },
+            {
+              "timeRange": "09:35 - 10:05",
+              "subject": "Fen Bilimleri",
+              "mebTopic": "Kuvvet ve Enerji",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "emerald"
+            },
+            {
+              "timeRange": "10:10 - 10:40",
+              "subject": "Türkçe",
+              "mebTopic": "Paragrafta Yapı ve Sözel Mantık",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "amber"
+            },
+            {
+              "timeRange": "10:45 - 11:15",
+              "subject": "Sosyal Bilgiler",
+              "mebTopic": "Ekonomi ve Sosyal Hayat",
+              "activityType": "Yeni Nesil Soru Çözümü",
+              "durationMinutes": 30,
+              "badgeColor": "rose"
+            }
+          ]
+        }
+      ],
+      "subjectBreakdown": [
+        {
+          "subjectName": "Matematik",
+          "weeklyHours": 5,
+          "focusedMebTopics": [
+            "Tam Sayılarla İşlemler",
+            "Rasyonel Sayılar ve İşlemler",
+            "Cebirsel İfadeler ve Denklemler"
+          ],
+          "importanceNotice": "Öncelikli olarak seçtiğiniz ders; ekstra soru çözüm blokları eklendi."
+        },
+        {
+          "subjectName": "Fen Bilimleri",
+          "weeklyHours": 3.5,
+          "focusedMebTopics": [
+            "Güneş Sistemi ve Ötesi",
+            "Hücre ve Bölünmeler",
+            "Kuvvet ve Enerji"
+          ],
+          "importanceNotice": "MEB kazanımlarıyla dengeli tekrar planlandı."
+        },
+        {
+          "subjectName": "Türkçe",
+          "weeklyHours": 3,
+          "focusedMebTopics": [
+            "Fiiller ve Fiilde Yapı",
+            "Zarflar (Belirteçler)",
+            "Anlatım Bozuklukları"
+          ],
+          "importanceNotice": "MEB kazanımlarıyla dengeli tekrar planlandı."
+        },
+        {
+          "subjectName": "Sosyal Bilgiler",
+          "weeklyHours": 2.5,
+          "focusedMebTopics": [
+            "İletişim ve İnsan İlişkileri",
+            "Türk Tarihinde Yolculuk",
+            "Ülkemizde Nüfus"
+          ],
+          "importanceNotice": "MEB kazanımlarıyla dengeli tekrar planlandı."
+        }
+      ],
+      "lgsOrStudyTips": [
+        "Ara tatilin ilk 3 gününde sadece 1. dönemden zorlandığın konuların özetlerini çıkar.",
+        "Çalışma bloklarını sabah saatlerinde tamamlayıp günün geri kalanını dinlenme ve hobilere ayır.",
+        "Her gün 20 sayfa kitap okumak Türkçe paragraf hızını doğrudan yükseltir.",
+        "Tatil sonunda 1 adet genel deneme çözerek ne kadar ilerlediğini gör."
+      ]
+    }
+  }
+]

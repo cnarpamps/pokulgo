@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0D84FF">
+  <title>Gizlilik Politikası | okulGO AI</title>
+  <meta name="description" content="okulGO AI ortaokul öğrencileri için çalışma ve ders takip platformu Gizlilik Politikası">
+  <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=3">
+  <style>
+    :root {
+      --primary: #0D84FF;
+      --primary-hover: #006EE6;
+      --bg: #EEF4FC;
+      --card-bg: rgba(255, 255, 255, 0.85);
+      --card-border: rgba(255, 255, 255, 0.9);
+      --text: #0F172A;
+      --text-muted: #475569;
+      --badge-bg: #E0F2FE;
+      --badge-text: #0369A1;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #070B14;
+        --card-bg: rgba(17, 24, 39, 0.85);
+        --card-border: rgba(255, 255, 255, 0.12);
+        --text: #F8FAFC;
+        --text-muted: #94A3B8;
+        --badge-bg: #0C4A6E;
+        --badge-text: #7DD3FC;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(56, 189, 248, 0.15) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(129, 140, 248, 0.15) 0%, transparent 40%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      width: 100%;
+      max-w: 840px;
+      max-width: 840px;
+      background: var(--card-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--card-border);
+      border-radius: 24px;
+      padding: 36px 32px;
+      box-shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.08);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 12px;
+      }
+      .container {
+        padding: 24px 18px;
+        border-radius: 18px;
+      }
+    }
+
+    header {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #0D84FF 0%, #0051C6 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(13, 132, 255, 0.35);
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title span {
+      color: var(--primary);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 9999px;
+      background: rgba(13, 132, 255, 0.1);
+      transition: background-color 0.15s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(13, 132, 255, 0.2);
+    }
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .last-updated {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    section {
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    ul {
+      margin-left: 20px;
+      margin-bottom: 12px;
+      color: var(--text);
+      font-size: 15px;
+    }
+
+    li {
+      margin-bottom: 6px;
+    }
+
+    .highlight-card {
+      background: rgba(13, 132, 255, 0.06);
+      border-left: 4px solid var(--primary);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin: 16px 0;
+    }
+
+    .highlight-card p {
+      margin-bottom: 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-logo">G</div>
+        <div>
+          <div class="brand-title">okul<span>GO</span> AI</div>
+          <span class="badge">Eğitim Platformu</span>
+        </div>
+      </div>
+      <a href="/" class="back-btn">&larr; Uygulamaya Dön</a>
+    </header>
+
+    <main>
+      <h1>Gizlilik Politikası</h1>
+      <p class="last-updated">Son Güncelleme: 18 Aralık 2026</p>
+
+      <section>
+        <h2>1. Genel Bakış ve Hizmet Amacı</h2>
+        <p>
+          <strong>okulGO AI</strong>, Millî Eğitim Bakanlığı (MEB) Maarif Modeli müfredatına tam uyumlu olarak, ortaokul kademesindeki öğrenciler (<strong>5, 6, 7 ve 8. sınıflar</strong>) için geliştirilmiş yapay zekâ destekli kişiselleştirilmiş ders ve çalışma programı platformudur. Platformun tek ve yegâne amacı, ortaokul öğrencilerinin ders çalışma disiplini kazanmalarına, soru çözmelerine ve akademik hedeflerine ulaşmalarına destek olmaktır.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Toplanan Bilgiler ve Toplanma Amacı</h2>
+        <p>
+          Uygulamamız kullanıcı gizliliğine ve veri minimizasyonuna azami özen gösterir. Yalnızca uygulamanın eğitsel işlevlerini sürdürebilmesi ve kişiye özel program hazırlanabilmesi için gereken asgari bilgiler toplanır:
+        </p>
+        <ul>
+          <li><strong>Hesap ve Giriş Bilgileri:</strong> Ad, soyad (veya tercih edilen takma isim) ve e-posta adresi. Bu bilgiler sadece oturum açma, güvenli kimlik doğrulama ve kullanıcı profilinin oluşturulması amacıyla kullanılır.</li>
+          <li><strong>Eğitim ve Sınıf Seviyesi:</strong> Öğrencinin kayıtlı olduğu sınıf düzeyi (5. Sınıf, 6. Sınıf, 7. Sınıf veya 8. Sınıf / LGS hazırlık). Müfredata uygun haftalık ders dağılımı ve soru setlerinin sunulması için işlenir.</li>
+          <li><strong>Ders İlerleme Verileri:</strong> Çözülen soru sayıları, tamamlanan pomodoro/çalışma süreleri ve kazanılan başarı puanları. Bu veriler öğrencinin kendi gelişimini takip edebilmesi için saklanır.</li>
+        </ul>
+        <div class="highlight-card">
+          <p>Uygulamamız kesinlikle konum, rehber, kamera, mikrofon, finansal bilgi veya cihaz kimliği gibi gereksiz izinleri ve hassas kişisel verileri talep etmez.</p>
+        </div>
+      </section>
+
+      <section>
+        <h2>3. Veri Güvenliği ve Altyapı</h2>
+        <p>
+          Toplanan kullanıcı verileri, Google Cloud altyapısı üzerinde yer alan <strong>Firebase Authentication</strong> ve <strong>Firebase Firestore</strong> veritabanı servislerinde modern şifreleme ve endüstri standardı güvenlik protokolleri (SSL/TLS, TLS 1.3 şifrelemesi ve Firestore Güvenlik Kuralları) ile güvenli bir biçimde korunur. Verilere yalnızca yetkili oturum sahibi erişebilir.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Üçüncü Taraflarla Veri Paylaşımı</h2>
+        <p>
+          <strong>okulGO AI</strong>, kullanıcıların kişisel bilgilerini veya çalışma verilerini kesinlikle hiçbir üçüncü tarafa, veri aracısına ya da ticari kuruluşa <strong>satmaz, kiralamaz, devretmez ve reklam hedeflemesi amacıyla kullanmaz</strong>. Uygulama içinde üçüncü taraf reklam ağları (reklam bannerları, pop-up'lar vb.) yer almaz.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Öğrenci ve Çocuk Gizliliği</h2>
+        <p>
+          Uygulamamız ortaokul çağındaki gençlerin güvenliği gözetilerek tasarlanmıştır. Sosyal etkileşim alanları yalnızca eğitsel başarımları ve çalışma sürelerini kapsayan pozitif motivasyon amaçlı kurgulanmış olup, öğrencileri hedef alan hiçbir ticari veya uygunsuz içerik barındırmaz.
+        </p>
+      </section>
+
+      <section>
+        <h2>6. Hesap ve Veri Silme Hakkı (KVKK / GDPR Uyumu)</h2>
+        <p>
+          Kullanıcılarımız ve velileri, kayıtlı verileri üzerinde tam kontrol sahibidir. İstediğiniz an:
+        </p>
+        <ul>
+          <li>Uygulama içerisindeki <strong>Profil &gt; Hesap Güvenliği</strong> panelinden hesabınızı ve tüm çalışma kayıtlarınızı tek tıkla kalıcı olarak silebilirsiniz.</li>
+          <li>Alternatif olarak sistem yöneticisine e-posta göndererek hesabınızın ve veritabanındaki tüm ilişkili kayıtlarınızın derhal silinmesini talep edebilirsiniz.</li>
+        </ul>
+        <p>Hesap silme işlemi onaylandığında, Firebase veritabanındaki kullanıcı profili, çalışma istatistikleri ve bağlantılı tüm veriler geri döndürülemez biçimde silinir.</p>
+      </section>
+
+      <section>
+        <h2>7. İletişim</h2>
+        <p>
+          Gizlilik politikamız, verilerinizin işlenmesi veya hesap silme talepleriniz ile ilgili her türlü soru ve geri bildiriminiz için bizimle iletişime geçebilirsiniz:
+        </p>
+        <p>
+          <strong>E-posta:</strong> <a href="mailto:cnarniz@gmail.com">cnarniz@gmail.com</a><br>
+          <strong>Platform:</strong> okulGO AI - Ortaokul AI Çalışma Programı
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 okulGO AI. Tüm hakları saklıdır.</span>
+      <span>MEB Maarif Modeli Uyumlu Eğitim Yazılımı</span>
+    </footer>
+  </div>
+</body>
+</html>

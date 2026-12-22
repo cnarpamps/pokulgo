@@ -1,0 +1,573 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  CalendarClock,
+  Plus,
+  Trash2,
+  CheckCircle2,
+  Circle,
+  Sparkles,
+  FileCheck2,
+  ArrowRight,
+  RotateCcw,
+  XCircle,
+  BookOpen,
+} from 'lucide-react';
+import { ExamCountdownItem, ExamReviewTask, MEB_GRADES_DATA, User } from '../types';
+import { getQuestionsPoolForGrade, MaarifTestQuestion } from '../data/maarifTestsRegistry';
+import { MaarifGradeKey, normalizeGradeKey } from '../data/maarifGamesRegistry';
+import { getLocalDateKey, shiftLocalDateKey } from '../utils/streakStorage';
+
+interface ExamWeekPanelProps {
+  user: User | null;
+  onStreakTouch?: () => void;
+}
+
+function daysBetween(fromKey: string, toKey: string): number {
+  const [y1, m1, d1] = fromKey.split('-').map(Number);
+  const [y2, m2, d2] = toKey.split('-').map(Number);
+  const t1 = Date.UTC(y1, (m1 || 1) - 1, d1 || 1);
+  const t2 = Date.UTC(y2, (m2 || 1) - 1, d2 || 1);
+  return Math.round((t2 - t1) / (1000 * 60 * 60 * 24));
+}
+
+function buildAutoReviewPlan(subject: string, topics: string[], daysLeft: number): ExamReviewTask[] {
+  const topicA = topics[0] || `${subject} Temel Kavramlar`;
+  const topicB = topics[1] || `${subject} Kazanım Soruları`;
+  if (daysLeft <= 2) {
+    return [
+      { id: 't1', dayLabel: 'Bugün · Akşam', task: `${topicA} özet notlarını ve formüllerini 20 dk tekrar et.`, completed: false },
+      { id: 't2', dayLabel: 'Sınav Gecesi', task: `Hata Kutusundaki ${subject} sorularını ve Yazılı Provasını çöz.`, completed: false },
+      { id: 't3', dayLabel: 'Sınav Sabahı', task: `${topicB} kısa kavram kartlarını gözden geçir (10 dk).`, completed: false },
+    ];
+  }
+  return [
+    { id: 't1', dayLabel: '1. Gün · Konu Özeti', task: `${topicA} konusunu Maarif özetinden okuyup 15 soru çöz.`, completed: false },
+    { id: 't2', dayLabel: '2. Gün · Pekiştirme', task: `${topicB} için Konu Oyunu oyna ve 20 kazanım sorusu çöz.`, completed: false },
+    { id: 't3', dayLabel: '3. Gün · Hata Temizliği', task: `Hata Kutusundaki ${subject} yanlışlarını tekrar ederek sıfırla.`, completed: false },
+    { id: 't4', dayLabel: 'Sınav Öncesi Gün', task: `okulGO Yazılı Provası mini sınavını süre tutarak tamamla.`, completed: false },
+  ];
+}
+
+export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouch }) => {
+  const activeGrade: MaarifGradeKey = normalizeGradeKey(user?.grade || '7. Sınıf');
+  const gradeData = MEB_GRADES_DATA[activeGrade] || MEB_GRADES_DATA['7. Sınıf'];
+  const subjectsList = gradeData.subjects.map((s) => s.name);
+
+  const storageKey = `okulgo_exams_v1_${user?.id || 'guest'}`;
+  const [exams, setExams] = useState<ExamCountdownItem[]>(() => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [subject, setSubject] = useState<string>(subjectsList[0] || 'Matematik');
+  const [title, setTitle] = useState<string>('');
+  const [examDate, setExamDate] = useState<string>(() => shiftLocalDateKey(getLocalDateKey(), 5));
+  const [selectedTopics, setSelectedTopics] = useState<string[]>([]);
+  const [creating, setCreating] = useState(false);
+
+  // Interactive Yazılı Provası State
+  const [activeProvaExam, setActiveProvaExam] = useState<ExamCountdownItem | null>(null);
+  const [provaQuestions, setProvaQuestions] = useState<MaarifTestQuestion[]>([]);
+  const [provaIdx, setProvaIdx] = useState(0);
+  const [provaAnswers, setProvaAnswers] = useState<Record<number, number>>({});
+  const [provaFinished, setProvaFinished] = useState(false);
+
+  const todayKey = getLocalDateKey();
+
+  const availableTopics = useMemo(() => {
+    const found = gradeData.subjects.find((s) => s.name === subject);
+    return found?.keyTopics || [];
+  }, [gradeData, subject]);
+
+  useEffect(() => {
+    setSelectedTopics(availableTopics.slice(0, 2));
+  }, [availableTopics]);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(storageKey);
+      setExams(raw ? JSON.parse(raw) : []);
+    } catch {
+      setExams([]);
+    }
+  }, [storageKey]);
+
+  const sortedExams = useMemo(
+    () => [...exams].sort((a, b) => a.examDate.localeCompare(b.examDate)),
+    [exams]
+  );
+
+  const toggleTopic = (t: string) => {
+    setSelectedTopics((prev) =>
+      prev.includes(t) ? prev.filter((item) => item !== t) : [...prev, t]
+    );
+  };
+
+  const handleAddExam = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (creating) return;
+    setCreating(true);
+    const examTitle = title.trim() || `${subject} Yazılı Sınavı`;
+    const daysLeft = Math.max(0, daysBetween(todayKey, examDate));
+    const topicsToSave = selectedTopics.length > 0 ? selectedTopics : availableTopics.slice(0, 2);
+    const reviewPlan = buildAutoReviewPlan(subject, topicsToSave, daysLeft);
+
+    try {
+      const localExam: ExamCountdownItem = {
+        id: 'exam_' + Date.now(),
+        subject,
+        title: examTitle,
+        grade: activeGrade,
+        examDate,
+        topics: topicsToSave,
+        reviewPlan,
+        createdAt: new Date().toISOString(),
+      };
+      const next = [localExam, ...exams];
+      setExams(next);
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      setTitle('');
+    } finally {
+      setCreating(false);
+    }
+  };
+
+  const handleToggleTask = async (examId: string, taskId: string) => {
+    const target = exams.find((e) => e.id === examId);
+    if (!target) return;
+    const nextPlan = target.reviewPlan.map((t) =>
+      t.id === taskId ? { ...t, completed: !t.completed } : t
+    );
+    const updatedExams = exams.map((e) => (e.id === examId ? { ...e, reviewPlan: nextPlan } : e));
+    setExams(updatedExams);
+    localStorage.setItem(storageKey, JSON.stringify(updatedExams));
+    onStreakTouch?.();
+
+  };
+
+  const handleDeleteExam = async (examId: string) => {
+    const next = exams.filter((e) => e.id !== examId);
+    setExams(next);
+    localStorage.setItem(storageKey, JSON.stringify(next));
+  };
+
+  const startYaziliProva = (exam: ExamCountdownItem) => {
+    let pool = getQuestionsPoolForGrade(activeGrade, exam.subject as any);
+    if (pool.length < 4) {
+      pool = getQuestionsPoolForGrade(activeGrade);
+    }
+    const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, Math.min(8, pool.length));
+    setActiveProvaExam(exam);
+    setProvaQuestions(shuffled);
+    setProvaIdx(0);
+    setProvaAnswers({});
+    setProvaFinished(false);
+  };
+
+  // --- YAZILI PROVASI QUIZ VIEW ---
+  if (activeProvaExam) {
+    const currentQ = provaQuestions[provaIdx];
+    const picked = provaAnswers[provaIdx];
+    const scoreCorrect = provaQuestions.reduce(
+      (sum, q, i) => sum + (provaAnswers[i] === q.correctIndex ? 1 : 0),
+      0
+    );
+
+    if (provaFinished || !currentQ) {
+      const pct = provaQuestions.length > 0 ? Math.round((scoreCorrect / provaQuestions.length) * 100) : 0;
+      return (
+        <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
+          <div className="rounded-[30px] soft-glass-card p-7 text-center space-y-5">
+            <span className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-emerald-50 dark:bg-[#133227] border border-emerald-200 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider">
+              <FileCheck2 className="w-4 h-4" />
+              <span>Yazılı Provası Tamamlandı!</span>
+            </span>
+            <h2 className="hyper-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+              {activeProvaExam.title} · %{pct} Hazırsın
+            </h2>
+            <p className="text-sm font-medium text-slate-600 dark:text-slate-300 tabular-nums">
+              {provaQuestions.length} sorudan <strong className="text-slate-900 dark:text-white font-bold">{scoreCorrect}</strong> tanesini doğru yanıtladın.
+            </p>
+
+            <div className="text-left space-y-2.5 max-h-80 overflow-y-auto pr-1">
+              {provaQuestions.map((q, idx) => {
+                const ok = provaAnswers[idx] === q.correctIndex;
+                return (
+                  <div
+                    key={q.id}
+                    className={`rounded-3xl p-4 border text-xs ${
+                      ok
+                        ? 'bg-emerald-50 dark:bg-[#133227] border-emerald-200 dark:border-emerald-700'
+                        : 'bg-rose-50 dark:bg-[#3A1624] border-rose-200 dark:border-rose-700'
+                    }`}
+                  >
+                    <div className="font-bold text-slate-900 dark:text-white mb-1">
+                      {idx + 1}. {q.prompt}
+                    </div>
+                    <div className="text-emerald-700 dark:text-emerald-300 font-bold">
+                      Doğru Yanıt: {q.options[q.correctIndex]}
+                    </div>
+                    <p className="text-slate-600 dark:text-slate-300 font-medium mt-1">{q.explanation}</p>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => startYaziliProva(activeProvaExam)}
+                className="px-5 py-3 rounded-full bg-orange-500 hover:bg-orange-600 shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+              >
+                <RotateCcw className="w-4 h-4" />
+                <span>Yeni Prova Oluştur</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveProvaExam(null)}
+                className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors whitespace-nowrap shrink-0"
+              >
+                Yazılı Takvimine Dön
+              </button>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-8 space-y-5">
+        <div className="flex items-center justify-between soft-glass-card rounded-[26px] px-4 py-3">
+          <button
+            type="button"
+            onClick={() => setActiveProvaExam(null)}
+            className="text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#0D84FF] cursor-pointer transition-colors"
+          >
+            ← Yazılı Haftasına Dön
+          </button>
+          <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-400 tabular-nums">
+            Yazılı Provası · Soru {provaIdx + 1}/{provaQuestions.length}
+          </span>
+        </div>
+
+        <div className="rounded-[30px] soft-glass-card p-6 space-y-5">
+          <div className="text-xs font-bold uppercase tracking-wider text-[#0D84FF] dark:text-sky-400">
+            {currentQ.subject} · {currentQ.topicName}
+          </div>
+          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+            {currentQ.prompt}
+          </h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {currentQ.options.map((opt, idx) => {
+              const isPicked = picked === idx;
+              const isCorrect = idx === currentQ.correctIndex;
+              const answered = picked !== undefined;
+              return (
+                <button
+                  key={idx}
+                  type="button"
+                  disabled={answered}
+                  onClick={() => {
+                    setProvaAnswers((prev) => ({ ...prev, [provaIdx]: idx }));
+                    onStreakTouch?.();
+                  }}
+                  className={`p-4 rounded-2xl border text-left text-xs sm:text-sm font-bold cursor-pointer transition-colors ${
+                    answered
+                      ? isCorrect
+                        ? 'bg-emerald-50 dark:bg-[#133227] border-emerald-500 text-emerald-700 dark:text-emerald-300'
+                        : isPicked
+                        ? 'bg-rose-50 dark:bg-[#3A1624] border-rose-500 text-rose-600 dark:text-rose-300'
+                        : 'soft-glass-sub text-slate-400 dark:text-slate-500'
+                      : 'soft-glass-sub hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42] text-slate-900 dark:text-white'
+                  }`}
+                >
+                  {opt}
+                </button>
+              );
+            })}
+          </div>
+
+          {picked !== undefined && (
+            <div className="rounded-3xl soft-glass-sub p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start gap-2.5 text-xs font-medium text-slate-800 dark:text-slate-100">
+                {picked === currentQ.correctIndex ? (
+                  <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
+                ) : (
+                  <XCircle className="w-5 h-5 text-rose-500 shrink-0" />
+                )}
+                <span>{currentQ.explanation}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  if (provaIdx + 1 >= provaQuestions.length) {
+                    setProvaFinished(true);
+                  } else {
+                    setProvaIdx((i) => i + 1);
+                  }
+                }}
+                className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+              >
+                <span>{provaIdx + 1 >= provaQuestions.length ? 'Sonucu Gör' : 'Sonraki Soru'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-7">
+      {/* Header */}
+      <div className="rounded-[30px] soft-glass-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div className="space-y-2 max-w-2xl">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-50 dark:bg-[#2E1E12] border border-orange-200 dark:border-orange-700 text-xs font-bold text-orange-600 dark:text-orange-300">
+            <CalendarClock className="w-4 h-4" />
+            <span>{activeGrade} · Yazılı Haftası Modu &amp; Geri Sayım</span>
+          </div>
+          <h1 className="hyper-title text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            Yazılı Takvimi, Kısa Tekrar Planı &amp; Prova
+          </h1>
+          <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+            Okul yazılı tarihlerini ekle; her sınav için kalan güne özel kısa tekrar planı ve tek tıkla Maarif Yazılı Provası otomatik hazırlansın.
+          </p>
+        </div>
+
+        <div className="rounded-3xl bg-orange-50 dark:bg-[#2E1E12] border border-orange-200 dark:border-orange-700 px-5 py-4 text-center shrink-0">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-orange-600 dark:text-orange-300 block">
+            Yaklaşan Sınav
+          </span>
+          <span className="text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+            {sortedExams.length} Yazılı
+          </span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        {/* Add Exam Form */}
+        <form
+          onSubmit={handleAddExam}
+          className="lg:col-span-5 rounded-[30px] soft-glass-card p-6 space-y-4"
+        >
+          <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <Plus className="w-5 h-5 text-[#0D84FF]" />
+            <span>Yeni Yazılı Tarihi Ekle</span>
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
+                Ders
+              </label>
+              <select
+                value={subject}
+                onChange={(e) => setSubject(e.target.value)}
+                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+              >
+                {subjectsList.map((s) => (
+                  <option key={s} value={s}>
+                    {s}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <div>
+              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
+                Yazılı Tarihi
+              </label>
+              <input
+                type="date"
+                value={examDate}
+                onChange={(e) => setExamDate(e.target.value)}
+                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
+              Sınav Başlığı (ör. 1. Dönem 2. Matematik Yazılısı)
+            </label>
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              placeholder={`${subject} 1. Yazılı Sınavı`}
+              className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+            />
+          </div>
+
+          <div className="space-y-1.5">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+              Sınav Konularını Seç ({activeGrade})
+            </span>
+            <div className="flex flex-wrap gap-1.5">
+              {availableTopics.map((topic) => {
+                const picked = selectedTopics.includes(topic);
+                return (
+                  <button
+                    key={topic}
+                    type="button"
+                    onClick={() => toggleTopic(topic)}
+                    className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer border transition-colors ${
+                      picked
+                        ? 'bg-sky-50 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 border-[#0D84FF]'
+                        : 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                    }`}
+                  >
+                    {topic}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={creating}
+            className="w-full py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:bg-slate-400 dark:disabled:bg-slate-700"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>{creating ? 'Hazırlanıyor...' : 'Geri Sayım & Kısa Tekrar Planı Kur'}</span>
+          </button>
+        </form>
+
+        {/* Exam Countdown Cards List */}
+        <div className="lg:col-span-7 space-y-4">
+          {sortedExams.length === 0 ? (
+            <div className="rounded-[30px] soft-glass-card p-10 text-center space-y-3">
+              <BookOpen className="w-10 h-10 text-[#0D84FF] mx-auto" />
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                Henüz Yazılı Tarihi Eklenmedi
+              </h3>
+              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                Soldaki formdan yaklaşan okul yazılılarını ekle; gün sayacı, otomatik çalışma adımları ve tek tıkla Yazılı Provası hemen açılsın.
+              </p>
+            </div>
+          ) : (
+            sortedExams.map((exam) => {
+              const daysLeft = daysBetween(todayKey, exam.examDate);
+              const doneTasks = exam.reviewPlan.filter((t) => t.completed).length;
+              const countdownLabel =
+                daysLeft < 0
+                  ? 'Sınav Geçti'
+                  : daysLeft === 0
+                  ? 'BUGÜN!'
+                  : `${daysLeft} Gün Kaldı`;
+              const countdownColor =
+                daysLeft <= 2 && daysLeft >= 0
+                  ? 'bg-rose-50 dark:bg-[#3A1624] text-rose-600 dark:text-rose-300 border-rose-200 dark:border-rose-700'
+                  : 'bg-sky-50 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 border-sky-200 dark:border-[#2D4060]';
+
+              return (
+                <div
+                  key={exam.id}
+                  className="rounded-[30px] soft-glass-card p-6 space-y-4"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        <span className="font-bold text-[#0D84FF] dark:text-sky-400">
+                          {exam.subject}
+                        </span>
+                        <span aria-hidden="true">·</span>
+                        <span className="text-slate-500 dark:text-slate-400 font-bold tabular-nums">
+                          Tarih: {exam.examDate}
+                        </span>
+                      </div>
+                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                        {exam.title}
+                      </h3>
+                      {exam.topics.length > 0 && (
+                        <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                          Konular: {exam.topics.join(', ')}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={`px-3.5 py-1.5 rounded-full border text-xs font-bold tabular-nums ${countdownColor}`}
+                      >
+                        {countdownLabel}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => handleDeleteExam(exam.id)}
+                        aria-label="Sınavı sil"
+                        className="p-2 rounded-full border border-transparent text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-[#3A1624] cursor-pointer transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Auto Short Review Plan Tasks */}
+                  <div className="rounded-3xl soft-glass-sub p-4 space-y-2.5">
+                    <div className="flex items-center justify-between text-xs font-bold text-slate-900 dark:text-white">
+                      <span>Otomatik Kısa Tekrar Planı</span>
+                      <span className="text-emerald-700 dark:text-emerald-400 tabular-nums">
+                        {doneTasks}/{exam.reviewPlan.length} Tamamlandı
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      {exam.reviewPlan.map((task) => (
+                        <button
+                          key={task.id}
+                          type="button"
+                          onClick={() => handleToggleTask(exam.id, task.id)}
+                          className="w-full text-left flex items-start gap-2.5 text-xs cursor-pointer group"
+                        >
+                          {task.completed ? (
+                            <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" />
+                          ) : (
+                            <Circle className="w-4 h-4 text-slate-400 group-hover:text-[#0D84FF] shrink-0 mt-0.5" />
+                          )}
+                          <span
+                            className={`font-medium ${
+                              task.completed
+                                ? 'line-through text-slate-400'
+                                : 'text-slate-700 dark:text-slate-200'
+                            }`}
+                          >
+                            <strong className="text-[#0D84FF] dark:text-sky-400 font-bold mr-1">
+                              {task.dayLabel}:
+                            </strong>
+                            {task.task}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      Maarif soru havuzundan seçilmiş 8 soruluk mini prova hazır.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => startYaziliProva(exam)}
+                      className="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 shadow-md text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                    >
+                      <FileCheck2 className="w-4 h-4" />
+                      <span>Yazılı Provasını Başlat</span>
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};

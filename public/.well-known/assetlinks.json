@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "tr.com.okulgoai.app",
+      "sha256_cert_fingerprints": [
+        "18:EB:92:17:7A:4E:D0:F0:26:1C:5A:CE:21:9F:F0:5B:80:A0:E8:EE:A5:FD:2B:9D:41:80:C1:F3:EF:1E:81:72"
+      ]
+    }
+  }
+]

@@ -1,0 +1,617 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global default deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Helper Functions
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 160 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && (
+        (
+          request.auth.token.email in ['cnarniz@gmail.com', 'admin@okulgo.com'] &&
+          request.auth.token.email_verified == true
+        ) ||
+        (
+          exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+          get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'admin'
+        )
+      );
+    }
+
+    function isTeacherOrAdmin() {
+      return isAdmin() || (
+        isAuthenticated() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role in ['teacher', 'admin']
+      );
+    }
+
+    function isValidEmail(email) {
+      return email is string && email.size() >= 5 && email.size() <= 160 && email.matches('^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$');
+    }
+
+    function isValidAvatarConfig(cfg) {
+      return cfg is map &&
+        cfg.keys().hasOnly(['colorPreset', 'accessory', 'aura', 'frame']) &&
+        (!('colorPreset' in cfg) || cfg.colorPreset in ['azure', 'emerald', 'violet', 'amber', 'rose', 'orange', 'cyan', 'midnight']) &&
+        (!('accessory' in cfg) || cfg.accessory in ['none', 'grad_cap', 'crown', 'headphones', 'sunglasses', 'star_glasses', 'beanie', 'newyear_beanie', 'bowtie']) &&
+        (!('aura' in cfg) || cfg.aura in ['none', 'sparkle', 'flame', 'star', 'heart', 'rainbow']) &&
+        (!('frame' in cfg) || cfg.frame in ['glass', 'aurora', 'gold', 'neon']);
+    }
+
+    function isValidStringList(val, maxSize) {
+      return val is list && val.size() <= maxSize && (val.size() == 0 || val[0] is string);
+    }
+
+    function isNonNegNumber(val, maxVal) {
+      return (val is int || val is float) && val >= 0 && val <= maxVal;
+    }
+
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['id', 'name', 'email', 'grade', 'role', 'subscriptionTier', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'firebaseUid', 'name', 'username', 'email', 'grade', 'section', 'school',
+          'role', 'branch', 'subscriptionTier', 'avatarConfig', 'bio',
+          'currentStreak', 'longestStreak', 'lastActiveDate', 'streakDates', 'streakFreezes', 'frozenDates',
+          'totalStudyMinutes', 'pomodoroCount', 'gamesPlayedCount', 'testsCompletedCount',
+          'opticalReportsCount', 'dailyQuestionTarget', 'followersCount', 'followingCount',
+          'authProvider', 'emailVerified', 'emailVerifiedAt', 'createdAt', 'lastLoginAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        (!('username' in data) || (data.username is string && data.username.size() >= 3 && data.username.size() <= 24 && data.username.matches('^[a-z0-9_.]+$'))) &&
+        isValidEmail(data.email) &&
+        data.grade is string && data.grade.size() > 0 && data.grade.size() <= 40 &&
+        data.role in ['student', 'teacher', 'admin'] &&
+        data.subscriptionTier in ['free', 'plus', 'pro'] &&
+        (!('avatarConfig' in data) || isValidAvatarConfig(data.avatarConfig)) &&
+        (!('bio' in data) || (data.bio is string && data.bio.size() <= 160)) &&
+        (!('currentStreak' in data) || isNonNegNumber(data.currentStreak, 10000)) &&
+        (!('longestStreak' in data) || isNonNegNumber(data.longestStreak, 10000)) &&
+        (!('lastActiveDate' in data) || (data.lastActiveDate is string && data.lastActiveDate.size() <= 32)) &&
+        (!('streakDates' in data) || isValidStringList(data.streakDates, 90)) &&
+        (!('streakFreezes' in data) || isNonNegNumber(data.streakFreezes, 20)) &&
+        (!('frozenDates' in data) || isValidStringList(data.frozenDates, 60)) &&
+        (!('totalStudyMinutes' in data) || isNonNegNumber(data.totalStudyMinutes, 5000000)) &&
+        (!('pomodoroCount' in data) || isNonNegNumber(data.pomodoroCount, 100000)) &&
+        (!('gamesPlayedCount' in data) || isNonNegNumber(data.gamesPlayedCount, 100000)) &&
+        (!('testsCompletedCount' in data) || isNonNegNumber(data.testsCompletedCount, 100000)) &&
+        (!('opticalReportsCount' in data) || isNonNegNumber(data.opticalReportsCount, 100000)) &&
+        (!('dailyQuestionTarget' in data) || isNonNegNumber(data.dailyQuestionTarget, 10000)) &&
+        (!('followersCount' in data) || isNonNegNumber(data.followersCount, 1000000)) &&
+        (!('followingCount' in data) || isNonNegNumber(data.followingCount, 1000000)) &&
+        data.createdAt is string && data.createdAt.size() > 0 && data.createdAt.size() <= 64 &&
+        (!('firebaseUid' in data) || (data.firebaseUid is string && data.firebaseUid.size() <= 128)) &&
+        (!('section' in data) || (data.section is string && data.section.size() <= 40)) &&
+        (!('school' in data) || (data.school is string && data.school.size() <= 140)) &&
+        (!('branch' in data) || (data.branch is string && data.branch.size() <= 80)) &&
+        (!('authProvider' in data) || data.authProvider in ['password', 'google']) &&
+        (!('emailVerified' in data) || data.emailVerified is bool) &&
+        (!('emailVerifiedAt' in data) || (data.emailVerifiedAt is string && data.emailVerifiedAt.size() <= 64)) &&
+        (!('lastLoginAt' in data) || (data.lastLoginAt is string && data.lastLoginAt.size() <= 64));
+    }
+
+    function isValidPublicProfile(data) {
+      return data.keys().hasAll(['id', 'name', 'grade', 'role', 'subscriptionTier', 'totalScore']) &&
+        data.keys().hasOnly([
+          'id', 'name', 'nameLower', 'username', 'grade', 'section', 'school',
+          'role', 'branch', 'subscriptionTier', 'avatarConfig', 'bio',
+          'currentStreak', 'longestStreak', 'totalStudyMinutes', 'pomodoroCount',
+          'gamesPlayedCount', 'testsCompletedCount', 'opticalReportsCount',
+          'totalScore', 'followersCount', 'followingCount', 'lastSeenAt', 'updatedAt', 'createdAt'
+        ]) &&
+        !('email' in data) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 100 &&
+        (!('nameLower' in data) || (data.nameLower is string && data.nameLower.size() <= 100)) &&
+        (!('username' in data) || (data.username is string && data.username.size() >= 3 && data.username.size() <= 24 && data.username.matches('^[a-z0-9_.]+$'))) &&
+        data.grade is string && data.grade.size() > 0 && data.grade.size() <= 40 &&
+        data.role in ['student', 'teacher', 'admin'] &&
+        data.subscriptionTier in ['free', 'plus', 'pro'] &&
+        (!('avatarConfig' in data) || isValidAvatarConfig(data.avatarConfig)) &&
+        (!('bio' in data) || (data.bio is string && data.bio.size() <= 160)) &&
+        (!('currentStreak' in data) || isNonNegNumber(data.currentStreak, 10000)) &&
+        (!('longestStreak' in data) || isNonNegNumber(data.longestStreak, 10000)) &&
+        (!('totalStudyMinutes' in data) || isNonNegNumber(data.totalStudyMinutes, 5000000)) &&
+        (!('pomodoroCount' in data) || isNonNegNumber(data.pomodoroCount, 100000)) &&
+        (!('gamesPlayedCount' in data) || isNonNegNumber(data.gamesPlayedCount, 100000)) &&
+        (!('testsCompletedCount' in data) || isNonNegNumber(data.testsCompletedCount, 100000)) &&
+        (!('opticalReportsCount' in data) || isNonNegNumber(data.opticalReportsCount, 100000)) &&
+        isNonNegNumber(data.totalScore, 50000000) &&
+        (!('followersCount' in data) || isNonNegNumber(data.followersCount, 1000000)) &&
+        (!('followingCount' in data) || isNonNegNumber(data.followingCount, 1000000)) &&
+        (!('section' in data) || (data.section is string && data.section.size() <= 40)) &&
+        (!('school' in data) || (data.school is string && data.school.size() <= 140)) &&
+        (!('branch' in data) || (data.branch is string && data.branch.size() <= 80)) &&
+        (!('lastSeenAt' in data) || (data.lastSeenAt is string && data.lastSeenAt.size() <= 64)) &&
+        (!('updatedAt' in data) || (data.updatedAt is string && data.updatedAt.size() <= 64)) &&
+        (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 64));
+    }
+
+    function isValidFollow(data) {
+      return data.keys().hasAll(['id', 'followerId', 'followingId', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'followerId', 'followingId', 'createdAt']) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 260 &&
+        data.followerId is string && data.followerId.size() > 0 && data.followerId.size() <= 128 &&
+        data.followingId is string && data.followingId.size() > 0 && data.followingId.size() <= 128 &&
+        data.followerId != data.followingId &&
+        data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidSocialPost(data) {
+      return data.keys().hasAll(['id', 'authorId', 'authorName', 'achievementId', 'achievementTitle', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'authorId', 'authorName', 'authorUsername', 'authorGrade', 'authorRole',
+          'authorTier', 'authorAvatarConfig', 'achievementId', 'achievementTitle',
+          'achievementDescription', 'achievementCategory', 'statHighlight', 'caption',
+          'likedBy', 'likesCount', 'comments', 'commentsCount', 'createdAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.authorId is string && data.authorId.size() > 0 && data.authorId.size() <= 128 &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100 &&
+        (!('authorUsername' in data) || (data.authorUsername is string && data.authorUsername.size() <= 32)) &&
+        (!('authorGrade' in data) || (data.authorGrade is string && data.authorGrade.size() <= 40)) &&
+        (!('authorRole' in data) || data.authorRole in ['student', 'teacher', 'admin']) &&
+        (!('authorTier' in data) || data.authorTier in ['free', 'plus', 'pro']) &&
+        (!('authorAvatarConfig' in data) || isValidAvatarConfig(data.authorAvatarConfig)) &&
+        data.achievementId is string && data.achievementId.size() <= 100 &&
+        data.achievementTitle is string && data.achievementTitle.size() <= 140 &&
+        (!('achievementDescription' in data) || (data.achievementDescription is string && data.achievementDescription.size() <= 300)) &&
+        (!('achievementCategory' in data) || data.achievementCategory in ['streak', 'study', 'exam', 'league', 'social']) &&
+        (!('statHighlight' in data) || (data.statHighlight is string && data.statHighlight.size() <= 80)) &&
+        (!('caption' in data) || (data.caption is string && data.caption.size() <= 300)) &&
+        (!('likedBy' in data) || isValidStringList(data.likedBy, 500)) &&
+        (!('likesCount' in data) || isNonNegNumber(data.likesCount, 1000000)) &&
+        (!('comments' in data) || (data.comments is list && data.comments.size() <= 150)) &&
+        (!('commentsCount' in data) || isNonNegNumber(data.commentsCount, 1000000)) &&
+        data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidDmConversation(data) {
+      return data.keys().hasAll(['id', 'participantIds', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'participantIds', 'participants', 'lastMessageText',
+          'lastMessageHasImage', 'lastMessageSenderId', 'lastMessageAt', 'unreadBy', 'createdAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 280 &&
+        data.participantIds is list && data.participantIds.size() == 2 &&
+        data.participantIds[0] is string && data.participantIds[1] is string &&
+        data.participantIds[0] != data.participantIds[1] &&
+        (!('participants' in data) || data.participants is map) &&
+        (!('lastMessageText' in data) || (data.lastMessageText is string && data.lastMessageText.size() <= 300)) &&
+        (!('lastMessageHasImage' in data) || data.lastMessageHasImage is bool) &&
+        (!('lastMessageSenderId' in data) || (data.lastMessageSenderId is string && data.lastMessageSenderId.size() <= 128)) &&
+        (!('lastMessageAt' in data) || (data.lastMessageAt is string && data.lastMessageAt.size() <= 64)) &&
+        (!('unreadBy' in data) || data.unreadBy is map) &&
+        data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidDmMessage(data) {
+      return data.keys().hasAll(['id', 'conversationId', 'senderId', 'recipientId', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'conversationId', 'senderId', 'senderName', 'senderUsername',
+          'recipientId', 'text', 'imageUrl', 'imageName', 'createdAt', 'readAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.conversationId is string && data.conversationId.size() > 0 && data.conversationId.size() <= 280 &&
+        data.senderId is string && data.senderId.size() > 0 && data.senderId.size() <= 128 &&
+        data.recipientId is string && data.recipientId.size() > 0 && data.recipientId.size() <= 128 &&
+        (!('senderName' in data) || (data.senderName is string && data.senderName.size() <= 100)) &&
+        (!('senderUsername' in data) || (data.senderUsername is string && data.senderUsername.size() <= 32)) &&
+        (!('text' in data) || (data.text is string && data.text.size() <= 2000)) &&
+        (!('imageUrl' in data) || (data.imageUrl is string && data.imageUrl.size() <= 850000)) &&
+        (!('imageName' in data) || (data.imageName is string && data.imageName.size() <= 180)) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        (!('readAt' in data) || (data.readAt is string && data.readAt.size() <= 64));
+    }
+
+    function isValidTeacherResource(data) {
+      return data.keys().hasAll(['id', 'type', 'title', 'subject', 'grade', 'authorId', 'authorName', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'type', 'title', 'subject', 'grade', 'section', 'school', 'dueDate',
+          'description', 'content', 'attachmentName', 'attachmentMimeType', 'attachmentSize',
+          'attachmentUrl', 'authorId', 'authorName', 'authorBranch', 'completedBy',
+          'completedCount', 'createdAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.type in ['homework', 'note', 'file'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 160 &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 60 &&
+        data.grade is string && data.grade.size() >= 1 && data.grade.size() <= 40 &&
+        (!('section' in data) || (data.section is string && data.section.size() <= 40)) &&
+        (!('school' in data) || (data.school is string && data.school.size() <= 140)) &&
+        (!('dueDate' in data) || (data.dueDate is string && data.dueDate.size() <= 40)) &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 2000)) &&
+        (!('content' in data) || (data.content is string && data.content.size() <= 15000)) &&
+        (!('attachmentName' in data) || (data.attachmentName is string && data.attachmentName.size() <= 200)) &&
+        (!('attachmentMimeType' in data) || (data.attachmentMimeType is string && data.attachmentMimeType.size() <= 120)) &&
+        (!('attachmentSize' in data) || isNonNegNumber(data.attachmentSize, 5000000)) &&
+        (!('attachmentUrl' in data) || (data.attachmentUrl is string && data.attachmentUrl.size() <= 800000)) &&
+        data.authorId is string && data.authorId.size() > 0 && data.authorId.size() <= 128 &&
+        data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 100 &&
+        (!('authorBranch' in data) || (data.authorBranch is string && data.authorBranch.size() <= 80)) &&
+        (!('completedBy' in data) || isValidStringList(data.completedBy, 1000)) &&
+        (!('completedCount' in data) || isNonNegNumber(data.completedCount, 100000)) &&
+        data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isValidPhotoMistake(data) {
+      return data.keys().hasAll(['id', 'userId', 'grade', 'subject', 'imageDataUrl', 'createdAt', 'solved']) &&
+        data.keys().hasOnly([
+          'id', 'userId', 'grade', 'subject', 'studentNote', 'imageDataUrl',
+          'createdAt', 'lastReviewedAt', 'nextReviewAt', 'reviewCount',
+          'solved', 'analysis', 'analysisError'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+        data.grade is string && data.grade.size() > 0 && data.grade.size() <= 40 &&
+        data.subject is string && data.subject.size() > 0 && data.subject.size() <= 80 &&
+        (!('studentNote' in data) || (data.studentNote is string && data.studentNote.size() <= 1000)) &&
+        data.imageDataUrl is string && data.imageDataUrl.size() > 0 && data.imageDataUrl.size() <= 820000 &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        (!('lastReviewedAt' in data) || (data.lastReviewedAt is string && data.lastReviewedAt.size() <= 64)) &&
+        (!('nextReviewAt' in data) || (data.nextReviewAt is string && data.nextReviewAt.size() <= 64)) &&
+        (!('reviewCount' in data) || isNonNegNumber(data.reviewCount, 10000)) &&
+        data.solved is bool &&
+        (!('analysis' in data) || data.analysis is map) &&
+        (!('analysisError' in data) || (data.analysisError is string && data.analysisError.size() <= 500));
+    }
+
+    function isValidGameMistake(data) {
+      return data.keys().hasAll(['id', 'itemKey', 'grade', 'subject', 'sourceType', 'prompt', 'options', 'correctIndex', 'wrongCount', 'lastMissedAt']) &&
+        data.keys().hasOnly([
+          'id', 'itemKey', 'grade', 'subject', 'topicName', 'sourceType', 'sourceTitle',
+          'prompt', 'options', 'correctIndex', 'userWrongAnswer', 'explanation',
+          'visualChallenge', 'wrongCount', 'lastMissedAt', 'nextReviewAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 160 &&
+        data.itemKey is string && data.itemKey.size() > 0 && data.itemKey.size() <= 140 &&
+        data.grade is string && data.grade.size() > 0 && data.grade.size() <= 40 &&
+        data.subject is string && data.subject.size() > 0 && data.subject.size() <= 80 &&
+        (!('topicName' in data) || (data.topicName is string && data.topicName.size() <= 160)) &&
+        data.sourceType in ['game', 'test'] &&
+        (!('sourceTitle' in data) || (data.sourceTitle is string && data.sourceTitle.size() <= 160)) &&
+        data.prompt is string && data.prompt.size() > 0 && data.prompt.size() <= 2000 &&
+        isValidStringList(data.options, 8) &&
+        isNonNegNumber(data.correctIndex, 8) &&
+        (!('userWrongAnswer' in data) || (data.userWrongAnswer is string && data.userWrongAnswer.size() <= 600)) &&
+        (!('explanation' in data) || (data.explanation is string && data.explanation.size() <= 2000)) &&
+        (!('visualChallenge' in data) || data.visualChallenge is map) &&
+        isNonNegNumber(data.wrongCount, 10000) &&
+        data.lastMissedAt is string && data.lastMissedAt.size() <= 64 &&
+        (!('nextReviewAt' in data) || (data.nextReviewAt is string && data.nextReviewAt.size() <= 64));
+    }
+
+    function isValidWeeklyChallenge(data) {
+      return data.keys().hasAll([
+          'id', 'challengerId', 'challengerName', 'opponentId', 'opponentName',
+          'metric', 'targetAmount', 'weekKey', 'weekStartIso', 'weekEndIso',
+          'challengerBaseline', 'opponentBaseline', 'challengerCurrent', 'opponentCurrent',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'challengerId', 'challengerName', 'challengerUsername', 'challengerAvatarConfig',
+          'opponentId', 'opponentName', 'opponentUsername', 'opponentAvatarConfig',
+          'metric', 'targetAmount', 'weekKey', 'weekStartIso', 'weekEndIso',
+          'challengerBaseline', 'opponentBaseline', 'challengerCurrent', 'opponentCurrent',
+          'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.challengerId is string && data.challengerId.size() > 0 && data.challengerId.size() <= 128 &&
+        data.challengerName is string && data.challengerName.size() >= 1 && data.challengerName.size() <= 100 &&
+        (!('challengerUsername' in data) || (data.challengerUsername is string && data.challengerUsername.size() <= 32)) &&
+        (!('challengerAvatarConfig' in data) || isValidAvatarConfig(data.challengerAvatarConfig)) &&
+        data.opponentId is string && data.opponentId.size() > 0 && data.opponentId.size() <= 128 &&
+        data.opponentName is string && data.opponentName.size() >= 1 && data.opponentName.size() <= 100 &&
+        (!('opponentUsername' in data) || (data.opponentUsername is string && data.opponentUsername.size() <= 32)) &&
+        (!('opponentAvatarConfig' in data) || isValidAvatarConfig(data.opponentAvatarConfig)) &&
+        data.metric in ['pomodoro', 'score', 'tests'] &&
+        isNonNegNumber(data.targetAmount, 100000) &&
+        data.weekKey is string && data.weekKey.size() <= 32 &&
+        data.weekStartIso is string && data.weekStartIso.size() <= 64 &&
+        data.weekEndIso is string && data.weekEndIso.size() <= 64 &&
+        isNonNegNumber(data.challengerBaseline, 50000000) &&
+        isNonNegNumber(data.opponentBaseline, 50000000) &&
+        isNonNegNumber(data.challengerCurrent, 50000000) &&
+        isNonNegNumber(data.opponentCurrent, 50000000) &&
+        data.status in ['pending', 'active', 'completed', 'declined'] &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidFriendActivity(data) {
+      return data.keys().hasAll(['id', 'userId', 'userName', 'userGrade', 'activityType', 'title', 'detail', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'userId', 'userName', 'userUsername', 'userGrade', 'userSection',
+          'userAvatarConfig', 'activityType', 'title', 'detail', 'statBadge', 'createdAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+        data.userName is string && data.userName.size() >= 1 && data.userName.size() <= 100 &&
+        (!('userUsername' in data) || (data.userUsername is string && data.userUsername.size() <= 32)) &&
+        data.userGrade is string && data.userGrade.size() >= 1 && data.userGrade.size() <= 40 &&
+        (!('userSection' in data) || (data.userSection is string && data.userSection.size() <= 40)) &&
+        (!('userAvatarConfig' in data) || isValidAvatarConfig(data.userAvatarConfig)) &&
+        data.activityType in ['pomodoro', 'streak', 'challenge', 'test', 'game', 'checkin'] &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 120 &&
+        data.detail is string && data.detail.size() >= 1 && data.detail.size() <= 240 &&
+        (!('statBadge' in data) || (data.statBadge is string && data.statBadge.size() <= 48)) &&
+        data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function uidMatchesDoc(userId) {
+      return isOwner(userId) || (
+        isAuthenticated() &&
+        resource != null &&
+        resource.data.firebaseUid == request.auth.uid
+      );
+    }
+
+    // 1. Private user profile documents (PII strictly protected)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (
+        isOwner(userId) || isAdmin() || (
+          isAuthenticated() &&
+          resource != null &&
+          resource.data.firebaseUid == request.auth.uid
+        )
+      );
+      allow list: if isAdmin();
+
+      allow create: if isValidId(userId) && isAuthenticated() &&
+        isValidUserProfile(request.resource.data) &&
+        (
+          (
+            isOwner(userId) &&
+            request.resource.data.email == request.auth.token.email &&
+            request.resource.data.role in ['student', 'teacher'] &&
+            request.resource.data.subscriptionTier == 'free'
+          ) ||
+          isAdmin()
+        );
+
+      allow update: if isValidId(userId) && isAuthenticated() &&
+        isValidUserProfile(request.resource.data) &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          (
+            uidMatchesDoc(userId) &&
+            request.resource.data.email == resource.data.email &&
+            request.resource.data.role == resource.data.role &&
+            request.resource.data.subscriptionTier == resource.data.subscriptionTier
+          ) ||
+          isAdmin()
+        );
+
+      allow delete: if isValidId(userId) && isAdmin();
+
+      // User-scoped cloud Hata Kutusu photo mistakes
+      match /photo_mistakes/{mistakeId} {
+        allow get: if isValidId(userId) && isValidId(mistakeId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(mistakeId) && isAuthenticated() &&
+          isValidPhotoMistake(request.resource.data) &&
+          (isOwner(userId) || isAdmin()) &&
+          request.resource.data.userId == userId;
+        allow update: if isValidId(userId) && isValidId(mistakeId) && isAuthenticated() &&
+          isValidPhotoMistake(request.resource.data) &&
+          (isOwner(userId) || isAdmin()) &&
+          request.resource.data.userId == resource.data.userId &&
+          request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isValidId(userId) && isValidId(mistakeId) && (isOwner(userId) || isAdmin());
+      }
+
+      // User-scoped cloud Hata Kutusu game/test mistakes
+      match /mistakes/{mistakeId} {
+        allow get: if isValidId(userId) && isValidId(mistakeId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(mistakeId) && isAuthenticated() &&
+          isValidGameMistake(request.resource.data) &&
+          (isOwner(userId) || isAdmin());
+        allow update: if isValidId(userId) && isValidId(mistakeId) && isAuthenticated() &&
+          isValidGameMistake(request.resource.data) &&
+          (isOwner(userId) || isAdmin());
+        allow delete: if isValidId(userId) && isValidId(mistakeId) && (isOwner(userId) || isAdmin());
+      }
+    }
+
+    // 2. Non-PII public profiles for DM/Social @username search, Leaderboard & Profile modal
+    match /public_profiles/{userId} {
+      allow get: if isValidId(userId) && isAuthenticated();
+      allow list: if isAuthenticated() && !('email' in resource.data);
+
+      allow create: if isValidId(userId) && isAuthenticated() &&
+        isValidPublicProfile(request.resource.data) &&
+        (
+          (isOwner(userId) && request.resource.data.id == request.auth.uid) ||
+          isAdmin()
+        );
+
+      allow update: if isValidId(userId) && isAuthenticated() &&
+        isValidPublicProfile(request.resource.data) &&
+        (
+          (isOwner(userId) && request.resource.data.id == resource.data.id) ||
+          isAdmin() ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['followersCount', 'followingCount'])
+        );
+
+      allow delete: if isValidId(userId) && (isOwner(userId) || isAdmin());
+    }
+
+    // 3. Social follow edges
+    match /follows/{followId} {
+      allow get: if isValidId(followId) && isAuthenticated();
+      allow list: if isAuthenticated() && (
+        resource.data.followerId is string && resource.data.followingId is string
+      );
+      allow create: if isValidId(followId) && isAuthenticated() &&
+        isValidFollow(request.resource.data) &&
+        request.resource.data.followerId == request.auth.uid;
+      allow delete: if isValidId(followId) && isAuthenticated() && (
+        resource.data.followerId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // 4. Social Tunnel achievement posts
+    match /social_posts/{postId} {
+      allow get: if isValidId(postId) && isAuthenticated();
+      allow list: if isAuthenticated() && resource.data.authorId is string;
+
+      allow create: if isValidId(postId) && isAuthenticated() &&
+        isValidSocialPost(request.resource.data) &&
+        request.resource.data.authorId == request.auth.uid;
+
+      allow update: if isValidId(postId) && isAuthenticated() &&
+        isValidSocialPost(request.resource.data) &&
+        request.resource.data.authorId == resource.data.authorId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          isAdmin() ||
+          resource.data.authorId == request.auth.uid ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likedBy', 'likesCount']) ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['comments', 'commentsCount'])
+        );
+
+      allow delete: if isValidId(postId) && isAuthenticated() && (
+        resource.data.authorId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // 4b. Teacher Resources (homework, notes, files)
+    match /teacher_resources/{resourceId} {
+      allow get: if isValidId(resourceId) && isAuthenticated();
+      allow list: if isAuthenticated() && resource.data.authorId is string;
+
+      allow create: if isValidId(resourceId) && isAuthenticated() &&
+        isValidTeacherResource(request.resource.data) &&
+        isTeacherOrAdmin() &&
+        request.resource.data.authorId == request.auth.uid;
+
+      allow update: if isValidId(resourceId) && isAuthenticated() &&
+        isValidTeacherResource(request.resource.data) &&
+        request.resource.data.authorId == resource.data.authorId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          isAdmin() ||
+          (resource.data.authorId == request.auth.uid && isTeacherOrAdmin()) ||
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['completedBy', 'completedCount'])
+        );
+
+      allow delete: if isValidId(resourceId) && isAuthenticated() && (
+        resource.data.authorId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // 5. Direct Message conversations & messages (strict participant-only isolation)
+    match /dm_conversations/{convId} {
+      allow get: if isValidId(convId) && isAuthenticated() && (
+        request.auth.uid in resource.data.participantIds || isAdmin()
+      );
+      allow list: if isAuthenticated() && (
+        request.auth.uid in resource.data.participantIds || isAdmin()
+      );
+
+      allow create: if isValidId(convId) && isAuthenticated() &&
+        isValidDmConversation(request.resource.data) &&
+        request.auth.uid in request.resource.data.participantIds;
+
+      allow update: if isValidId(convId) && isAuthenticated() &&
+        isValidDmConversation(request.resource.data) &&
+        request.resource.data.participantIds == resource.data.participantIds &&
+        (request.auth.uid in resource.data.participantIds || isAdmin());
+
+      allow delete: if isValidId(convId) && isAdmin();
+
+      match /messages/{messageId} {
+        allow get: if isValidId(messageId) && isAuthenticated() && (
+          request.auth.uid in get(/databases/$(database)/documents/dm_conversations/$(convId)).data.participantIds || isAdmin()
+        );
+        allow list: if isAuthenticated() && (
+          request.auth.uid in get(/databases/$(database)/documents/dm_conversations/$(convId)).data.participantIds || isAdmin()
+        );
+
+        allow create: if isValidId(messageId) && isAuthenticated() &&
+          isValidDmMessage(request.resource.data) &&
+          request.resource.data.conversationId == convId &&
+          request.resource.data.senderId == request.auth.uid &&
+          request.auth.uid in get(/databases/$(database)/documents/dm_conversations/$(convId)).data.participantIds;
+
+        allow update: if isValidId(messageId) && isAuthenticated() &&
+          isValidDmMessage(request.resource.data) &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt']) &&
+          request.auth.uid in get(/databases/$(database)/documents/dm_conversations/$(convId)).data.participantIds;
+
+        allow delete: if isValidId(messageId) && isAuthenticated() && (
+          resource.data.senderId == request.auth.uid || isAdmin()
+        );
+      }
+    }
+
+    // 6. Weekly Friend Challenges (participant-only access)
+    match /weekly_challenges/{challengeId} {
+      allow get: if isValidId(challengeId) && isAuthenticated() && (
+        resource.data.challengerId == request.auth.uid ||
+        resource.data.opponentId == request.auth.uid ||
+        isAdmin()
+      );
+      allow list: if isAuthenticated() && (
+        resource.data.challengerId == request.auth.uid ||
+        resource.data.opponentId == request.auth.uid ||
+        isAdmin()
+      );
+      allow create: if isValidId(challengeId) && isAuthenticated() &&
+        isValidWeeklyChallenge(request.resource.data) &&
+        request.resource.data.challengerId == request.auth.uid &&
+        request.resource.data.challengerId != request.resource.data.opponentId &&
+        request.resource.data.status in ['pending', 'active'];
+      allow update: if isValidId(challengeId) && isAuthenticated() &&
+        isValidWeeklyChallenge(request.resource.data) &&
+        request.resource.data.challengerId == resource.data.challengerId &&
+        request.resource.data.opponentId == resource.data.opponentId &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          isAdmin() ||
+          (
+            resource.data.status != 'declined' &&
+            (request.auth.uid == resource.data.challengerId || request.auth.uid == resource.data.opponentId)
+          )
+        );
+      allow delete: if isValidId(challengeId) && isAuthenticated() && (
+        resource.data.challengerId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // 7. Friend study activity notifications in Social Tunnel
+    match /friend_activities/{activityId} {
+      allow get: if isValidId(activityId) && isAuthenticated();
+      allow list: if isAuthenticated() && resource.data.userId is string;
+      allow create: if isValidId(activityId) && isAuthenticated() &&
+        isValidFriendActivity(request.resource.data) &&
+        request.resource.data.userId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isValidId(activityId) && isAuthenticated() && (
+        resource.data.userId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // Connection test helper path
+    match /test/connection {
+      allow read: if isAuthenticated();
+    }
+  }
+}

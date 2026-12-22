@@ -1,0 +1,25 @@
+[
+  {
+    "id": "usr_admin_seed",
+    "name": "Çınar Çetin",
+    "email": "admin@okulgo.com",
+    "passwordHash": "$2b$10$1fMWikFy.PImMIO/9zMS/u9SzuAyrbsljKAy9wT93mwDQA2pCxCX6",
+    "grade": "7. Sınıf",
+    "role": "admin",
+    "createdAt": "2026-11-14T04:00:14.142Z",
+    "lastLoginAt": "2026-12-07T16:16:43.641Z",
+    "subscriptionTier": "pro",
+    "currentStreak": 1,
+    "longestStreak": 2,
+    "lastActiveDate": "2026-12-06",
+    "streakDates": [
+      "2026-11-25",
+      "2026-11-27",
+      "2026-12-06"
+    ],
+    "streakFreezes": 0,
+    "frozenDates": [
+      "2026-11-26"
+    ]
+  }
+]

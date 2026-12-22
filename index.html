@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#EEF4FC" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="okulGO AI" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png?v=3" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/pwa-512x512.png?v=3" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg?v=3" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
+    <title>okulGO - Ortaokul AI Çalışma Programı</title>
+    <meta name="description" content="Ortaokul öğrencileri için MEB müfredatına uygun yapay zeka destekli kişiselleştirilmiş çalışma programı oluşturucu" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow" />
+    <meta property="og:title" content="okulGO - Ortaokul AI Çalışma Programı" />
+    <meta property="og:description" content="Ortaokul öğrencileri için MEB müfredatına uygun yapay zeka destekli kişiselleştirilmiş çalışma programı oluşturucu" />
+    <meta property="og:site_name" content="okulGO AI" />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="okulGO - Ortaokul AI Çalışma Programı" />
+    <meta name="twitter:description" content="Ortaokul öğrencileri için MEB müfredatına uygun yapay zeka destekli kişiselleştirilmiş çalışma programı oluşturucu" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "okulGO AI",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "description": "Ortaokul öğrencileri için MEB Türkiye Yüzyılı Maarif Modeli uyumlu kişiselleştirilmiş çalışma programı oluşturucu",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        }
+      }
+    </script>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/misans@5.0.0/lib/Normal/MiSans-Bold.min.css">
+    <script>
+      (function () {
+        try {
+          if (localStorage.getItem('okulgo_theme_v4') === 'dark') {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.remove('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body class="soft-glass-viewport text-slate-900 dark:text-slate-100 antialiased transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

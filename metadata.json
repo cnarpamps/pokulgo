@@ -1,0 +1,6 @@
+{
+  "name": "dersUP - Ortaokul AI Çalışma Programı",
+  "description": "Ortaokul öğrencileri için MEB müfredatına uygun yapay zeka destekli kişiselleştirilmiş çalışma programı oluşturucu",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
