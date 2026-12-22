@@ -160,91 +160,96 @@ html.dark {
 }
 
 /* ============================================================================
-   HYPEROS 4 SOFT GLASS SURFACES (Frosted Refraction + Specular Edge Physics)
+   HYPEROS 4 ULTRA SOFT GLASS SURFACES (High-Refraction Frosted Glass + Specular Edge)
    ============================================================================ */
 
 .soft-glass-viewport,
 .soft-glass-app {
-  background-color: #EEF4FC !important;
+  background-color: #E8F1FC !important;
   background-image:
-    radial-gradient(at 6% 5%, rgba(56, 189, 248, 0.35) 0px, transparent 52%),
-    radial-gradient(at 92% 8%, rgba(129, 140, 248, 0.30) 0px, transparent 50%),
-    radial-gradient(at 84% 82%, rgba(52, 211, 153, 0.24) 0px, transparent 52%),
-    radial-gradient(at 14% 88%, rgba(96, 165, 250, 0.28) 0px, transparent 50%) !important;
+    radial-gradient(at 4% 4%, rgba(56, 189, 248, 0.56) 0px, transparent 50%),
+    radial-gradient(at 94% 6%, rgba(129, 140, 248, 0.48) 0px, transparent 48%),
+    radial-gradient(at 86% 84%, rgba(52, 211, 153, 0.38) 0px, transparent 50%),
+    radial-gradient(at 10% 88%, rgba(96, 165, 250, 0.46) 0px, transparent 50%),
+    radial-gradient(at 52% 46%, rgba(232, 121, 249, 0.16) 0px, transparent 54%) !important;
+  background-attachment: fixed !important;
 }
 
 html.dark .soft-glass-viewport,
 html.dark .soft-glass-app {
-  background-color: #060A13 !important;
+  background-color: #050912 !important;
   background-image:
-    radial-gradient(at 8% 6%, rgba(14, 165, 233, 0.32) 0px, transparent 52%),
-    radial-gradient(at 90% 10%, rgba(99, 102, 241, 0.30) 0px, transparent 50%),
-    radial-gradient(at 78% 86%, rgba(16, 185, 129, 0.22) 0px, transparent 52%),
-    radial-gradient(at 16% 85%, rgba(56, 189, 248, 0.20) 0px, transparent 48%) !important;
+    radial-gradient(at 6% 5%, rgba(14, 165, 233, 0.48) 0px, transparent 50%),
+    radial-gradient(at 92% 8%, rgba(99, 102, 241, 0.46) 0px, transparent 48%),
+    radial-gradient(at 80% 86%, rgba(16, 185, 129, 0.34) 0px, transparent 50%),
+    radial-gradient(at 12% 84%, rgba(56, 189, 248, 0.34) 0px, transparent 48%),
+    radial-gradient(at 50% 45%, rgba(168, 85, 247, 0.18) 0px, transparent 55%) !important;
+  background-attachment: fixed !important;
 }
 
-/* Main Center Canvas Container (HyperOS 4 Floating Window) */
+/* Main Center Canvas Container (Floating Glass Window) */
 .hyper-canvas {
-  background-color: rgba(255, 255, 255, 0.48) !important;
-  border-color: rgba(255, 255, 255, 0.85) !important;
+  background-color: rgba(255, 255, 255, 0.30) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
   box-shadow:
-    0 20px 52px -16px rgba(15, 23, 42, 0.12),
+    0 24px 60px -16px rgba(15, 23, 42, 0.14),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.96),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.35) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    inset 0 0 0 1px rgba(255, 255, 255, 0.38) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(215%) !important;
+  backdrop-filter: blur(34px) saturate(215%) !important;
 }
 
 html.dark .hyper-canvas {
-  background-color: rgba(11, 18, 34, 0.55) !important;
-  border-color: rgba(148, 163, 184, 0.25) !important;
+  background-color: rgba(11, 18, 34, 0.38) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
   box-shadow:
-    0 24px 56px rgba(0, 0, 0, 0.52),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
-  backdrop-filter: blur(28px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(165%) !important;
+    0 26px 64px rgba(0, 0, 0, 0.56),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06) !important;
+  -webkit-backdrop-filter: blur(34px) saturate(190%) !important;
+  backdrop-filter: blur(34px) saturate(190%) !important;
 }
 
-/* Tier 1 HyperOS 4 Soft Glass Cards, Sidebars, Top Bar & Bottom Dock */
+/* Tier 1 Ultra Soft Glass Cards, Sidebars, Floating Top Pill & Bottom Dock */
 .hyper-glass,
 .soft-glass-card,
 .notebook-paper-bg {
-  background-color: rgba(255, 255, 255, 0.58) !important;
+  background-color: rgba(255, 255, 255, 0.38) !important;
   color: #0F172A !important;
-  border-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.86) !important;
   box-shadow:
-    0 12px 34px -12px rgba(15, 23, 42, 0.08),
-    0 2px 6px rgba(15, 23, 42, 0.03),
+    0 14px 38px -12px rgba(15, 23, 42, 0.12),
+    0 2px 10px rgba(56, 189, 248, 0.08),
     inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.32) !important;
-  backdrop-filter: blur(24px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+    inset 0 -1px 0 rgba(255, 255, 255, 0.42) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(220%) !important;
+  backdrop-filter: blur(32px) saturate(220%) !important;
 }
 
 html.dark .hyper-glass,
 html.dark .soft-glass-card,
 html.dark .notebook-paper-bg {
-  background-color: rgba(15, 23, 42, 0.58) !important;
+  background-color: rgba(15, 23, 42, 0.40) !important;
   color: #F8FAFC !important;
-  border-color: rgba(148, 163, 184, 0.26) !important;
+  border-color: rgba(148, 163, 184, 0.30) !important;
   box-shadow:
-    0 16px 40px rgba(0, 0, 0, 0.46),
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04) !important;
-  backdrop-filter: blur(24px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(165%) !important;
+    0 18px 44px rgba(0, 0, 0, 0.50),
+    0 2px 12px rgba(56, 189, 248, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.20),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(195%) !important;
+  backdrop-filter: blur(32px) saturate(195%) !important;
 }
 
 /* HyperOS 4 Vivid Frosted Hero & Accent Glass Cards */
 .hyper-vivid-glass {
   position: relative;
-  backdrop-filter: blur(22px) saturate(185%) !important;
-  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(210%) !important;
+  backdrop-filter: blur(28px) saturate(210%) !important;
   box-shadow:
-    0 18px 42px -12px rgba(13, 132, 255, 0.34),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.46),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.18) !important;
+    0 20px 46px -12px rgba(13, 132, 255, 0.38),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.56),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.24) !important;
 }
 
 .hyper-vivid-glass::after {
@@ -255,49 +260,50 @@ html.dark .notebook-paper-bg {
   border-radius: inherit;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.24) 0%,
-    rgba(255, 255, 255, 0.05) 38%,
+    rgba(255, 255, 255, 0.30) 0%,
+    rgba(255, 255, 255, 0.08) 38%,
     rgba(255, 255, 255, 0) 68%
   );
   z-index: 1;
 }
 
-/* Dense Modals, Drawers & Floating Popovers (High-Clarity HyperOS 4 Frosted Glass) */
+/* Dense Modals, Drawers & Floating Popovers (Crystal Clear Soft Glass) */
 .ultra-solid-panel {
-  background-color: rgba(255, 255, 255, 0.74) !important;
+  background-color: rgba(255, 255, 255, 0.56) !important;
   color: #0F172A !important;
-  border-color: rgba(255, 255, 255, 0.90) !important;
+  border-color: rgba(255, 255, 255, 0.92) !important;
   box-shadow:
-    0 26px 58px -14px rgba(15, 23, 42, 0.18),
-    inset 0 1.5px 0 rgba(255, 255, 255, 0.98) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    0 28px 64px -14px rgba(15, 23, 42, 0.20),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.35) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(220%) !important;
+  backdrop-filter: blur(36px) saturate(220%) !important;
 }
 
 html.dark .ultra-solid-panel {
-  background-color: rgba(15, 23, 42, 0.74) !important;
+  background-color: rgba(15, 23, 42, 0.58) !important;
   color: #F8FAFC !important;
-  border-color: rgba(148, 163, 184, 0.26) !important;
+  border-color: rgba(148, 163, 184, 0.30) !important;
   box-shadow:
-    0 28px 62px rgba(0, 0, 0, 0.58),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
-  backdrop-filter: blur(28px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(165%) !important;
+    0 30px 68px rgba(0, 0, 0, 0.62),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.18) !important;
+  -webkit-backdrop-filter: blur(36px) saturate(195%) !important;
+  backdrop-filter: blur(36px) saturate(195%) !important;
 }
 
-/* Tier 2 Sub-Cards, Inputs, Selects & Textareas (Soft Glass) */
+/* Tier 2 Sub-Cards, Inputs, Selects & Textareas (Ultra Soft Glass) */
 .soft-glass-sub,
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent),
 select,
 textarea {
-  background-color: rgba(255, 255, 255, 0.44) !important;
+  background-color: rgba(255, 255, 255, 0.30) !important;
   color: #0F172A !important;
-  border-color: rgba(255, 255, 255, 0.76) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
   box-shadow:
-    0 3px 12px -4px rgba(15, 23, 42, 0.06),
-    inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
-  backdrop-filter: blur(14px) saturate(170%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(170%) !important;
+    0 4px 16px -4px rgba(15, 23, 42, 0.08),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(200%) !important;
+  backdrop-filter: blur(22px) saturate(200%) !important;
 }
 
 input::placeholder,
@@ -310,12 +316,12 @@ html.dark .soft-glass-sub,
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent),
 html.dark select,
 html.dark textarea {
-  background-color: rgba(30, 41, 59, 0.48) !important;
+  background-color: rgba(30, 41, 59, 0.36) !important;
   color: #F8FAFC !important;
-  border-color: rgba(148, 163, 184, 0.22) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
-  backdrop-filter: blur(14px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
+  border-color: rgba(148, 163, 184, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%) !important;
+  backdrop-filter: blur(22px) saturate(185%) !important;
 }
 
 html.dark input::placeholder,
@@ -324,21 +330,23 @@ html.dark textarea::placeholder {
   opacity: 1 !important;
 }
 
-/* Universal HyperOS 4 Soft Glass for All Dual-Theme Cards, Modals & Containers */
+/* Universal HyperOS 4 Ultra Soft Glass for All Dual-Theme Cards, Modals & Containers */
 .bg-white[class*="dark:bg-"]:not(:disabled),
 .bg-white\/95[class*="dark:bg-"]:not(:disabled),
 .bg-white\/90[class*="dark:bg-"]:not(:disabled),
 .bg-white\/85[class*="dark:bg-"]:not(:disabled),
 .bg-white\/80[class*="dark:bg-"]:not(:disabled),
+.bg-white\/70[class*="dark:bg-"]:not(:disabled),
+.bg-white\/60[class*="dark:bg-"]:not(:disabled),
 .rounded-2xl.bg-white:not(button):not(:disabled),
 .rounded-3xl.bg-white:not(button):not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.56) !important;
-  backdrop-filter: blur(18px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(180%) !important;
-  border-color: rgba(255, 255, 255, 0.82) !important;
+  background-color: rgba(255, 255, 255, 0.38) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(210%) !important;
+  backdrop-filter: blur(26px) saturate(210%) !important;
+  border-color: rgba(255, 255, 255, 0.84) !important;
   box-shadow:
-    0 10px 28px -10px rgba(15, 23, 42, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+    0 12px 32px -10px rgba(15, 23, 42, 0.10),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.94) !important;
 }
 
 html.dark .bg-white[class*="dark:bg-"]:not(:disabled),
@@ -346,136 +354,139 @@ html.dark .bg-white\/95[class*="dark:bg-"]:not(:disabled),
 html.dark .bg-white\/90[class*="dark:bg-"]:not(:disabled),
 html.dark .bg-white\/85[class*="dark:bg-"]:not(:disabled),
 html.dark .bg-white\/80[class*="dark:bg-"]:not(:disabled),
+html.dark .bg-white\/70[class*="dark:bg-"]:not(:disabled),
+html.dark .bg-white\/60[class*="dark:bg-"]:not(:disabled),
 html.dark .rounded-2xl.bg-white:not(button):not(:disabled),
 html.dark .rounded-3xl.bg-white:not(button):not(:disabled) {
-  background-color: rgba(17, 24, 39, 0.56) !important;
-  backdrop-filter: blur(18px) saturate(155%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
-  border-color: rgba(148, 163, 184, 0.20) !important;
+  background-color: rgba(17, 24, 39, 0.40) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(185%) !important;
+  backdrop-filter: blur(26px) saturate(185%) !important;
+  border-color: rgba(148, 163, 184, 0.26) !important;
   box-shadow:
-    0 12px 32px rgba(0, 0, 0, 0.40),
-    inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
+    0 14px 36px rgba(0, 0, 0, 0.46),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
 }
 
 .bg-slate-50[class*="dark:bg-"]:not(:disabled),
 .bg-slate-100[class*="dark:bg-"]:not(:disabled),
 .bg-slate-200[class*="dark:bg-"]:not(button):not(:disabled) {
-  background-color: rgba(241, 245, 249, 0.48) !important;
-  backdrop-filter: blur(14px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.84) !important;
+  background-color: rgba(241, 245, 249, 0.34) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+  backdrop-filter: blur(22px) saturate(195%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.88) !important;
 }
 
 html.dark .bg-slate-50[class*="dark:bg-"]:not(:disabled),
 html.dark .bg-slate-100[class*="dark:bg-"]:not(:disabled),
 html.dark .bg-slate-200[class*="dark:bg-"]:not(button):not(:disabled) {
-  background-color: rgba(30, 41, 59, 0.48) !important;
-  backdrop-filter: blur(14px) saturate(150%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(150%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  background-color: rgba(30, 41, 59, 0.36) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important;
+  backdrop-filter: blur(22px) saturate(180%) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
-/* HyperOS 4 Tinted Soft Glass for All Pastel Sub-Surfaces */
+/* HyperOS 4 Tinted Ultra Soft Glass for All Pastel Sub-Surfaces */
 .bg-sky-50[class*="dark:bg-"],
 .bg-sky-100[class*="dark:bg-"],
 .bg-blue-50[class*="dark:bg-"],
 .bg-blue-100[class*="dark:bg-"] {
-  background-color: rgba(224, 242, 254, 0.56) !important;
-  backdrop-filter: blur(14px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
+  background-color: rgba(224, 242, 254, 0.40) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+  backdrop-filter: blur(22px) saturate(195%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.82) !important;
 }
 html.dark .bg-sky-50[class*="dark:bg-"],
 html.dark .bg-sky-100[class*="dark:bg-"],
 html.dark .bg-blue-50[class*="dark:bg-"],
 html.dark .bg-blue-100[class*="dark:bg-"] {
-  background-color: rgba(21, 38, 66, 0.56) !important;
-  box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.14) !important;
+  background-color: rgba(21, 38, 66, 0.42) !important;
+  box-shadow: inset 0 1px 0 rgba(125, 211, 252, 0.22) !important;
 }
 
 .bg-emerald-50[class*="dark:bg-"],
 .bg-emerald-100[class*="dark:bg-"] {
-  background-color: rgba(209, 250, 229, 0.55) !important;
-  backdrop-filter: blur(14px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76) !important;
+  background-color: rgba(209, 250, 229, 0.40) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+  backdrop-filter: blur(22px) saturate(195%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.80) !important;
 }
 html.dark .bg-emerald-50[class*="dark:bg-"],
 html.dark .bg-emerald-100[class*="dark:bg-"] {
-  background-color: rgba(15, 48, 37, 0.58) !important;
-  box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.14) !important;
+  background-color: rgba(15, 48, 37, 0.44) !important;
+  box-shadow: inset 0 1px 0 rgba(110, 231, 183, 0.22) !important;
 }
 
 .bg-indigo-50[class*="dark:bg-"],
 .bg-indigo-100[class*="dark:bg-"] {
-  background-color: rgba(224, 231, 255, 0.56) !important;
-  backdrop-filter: blur(14px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76) !important;
+  background-color: rgba(224, 231, 255, 0.40) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+  backdrop-filter: blur(22px) saturate(195%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.80) !important;
 }
 html.dark .bg-indigo-50[class*="dark:bg-"],
 html.dark .bg-indigo-100[class*="dark:bg-"] {
-  background-color: rgba(31, 28, 62, 0.58) !important;
-  box-shadow: inset 0 1px 0 rgba(165, 180, 252, 0.14) !important;
+  background-color: rgba(31, 28, 62, 0.44) !important;
+  box-shadow: inset 0 1px 0 rgba(165, 180, 252, 0.22) !important;
 }
 
 .bg-violet-50[class*="dark:bg-"],
 .bg-violet-100[class*="dark:bg-"] {
-  background-color: rgba(237, 233, 254, 0.56) !important;
-  backdrop-filter: blur(14px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76) !important;
+  background-color: rgba(237, 233, 254, 0.40) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+  backdrop-filter: blur(22px) saturate(195%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.80) !important;
 }
 html.dark .bg-violet-50[class*="dark:bg-"],
 html.dark .bg-violet-100[class*="dark:bg-"] {
-  background-color: rgba(36, 26, 62, 0.58) !important;
-  box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.14) !important;
+  background-color: rgba(36, 26, 62, 0.44) !important;
+  box-shadow: inset 0 1px 0 rgba(196, 181, 253, 0.22) !important;
 }
 
 .bg-amber-50[class*="dark:bg-"],
 .bg-amber-100[class*="dark:bg-"] {
-  background-color: rgba(254, 243, 199, 0.58) !important;
-  backdrop-filter: blur(14px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
+  background-color: rgba(254, 243, 199, 0.42) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+  backdrop-filter: blur(22px) saturate(195%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.82) !important;
 }
 html.dark .bg-amber-50[class*="dark:bg-"],
 html.dark .bg-amber-100[class*="dark:bg-"] {
-  background-color: rgba(46, 33, 14, 0.60) !important;
-  box-shadow: inset 0 1px 0 rgba(252, 211, 77, 0.14) !important;
+  background-color: rgba(46, 33, 14, 0.46) !important;
+  box-shadow: inset 0 1px 0 rgba(252, 211, 77, 0.22) !important;
 }
 
 .bg-orange-50[class*="dark:bg-"],
 .bg-orange-100[class*="dark:bg-"] {
-  background-color: rgba(255, 237, 213, 0.58) !important;
-  backdrop-filter: blur(14px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78) !important;
+  background-color: rgba(255, 237, 213, 0.42) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+  backdrop-filter: blur(22px) saturate(195%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.82) !important;
 }
 html.dark .bg-orange-50[class*="dark:bg-"],
 html.dark .bg-orange-100[class*="dark:bg-"] {
-  background-color: rgba(48, 29, 16, 0.60) !important;
-  box-shadow: inset 0 1px 0 rgba(253, 186, 116, 0.14) !important;
+  background-color: rgba(48, 29, 16, 0.46) !important;
+  box-shadow: inset 0 1px 0 rgba(253, 186, 116, 0.22) !important;
 }
 
 .bg-rose-50[class*="dark:bg-"],
 .bg-rose-100[class*="dark:bg-"] {
-  background-color: rgba(255, 228, 230, 0.58) !important;
-  backdrop-filter: blur(14px) saturate(165%) !important;
-  -webkit-backdrop-filter: blur(14px) saturate(165%) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.76) !important;
+  background-color: rgba(255, 228, 230, 0.42) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(195%) !important;
+  backdrop-filter: blur(22px) saturate(195%) !important;
+  box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, 0.80) !important;
 }
 html.dark .bg-rose-50[class*="dark:bg-"],
 html.dark .bg-rose-100[class*="dark:bg-"] {
-  background-color: rgba(58, 20, 36, 0.60) !important;
-  box-shadow: inset 0 1px 0 rgba(253, 164, 175, 0.14) !important;
+  background-color: rgba(58, 20, 36, 0.46) !important;
+  box-shadow: inset 0 1px 0 rgba(253, 164, 175, 0.22) !important;
 }
 
 /* Soft Glass on standalone dark studio sub-panels */
 .bg-\[\#151F32\]:not(html):not(option),
 .bg-\[\#1D2A42\]:not(html):not(option) {
-  backdrop-filter: blur(16px) saturate(155%);
-  -webkit-backdrop-filter: blur(16px) saturate(155%);
+  background-color: rgba(21, 31, 50, 0.48) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  backdrop-filter: blur(22px) saturate(185%);
 }
 
 /* ============================================================================
@@ -571,8 +582,8 @@ html.dark .text-red-600:not([class*="dark:text-"]):not(.bg-white):not(:where(.bg
 .fixed.inset-0[class*="bg-black"],
 .absolute.inset-0[class*="bg-[#070B14]"] {
   background-color: rgba(15, 23, 42, 0.32) !important;
-  backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
 }
 
 html.dark .fixed.inset-0[class*="bg-[#070B14]"],
@@ -580,8 +591,8 @@ html.dark .fixed.inset-0[class*="bg-slate-950"],
 html.dark .fixed.inset-0[class*="bg-black"],
 html.dark .absolute.inset-0[class*="bg-[#070B14]"] {
   background-color: rgba(2, 6, 23, 0.64) !important;
-  backdrop-filter: blur(10px) !important;
   -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
 }
 
 /* Hover Lift */

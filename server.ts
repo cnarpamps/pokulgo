@@ -9066,6 +9066,21 @@ async function startServer() {
     ? envPort
     : Number(process.env.DEFAULT_APP_PORT) || 3000;
 
+  app.get('/.well-known/assetlinks.json', (_req: Request, res: Response) => {
+    const candidates = [
+      path.resolve(process.cwd(), 'dist', '.well-known', 'assetlinks.json'),
+      path.resolve(process.cwd(), 'public', '.well-known', 'assetlinks.json'),
+    ];
+    const target = candidates.find((p) => fs.existsSync(p));
+    if (!target) {
+      return res.status(404).json({ error: 'assetlinks.json not found' });
+    }
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Access-Control-Allow-Origin', '*');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    return res.sendFile(target);
+  });
+
   if (process.env.NODE_ENV !== 'production') {
     const vite = await createViteServer({
       server: { middlewareMode: true },

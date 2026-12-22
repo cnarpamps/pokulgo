@@ -21,6 +21,7 @@ import {
 import { DmContact, DmConversationSummary, DmMessage, User } from '../types';
 import { checkProfanity } from '../utils/profanityFilter';
 import { RobiUserAvatar } from './RobiMascotIcon';
+import { onAuthStateChanged } from 'firebase/auth';
 import { auth } from '../firebase';
 import {
   compressImageFileToDataUrl,
@@ -161,8 +162,9 @@ export const DirectMessagesPanel: React.FC<DirectMessagesPanelProps> = ({
   const [sending, setSending] = useState(false);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
   const [wsConnected, setWsConnected] = useState(false);
-  const [peerTypingConvId, setPeerTypingConvId] = useState<string | null>(null);
+  const [peerTypingConvId] = useState<string | null>(null);
   const [isDraggingPhoto, setIsDraggingPhoto] = useState(false);
+  const [firebaseAuthUid, setFirebaseAuthUid] = useState<string | null>(() => auth.currentUser?.uid || null);
   const [lightboxImage, setLightboxImage] = useState<{
     url: string;
     name?: string;
@@ -170,15 +172,18 @@ export const DirectMessagesPanel: React.FC<DirectMessagesPanelProps> = ({
     createdAt: string;
   } | null>(null);
 
-  const wsRef = useRef<WebSocket | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const activeConvIdRef = useRef<string | null>(null);
-  const typingTimeoutRef = useRef<number | null>(null);
-  const peerTypingTimeoutRef = useRef<number | null>(null);
-  const lastTypingSentAtRef = useRef<number>(0);
 
   activeConvIdRef.current = activeConvId;
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (fbUser) => {
+      setFirebaseAuthUid(fbUser ? fbUser.uid : null);
+    });
+    return () => unsub();
+  }, []);
 
   const liveProfanityCheck = useMemo(() => checkProfanity(draftText), [draftText]);
 
@@ -193,7 +198,7 @@ export const DirectMessagesPanel: React.FC<DirectMessagesPanelProps> = ({
     });
   }, []);
 
-  const myUid = user ? auth.currentUser?.uid || user.firebaseUid || user.id : '';
+  const myUid = user ? firebaseAuthUid || auth.currentUser?.uid || user.firebaseUid || user.id : '';
 
   const fetchConversations = useCallback(
     async (silent = false) => {
@@ -287,16 +292,24 @@ export const DirectMessagesPanel: React.FC<DirectMessagesPanelProps> = ({
     [user, myUid, openConversationById]
   );
 
-  // Initial load + live Firestore conversations subscription
+  // Initial load + live Firestore conversations subscription (auto-attaches when Firebase Auth is ready)
   useEffect(() => {
     if (!user || !myUid) return;
     setLoadingList(true);
-    setWsConnected(true);
-    const unsub = subscribeDmConversationsFromFirestore(myUid, (list, unreadCount) => {
-      setConversations(list);
-      setLoadingList(false);
-      if (onUnreadCountChange) onUnreadCountChange(unreadCount);
-    });
+    const unsub = subscribeDmConversationsFromFirestore(
+      myUid,
+      (list, unreadCount) => {
+        setConversations(list);
+        setLoadingList(false);
+        setWsConnected(true);
+        if (onUnreadCountChange) onUnreadCountChange(unreadCount);
+      },
+      (msg) => {
+        setLoadingList(false);
+        setWsConnected(false);
+        setErrorBanner(msg);
+      }
+    );
     return () => {
       unsub();
     };
@@ -318,13 +331,17 @@ export const DirectMessagesPanel: React.FC<DirectMessagesPanelProps> = ({
     return () => window.clearTimeout(timer);
   }, [sidebarMode, usernameSearchQuery, searchContactsByUsername]);
 
-  // Handle jump from leaderboard or notification
+  // Handle jump from leaderboard, profile or notification (wait until Firebase Auth UID is ready)
   useEffect(() => {
-    if (!user || !initialTargetUserId) return;
+    if (!user || !initialTargetUserId || !firebaseAuthUid) return;
+    let cancelled = false;
     startConversationWithUser(initialTargetUserId).finally(() => {
-      if (onClearInitialTargetUser) onClearInitialTargetUser();
+      if (!cancelled && onClearInitialTargetUser) onClearInitialTargetUser();
     });
-  }, [user?.id, initialTargetUserId, startConversationWithUser, onClearInitialTargetUser]);
+    return () => {
+      cancelled = true;
+    };
+  }, [user?.id, firebaseAuthUid, initialTargetUserId, startConversationWithUser, onClearInitialTargetUser]);
 
   // Cleanup preview blob URL
   useEffect(() => {
@@ -335,17 +352,25 @@ export const DirectMessagesPanel: React.FC<DirectMessagesPanelProps> = ({
     };
   }, [pendingPhotoPreview]);
 
-  // Real-time Firestore listener for active conversation messages (no WebSocket backend needed!)
+  // Real-time Firestore listener for active conversation messages
   useEffect(() => {
     if (!user || !activeConvId) return;
-    const unsub = subscribeDmMessagesFromFirestore(activeConvId, (liveMsgs) => {
-      setMessages(liveMsgs);
-      setLoadingMessages(false);
-      scrollToBottom(true);
-      if (myUid && liveMsgs.some((m) => m.recipientId === myUid && !m.readAt)) {
-        void markConversationRead(activeConvId);
+    const unsub = subscribeDmMessagesFromFirestore(
+      activeConvId,
+      (liveMsgs) => {
+        setMessages(liveMsgs);
+        setLoadingMessages(false);
+        setWsConnected(true);
+        scrollToBottom(true);
+        if (myUid && liveMsgs.some((m) => m.recipientId === myUid && !m.readAt)) {
+          void markConversationRead(activeConvId);
+        }
+      },
+      (msg) => {
+        setLoadingMessages(false);
+        setErrorBanner(msg);
       }
-    });
+    );
     return () => {
       unsub();
     };
@@ -390,36 +415,9 @@ export const DirectMessagesPanel: React.FC<DirectMessagesPanelProps> = ({
     }
   };
 
-  const notifyTyping = (isTyping: boolean) => {
-    if (!activeConvId || !wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) return;
-    const now = Date.now();
-    if (isTyping && now - lastTypingSentAtRef.current < 1200) return;
-    lastTypingSentAtRef.current = now;
-    try {
-      wsRef.current.send(
-        JSON.stringify({
-          type: 'dm:typing',
-          conversationId: activeConvId,
-          isTyping,
-        })
-      );
-    } catch {
-      // ignore
-    }
-  };
-
   const handleDraftChange = (val: string) => {
     setDraftText(val);
     if (errorBanner) setErrorBanner(null);
-    if (val.trim()) {
-      notifyTyping(true);
-      if (typingTimeoutRef.current) window.clearTimeout(typingTimeoutRef.current);
-      typingTimeoutRef.current = window.setTimeout(() => {
-        notifyTyping(false);
-      }, 2200);
-    } else {
-      notifyTyping(false);
-    }
   };
 
   const handleSendMessage = async (e?: React.FormEvent) => {
@@ -442,10 +440,12 @@ export const DirectMessagesPanel: React.FC<DirectMessagesPanelProps> = ({
 
     setSending(true);
     setErrorBanner(null);
-    notifyTyping(false);
 
     try {
-      const recipientId = activeConversation?.otherUser.id || '';
+      const recipientId =
+        activeConversation?.otherUser.id ||
+        activeConvId.split('__').find((p) => p && p !== myUid) ||
+        '';
       if (!recipientId) {
         setErrorBanner('Alıcı bulunamadı.');
         return;
@@ -949,7 +949,7 @@ export const DirectMessagesPanel: React.FC<DirectMessagesPanelProps> = ({
                   </div>
                 ) : (
                   messages.map((msg) => {
-                    const isMine = msg.senderId === user.id;
+                    const isMine = msg.senderId === myUid || msg.senderId === user.id;
                     const canDelete = isMine || user.role === 'admin';
                     return (
                       <div

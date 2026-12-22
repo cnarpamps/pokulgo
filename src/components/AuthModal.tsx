@@ -780,6 +780,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         type="text"
                         name="username"
                         autoComplete="username"
+                        autoCapitalize="none"
+                        autoCorrect="off"
+                        spellCheck={false}
                         maxLength={24}
                         placeholder="orn: ahmet_lgs8 (boş bırakırsan otomatik oluşur)"
                         value={username}
@@ -879,6 +882,9 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 type={mode === 'login' ? 'text' : 'email'}
                 name="email"
                 autoComplete={mode === 'login' ? 'username' : 'email'}
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 placeholder={
                   mode === 'login'
                     ? 'ornek@okul.com veya @kullanici_adi'

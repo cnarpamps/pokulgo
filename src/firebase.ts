@@ -135,11 +135,23 @@ export interface GoogleAuthSyncResult {
   isNewUser: boolean;
 }
 
+export function isIosInAppBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent || '';
+  const isIOS = /iPhone|iPad|iPod/i.test(ua);
+  if (!isIOS) return false;
+  return /FBAN|FBAV|Instagram|WhatsApp|Line\/|Twitter|MicroMessenger|Snapchat|TikTok|Bytedance|LinkedInApp/i.test(ua);
+}
+
 export function mapFirebaseAuthError(err: unknown): string {
   const code =
     typeof (err as { code?: unknown })?.code === 'string'
       ? (err as { code: string }).code
       : '';
+
+  if (code) {
+    console.warn('[Firebase Auth Error]', code, err);
+  }
 
   switch (code) {
     case 'auth/user-not-found':
@@ -158,11 +170,19 @@ export function mapFirebaseAuthError(err: unknown): string {
     case 'auth/user-disabled':
       return 'Bu hesap devre dışı bırakılmıştır. Lütfen yönetici ile iletişime geçin.';
     case 'auth/popup-closed-by-user':
-      return 'Google giriş penceresi kapatıldı. Devam etmek için tekrar deneyebilirsiniz.';
+      return 'Google giriş penceresi kapandı veya iPhone/Safari tarafından engellendi. Tekrar deneyin ya da alttaki E-posta/Şifre ile giriş yapın.';
     case 'auth/cancelled-popup-request':
       return 'Önceki giriş isteği iptal edildi. Lütfen tekrar tıklayın.';
     case 'auth/popup-blocked':
-      return 'Tarayıcınız açılır pencereyi engelledi. Lütfen açılır pencerelere izin verip tekrar deneyin.';
+      return 'Tarayıcınız açılır pencereyi engelledi. iPhone’da Ayarlar → Safari → "Açılır Pencereleri Engelle" seçeneğini kapatın veya alttaki E-posta/Şifre ile giriş yapın.';
+    case 'auth/web-storage-unsupported':
+      return 'Tarayıcınız (Gizli Mod veya uygulama içi tarayıcı) depolama/çerez erişimini engelliyor. Safari veya Chrome’un normal sekmesinde açıp tekrar deneyin.';
+    case 'auth/operation-not-supported-in-this-environment':
+      return 'Bu uygulama içi tarayıcıda Google giriş penceresi desteklenmiyor. Bağlantıyı Safari veya Chrome’da açıp tekrar deneyin.';
+    case 'auth/internal-error':
+      return 'Oturum penceresinde bir hata oluştu (iPhone Safari açılır pencere veya çerez engeli olabilir). E-posta/Şifre ile giriş yapabilir veya Safari’de yeniden deneyebilirsiniz.';
+    case 'auth/missing-or-invalid-nonce':
+      return 'Oturum doğrulaması yenilenemedi. Lütfen tekrar deneyin.';
     case 'auth/unauthorized-domain':
       return 'Bu alan adı Firebase Authentication yetkili alan adlarında henüz tanımlı değil.';
     case 'auth/operation-not-allowed':
@@ -177,9 +197,13 @@ export function mapFirebaseAuthError(err: unknown): string {
       return 'Güvenlik nedeniyle bu işlem için yeniden giriş yapmanız gerekebilir.';
     default: {
       if (err instanceof Error && err.message) {
-        return err.message;
+        return code && !err.message.includes(code)
+          ? `${err.message} (${code})`
+          : err.message;
       }
-      return 'Giriş yapılırken bir hata oluştu. Lütfen tekrar deneyin.';
+      return code
+        ? `Giriş yapılırken bir hata oluştu (${code}). Lütfen tekrar deneyin.`
+        : 'Giriş yapılırken bir hata oluştu. Lütfen tekrar deneyin.';
     }
   }
 }
@@ -864,6 +888,12 @@ export async function signInWithEmailFirebase(
 export async function signInWithGoogleAndSync(
   options: GoogleAuthSyncOptions = {}
 ): Promise<GoogleAuthSyncResult> {
+  if (isIosInAppBrowser()) {
+    throw new Error(
+      'WhatsApp/Instagram gibi uygulama içi tarayıcılar Google girişini engeller. Sağ alttan bağlantıyı Safari’de açıp tekrar deneyin ya da alttaki E-posta/Şifre ile giriş yapın.'
+    );
+  }
+
   let credential;
   try {
     credential = await signInWithPopup(auth, googleProvider);

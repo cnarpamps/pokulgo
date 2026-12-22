@@ -11,9 +11,11 @@ import {
   setDoc,
   updateDoc,
   where,
+  writeBatch,
   QueryDocumentSnapshot,
   DocumentData,
 } from 'firebase/firestore';
+import { onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 import { auth, db, computeUserTotalScore, savePublicProfileToFirestore } from '../firebase';
 import type {
   DmContact,
@@ -37,6 +39,38 @@ import { isValidUsername, normalizeUsername, sanitizeRobiAvatarConfig } from '..
 
 function getCurrentUid(user?: User | null): string | null {
   return auth.currentUser?.uid || user?.firebaseUid || user?.id || null;
+}
+
+async function waitForFirebaseAuth(timeoutMs = 5000): Promise<FirebaseUser | null> {
+  if (auth.currentUser) return auth.currentUser;
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (fbUser: FirebaseUser | null) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      unsub();
+      resolve(fbUser);
+    };
+    const timer = window.setTimeout(() => finish(auth.currentUser), timeoutMs);
+    const unsub = onAuthStateChanged(auth, (fbUser) => {
+      if (fbUser) finish(fbUser);
+    });
+  });
+}
+
+function getFriendlySocialError(err: unknown, fallback: string): string {
+  const code = typeof (err as { code?: unknown })?.code === 'string' ? (err as { code: string }).code : '';
+  if (code === 'permission-denied') {
+    return 'Bu işlem için yetki doğrulanamadı. Oturumunu yenileyip tekrar dene.';
+  }
+  if (code === 'unavailable' || code === 'deadline-exceeded') {
+    return 'Bağlantı geçici olarak kesildi. Lütfen tekrar dene.';
+  }
+  if (err instanceof Error && err.message.trim()) {
+    return err.message;
+  }
+  return fallback;
 }
 
 function getSafeDocId(prefix: string): string {
@@ -110,11 +144,13 @@ async function fetchFollowSets(myUid: string | null): Promise<{
 }> {
   const followingSet = new Set<string>();
   const followersSet = new Set<string>();
-  if (!myUid || !auth.currentUser) return { followingSet, followersSet };
+  const fbUser = auth.currentUser || (await waitForFirebaseAuth(2000));
+  const resolvedUid = fbUser?.uid || myUid;
+  if (!resolvedUid || !fbUser) return { followingSet, followersSet };
   try {
     const [outSnap, inSnap] = await Promise.all([
-      getDocs(query(collection(db, 'follows'), where('followerId', '==', myUid))),
-      getDocs(query(collection(db, 'follows'), where('followingId', '==', myUid))),
+      getDocs(query(collection(db, 'follows'), where('followerId', '==', resolvedUid))),
+      getDocs(query(collection(db, 'follows'), where('followingId', '==', resolvedUid))),
     ]);
     outSnap.forEach((docSnap) => {
       const fid = docSnap.data()?.followingId;
@@ -174,9 +210,11 @@ export async function searchPublicUsersInFirestore(
   currentUser?: User | null
 ): Promise<PublicUserCard[]> {
   const cleaned = rawQuery.trim().replace(/^@+/, '').toLocaleLowerCase('tr-TR');
-  if (cleaned.length < 2 || !auth.currentUser) return [];
+  if (cleaned.length < 2) return [];
+  const fbUser = auth.currentUser || (await waitForFirebaseAuth(2500));
+  if (!fbUser) return [];
 
-  const myUid = getCurrentUid(currentUser);
+  const myUid = fbUser.uid || getCurrentUid(currentUser);
   try {
     const [profilesSnap, { followingSet, followersSet }] = await Promise.all([
       getDocs(query(collection(db, 'public_profiles'), limit(200))),
@@ -385,51 +423,77 @@ export async function toggleFollowInFirestore(
   followingCount: number;
   message: string;
 }> {
-  const myUid = getCurrentUid(currentUser);
-  if (!myUid || !auth.currentUser) {
-    throw new Error('Takip etmek için giriş yapmalısın.');
+  const fbUser = await waitForFirebaseAuth(4000);
+  if (!fbUser) {
+    throw new Error('Takip etmek için hesabına yeniden giriş yapmalısın.');
   }
-  if (myUid === targetUserId) {
+  const myUid = fbUser.uid;
+  const cleanTargetId = String(targetUserId || '').trim();
+  if (!cleanTargetId) {
+    throw new Error('Geçersiz kullanıcı.');
+  }
+  if (myUid === cleanTargetId) {
     throw new Error('Kendini takip edemezsin.');
   }
 
-  const followId = `${myUid}__${targetUserId}`;
-  const followRef = doc(db, 'follows', followId);
-  const existing = await getDoc(followRef);
+  try {
+    // Ensure caller's own public profile exists for accurate counts & visibility
+    void savePublicProfileToFirestore({ ...currentUser, id: myUid, firebaseUid: myUid });
 
-  let isFollowing = false;
-  if (existing.exists()) {
-    await deleteDoc(followRef);
-    isFollowing = false;
-  } else {
-    await setDoc(followRef, {
-      id: followId,
-      followerId: myUid,
-      followingId: targetUserId,
-      createdAt: new Date().toISOString(),
-    });
-    isFollowing = true;
+    const followId = `${myUid}__${cleanTargetId}`;
+    const followRef = doc(db, 'follows', followId);
+    const [existing, legacySnap] = await Promise.all([
+      getDoc(followRef),
+      getDocs(
+        query(
+          collection(db, 'follows'),
+          where('followerId', '==', myUid),
+          where('followingId', '==', cleanTargetId)
+        )
+      ),
+    ]);
+
+    let isFollowing = false;
+    if (existing.exists() || !legacySnap.empty) {
+      const deletions: Promise<void>[] = [];
+      if (existing.exists()) deletions.push(deleteDoc(followRef));
+      legacySnap.forEach((d) => {
+        if (d.id !== followId) deletions.push(deleteDoc(d.ref));
+      });
+      await Promise.all(deletions);
+      isFollowing = false;
+    } else {
+      await setDoc(followRef, {
+        id: followId,
+        followerId: myUid,
+        followingId: cleanTargetId,
+        createdAt: new Date().toISOString(),
+      });
+      isFollowing = true;
+    }
+
+    const [targetInSnap, myOutSnap] = await Promise.all([
+      getDocs(query(collection(db, 'follows'), where('followingId', '==', cleanTargetId))),
+      getDocs(query(collection(db, 'follows'), where('followerId', '==', myUid))),
+    ]);
+
+    const followersCount = targetInSnap.size;
+    const followingCount = myOutSnap.size;
+
+    await Promise.allSettled([
+      updateDoc(doc(db, 'public_profiles', cleanTargetId), { followersCount }),
+      updateDoc(doc(db, 'public_profiles', myUid), { followingCount }),
+    ]);
+
+    return {
+      isFollowing,
+      followersCount,
+      followingCount,
+      message: isFollowing ? 'Takip edildi!' : 'Takipten çıkıldı.',
+    };
+  } catch (err) {
+    throw new Error(getFriendlySocialError(err, 'Takip işlemi tamamlanamadı.'));
   }
-
-  const [targetInSnap, myOutSnap] = await Promise.all([
-    getDocs(query(collection(db, 'follows'), where('followingId', '==', targetUserId))),
-    getDocs(query(collection(db, 'follows'), where('followerId', '==', myUid))),
-  ]);
-
-  const followersCount = targetInSnap.size;
-  const followingCount = myOutSnap.size;
-
-  await Promise.allSettled([
-    updateDoc(doc(db, 'public_profiles', targetUserId), { followersCount }),
-    updateDoc(doc(db, 'public_profiles', myUid), { followingCount }),
-  ]);
-
-  return {
-    isFollowing,
-    followersCount,
-    followingCount,
-    message: isFollowing ? 'Takip edildi!' : 'Takipten çıkıldı.',
-  };
 }
 
 export async function fetchConnectionsFromFirestore(
@@ -823,8 +887,9 @@ function mapConvDocToSummary(
 export async function fetchDmConversationsFromFirestore(
   currentUser: User
 ): Promise<{ conversations: DmConversationSummary[]; unreadCount: number }> {
-  const myUid = getCurrentUid(currentUser);
-  if (!myUid || !auth.currentUser) return { conversations: [], unreadCount: 0 };
+  const fbUser = auth.currentUser || (await waitForFirebaseAuth(4000));
+  const myUid = fbUser?.uid || getCurrentUid(currentUser);
+  if (!myUid || !fbUser) return { conversations: [], unreadCount: 0 };
   try {
     const snap = await getDocs(
       query(collection(db, 'dm_conversations'), where('participantIds', 'array-contains', myUid))
@@ -848,98 +913,146 @@ export async function fetchDmConversationsFromFirestore(
 
 export function subscribeDmConversationsFromFirestore(
   myUid: string,
-  onUpdate: (conversations: DmConversationSummary[], unreadCount: number) => void
+  onUpdate: (conversations: DmConversationSummary[], unreadCount: number) => void,
+  onError?: (message: string) => void
 ): () => void {
-  if (!myUid || !auth.currentUser) return () => {};
-  const q = query(
-    collection(db, 'dm_conversations'),
-    where('participantIds', 'array-contains', myUid)
-  );
-  return onSnapshot(
-    q,
-    (snap) => {
-      const list: DmConversationSummary[] = [];
-      let unread = 0;
-      snap.forEach((docSnap) => {
-        const s = mapConvDocToSummary(docSnap, myUid);
-        if (s) {
-          list.push(s);
-          unread += s.unreadCount;
-        }
-      });
-      list.sort((a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime());
-      onUpdate(list, unread);
-    },
-    (err) => {
-      console.warn('Firestore DM live listener warning:', err);
+  let snapUnsub: (() => void) | null = null;
+  let cancelled = false;
+
+  const attach = (activeUid: string) => {
+    if (snapUnsub) {
+      snapUnsub();
+      snapUnsub = null;
     }
-  );
+    if (cancelled || !activeUid) return;
+    const q = query(
+      collection(db, 'dm_conversations'),
+      where('participantIds', 'array-contains', activeUid)
+    );
+    snapUnsub = onSnapshot(
+      q,
+      (snap) => {
+        const list: DmConversationSummary[] = [];
+        let unread = 0;
+        snap.forEach((docSnap) => {
+          const s = mapConvDocToSummary(docSnap, activeUid);
+          if (s) {
+            list.push(s);
+            unread += s.unreadCount;
+          }
+        });
+        list.sort((a, b) => new Date(b.lastMessageAt).getTime() - new Date(a.lastMessageAt).getTime());
+        onUpdate(list, unread);
+      },
+      (err) => {
+        console.warn('Firestore DM live listener warning:', err);
+        onError?.(getFriendlySocialError(err, 'Mesaj listesi yenilenemedi.'));
+      }
+    );
+  };
+
+  if (auth.currentUser) {
+    attach(auth.currentUser.uid);
+  }
+
+  const authUnsub = onAuthStateChanged(auth, (fbUser) => {
+    if (cancelled) return;
+    if (fbUser) {
+      attach(fbUser.uid);
+    } else if (snapUnsub) {
+      snapUnsub();
+      snapUnsub = null;
+    }
+  });
+
+  // Reference parameter to satisfy callers passing cached uid
+  void myUid;
+
+  return () => {
+    cancelled = true;
+    authUnsub();
+    if (snapUnsub) snapUnsub();
+  };
 }
 
 export async function getOrCreateDmConversationInFirestore(
   currentUser: User,
   targetUserId: string
 ): Promise<DmConversationSummary> {
-  const myUid = getCurrentUid(currentUser);
-  if (!myUid || !auth.currentUser) {
-    throw new Error('Mesaj göndermek için giriş yapmalısın.');
+  const fbUser = await waitForFirebaseAuth(4000);
+  if (!fbUser) {
+    throw new Error('Mesaj göndermek için hesabına yeniden giriş yapmalısın.');
   }
-  if (myUid === targetUserId) {
+  const myUid = fbUser.uid;
+  const cleanTargetId = String(targetUserId || '').trim();
+  if (!cleanTargetId) {
+    throw new Error('Geçersiz alıcı.');
+  }
+  if (myUid === cleanTargetId) {
     throw new Error('Kendine mesaj gönderemezsin.');
   }
 
-  const convId = buildConversationId(myUid, targetUserId);
-  const convRef = doc(db, 'dm_conversations', convId);
-  const existing = await getDoc(convRef);
-  if (existing.exists()) {
-    const mapped = mapConvDocToSummary({ id: existing.id, data: () => existing.data() }, myUid);
-    if (mapped) return mapped;
-  }
+  try {
+    // Make sure current user's public profile exists so peer can reply & find them
+    void savePublicProfileToFirestore({ ...currentUser, id: myUid, firebaseUid: myUid });
 
-  const peerSnap = await getDoc(doc(db, 'public_profiles', targetUserId));
-  if (!peerSnap.exists()) {
-    throw new Error('Kullanıcı profili bulunamadı.');
-  }
-  const peerCard = mapPublicDocToCard({ id: peerSnap.id, data: () => peerSnap.data() });
-  if (!peerCard) {
-    throw new Error('Kullanıcı bilgileri okunamadı.');
-  }
+    const convId = buildConversationId(myUid, cleanTargetId);
+    const convRef = doc(db, 'dm_conversations', convId);
+    const existing = await getDoc(convRef);
+    if (existing.exists()) {
+      const mapped = mapConvDocToSummary({ id: existing.id, data: () => existing.data() }, myUid);
+      if (mapped) return mapped;
+    }
 
-  const nowIso = new Date().toISOString();
-  const participantIds = [myUid, targetUserId].sort() as [string, string];
-  const payload = {
-    id: convId,
-    participantIds,
-    participants: {
-      [myUid]: userToParticipantSummary({ ...currentUser, id: myUid }),
-      [targetUserId]: userToParticipantSummary(peerCard),
-    },
-    lastMessageText: '',
-    lastMessageHasImage: false,
-    lastMessageSenderId: myUid,
-    lastMessageAt: nowIso,
-    unreadBy: {
-      [myUid]: 0,
-      [targetUserId]: 0,
-    },
-    createdAt: nowIso,
-  };
+    const peerSnap = await getDoc(doc(db, 'public_profiles', cleanTargetId));
+    if (!peerSnap.exists()) {
+      throw new Error('Bu kullanıcının genel profili henüz hazır değil.');
+    }
+    const peerCard = mapPublicDocToCard({ id: peerSnap.id, data: () => peerSnap.data() });
+    if (!peerCard) {
+      throw new Error('Kullanıcı bilgileri okunamadı.');
+    }
 
-  await setDoc(convRef, payload);
-  return {
-    id: convId,
-    participantIds,
-    otherUser: mapCardToDmContact(peerCard),
-    lastMessageText: '',
-    lastMessageHasImage: false,
-    lastMessageSenderId: myUid,
-    lastMessageAt: nowIso,
-    unreadCount: 0,
-  };
+    const nowIso = new Date().toISOString();
+    const participantIds = [myUid, cleanTargetId].sort() as [string, string];
+    const payload = {
+      id: convId,
+      participantIds,
+      participants: {
+        [myUid]: userToParticipantSummary({ ...currentUser, id: myUid }),
+        [cleanTargetId]: userToParticipantSummary(peerCard),
+      },
+      lastMessageText: '',
+      lastMessageHasImage: false,
+      lastMessageSenderId: myUid,
+      lastMessageAt: nowIso,
+      unreadBy: {
+        [myUid]: 0,
+        [cleanTargetId]: 0,
+      },
+      createdAt: nowIso,
+    };
+
+    await setDoc(convRef, payload);
+    return {
+      id: convId,
+      participantIds,
+      otherUser: mapCardToDmContact(peerCard),
+      lastMessageText: '',
+      lastMessageHasImage: false,
+      lastMessageSenderId: myUid,
+      lastMessageAt: nowIso,
+      unreadCount: 0,
+    };
+  } catch (err) {
+    throw new Error(getFriendlySocialError(err, 'Sohbet başlatılamadı.'));
+  }
 }
 
 export async function fetchDmMessagesFromFirestore(convId: string): Promise<DmMessage[]> {
-  if (!convId || !auth.currentUser) return [];
+  if (!convId) return [];
+  const fbUser = auth.currentUser || (await waitForFirebaseAuth(4000));
+  if (!fbUser) return [];
   const snap = await getDocs(
     query(collection(db, 'dm_conversations', convId, 'messages'), orderBy('createdAt', 'asc'), limit(150))
   );
@@ -966,41 +1079,73 @@ export async function fetchDmMessagesFromFirestore(convId: string): Promise<DmMe
 
 export function subscribeDmMessagesFromFirestore(
   convId: string,
-  onMessages: (messages: DmMessage[]) => void
+  onMessages: (messages: DmMessage[]) => void,
+  onError?: (message: string) => void
 ): () => void {
-  if (!convId || !auth.currentUser) return () => {};
-  const q = query(
-    collection(db, 'dm_conversations', convId, 'messages'),
-    orderBy('createdAt', 'asc'),
-    limit(150)
-  );
-  return onSnapshot(
-    q,
-    (snap) => {
-      const list: DmMessage[] = [];
-      snap.forEach((docSnap) => {
-        const d = docSnap.data();
-        if (!d) return;
-        list.push({
-          id: typeof d.id === 'string' && d.id ? d.id : docSnap.id,
-          conversationId: String(d.conversationId || convId),
-          senderId: String(d.senderId || ''),
-          senderName: String(d.senderName || 'Üye'),
-          senderUsername: typeof d.senderUsername === 'string' ? d.senderUsername : undefined,
-          recipientId: String(d.recipientId || ''),
-          text: String(d.text || ''),
-          imageUrl: typeof d.imageUrl === 'string' ? d.imageUrl : undefined,
-          imageName: typeof d.imageName === 'string' ? d.imageName : undefined,
-          createdAt: String(d.createdAt || new Date().toISOString()),
-          readAt: typeof d.readAt === 'string' ? d.readAt : undefined,
-        });
-      });
-      onMessages(list);
-    },
-    (err) => {
-      console.warn('Firestore DM messages listener warning:', err);
+  if (!convId) return () => {};
+  let snapUnsub: (() => void) | null = null;
+  let cancelled = false;
+
+  const attach = () => {
+    if (snapUnsub) {
+      snapUnsub();
+      snapUnsub = null;
     }
-  );
+    if (cancelled || !auth.currentUser) return;
+    const q = query(
+      collection(db, 'dm_conversations', convId, 'messages'),
+      orderBy('createdAt', 'asc'),
+      limit(150)
+    );
+    snapUnsub = onSnapshot(
+      q,
+      (snap) => {
+        const list: DmMessage[] = [];
+        snap.forEach((docSnap) => {
+          const d = docSnap.data();
+          if (!d) return;
+          list.push({
+            id: typeof d.id === 'string' && d.id ? d.id : docSnap.id,
+            conversationId: String(d.conversationId || convId),
+            senderId: String(d.senderId || ''),
+            senderName: String(d.senderName || 'Üye'),
+            senderUsername: typeof d.senderUsername === 'string' ? d.senderUsername : undefined,
+            recipientId: String(d.recipientId || ''),
+            text: String(d.text || ''),
+            imageUrl: typeof d.imageUrl === 'string' ? d.imageUrl : undefined,
+            imageName: typeof d.imageName === 'string' ? d.imageName : undefined,
+            createdAt: String(d.createdAt || new Date().toISOString()),
+            readAt: typeof d.readAt === 'string' ? d.readAt : undefined,
+          });
+        });
+        onMessages(list);
+      },
+      (err) => {
+        console.warn('Firestore DM messages listener warning:', err);
+        onError?.(getFriendlySocialError(err, 'Mesajlar yüklenemedi.'));
+      }
+    );
+  };
+
+  if (auth.currentUser) {
+    attach();
+  }
+
+  const authUnsub = onAuthStateChanged(auth, (fbUser) => {
+    if (cancelled) return;
+    if (fbUser) {
+      attach();
+    } else if (snapUnsub) {
+      snapUnsub();
+      snapUnsub = null;
+    }
+  });
+
+  return () => {
+    cancelled = true;
+    authUnsub();
+    if (snapUnsub) snapUnsub();
+  };
 }
 
 export async function compressImageFileToDataUrl(file: File, maxDim = 960, quality = 0.72): Promise<string> {
@@ -1042,74 +1187,113 @@ export async function sendDmMessageInFirestore(params: {
   imageUrl?: string;
   imageName?: string;
 }): Promise<DmMessage> {
-  const myUid = getCurrentUid(params.sender);
-  if (!myUid || !auth.currentUser) {
-    throw new Error('Mesaj göndermek için giriş yapmalısın.');
+  const fbUser = await waitForFirebaseAuth(4000);
+  if (!fbUser) {
+    throw new Error('Mesaj göndermek için hesabına yeniden giriş yapmalısın.');
+  }
+  const myUid = fbUser.uid;
+  const cleanRecipientId = String(params.recipientId || '').trim();
+  if (!cleanRecipientId) {
+    throw new Error('Alıcı bulunamadı.');
   }
 
-  const messageId = getSafeDocId('msg');
-  const createdAt = new Date().toISOString();
-  const payload: Record<string, unknown> = {
-    id: messageId,
-    conversationId: params.convId,
-    senderId: myUid,
-    senderName: String(params.sender.name || 'Üye').slice(0, 100),
-    recipientId: params.recipientId,
-    text: params.text.trim().slice(0, 2000),
-    createdAt,
-  };
-  if (params.sender.username) payload.senderUsername = params.sender.username.slice(0, 32);
-  if (params.imageUrl) payload.imageUrl = params.imageUrl;
-  if (params.imageName) payload.imageName = params.imageName.slice(0, 180);
+  try {
+    const convRef = doc(db, 'dm_conversations', params.convId);
+    const convSnap = await getDoc(convRef);
+    if (!convSnap.exists()) {
+      throw new Error('Sohbet bulunamadı. Lütfen sohbeti yeniden aç.');
+    }
 
-  await setDoc(doc(db, 'dm_conversations', params.convId, 'messages', messageId), payload);
+    const messageId = getSafeDocId('msg');
+    const createdAt = new Date().toISOString();
+    const safeText = params.text.trim().slice(0, 2000);
+    const payload: Record<string, unknown> = {
+      id: messageId,
+      conversationId: params.convId,
+      senderId: myUid,
+      senderName: String(params.sender.name || 'Üye').slice(0, 100),
+      recipientId: cleanRecipientId,
+      text: safeText,
+      createdAt,
+    };
+    if (params.sender.username) payload.senderUsername = params.sender.username.slice(0, 32);
+    if (params.imageUrl) payload.imageUrl = params.imageUrl;
+    if (params.imageName) payload.imageName = params.imageName.slice(0, 180);
 
-  // Update conversation metadata & increment peer unread count
-  const convRef = doc(db, 'dm_conversations', params.convId);
-  const convSnap = await getDoc(convRef);
-  const prevUnread = (convSnap.data()?.unreadBy || {}) as Record<string, number>;
-  await updateDoc(convRef, {
-    lastMessageText: params.text.trim().slice(0, 280),
-    lastMessageHasImage: Boolean(params.imageUrl),
-    lastMessageSenderId: myUid,
-    lastMessageAt: createdAt,
-    unreadBy: {
-      ...prevUnread,
-      [myUid]: 0,
-      [params.recipientId]: (Number(prevUnread[params.recipientId]) || 0) + 1,
-    },
-  });
+    await setDoc(doc(db, 'dm_conversations', params.convId, 'messages', messageId), payload);
 
-  return {
-    id: messageId,
-    conversationId: params.convId,
-    senderId: myUid,
-    senderName: params.sender.name,
-    senderUsername: params.sender.username,
-    recipientId: params.recipientId,
-    text: params.text.trim(),
-    imageUrl: params.imageUrl,
-    imageName: params.imageName,
-    createdAt,
-  };
+    const prevUnread = (convSnap.data()?.unreadBy || {}) as Record<string, number>;
+    await updateDoc(convRef, {
+      lastMessageText: safeText.slice(0, 280),
+      lastMessageHasImage: Boolean(params.imageUrl),
+      lastMessageSenderId: myUid,
+      lastMessageAt: createdAt,
+      unreadBy: {
+        ...prevUnread,
+        [myUid]: 0,
+        [cleanRecipientId]: Math.max(0, Number(prevUnread[cleanRecipientId]) || 0) + 1,
+      },
+    });
+
+    return {
+      id: messageId,
+      conversationId: params.convId,
+      senderId: myUid,
+      senderName: params.sender.name,
+      senderUsername: params.sender.username,
+      recipientId: cleanRecipientId,
+      text: safeText,
+      imageUrl: params.imageUrl,
+      imageName: params.imageName,
+      createdAt,
+    };
+  } catch (err) {
+    throw new Error(getFriendlySocialError(err, 'Mesaj gönderilemedi.'));
+  }
 }
 
 export async function markDmConversationReadInFirestore(convId: string, myUid: string): Promise<void> {
-  if (!convId || !myUid || !auth.currentUser) return;
+  if (!convId) return;
+  const fbUser = auth.currentUser || (await waitForFirebaseAuth(2000));
+  const resolvedUid = fbUser?.uid || myUid;
+  if (!resolvedUid || !fbUser) return;
   try {
     const convRef = doc(db, 'dm_conversations', convId);
     const snap = await getDoc(convRef);
     if (!snap.exists()) return;
     const unreadBy = (snap.data()?.unreadBy || {}) as Record<string, number>;
-    if ((Number(unreadBy[myUid]) || 0) === 0) return;
-    await updateDoc(convRef, {
-      unreadBy: {
-        ...unreadBy,
-        [myUid]: 0,
-      },
+    if ((Number(unreadBy[resolvedUid]) || 0) > 0) {
+      await updateDoc(convRef, {
+        unreadBy: {
+          ...unreadBy,
+          [resolvedUid]: 0,
+        },
+      });
+    }
+
+    // Also stamp readAt on unread incoming messages so read receipts (CheckCheck) light up
+    const msgSnap = await getDocs(
+      query(
+        collection(db, 'dm_conversations', convId, 'messages'),
+        where('recipientId', '==', resolvedUid),
+        limit(40)
+      )
+    );
+    const nowIso = new Date().toISOString();
+    const batch = writeBatch(db);
+    let hasUpdates = false;
+    msgSnap.forEach((docSnap) => {
+      const data = docSnap.data();
+      if (!data?.readAt) {
+        batch.update(docSnap.ref, { readAt: nowIso });
+        hasUpdates = true;
+      }
     });
+    if (hasUpdates) {
+      await batch.commit();
+    }
   } catch {
-    // ignore
+    // ignore transient read-receipt errors
   }
 }
 

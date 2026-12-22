@@ -25,9 +25,10 @@ export default defineConfig(() => {
           short_name: 'okulGO AI',
           description:
             'Ortaokul öğrencileri için MEB Maarif Modeli uyumlu yapay zeka destekli kişiselleştirilmiş çalışma programı ve ders asistanı.',
-          theme_color: '#0D84FF',
-          background_color: '#F5F7FB',
+          theme_color: '#EEF4FC',
+          background_color: '#EEF4FC',
           display: 'standalone',
+          display_override: ['standalone', 'minimal-ui'],
           orientation: 'any',
           start_url: '/',
           scope: '/',

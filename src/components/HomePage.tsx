@@ -45,6 +45,7 @@ import { HomeBanners, BannerPresetPayload } from './HomeBanners';
 import { DailyStreakCard } from './DailyStreakCard';
 import { ProgressDashboard } from './ProgressDashboard';
 import { RightProgressSidebar } from './RightProgressSidebar';
+import { ClassLeagueCard } from './ClassLeagueCard';
 import { HyperIconTile, HyperClockRing } from './HyperWidgets';
 import {
   AISchedule,
@@ -119,6 +120,9 @@ interface HomePageProps {
   onUserUpdated?: (user: User) => void;
   onStreakTouch?: () => void;
   onShareAchievement?: (badge: AchievementBadge) => void;
+  onStartDm?: (userId: string) => void;
+  onOpenProfile?: (userId: string) => void;
+  onOpenSubscription?: () => void;
   streakRefreshTick?: number;
 }
 
@@ -169,6 +173,9 @@ export const HomePage: React.FC<HomePageProps> = ({
   onStreakTouch,
   streakRefreshTick = 0,
   onShareAchievement,
+  onStartDm,
+  onOpenProfile,
+  onOpenSubscription,
 }) => {
   const [exportingPdfIdx, setExportingPdfIdx] = useState<number | null>(null);
   const [exportingOptik, setExportingOptik] = useState(false);
@@ -670,6 +677,17 @@ export const HomePage: React.FC<HomePageProps> = ({
           })}
         </div>
       </section>
+
+      {/* Sınıf Ligi (Home Page Featured Card — Super/Pro Create & Invite) */}
+      <ClassLeagueCard
+        user={user}
+        variant="home"
+        onOpenAuth={onOpenAuth}
+        onOpenSubscription={onOpenSubscription}
+        onOpenLeaderboard={() => onNavigate('leaderboard')}
+        onStartDm={onStartDm}
+        onOpenProfile={onOpenProfile}
+      />
 
       {/* AI Studio Quick Spotlights: Fotoğraflı Soru Çözücü, Kaynaktan Ders Öğren & Deneme Raporu */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">

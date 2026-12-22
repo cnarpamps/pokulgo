@@ -354,6 +354,73 @@ service cloud.firestore {
         data.createdAt is string && data.createdAt.size() <= 64;
     }
 
+    function isValidClassLeague(data) {
+      return data.keys().hasAll([
+          'id', 'name', 'grade', 'ownerId', 'ownerName',
+          'inviteCode', 'memberIds', 'invitedUserIds', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'description', 'grade', 'section', 'ownerId', 'ownerName',
+          'inviteCode', 'memberIds', 'invitedUserIds', 'lastJoinCode', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.name is string && data.name.size() >= 2 && data.name.size() <= 80 &&
+        (!('description' in data) || (data.description is string && data.description.size() <= 200)) &&
+        data.grade is string && data.grade.size() >= 1 && data.grade.size() <= 40 &&
+        (!('section' in data) || (data.section is string && data.section.size() <= 40)) &&
+        data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128 &&
+        data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 100 &&
+        data.inviteCode is string && data.inviteCode.matches('^SL-[A-Z0-9]{6}$') &&
+        isValidStringList(data.memberIds, 100) &&
+        isValidStringList(data.invitedUserIds, 100) &&
+        (!('lastJoinCode' in data) || (data.lastJoinCode is string && data.lastJoinCode.matches('^SL-[A-Z0-9]{6}$'))) &&
+        data.createdAt is string && data.createdAt.size() <= 64 &&
+        data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidClassLeagueInvite(data) {
+      return data.keys().hasAll([
+          'code', 'leagueId', 'leagueName', 'ownerId', 'ownerName', 'grade', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'code', 'leagueId', 'leagueName', 'ownerId', 'ownerName', 'grade', 'section', 'updatedAt'
+        ]) &&
+        data.code is string && data.code.matches('^SL-[A-Z0-9]{6}$') &&
+        data.leagueId is string && data.leagueId.size() > 0 && data.leagueId.size() <= 128 &&
+        data.leagueName is string && data.leagueName.size() >= 2 && data.leagueName.size() <= 80 &&
+        data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() <= 128 &&
+        data.ownerName is string && data.ownerName.size() >= 1 && data.ownerName.size() <= 100 &&
+        data.grade is string && data.grade.size() >= 1 && data.grade.size() <= 40 &&
+        (!('section' in data) || (data.section is string && data.section.size() <= 40)) &&
+        data.updatedAt is string && data.updatedAt.size() <= 64;
+    }
+
+    function isValidClassLeagueMessage(data) {
+      return data.keys().hasAll(['id', 'leagueId', 'senderId', 'senderName', 'text', 'createdAt']) &&
+        data.keys().hasOnly([
+          'id', 'leagueId', 'senderId', 'senderName', 'senderUsername',
+          'senderRole', 'senderAvatarConfig', 'text', 'createdAt'
+        ]) &&
+        data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
+        data.leagueId is string && data.leagueId.size() > 0 && data.leagueId.size() <= 128 &&
+        data.senderId is string && data.senderId.size() > 0 && data.senderId.size() <= 128 &&
+        data.senderName is string && data.senderName.size() >= 1 && data.senderName.size() <= 100 &&
+        (!('senderUsername' in data) || (data.senderUsername is string && data.senderUsername.size() <= 32)) &&
+        (!('senderRole' in data) || data.senderRole in ['student', 'teacher', 'admin']) &&
+        (!('senderAvatarConfig' in data) || isValidAvatarConfig(data.senderAvatarConfig)) &&
+        data.text is string && data.text.size() >= 1 && data.text.size() <= 1000 &&
+        data.createdAt is string && data.createdAt.size() <= 64;
+    }
+
+    function isClassLeagueMember(leagueId) {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/class_leagues/$(leagueId)) &&
+        (
+          request.auth.uid in get(/databases/$(database)/documents/class_leagues/$(leagueId)).data.memberIds ||
+          get(/databases/$(database)/documents/class_leagues/$(leagueId)).data.ownerId == request.auth.uid
+        );
+    }
+
     function uidMatchesDoc(userId) {
       return isOwner(userId) || (
         isAuthenticated() &&
@@ -606,6 +673,105 @@ service cloud.firestore {
       allow update: if false;
       allow delete: if isValidId(activityId) && isAuthenticated() && (
         resource.data.userId == request.auth.uid || isAdmin()
+      );
+    }
+
+    // 8. Private Class Leagues (Super/Pro create & invite; exact-code join)
+    match /class_leagues/{leagueId} {
+      allow get: if isValidId(leagueId) && isAuthenticated() && (
+        resource.data.ownerId == request.auth.uid ||
+        request.auth.uid in resource.data.memberIds ||
+        request.auth.uid in resource.data.invitedUserIds ||
+        isAdmin()
+      );
+      allow list: if isAuthenticated() && (
+        resource.data.ownerId == request.auth.uid ||
+        request.auth.uid in resource.data.memberIds ||
+        request.auth.uid in resource.data.invitedUserIds ||
+        isAdmin()
+      );
+
+      allow create: if isValidId(leagueId) && isAdmin() &&
+        isValidClassLeague(request.resource.data) &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.auth.uid in request.resource.data.memberIds;
+
+      allow update: if isValidId(leagueId) && isAuthenticated() &&
+        isValidClassLeague(request.resource.data) &&
+        request.resource.data.ownerId == resource.data.ownerId &&
+        request.resource.data.inviteCode == resource.data.inviteCode &&
+        request.resource.data.createdAt == resource.data.createdAt &&
+        (
+          resource.data.ownerId == request.auth.uid ||
+          isAdmin() ||
+          (
+            request.auth.uid in resource.data.invitedUserIds &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds', 'invitedUserIds', 'updatedAt']) &&
+            !(request.auth.uid in request.resource.data.invitedUserIds) &&
+            resource.data.invitedUserIds.hasAll(request.resource.data.invitedUserIds) &&
+            request.resource.data.memberIds.hasAll(resource.data.memberIds) &&
+            request.resource.data.memberIds.size() <= resource.data.memberIds.size() + 1
+          ) ||
+          (
+            request.auth.uid in resource.data.memberIds &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds', 'invitedUserIds', 'updatedAt']) &&
+            !(request.auth.uid in request.resource.data.memberIds) &&
+            resource.data.memberIds.hasAll(request.resource.data.memberIds) &&
+            request.resource.data.memberIds.size() == resource.data.memberIds.size() - 1
+          ) ||
+          (
+            !(request.auth.uid in resource.data.memberIds) &&
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIds', 'invitedUserIds', 'lastJoinCode', 'updatedAt']) &&
+            request.resource.data.lastJoinCode == resource.data.inviteCode &&
+            exists(/databases/$(database)/documents/class_league_invites/$(resource.data.inviteCode)) &&
+            resource.data.invitedUserIds.hasAll(request.resource.data.invitedUserIds) &&
+            request.resource.data.memberIds.hasAll(resource.data.memberIds) &&
+            request.resource.data.memberIds.size() == resource.data.memberIds.size() + 1 &&
+            request.auth.uid in request.resource.data.memberIds
+          )
+        );
+
+      allow delete: if isValidId(leagueId) && isAuthenticated() && (
+        resource.data.ownerId == request.auth.uid || isAdmin()
+      );
+
+      // Private Class League Group Chat (members, owner, or admin only)
+      match /messages/{messageId} {
+        allow get: if isValidId(leagueId) && isValidId(messageId) && (
+          isClassLeagueMember(leagueId) || isAdmin()
+        );
+        allow list: if isValidId(leagueId) && (
+          isClassLeagueMember(leagueId) || isAdmin()
+        );
+        allow create: if isValidId(leagueId) && isValidId(messageId) &&
+          isValidClassLeagueMessage(request.resource.data) &&
+          isClassLeagueMember(leagueId) &&
+          request.resource.data.leagueId == leagueId &&
+          request.resource.data.senderId == request.auth.uid;
+        allow update: if false;
+        allow delete: if isValidId(leagueId) && isValidId(messageId) && isAuthenticated() && (
+          resource.data.senderId == request.auth.uid ||
+          get(/databases/$(database)/documents/class_leagues/$(leagueId)).data.ownerId == request.auth.uid ||
+          isAdmin()
+        );
+      }
+    }
+
+    // 9. Exact-code lookup records for Class League invites
+    match /class_league_invites/{inviteCode} {
+      allow get: if isValidId(inviteCode) && isAuthenticated();
+      allow list: if isAuthenticated() && (
+        resource.data.ownerId == request.auth.uid || isAdmin()
+      );
+      allow create: if isValidId(inviteCode) && isAdmin() &&
+        isValidClassLeagueInvite(request.resource.data) &&
+        request.resource.data.ownerId == request.auth.uid &&
+        request.resource.data.code == inviteCode;
+      allow update: if isValidId(inviteCode) && isAuthenticated() &&
+        isValidClassLeagueInvite(request.resource.data) &&
+        (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow delete: if isValidId(inviteCode) && isAuthenticated() && (
+        resource.data.ownerId == request.auth.uid || isAdmin()
       );
     }
 

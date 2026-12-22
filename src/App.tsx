@@ -24,9 +24,10 @@ import {
   Users,
   AlertCircle,
   Gamepad2,
+  LogOut,
+  ShieldCheck,
 } from 'lucide-react';
 import { NAV_CATEGORIES } from './data/navCategories';
-import { PWAInstallButton } from './components/PWAInstallButton';
 import { Navbar } from './components/Navbar';
 import { AuthModal } from './components/AuthModal';
 import { AccountSecurityModal, AccountSecurityTab } from './components/AccountSecurityModal';
@@ -102,6 +103,7 @@ import {
   signOutFirebase,
 } from './firebase';
 import { subscribeDmConversationsFromFirestore } from './services/firestoreSocial';
+import { joinClassLeagueByCodeInFirestore } from './services/firestoreClassLeague';
 
 const VALID_URL_TABS: ReadonlySet<AppTab> = new Set<AppTab>([
   'home',
@@ -172,8 +174,26 @@ export default function App() {
   const [dismissedVerifyNotice, setDismissedVerifyNotice] = useState(false);
   const [pendingDmTargetUserId, setPendingDmTargetUserId] = useState<string | null>(null);
   const [dmUnreadCount, setDmUnreadCount] = useState(0);
+  const [firebaseAuthUid, setFirebaseAuthUid] = useState<string | null>(() => auth.currentUser?.uid || null);
   const [activeProfileUserId, setActiveProfileUserId] = useState<string | null>(null);
   const [pendingShareBadgeId, setPendingShareBadgeId] = useState<string | null>(null);
+  const [pendingClassInviteCode, setPendingClassInviteCode] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const raw = (params.get('sinif') || params.get('sinifKodu') || '').trim().toUpperCase();
+      if (/^SL-[A-Z0-9]{6}$/.test(raw)) {
+        sessionStorage.setItem('okulgo_pending_class_invite', raw);
+        return raw;
+      }
+      const stored = (sessionStorage.getItem('okulgo_pending_class_invite') || '').trim().toUpperCase();
+      return /^SL-[A-Z0-9]{6}$/.test(stored) ? stored : null;
+    } catch {
+      return null;
+    }
+  });
+  const [classInviteNotice, setClassInviteNotice] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
+  const [joiningClassFromLink, setJoiningClassFromLink] = useState(false);
   const [mistakeSummary, setMistakeSummary] = useState(() =>
     getDueMistakesSummary(user?.id, user ? normalizeGradeKey(user.grade) : '7. Sınıf')
   );
@@ -261,6 +281,7 @@ export default function App() {
   // Real Firebase Auth listener: seamlessly restores session and pulls live profile directly from Firestore
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (fbUser) => {
+      setFirebaseAuthUid(fbUser ? fbUser.uid : null);
       if (fbUser) {
         try {
           const idToken = await fbUser.getIdToken();
@@ -312,21 +333,77 @@ export default function App() {
     return () => unsubscribe();
   }, []);
 
-  // Real-time Firestore DM unread badge counter (works seamlessly on static Netlify hosting)
+  // Clean ?sinif= / ?sinifKodu= from URL after capturing into state/sessionStorage
   useEffect(() => {
-    if (!user) {
+    if (typeof window === 'undefined') return;
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('sinif') || url.searchParams.has('sinifKodu')) {
+        url.searchParams.delete('sinif');
+        url.searchParams.delete('sinifKodu');
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      }
+    } catch {
+      // ignore URL cleanup issues
+    }
+  }, []);
+
+  // Auto-join Class League from invite link once Firebase Auth is ready
+  useEffect(() => {
+    if (!pendingClassInviteCode || !firebaseAuthUid || joiningClassFromLink) return;
+    let cancelled = false;
+    setJoiningClassFromLink(true);
+    void joinClassLeagueByCodeInFirestore(pendingClassInviteCode)
+      .then((joined) => {
+        if (cancelled) return;
+        try {
+          sessionStorage.removeItem('okulgo_pending_class_invite');
+        } catch {
+          // ignore
+        }
+        setPendingClassInviteCode(null);
+        setClassInviteNotice({
+          type: 'ok',
+          text: `"${joined.leagueName}" Sınıf Ligine davet linkiyle katıldın!`,
+        });
+        setActiveTab('home');
+        window.setTimeout(() => setClassInviteNotice(null), 5000);
+      })
+      .catch((err: any) => {
+        if (cancelled) return;
+        try {
+          sessionStorage.removeItem('okulgo_pending_class_invite');
+        } catch {
+          // ignore
+        }
+        setPendingClassInviteCode(null);
+        setClassInviteNotice({
+          type: 'err',
+          text: err?.message || 'Davet linki geçersiz veya artık kullanılamıyor.',
+        });
+        window.setTimeout(() => setClassInviteNotice(null), 5000);
+      })
+      .finally(() => {
+        if (!cancelled) setJoiningClassFromLink(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [pendingClassInviteCode, firebaseAuthUid]);
+
+  // Real-time Firestore DM unread badge counter (re-attaches automatically once Firebase Auth resolves)
+  useEffect(() => {
+    if (!user || !firebaseAuthUid) {
       setDmUnreadCount(0);
       return;
     }
-    const uid = auth.currentUser?.uid || user.firebaseUid || user.id;
-    if (!uid) return;
-    const unsubscribe = subscribeDmConversationsFromFirestore(uid, (_convs, unread) => {
+    const unsubscribe = subscribeDmConversationsFromFirestore(firebaseAuthUid, (_convs, unread) => {
       setDmUnreadCount(unread);
     });
     return () => {
       unsubscribe();
     };
-  }, [user?.id, user?.firebaseUid]);
+  }, [user?.id, firebaseAuthUid]);
 
   // Live Hata Kutusu review/count badge updates
   useEffect(() => {
@@ -517,6 +594,44 @@ export default function App() {
         streakActiveToday={streakActiveToday}
         dmUnreadCount={dmUnreadCount}
       />
+
+      {/* Class League Invite Link Banner */}
+      {(classInviteNotice || (pendingClassInviteCode && !user)) && (
+        <div className="relative z-30 max-w-[1400px] w-full mx-auto px-3 sm:px-5 pt-2.5 print:hidden">
+          {classInviteNotice ? (
+            <div
+              className={`rounded-full border px-4 py-2.5 text-xs font-extrabold flex items-center justify-between gap-3 hyper-glass shadow-lg ${
+                classInviteNotice.type === 'ok'
+                  ? 'border-emerald-400/70 text-emerald-800 dark:text-emerald-200'
+                  : 'border-rose-400/70 text-rose-800 dark:text-rose-200'
+              }`}
+            >
+              <span>{classInviteNotice.text}</span>
+              <button
+                type="button"
+                onClick={() => setClassInviteNotice(null)}
+                aria-label="Kapat"
+                className="p-1 rounded-full soft-glass-sub cursor-pointer shrink-0"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          ) : pendingClassInviteCode && !user ? (
+            <div className="rounded-full border border-[#0D84FF]/60 px-4 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2.5 hyper-glass shadow-lg">
+              <span className="text-slate-900 dark:text-white">
+                Sınıf Ligi davetin hazır (<strong className="text-[#0D84FF] dark:text-sky-300">{pendingClassInviteCode}</strong>). Katılmak için giriş yap!
+              </span>
+              <button
+                type="button"
+                onClick={() => openAuthModalWith('login', 'student')}
+                className="px-4 py-1.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold cursor-pointer shadow-sm"
+              >
+                Giriş Yap ve Katıl
+              </button>
+            </div>
+          ) : null}
+        </div>
+      )}
 
       {/* Desktop Shell: Soft Glass Left Rail + Center Canvas + Right Progress Sidebar */}
       <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto flex items-start gap-4 lg:px-5 lg:pt-5">
@@ -859,6 +974,9 @@ export default function App() {
                   }}
                   onOpenDuel={handleOpenDuel}
                   onOpenAvatarStudio={() => setIsAvatarStudioOpen(true)}
+                  onStartDm={handleStartDm}
+                  onOpenProfile={(uid) => setActiveProfileUserId(uid)}
+                  onOpenSubscription={() => setIsSubscriptionModalOpen(true)}
                   streakRefreshTick={streakRefreshTick}
                 />
               )}
@@ -1186,19 +1304,27 @@ export default function App() {
       >
         <div className="grid grid-cols-5 items-center h-[54px] gap-0.5">
           {[
-            { id: 'home' as AppTab, label: 'Ana Sayfa', icon: Home },
+            { id: 'home' as const, label: 'Ana Sayfa', icon: Home },
+            { id: 'social' as const, label: 'Sosyal', icon: Users },
+            { id: 'solver' as const, label: 'Soru Çöz', icon: Camera, featured: true },
             {
-              id: 'mistakes' as AppTab,
-              label: 'Hata Kutusu',
-              icon: AlertCircle,
+              id: 'dm' as const,
+              label: 'DM',
+              icon: MessageSquareHeart,
+              badge: dmUnreadCount > 0 ? dmUnreadCount : 0,
+            },
+            {
+              id: 'more' as const,
+              label: 'Diğer',
+              icon: LayoutGrid,
               badge: mistakeSummary.totalDue > 0 ? mistakeSummary.totalDue : 0,
             },
-            { id: 'solver' as AppTab, label: 'Soru Çöz', icon: Camera, featured: true },
-            { id: 'teacher' as AppTab, label: 'Öğretmen', icon: GraduationCap },
-            { id: 'social' as AppTab, label: 'Sosyal', icon: Users },
           ].map((item) => {
             const Icon = item.icon;
-            const isActive = !openCategoryId && activeTab === item.id;
+            const isMore = item.id === 'more';
+            const isActive = isMore
+              ? mobileSheetOpen
+              : !openCategoryId && activeTab === item.id;
             if (item.featured) {
               return (
                 <button
@@ -1234,7 +1360,13 @@ export default function App() {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => navigateToTab(item.id)}
+                onClick={() => {
+                  if (isMore) {
+                    setMobileSheetOpen(true);
+                  } else {
+                    navigateToTab(item.id);
+                  }
+                }}
                 className={`relative flex flex-col items-center justify-center min-h-[46px] py-1 px-1 rounded-full transition-colors cursor-pointer ${
                   isActive
                     ? 'text-white bg-gradient-to-b from-[#0D84FF] to-[#006EE6] shadow-[0_6px_18px_-4px_rgba(13,132,255,0.5),inset_0_1px_0_rgba(255,255,255,0.4)]'
@@ -1243,7 +1375,11 @@ export default function App() {
               >
                 <Icon className="w-[18px] h-[18px] mb-0.5" />
                 {item.badge && item.badge > 0 ? (
-                  <span className="absolute top-1 right-2 px-1 min-w-[14px] h-[14px] rounded-full bg-amber-500 text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums">
+                  <span
+                    className={`absolute top-1 right-2 px-1 min-w-[14px] h-[14px] rounded-full text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums ${
+                      item.id === 'dm' ? 'bg-rose-500' : 'bg-amber-500'
+                    }`}
+                  >
                     {item.badge > 9 ? '9+' : item.badge}
                   </span>
                 ) : null}
@@ -1292,8 +1428,100 @@ export default function App() {
 
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-4">
+              {/* Mobile Account Bar (Profile, Super okulGO & Logout) */}
+              {user && (
+                <div className="lg:hidden rounded-3xl soft-glass-sub p-3 flex items-center justify-between gap-2.5 border">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileSheetOpen(false);
+                      setActiveProfileUserId(auth.currentUser?.uid || user.firebaseUid || user.id);
+                    }}
+                    className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer"
+                  >
+                    <div className="w-10 h-10 rounded-full bg-[#0D84FF] text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                      {(user.name || 'O').slice(0, 1).toUpperCase()}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                        {user.username ? `@${user.username}` : user.name}
+                      </div>
+                      <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                        {user.role === 'admin'
+                          ? 'Super okulGO · Profili Aç'
+                          : user.role === 'teacher'
+                          ? `Öğretmen · ${user.branch || user.grade}`
+                          : `${user.grade}${user.section ? ` · ${user.section}` : ''} · Profil`}
+                      </div>
+                    </div>
+                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileSheetOpen(false);
+                        setIsUltraModalOpen(true);
+                      }}
+                      title="Super okulGO"
+                      aria-label="Super okulGO"
+                      className={`w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-colors ${
+                        user.role === 'admin'
+                          ? 'bg-[#0D84FF] text-white shadow-sm'
+                          : 'soft-glass-card text-slate-700 dark:text-slate-200 border'
+                      }`}
+                    >
+                      <ShieldCheck className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setMobileSheetOpen(false);
+                        handleLogout();
+                      }}
+                      title="Çıkış Yap"
+                      aria-label="Çıkış Yap"
+                      className="w-9 h-9 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center cursor-pointer"
+                    >
+                      <LogOut className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+              )}
+
               {/* Quick Actions Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigateToTab('mistakes')}
+                  className="relative min-h-[54px] p-2.5 rounded-2xl bg-amber-50 dark:bg-[#2B2010] text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700 text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer shadow-sm"
+                >
+                  <AlertCircle className="w-4 h-4" />
+                  <span className="truncate max-w-full">Hata Kutusu</span>
+                  {mistakeSummary.totalDue > 0 && (
+                    <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums">
+                      {mistakeSummary.totalDue > 99 ? '99+' : mistakeSummary.totalDue}
+                    </span>
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigateToTab('teacher')}
+                  className="min-h-[54px] p-2.5 rounded-2xl bg-emerald-50 dark:bg-[#133227] text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer shadow-sm"
+                >
+                  <GraduationCap className="w-4 h-4" />
+                  <span className="truncate max-w-full">Öğretmen</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigateToTab('leaderboard')}
+                  className="min-h-[54px] p-2.5 rounded-2xl bg-sky-50 dark:bg-[#192C4A] text-[#0D84FF] dark:text-sky-300 border border-sky-300 dark:border-sky-700 text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer shadow-sm"
+                >
+                  <Trophy className="w-4 h-4" />
+                  <span className="truncate max-w-full">Ligler</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => navigateToTab('dm')}
@@ -1400,12 +1628,6 @@ export default function App() {
                   {isDarkMode ? 'Koyu Mod · Açık Moda Geç' : 'Açık Mod · Koyu Moda Geç'}
                 </span>
               </button>
-
-              <PWAInstallButton
-                variant="drawer"
-                isUltraActive={false}
-                onActionTaken={() => setMobileSheetOpen(false)}
-              />
 
               {/* Categorized Navigation Grid */}
               <div className="space-y-3">

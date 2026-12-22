@@ -277,6 +277,60 @@
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["id", "userId", "userName", "userGrade", "activityType", "title", "detail", "createdAt"]
+    },
+    "ClassLeague": {
+      "title": "ClassLeague",
+      "description": "Private class league created by Ultra (Super okulGO) members with invite code and member list",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "grade": { "type": "string" },
+        "section": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "memberIds": { "type": "array" },
+        "invitedUserIds": { "type": "array" },
+        "lastJoinCode": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "grade", "ownerId", "ownerName", "inviteCode", "memberIds", "invitedUserIds", "createdAt", "updatedAt"]
+    },
+    "ClassLeagueInvite": {
+      "title": "ClassLeagueInvite",
+      "description": "Exact-code lookup record allowing authenticated users to join a ClassLeague using its invite code",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string" },
+        "leagueId": { "type": "string" },
+        "leagueName": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "grade": { "type": "string" },
+        "section": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "leagueId", "leagueName", "ownerId", "ownerName", "grade", "updatedAt"]
+    },
+    "ClassLeagueMessage": {
+      "title": "ClassLeagueMessage",
+      "description": "Group chat message inside a private ClassLeague visible only to members, owner, or admin",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "leagueId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderUsername": { "type": "string" },
+        "senderRole": { "type": "string", "enum": ["student", "teacher", "admin"] },
+        "senderAvatarConfig": { "type": "object" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "leagueId", "senderId", "senderName", "text", "createdAt"]
     }
   },
   "firestore": {
@@ -323,6 +377,18 @@
     "/friend_activities/{activityId}": {
       "schema": { "$ref": "#/entities/FriendActivity" },
       "description": "Live study notifications broadcast to friends in Social Tunnel"
+    },
+    "/class_leagues/{leagueId}": {
+      "schema": { "$ref": "#/entities/ClassLeague" },
+      "description": "Private class leagues created by Ultra (Super okulGO) members"
+    },
+    "/class_leagues/{leagueId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ClassLeagueMessage" },
+      "description": "Live group chat messages accessible only to members, owner, or admin of the class league"
+    },
+    "/class_league_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/ClassLeagueInvite" },
+      "description": "Exact invite code lookup docs for joining a ClassLeague"
     }
   }
 }

@@ -378,6 +378,63 @@ export interface FriendActivityEvent {
   createdAt: string;
 }
 
+export interface ClassLeagueMember {
+  id: string;
+  name: string;
+  username?: string;
+  grade: string;
+  section?: string;
+  role: 'admin' | 'teacher' | 'student';
+  subscriptionTier: 'free' | 'plus' | 'pro';
+  avatarConfig?: RobiAvatarConfig;
+  totalScore: number;
+  pomodoroCount: number;
+  gamesPlayedCount: number;
+  testsCompletedCount: number;
+  isOwner: boolean;
+  rank: number;
+}
+
+export interface ClassLeague {
+  id: string;
+  name: string;
+  description?: string;
+  grade: string;
+  section?: string;
+  ownerId: string;
+  ownerName: string;
+  inviteCode: string;
+  memberIds: string[];
+  invitedUserIds: string[];
+  lastJoinCode?: string;
+  createdAt: string;
+  updatedAt: string;
+  members?: ClassLeagueMember[];
+}
+
+export interface ClassLeagueInvite {
+  code: string;
+  leagueId: string;
+  leagueName: string;
+  ownerId: string;
+  ownerName: string;
+  grade: string;
+  section?: string;
+  updatedAt: string;
+}
+
+export interface ClassLeagueMessage {
+  id: string;
+  leagueId: string;
+  senderId: string;
+  senderName: string;
+  senderUsername?: string;
+  senderRole?: 'admin' | 'teacher' | 'student';
+  senderAvatarConfig?: RobiAvatarConfig;
+  text: string;
+  createdAt: string;
+}
+
 export interface AdminFileItem {
   id: string;
   title: string;

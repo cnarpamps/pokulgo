@@ -17,7 +17,6 @@ import { AppTab } from './HomePage';
 import type { AccountSecurityTab } from './AccountSecurityModal';
 import { MaarifGradeKey, normalizeGradeKey, getGamesForGrade } from '../data/maarifGamesRegistry';
 import { RobiMascotIcon, RobiUserAvatar } from './RobiMascotIcon';
-import { PWAInstallButton } from './PWAInstallButton';
 
 interface NavbarProps {
   activeTab: AppTab;
@@ -204,9 +203,9 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isUltraActive = false;
 
   return (
-    <header className="sticky top-0 z-40 border-b hyper-glass transition-colors duration-200">
-      <div className="max-w-[1440px] mx-auto px-2 sm:px-5">
-        <div className="flex items-center justify-between gap-1 sm:gap-3 h-[54px] sm:h-[70px] w-full min-w-0">
+    <header className="sticky top-2 sm:top-3 z-40 px-2.5 sm:px-5 pointer-events-none transition-all duration-200">
+      <div className="pointer-events-auto max-w-[1400px] mx-auto rounded-full border hyper-glass px-2.5 sm:px-5 shadow-2xl transition-colors duration-200">
+        <div className="flex items-center justify-between gap-1 sm:gap-3 h-[54px] sm:h-[64px] w-full min-w-0">
           {/* Zone 1: Brand Lockup */}
           <div className="flex items-center gap-1 shrink-0 min-w-0">
             <button
@@ -365,7 +364,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={() => handleMobileNavigate('dm')}
                 aria-label="Direkt Mesajlar (DM)"
                 title="Direkt Mesajlar (DM)"
-                className={`relative hidden min-[440px]:inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full cursor-pointer transition-colors shrink-0 border ${
+                className={`relative hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full cursor-pointer transition-colors shrink-0 border ${
                   activeTab === 'dm'
                     ? 'bg-[#0D84FF] text-white border-[#0D84FF] shadow-md'
                     : 'soft-glass-sub text-slate-700 dark:text-slate-200'
@@ -400,7 +399,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={onToggleDarkMode}
               aria-label={isDarkMode ? 'Açık Moda Geç' : 'Koyu Moda Geç'}
               title={isDarkMode ? 'Açık Moda Geç' : 'Koyu Moda Geç'}
-              className="hidden min-[400px]:inline-flex w-8 h-8 sm:w-9 sm:h-9 rounded-full items-center justify-center cursor-pointer transition-colors shrink-0 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-amber-300"
+              className="hidden sm:inline-flex w-9 h-9 rounded-full items-center justify-center cursor-pointer transition-colors shrink-0 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-amber-300"
             >
               {isDarkMode ? (
                 <Sun className="w-4 h-4 text-amber-400" />
@@ -408,11 +407,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <Moon className="w-4 h-4 text-[#0D84FF]" />
               )}
             </button>
-
-            {/* PWA Install Button (desktop/tablet header; mobile available inside menu) */}
-            <div className="hidden sm:inline-flex shrink-0">
-              <PWAInstallButton variant="header" isUltraActive={isUltraActive} />
-            </div>
 
             {/* Program Kur Primary CTA */}
             <button
@@ -435,7 +429,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={() => onOpenProfile?.(user.id)}
                   title="Tam Ekran Profilimi Aç"
                   aria-label="Profilim"
-                  className="flex items-center gap-1.5 sm:gap-2 pl-1 pr-2 sm:pl-1.5 sm:pr-3.5 py-1 rounded-full soft-glass-sub border hover:border-[#0D84FF]/60 transition-colors cursor-pointer shadow-xs"
+                  className="flex items-center gap-1.5 sm:gap-2 p-0.5 sm:pl-1.5 sm:pr-3.5 sm:py-1 rounded-full soft-glass-sub border hover:border-[#0D84FF]/60 transition-colors cursor-pointer shadow-xs shrink-0"
                 >
                   <div className="relative shrink-0">
                     <RobiUserAvatar
@@ -474,7 +468,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={onLogout}
                   title="Çıkış Yap"
                   aria-label="Çıkış Yap"
-                  className="p-2 rounded-full soft-glass-sub hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 transition-colors cursor-pointer"
+                  className="hidden sm:inline-flex p-2 rounded-full soft-glass-sub hover:bg-rose-500/15 text-rose-600 dark:text-rose-400 transition-colors cursor-pointer shrink-0"
                 >
                   <LogOut className="w-4 h-4" />
                 </button>
@@ -498,7 +492,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 onClick={onOpenUltra}
                 title={user?.role === 'admin' ? 'Super okulGO Aktif' : 'Super okulGO Girişi / Yetki Aç'}
                 aria-label="Super okulGO"
-                className={`rounded-full w-8 h-8 sm:w-9 sm:h-9 inline-flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
+                className={`hidden sm:inline-flex rounded-full w-9 h-9 items-center justify-center shrink-0 cursor-pointer transition-colors ${
                   user?.role === 'admin' || isUltraActive
                     ? 'bg-[#0D84FF] hover:bg-[#006EE6] text-white border border-[#0D84FF] shadow-md'
                     : 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200'
@@ -513,7 +507,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
       {/* Mobile Expandable Search Panel (< md) */}
       {mobileSearchOpen && (
-        <div className="md:hidden border-t px-3 py-3 space-y-2.5 ultra-solid-panel">
+        <div className="md:hidden pointer-events-auto max-w-[1400px] mx-auto mt-2 rounded-[28px] border px-3.5 py-3 space-y-2.5 ultra-solid-panel shadow-2xl">
           <div className="flex items-center gap-2 px-3.5 h-10 rounded-full soft-glass-sub">
             <Search className="w-4 h-4 text-[#0D84FF] shrink-0" />
             <input
@@ -550,9 +544,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 )}
                 <span>{isDarkMode ? 'Açık Mod' : 'Koyu Mod'}</span>
               </button>
-            </div>
-            <div className="flex items-center gap-2">
-              <PWAInstallButton variant="header" isUltraActive={isUltraActive} />
             </div>
           </div>
 

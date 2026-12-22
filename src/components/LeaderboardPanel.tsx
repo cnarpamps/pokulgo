@@ -34,6 +34,7 @@ import {
   maskPersonName,
   maskUsername,
 } from '../utils/maskSensitive';
+import { ClassLeagueCard } from './ClassLeagueCard';
 
 interface LeaderboardPanelProps {
   user: User | null;
@@ -267,6 +268,16 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
           </button>
         </div>
       </div>
+
+      {/* Private Class League Section */}
+      <ClassLeagueCard
+        user={user}
+        variant="leaderboard"
+        onOpenAuth={onOpenAuth}
+        onOpenSubscription={onOpenSubscription}
+        onStartDm={onStartDm}
+        onOpenProfile={onOpenProfile}
+      />
 
       {/* Scope Filter Tabs (Genel / Sınıfım / Şubem / Arkadaşlarım) */}
       <div className="soft-glass-card rounded-[26px] p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">

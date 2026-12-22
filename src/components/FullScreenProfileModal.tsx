@@ -509,7 +509,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
         onUserUpdated({ ...currentUser, followingCount: result.followingCount });
       }
 
-      if (targetId === targetUserId) {
+      if (targetId === targetUserId || (profile && targetId === profile.id)) {
         setProfile((prev) =>
           prev
             ? {
