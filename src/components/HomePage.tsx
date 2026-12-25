@@ -77,6 +77,7 @@ import {
 
 export type AppTab =
   | 'home'
+  | 'robi'
   | 'creator'
   | 'view'
   | 'pomodoro'
@@ -1465,7 +1466,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="flex flex-wrap items-center gap-2 pt-1">
                 <button
                   type="button"
-                  onClick={() => onOpenRobiChat?.()}
+                  onClick={() => onNavigate('robi')}
                   className="px-4.5 py-2.5 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer rounded-full transition-colors shadow-md"
                 >
                   <MessageCircle className="w-3.5 h-3.5 text-white" />

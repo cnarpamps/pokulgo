@@ -24,6 +24,7 @@ import {
   MessageSquareHeart,
   Users,
   AlertCircle,
+  Bot,
 } from 'lucide-react';
 import type { AppTab } from '../components/HomePage';
 
@@ -54,6 +55,13 @@ export const NAV_CATEGORIES: NavCategory[] = [
     icon: Calendar,
     accentGradient: 'bg-[#0D84FF]',
     items: [
+      {
+        id: 'robi',
+        label: 'Robi Yapay Zekâ',
+        description: '7/24 soru sor, konu özeti ve sınav taktiği al',
+        icon: Bot,
+        iconTint: 'bg-sky-100 text-[#0D84FF] dark:bg-[#1D2A42] dark:text-sky-400',
+      },
       {
         id: 'view',
         label: 'Çalışma Programım',

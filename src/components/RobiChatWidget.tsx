@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { X, Send, RotateCcw, MessageCircleQuestion, AlertCircle } from 'lucide-react';
+import { X, Send, RotateCcw, MessageCircleQuestion, AlertCircle, Maximize2, Sparkles } from 'lucide-react';
 import { AISchedule, User } from '../types';
 import { chatWithRobiGemini } from '../services/geminiClient';
 import { RobiMascotIcon } from './RobiMascotIcon';
@@ -16,6 +16,7 @@ interface RobiChatWidgetProps {
   onOpenChange: (open: boolean) => void;
   user: User | null;
   currentSchedule: AISchedule | null;
+  onNavigateToRobiPage?: () => void;
 }
 
 const QUICK_QUESTIONS_DEFAULT = [
@@ -74,6 +75,7 @@ export const RobiChatWidget: React.FC<RobiChatWidgetProps> = ({
   onOpenChange,
   user,
   currentSchedule,
+  onNavigateToRobiPage,
 }) => {
   const activeGrade = user?.grade || currentSchedule?.studentGrade || '7. Sınıf';
   const greetingName = user?.name ? ` ${user.name.split(' ')[0]}` : '';
@@ -216,6 +218,17 @@ export const RobiChatWidget: React.FC<RobiChatWidgetProps> = ({
             </div>
 
             <div className="flex items-center gap-1.5 shrink-0">
+              {onNavigateToRobiPage && (
+                <button
+                  type="button"
+                  onClick={onNavigateToRobiPage}
+                  title="Tam Ekran Robi & Robi Live'a Git"
+                  aria-label="Tam Ekran Robi Sayfası"
+                  className="w-8 h-8 rounded-full bg-[#005ECA] hover:bg-[#004EB3] flex items-center justify-center text-white transition-colors cursor-pointer"
+                >
+                  <Maximize2 className="w-3.5 h-3.5" />
+                </button>
+              )}
               <button
                 type="button"
                 onClick={handleResetChat}

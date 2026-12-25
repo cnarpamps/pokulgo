@@ -101,6 +101,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   const searchResults = useMemo<QuickSearchResult[]>(() => {
     const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
     const baseActions: QuickSearchResult[] = [
+      { id: 'act-robi-live', label: 'Robi Live (Canlı Sesli Sohbet)', sublabel: 'Gemini Live tarzı sesli konuşma ve Robi sesi seçimi', tab: 'robi' },
+      { id: 'act-robi', label: 'Robi Yapay Zekâ Asistanı', sublabel: '7/24 soru sor, konu özeti ve sınav taktiği al', tab: 'robi' },
       { id: 'act-social', label: 'Sosyal Tünel & Başarımlar', sublabel: 'Başarılarını paylaş, arkadaşlarını takip et', tab: 'social' },
       { id: 'act-dm', label: 'Direkt Mesajlar (DM)', sublabel: 'Küfürsüz canlı mesajlaşma & fotoğraf gönderimi', tab: 'dm' },
       { id: 'act-recap-2026', label: 'okulGO 2026 Recap (Özellikler & Yeni Üyeler)', sublabel: 'Yayındaki tüm özellikler ve canlı yeni üye sayacı', tab: 'recap' },

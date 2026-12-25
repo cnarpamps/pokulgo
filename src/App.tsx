@@ -42,6 +42,8 @@ import { PomodoroTimer } from './components/PomodoroTimer';
 import { MebCurriculumGuide } from './components/MebCurriculumGuide';
 import { Grade7GamesHub } from './components/Grade7GamesHub';
 import { NotebookPanel } from './components/NotebookPanel';
+import { RobiMascotIcon } from './components/RobiMascotIcon';
+import { RobiPage } from './components/RobiPage';
 import { AdminFilesPanel } from './components/AdminFilesPanel';
 import { LeaderboardPanel } from './components/LeaderboardPanel';
 import { PlansBlogPage } from './components/PlansBlogPage';
@@ -108,6 +110,7 @@ import { joinClassLeagueByCodeInFirestore } from './services/firestoreClassLeagu
 
 const VALID_URL_TABS: ReadonlySet<AppTab> = new Set<AppTab>([
   'home',
+  'robi',
   'creator',
   'view',
   'pomodoro',
@@ -673,6 +676,28 @@ export default function App() {
 
               <button
                 type="button"
+                onClick={() => navigateToTab('robi')}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                  activeTab === 'robi' && !openCategoryId
+                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
+                    : 'border-transparent hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                }`}
+              >
+                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                  activeTab === 'robi' && !openCategoryId
+                    ? 'bg-[#005ECA] text-white'
+                    : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400'
+                }`}>
+                  <Bot className="w-4 h-4" />
+                </span>
+                <span className="text-[13px] font-bold whitespace-nowrap flex items-center gap-1.5">
+                  <span>Robi AI</span>
+                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-sky-200/80 dark:bg-sky-900/60 text-[#0D84FF] dark:text-sky-300 font-extrabold">Yeni</span>
+                </span>
+              </button>
+
+              <button
+                type="button"
                 onClick={() => navigateToTab('resourceLesson')}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
                   activeTab === 'resourceLesson' && !openCategoryId
@@ -1175,6 +1200,17 @@ export default function App() {
                 />
               )}
 
+              {activeTab === 'robi' && (
+                <RobiPage
+                  user={user}
+                  currentSchedule={currentSchedule}
+                  onNavigate={navigateToTab}
+                  onOpenAvatarStudio={() => setIsAvatarStudioOpen(true)}
+                  onOpenDuel={handleOpenDuel}
+                  onStreakTouch={handleTouchStreak}
+                />
+              )}
+
               {activeTab === 'solver' && (
                 <PhotoSolverPanel
                   user={user}
@@ -1315,7 +1351,7 @@ export default function App() {
           {[
             { id: 'home' as const, label: 'Ana Sayfa', icon: Home },
             { id: 'social' as const, label: 'Sosyal', icon: Users },
-            { id: 'solver' as const, label: 'Soru Çöz', icon: Camera, featured: true },
+            { id: 'robi' as const, label: 'Robi', icon: Bot, featured: true },
             {
               id: 'dm' as const,
               label: 'DM',
@@ -1339,7 +1375,7 @@ export default function App() {
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => navigateToTab('solver')}
+                  onClick={() => navigateToTab(item.id)}
                   className={`flex flex-col items-center justify-center min-h-[46px] py-1 px-1 rounded-full transition-colors cursor-pointer group ${
                     isActive
                       ? 'bg-sky-100/80 dark:bg-sky-500/20'
@@ -1347,13 +1383,17 @@ export default function App() {
                   }`}
                 >
                   <span
-                    className={`w-9 h-6 rounded-full flex items-center justify-center transition-all ${
+                    className={`w-9 h-7 rounded-full flex items-center justify-center transition-all p-0.5 ${
                       isActive
                         ? 'bg-[#0D84FF] text-white shadow-md scale-105'
                         : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 group-hover:bg-[#0D84FF] group-hover:text-white'
                     }`}
                   >
-                    <Icon className="w-4 h-4" />
+                    {item.id === 'robi' ? (
+                      <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-5 h-5" />
+                    ) : (
+                      <Icon className="w-4 h-4" />
+                    )}
                   </span>
                   <span
                     className={`text-[10px] font-extrabold mt-0.5 truncate max-w-full ${
@@ -1708,13 +1748,17 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Robi AI Assistant */}
-      {!showIntro && (
+      {/* Floating Robi AI Assistant (shown on other pages when not on dedicated Robi page) */}
+      {!showIntro && activeTab !== 'robi' && (
         <RobiChatWidget
           isOpen={isRobiChatOpen}
           onOpenChange={setIsRobiChatOpen}
           user={user}
           currentSchedule={currentSchedule}
+          onNavigateToRobiPage={() => {
+            setIsRobiChatOpen(false);
+            navigateToTab('robi');
+          }}
         />
       )}
 
