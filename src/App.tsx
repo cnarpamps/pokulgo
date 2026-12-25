@@ -67,6 +67,7 @@ import { HomePage, AppTab } from './components/HomePage';
 import { RightProgressSidebar } from './components/RightProgressSidebar';
 import { BannerPresetPayload } from './components/HomeBanners';
 import { OfflineIndicator } from './components/OfflineIndicator';
+import { OkulGoStreakShareModal, triggerOkulGoStreakShareModal } from './components/OkulGoStreakShareModal';
 import { SoftGlassColorOrbs } from './components/SoftGlassColorOrbs';
 import { WelcomeLandingGate } from './components/WelcomeLandingGate';
 import { AdminFileItem, AISchedule, SavedScheduleItem, User } from './types';
@@ -262,19 +263,27 @@ export default function App() {
 
   const handleTouchStreak = () => {
     const todayKey = getLocalDateKey();
-    recordLocalStreakDay(todayKey);
+    const prevLocal = loadLocalStreak();
+    const wasActiveToday =
+      prevLocal.lastActiveDate === todayKey || user?.lastActiveDate === todayKey;
+    const nextLocal = recordLocalStreakDay(todayKey);
     setStreakRefreshTick((prev) => prev + 1);
+    let nextCount = nextLocal.currentStreak || 1;
     if (user && user.lastActiveDate !== todayKey) {
       const updatedUser = applyStreakCheckInToUser(user, todayKey);
+      nextCount = updatedUser.currentStreak || nextCount;
       handleUserUpdated(updatedUser);
       void syncUserProfileToFirestore(updatedUser);
       void publishFriendStudyActivityInFirestore({
         user: updatedUser,
         activityType: 'streak',
-        title: `${updatedUser.currentStreak || 1} Günlük Seri`,
+        title: `${updatedUser.currentStreak || 1} Günlük okulGO Streak`,
         detail: 'Günlük çalışma hedefini aktif tuttu!',
         statBadge: `${updatedUser.currentStreak || 1} Gün`,
       }).catch(() => {});
+    }
+    if (!wasActiveToday) {
+      triggerOkulGoStreakShareModal({ streakCount: nextCount, isNewCheckIn: true });
     }
   };
 
@@ -1804,6 +1813,9 @@ export default function App() {
           onLogout={handleLogout}
         />
       )}
+
+      {/* okulGO Streak Celebration & Share Modal */}
+      <OkulGoStreakShareModal user={user} streakRefreshTick={streakRefreshTick} />
 
       {/* Offline Status Indicator */}
       <OfflineIndicator />

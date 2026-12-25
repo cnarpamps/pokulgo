@@ -287,7 +287,7 @@ export const ACTIVE_RECAP_FEATURES: ActiveRecapFeature[] = [
   {
     id: 'feat-streak',
     number: '20',
-    title: 'Günlük Seri (Streak) & Buz Hakkı',
+    title: 'okulGO Streak & Buz Hakkı',
     summary: 'Her gün çalışma serisini koruma ve kaçırılan günlerde otomatik koruma sağlayan Buz Hakkı.',
     category: 'community',
     categoryLabel: 'Topluluk & Tasarım',

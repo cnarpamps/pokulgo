@@ -28,6 +28,7 @@ import {
 } from '../utils/streakStorage';
 import { getAuthToken, refreshStoredAuth } from '../utils/authStorage';
 import { syncUserProfileToFirestore } from '../firebase';
+import { triggerOkulGoStreakShareModal } from './OkulGoStreakShareModal';
 
 interface DailyStreakCardProps {
   user: User | null;
@@ -102,13 +103,17 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
     try {
       const updatedLocal = recordLocalStreakDay(todayKey);
       setLocalState(updatedLocal);
+      let nextCount = updatedLocal.currentStreak;
 
       if (user) {
         const updatedUser = applyStreakCheckInToUser(user, todayKey);
+        nextCount = Math.max(nextCount, updatedUser.currentStreak || 1);
         refreshStoredAuth(getAuthToken() || undefined, updatedUser);
         onUserUpdated?.(updatedUser);
         await syncUserProfileToFirestore(updatedUser);
       }
+
+      triggerOkulGoStreakShareModal({ streakCount: nextCount, isNewCheckIn: true });
     } finally {
       setCheckingIn(false);
     }
@@ -141,7 +146,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
 
   return (
     <section
-      aria-label="Günlük Çalışma Serisi ve Başarım Rozetleri"
+      aria-label="okulGO Streak ve Başarım Rozetleri"
       className="rounded-[30px] soft-glass-card p-4 sm:p-6 space-y-4 sm:space-y-5"
     >
       {/* Header Row */}
@@ -160,7 +165,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
               <span className="font-bold text-orange-500 uppercase tracking-wide">
-                Günlük Çalışma Serisi
+                okulGO Streak
               </span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">En Uzun: {effective.longestStreak} Gün</span>
@@ -170,7 +175,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
 
             <div className="flex flex-wrap items-baseline gap-2">
               <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">
-                {effective.currentStreak} Günlük Seri
+                {effective.currentStreak} Günlük okulGO Streak
               </h2>
               <span className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
                 {isCompletedToday
@@ -183,10 +188,25 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
 
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {isCompletedToday ? (
-            <div className="px-4 py-2 rounded-full bg-emerald-100 dark:bg-[#133227] border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5">
-              <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
-              <span>Bugün Tamamlandı</span>
-            </div>
+            <>
+              <div className="px-4 py-2 rounded-full bg-emerald-100 dark:bg-[#133227] border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5">
+                <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
+                <span>Bugün Tamamlandı</span>
+              </div>
+              <button
+                type="button"
+                onClick={() =>
+                  triggerOkulGoStreakShareModal({
+                    streakCount: Math.max(1, effective.currentStreak),
+                    isNewCheckIn: false,
+                  })
+                }
+                className="px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+              >
+                <Share2 className="w-3.5 h-3.5" />
+                <span>Paylaş</span>
+              </button>
+            </>
           ) : (
             <button
               type="button"

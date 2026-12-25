@@ -11,6 +11,8 @@ import {
   Play,
   Camera,
   AlertCircle,
+  PenTool,
+  Wand2,
 } from 'lucide-react';
 import type { AppTab } from './HomePage';
 import { HyperIconTile, HyperClockRing } from './HyperWidgets';
@@ -56,6 +58,27 @@ interface BannerSlide {
 }
 
 const BANNER_SLIDES: BannerSlide[] = [
+  {
+    id: 'robi-notes',
+    kicker: 'Yeni · El Yazısı Düzeltme & Robi AI',
+    titleLine1: 'Robi Notes ile',
+    titleLine2: 'Yaz, Düzelt, Analiz Et!',
+    ctaLabel: 'Robi Notes’u Aç',
+    footnote: 'El yazısıyla not al, otomatik düzeltmeyle temizle ve Robi AI ile konu analizi yap.',
+    tabLabel: 'ROBİ NOTES',
+    sheetHeader: 'ROBİ NOTES',
+    sheetSub: 'EL YAZISI AI',
+    surfaceClass:
+      'hyper-vivid-glass bg-gradient-to-br from-emerald-500/95 via-teal-600/95 to-sky-600/95 text-white border border-white/30',
+    titleClass: 'text-white',
+    footnoteClass: 'text-emerald-50',
+    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white',
+    kickerBgClass: 'bg-white/20 backdrop-blur-md text-white border border-white/30',
+    ctaBgClass: 'bg-white/95 text-teal-700 hover:bg-white shadow-md',
+    ctaArrowBgClass: 'bg-emerald-600 text-white',
+    actionType: 'tab',
+    targetTab: 'notes',
+  },
   {
     id: 'mistake-box',
     kicker: 'Fotoğraflı Hata Kutusu · Robi Analizi',
@@ -256,26 +279,6 @@ const BANNER_SLIDES: BannerSlide[] = [
     targetTab: 'curriculum',
   },
   {
-    id: 'notebook',
-    kicker: 'Kişisel Ders Çalışma Alanı',
-    titleLine1: 'Önemli Notlarını',
-    titleLine2: 'Defterine Kaydet',
-    ctaLabel: 'Not Defterini Aç',
-    footnote: 'Ders özetleri, formüller ve yanlış soru analizlerini derslere göre sakla.',
-    tabLabel: 'NOT DEFTERİ',
-    sheetHeader: 'NOT DEFTERİM',
-    sheetSub: 'ÖZET & ANALİZ',
-    surfaceClass: 'soft-glass-card text-slate-900 dark:text-white',
-    titleClass: 'text-slate-900 dark:text-white',
-    footnoteClass: 'text-slate-600 dark:text-slate-300',
-    secondaryBtnClass: 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200',
-    kickerBgClass: 'bg-emerald-100 text-emerald-700 dark:bg-[#133227] dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700',
-    ctaBgClass: 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm',
-    ctaArrowBgClass: 'bg-white text-emerald-600',
-    actionType: 'tab',
-    targetTab: 'notes',
-  },
-  {
     id: 'template',
     kicker: 'Yazıcı Dostu Program Föyü',
     titleLine1: 'Mavi Renkli',
@@ -323,8 +326,8 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
     const initialSlides = BANNER_SLIDES.filter(
       (slide) => !slide.publishAt || Date.now() >= new Date(slide.publishAt).getTime()
     );
-    const mistakeBoxIdx = initialSlides.findIndex((slide) => slide.id === 'mistake-box');
-    return mistakeBoxIdx >= 0 ? mistakeBoxIdx : 0;
+    const robiNotesIdx = initialSlides.findIndex((slide) => slide.id === 'robi-notes');
+    return robiNotesIdx >= 0 ? robiNotesIdx : 0;
   });
   const [isPaused, setIsPaused] = useState(false);
 
@@ -367,6 +370,46 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
   };
 
   const renderRightWidget = () => {
+    if (currentSlide.id === 'robi-notes') {
+      return (
+        <div className="relative flex flex-col items-center justify-center w-full max-w-[300px] select-none">
+          <div className="w-full rounded-3xl bg-white/95 dark:bg-[#101A2D]/95 text-slate-900 dark:text-white p-3.5 shadow-xl border border-white/60 space-y-2.5">
+            {/* Mini handwriting auto-correction preview */}
+            <div className="rounded-2xl bg-emerald-50 dark:bg-[#122D28] border border-emerald-200 dark:border-emerald-500/30 px-3 py-2.5 flex items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                  <PenTool className="w-4 h-4" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[11px] font-extrabold text-slate-900 dark:text-white truncate">
+                    El Yazısı Oto-Düzeltme
+                  </div>
+                  <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    Çizgi, şekil &amp; yazım temizlenir
+                  </div>
+                </div>
+              </div>
+              <Wand2 className="w-4 h-4 text-emerald-600 dark:text-emerald-300 shrink-0" />
+            </div>
+
+            {/* Mini Robi AI topic analysis preview */}
+            <div className="rounded-2xl bg-sky-50 dark:bg-[#162742] border border-sky-200 dark:border-sky-500/30 px-3 py-2.5 flex items-center gap-2.5">
+              <RobiMascotIcon useUserAvatar={false} className="w-8 h-9 shrink-0 robi-float" />
+              <div className="min-w-0">
+                <div className="text-[11px] font-extrabold text-[#0D84FF] dark:text-sky-300 flex items-center gap-1">
+                  <span>Robi AI Konu Analizi</span>
+                  <Sparkles className="w-3 h-3 shrink-0" />
+                </div>
+                <div className="text-[10px] font-medium text-slate-700 dark:text-slate-200 leading-snug">
+                  Konu puanı, eksikler ve 3 soruluk mini test.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     if (currentSlide.id === 'mistake-box') {
       return (
         <div className="relative flex flex-col items-center justify-center w-full max-w-[290px] select-none">
@@ -445,22 +488,6 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
       );
     }
 
-    if (currentSlide.id === 'notebook') {
-      return (
-        <div className="relative flex flex-col items-center justify-center w-full max-w-[270px] h-[140px] sm:h-[205px] select-none">
-          <HyperIconTile
-            shape="squircle"
-            bgClass="bg-emerald-600 text-white rounded-3xl"
-            sizeClass="w-24 h-24 sm:w-36 sm:h-36"
-          >
-            <NotebookPen className="w-11 h-11 sm:w-16 sm:h-16" />
-          </HyperIconTile>
-          <span className="mt-2 sm:mt-3 px-3 sm:px-3.5 py-1 rounded-full bg-emerald-100 dark:bg-[#133227] text-[11px] sm:text-xs font-bold text-emerald-700 dark:text-emerald-400 border border-emerald-300 dark:border-emerald-700">
-            Ders Notları &amp; Kontrol Listesi
-          </span>
-        </div>
-      );
-    }
 
     if (currentSlide.id === 'curriculum') {
       return (

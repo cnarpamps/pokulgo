@@ -77,8 +77,8 @@ export const NAV_CATEGORIES: NavCategory[] = [
       },
       {
         id: 'notes',
-        label: 'Not Defterim',
-        description: 'Formüller, ders özetleri ve kontrol listesi',
+        label: 'Robi Notes',
+        description: 'El yazısı düzeltme, notlar ve Robi AI konu analizi',
         icon: NotebookPen,
         iconTint: 'bg-emerald-100 text-emerald-600 dark:bg-[#133227] dark:text-emerald-400',
       },

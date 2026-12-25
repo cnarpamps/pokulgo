@@ -33,9 +33,9 @@ const DEVELOPMENT_STAGES = [
   },
   {
     step: '03',
-    title: 'Oyunlaştırma, Pomodoro, Günlük Seri ve Hata Kutusu',
+    title: 'Oyunlaştırma, Pomodoro, okulGO Streak ve Hata Kutusu',
     description:
-      'Düzenli çalışma alışkanlığını kalıcı hale getirmek için Pomodoro odak sayacı, konuya özel eğitici oyunlar, yanlış soruları tekrar ettiren Hata Kutusu, Bronz–Obsidyen Ligler sistemi ve kesintisiz çalışmayı teşvik eden Günlük Seri sistemi entegre edildi.',
+      'Düzenli çalışma alışkanlığını kalıcı hale getirmek için Pomodoro odak sayacı, konuya özel eğitici oyunlar, yanlış soruları tekrar ettiren Hata Kutusu, Bronz–Obsidyen Ligler sistemi ve kesintisiz çalışmayı teşvik eden okulGO Streak sistemi entegre edildi.',
     icon: Gamepad2,
   },
   {

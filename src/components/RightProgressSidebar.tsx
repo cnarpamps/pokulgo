@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Flame, Check, Trophy, ArrowRight } from 'lucide-react';
+import { Flame, Check, Trophy, ArrowRight, Share2 } from 'lucide-react';
 import { AISchedule, LeaderboardEntry, User } from '../types';
 import type { AppTab } from './HomePage';
 import {
@@ -18,6 +18,7 @@ import {
 import { getAuthToken, refreshStoredAuth } from '../utils/authStorage';
 import { subscribeToLiveUsersUpdates } from '../utils/liveUsersSync';
 import { syncUserProfileToFirestore } from '../firebase';
+import { triggerOkulGoStreakShareModal } from './OkulGoStreakShareModal';
 import { fetchLeaderboardFromFirestore } from '../services/firestoreSocial';
 import { RobiUserAvatar } from './RobiMascotIcon';
 import {
@@ -186,14 +187,17 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
     if (checkingIn || isCompletedToday) return;
     setCheckingIn(true);
     try {
-      recordLocalStreakDay(todayKey);
+      const updatedLocal = recordLocalStreakDay(todayKey);
+      let nextCount = updatedLocal.currentStreak;
       onStreakTouch?.();
       if (user) {
         const updatedUser = applyStreakCheckInToUser(user, todayKey);
+        nextCount = Math.max(nextCount, updatedUser.currentStreak || 1);
         refreshStoredAuth(getAuthToken() || undefined, updatedUser);
         onUserUpdated?.(updatedUser);
         await syncUserProfileToFirestore(updatedUser);
       }
+      triggerOkulGoStreakShareModal({ streakCount: nextCount, isNewCheckIn: true });
     } finally {
       setCheckingIn(false);
     }
@@ -288,7 +292,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
 
             <div className="min-w-0 leading-tight">
               <div className="text-[10px] font-extrabold text-orange-600 dark:text-orange-400 uppercase tracking-wide truncate">
-                GÜNLÜK ÇALIŞMA SERİSİ
+                okulGO Streak
               </div>
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
                 Bu Hafta: {weeklyCompletedCount}/7
@@ -298,13 +302,28 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
 
           <div className="space-y-1">
             <div className="text-[22px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-none tabular-nums">
-              {effective.currentStreak} Günlük Seri
+              {effective.currentStreak} Günlük Streak
             </div>
 
             {isCompletedToday ? (
-              <div className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
-                <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[2.5] shrink-0" />
-                <span>Bugünkü hedefin güvende</span>
+              <div className="space-y-2 pt-0.5">
+                <div className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
+                  <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[2.5] shrink-0" />
+                  <span>Bugünkü hedefin güvende</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    triggerOkulGoStreakShareModal({
+                      streakCount: Math.max(1, effective.currentStreak),
+                      isNewCheckIn: false,
+                    })
+                  }
+                  className="w-full py-1.5 px-3 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-sm"
+                >
+                  <Share2 className="w-3.5 h-3.5" />
+                  <span>Streak’i Paylaş</span>
+                </button>
               </div>
             ) : (
               <button

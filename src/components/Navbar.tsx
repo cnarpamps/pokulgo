@@ -116,7 +116,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       { id: 'act-tracker', label: 'Günlük Soru Sayacı & Deneme Net Grafiği', sublabel: 'Ders ders soru girişi ve Optik AI net birleştirme', tab: 'tracker' },
       { id: 'act-exams', label: 'Yazılı Haftası Modu & Geri Sayım', sublabel: 'Okul yazılı tarihleri, otomatik tekrar & prova', tab: 'exams' },
       { id: 'act-flashcards', label: 'Çevirmeli Bilgi Kartları (Flashcard)', sublabel: 'İngilizce, Fen, İnkılap Biliyorum / Tekrar Et', tab: 'flashcards' },
-      { id: 'act-notes', label: 'Not Defterim', sublabel: 'Ders özetleri & yanlış soru analizi', tab: 'notes' },
+      { id: 'act-notes', label: 'Robi Notes', sublabel: 'El yazısı düzeltme & Robi AI konu analizi', tab: 'notes' },
       { id: 'act-teacher', label: 'Öğretmen Merkezi (Ödev, Not & Dosya)', sublabel: 'Öğretmen paylaşımları ve öğretmen kaydı', tab: 'teacher' },
       { id: 'act-pomodoro', label: 'Pomodoro Odak Sayacı', sublabel: '25 dk odak + 5 dk mola + PDF rapor', tab: 'pomodoro' },
       { id: 'act-pomodoro-room', label: 'Ortak Pomodoro Odası', sublabel: 'Arkadaşlarınla canlı ortak çalışma sayacı & sohbet', tab: 'pomodoro' },
@@ -344,8 +344,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => handleMobileNavigate('home')}
-              title={streakActiveToday ? `Bugün tamamlandı · ${streakCount} günlük seri` : `Günlük Seri: ${streakCount} Gün`}
-              aria-label={`Günlük Seri ${streakCount} gün`}
+              title={streakActiveToday ? `Bugün tamamlandı · ${streakCount} günlük okulGO Streak` : `okulGO Streak: ${streakCount} Gün`}
+              aria-label={`okulGO Streak ${streakCount} gün`}
               className={`h-8 sm:h-9 px-2 sm:px-3.5 rounded-full inline-flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold cursor-pointer transition-colors tabular-nums shrink-0 ${
                 streakActiveToday
                   ? 'bg-orange-100 dark:bg-[#2E1E12] hover:bg-orange-200 dark:hover:bg-[#3A2616] text-orange-600 dark:text-orange-400 border border-orange-300 dark:border-orange-500'

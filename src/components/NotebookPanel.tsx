@@ -17,9 +17,34 @@ import {
   BookOpen,
   AlertCircle,
   Loader2,
+  PenTool,
+  Wand2,
+  Columns2,
+  AlignLeft,
+  ArrowDownToLine,
+  Replace,
 } from 'lucide-react';
 import { User } from '../types';
-import { summarizeNoteWithGemini } from '../services/geminiClient';
+import {
+  summarizeNoteWithGemini,
+  recognizeAndPolishHandwritingWithGemini,
+  recognizeLiveWordAndMatchFontWithGemini,
+  analyzeNoteTopicWithRobiGemini,
+  HandwritingCorrectionResult,
+  NoteTopicAnalysisResult,
+  HandwritingFontId,
+  HANDWRITING_FONT_OPTIONS,
+} from '../services/geminiClient';
+import {
+  HandwritingCanvas,
+  HandwritingCanvasHandle,
+  HandwritingStroke,
+  HandwritingTextElement,
+  PaperStyleKey,
+  StrokeChunkPayload,
+} from './HandwritingCanvas';
+import { NoteTopicAnalysisCard } from './NoteTopicAnalysisCard';
+import { RobiMascotIcon } from './RobiMascotIcon';
 
 export type NoteColorKey = 'blue' | 'amber' | 'emerald' | 'rose' | 'indigo';
 
@@ -46,6 +71,14 @@ export interface NotebookNote {
   pinned: boolean;
   updatedAt: string;
   aiSummary?: NoteAiSummary;
+  editorMode?: 'text' | 'handwriting' | 'hybrid';
+  handwritingPaper?: PaperStyleKey;
+  handwritingStrokes?: HandwritingStroke[];
+  handwritingTexts?: HandwritingTextElement[];
+  matchedFontId?: HandwritingFontId;
+  matchedFontReason?: string;
+  handwritingCorrection?: HandwritingCorrectionResult & { generatedAt: string };
+  topicAnalysis?: NoteTopicAnalysisResult;
 }
 
 const NOTE_SUBJECTS = [
@@ -198,8 +231,15 @@ export const NotebookPanel: React.FC<NotebookPanelProps> = ({ user }) => {
   const [copiedNoteId, setCopiedNoteId] = useState<string | null>(null);
   const [summarizingNoteId, setSummarizingNoteId] = useState<string | null>(null);
   const [summarizeError, setSummarizeError] = useState<string | null>(null);
+  const [correctingNoteId, setCorrectingNoteId] = useState<string | null>(null);
+  const [analyzingTopicNoteId, setAnalyzingTopicNoteId] = useState<string | null>(null);
+  const [liveHandwritingMode, setLiveHandwritingMode] = useState<boolean>(false);
+  const [processingLiveNoteId, setProcessingLiveNoteId] = useState<string | null>(null);
+  const [liveStatusText, setLiveStatusText] = useState<string | null>(null);
   const [uploadNotice, setUploadNotice] = useState<string | null>(null);
   const noteFileInputRef = useRef<HTMLInputElement | null>(null);
+  const canvasRef = useRef<HandwritingCanvasHandle | null>(null);
+  const liveStatusTimerRef = useRef<number | null>(null);
 
   // Reload notes when user changes
   useEffect(() => {
@@ -446,6 +486,281 @@ export const NotebookPanel: React.FC<NotebookPanelProps> = ({ user }) => {
     }
   };
 
+  const handleAddStudyPlanToChecklist = (items: string[]) => {
+    if (!selectedNote || !items.length) return;
+    const existingTexts = new Set(selectedNote.checklist.map((c) => c.text.toLowerCase()));
+    const newItems: NoteChecklistItem[] = items
+      .filter((t) => t.trim() && !existingTexts.has(t.trim().toLowerCase()))
+      .map((t, idx) => ({
+        id: `chk_${Date.now()}_${idx}`,
+        text: t.trim(),
+        done: false,
+      }));
+    if (newItems.length > 0) {
+      updateSelectedNote({ checklist: [...selectedNote.checklist, ...newItems] });
+    }
+  };
+
+  const runHandwritingCorrectionFromBase64 = async (
+    targetNoteId: string,
+    imageBase64: string,
+    imageMimeType: string,
+    subjectHint: string
+  ) => {
+    setCorrectingNoteId(targetNoteId);
+    setSummarizeError(null);
+    try {
+      const result = await recognizeAndPolishHandwritingWithGemini({
+        imageBase64,
+        imageMimeType,
+        subjectHint,
+        grade: user?.grade,
+      });
+      const stamped = {
+        ...result,
+        generatedAt: new Date().toISOString(),
+      };
+      const now = new Date().toISOString();
+      setNotes((prev) => {
+        const updated = prev.map((n) =>
+          n.id === targetNoteId
+            ? {
+                ...n,
+                handwritingCorrection: stamped,
+                subject:
+                  n.subject === 'Genel' && result.detectedSubject && NOTE_SUBJECTS.includes(result.detectedSubject as any)
+                    ? result.detectedSubject
+                    : n.subject,
+                updatedAt: now,
+              }
+            : n
+        );
+        saveNotes(storageKey, updated);
+        return updated;
+      });
+    } catch (err: any) {
+      setSummarizeError(
+        err?.message || 'El yazısı okunurken bir sorun oluştu. Lütfen tekrar deneyin.'
+      );
+    } finally {
+      setCorrectingNoteId(null);
+    }
+  };
+
+  const flashLiveStatus = (msg: string, ms = 2600) => {
+    setLiveStatusText(msg);
+    if (liveStatusTimerRef.current) window.clearTimeout(liveStatusTimerRef.current);
+    liveStatusTimerRef.current = window.setTimeout(() => {
+      setLiveStatusText(null);
+    }, ms);
+  };
+
+  const handleProcessLiveChunk = async (chunk: StrokeChunkPayload, forceFontMatch: boolean) => {
+    if (!selectedNote || processingLiveNoteId) return;
+    const targetNoteId = selectedNote.id;
+    const existingTexts = selectedNote.handwritingTexts || [];
+    const surroundingText = existingTexts
+      .slice(-6)
+      .map((t) => t.text)
+      .join(' ');
+
+    setProcessingLiveNoteId(targetNoteId);
+    setSummarizeError(null);
+    try {
+      const result = await recognizeLiveWordAndMatchFontWithGemini({
+        imageBase64: chunk.imageBase64,
+        imageMimeType: 'image/png',
+        subjectHint: selectedNote.subject,
+        grade: user?.grade,
+        needFontMatch: forceFontMatch || !selectedNote.matchedFontId,
+        currentFontId: selectedNote.matchedFontId,
+        surroundingText,
+      });
+
+      if (result.isDrawingOnly || !result.correctedText) {
+        flashLiveStatus('Çizim olarak korundu', 1500);
+        return;
+      }
+
+      const lineCount = Math.max(1, result.correctedText.split('\n').length);
+      const rawLineHeight = chunk.bbox.height / lineCount;
+      const computedFontSize = Math.max(
+        20,
+        Math.min(50, Math.round(rawLineHeight * 0.92))
+      );
+
+      const newElement: HandwritingTextElement = {
+        id: `txt_${Date.now()}_${Math.random().toString(36).slice(2, 5)}`,
+        text: result.correctedText,
+        rawText: result.rawWord,
+        x: chunk.bbox.x,
+        y: chunk.bbox.y,
+        width: Math.max(40, chunk.bbox.width),
+        height: Math.max(26, chunk.bbox.height),
+        fontSize: computedFontSize,
+        color: chunk.color,
+        fontId: result.matchedFontId,
+        wasSpellCorrected: result.wasSpellCorrected,
+      };
+
+      const removeIdSet = new Set(chunk.strokeIds);
+      const now = new Date().toISOString();
+      setNotes((prev) => {
+        const updated = prev.map((n) => {
+          if (n.id !== targetNoteId) return n;
+          const nextStrokes = (n.handwritingStrokes || []).filter((s) => !removeIdSet.has(s.id));
+          const nextTexts = [...(n.handwritingTexts || []), newElement];
+          return {
+            ...n,
+            handwritingStrokes: nextStrokes,
+            handwritingTexts: nextTexts,
+            matchedFontId: result.matchedFontId,
+            matchedFontReason: result.fontMatchReason,
+            updatedAt: now,
+          };
+        });
+        saveNotes(storageKey, updated);
+        return updated;
+      });
+
+      const matchedLabel =
+        HANDWRITING_FONT_OPTIONS.find((f) => f.id === result.matchedFontId)?.label ||
+        result.matchedFontId;
+      if (result.wasSpellCorrected && result.rawWord && result.rawWord !== result.correctedText) {
+        flashLiveStatus(`“${result.rawWord}” → “${result.correctedText}” · ${matchedLabel}`);
+      } else {
+        flashLiveStatus(`“${result.correctedText}” · ${matchedLabel}`);
+      }
+    } catch (err: any) {
+      setSummarizeError(
+        err?.message || 'Canlı el yazısı algılanamadı. Lütfen birkaç saniye sonra tekrar deneyin.'
+      );
+    } finally {
+      setProcessingLiveNoteId(null);
+    }
+  };
+
+  const handleSyncTextsToNote = () => {
+    if (!selectedNote?.handwritingTexts?.length) return;
+    const sorted = [...selectedNote.handwritingTexts].sort((a, b) => {
+      if (Math.abs(a.y - b.y) > 22) return a.y - b.y;
+      return a.x - b.x;
+    });
+    const merged = sorted.map((t) => t.text.trim()).filter(Boolean).join(' ');
+    if (!merged) return;
+    const nextContent = selectedNote.content.trim()
+      ? `${selectedNote.content.trim()}\n\n${merged}`
+      : merged;
+    updateSelectedNote({ content: nextContent });
+    flashLiveStatus('Temiz metin nota aktarıldı!');
+  };
+
+  const handleCorrectHandwritingCanvas = async () => {
+    if (!selectedNote || correctingNoteId) return;
+    const dataUrl = canvasRef.current?.exportCleanPngDataUrl();
+    if (!dataUrl) {
+      setSummarizeError('Önce el yazısı tuvaline birkaç kelime yazın veya bir defter fotoğrafı yükleyin.');
+      return;
+    }
+    await runHandwritingCorrectionFromBase64(
+      selectedNote.id,
+      dataUrl,
+      'image/png',
+      selectedNote.subject
+    );
+  };
+
+  const handleUploadHandwritingPhoto = async (file: File) => {
+    if (!selectedNote || correctingNoteId) return;
+    if (file.size > 6 * 1024 * 1024) {
+      setSummarizeError('Fotoğraf boyutu en fazla 6 MB olabilir.');
+      return;
+    }
+    try {
+      const dataUrl = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result || ''));
+        reader.onerror = () => reject(new Error('Fotoğraf okunamadı.'));
+        reader.readAsDataURL(file);
+      });
+      await runHandwritingCorrectionFromBase64(
+        selectedNote.id,
+        dataUrl,
+        file.type || 'image/jpeg',
+        selectedNote.subject
+      );
+    } catch {
+      setSummarizeError('Seçilen fotoğraf açılamadı. Lütfen geçerli bir görsel seçin.');
+    }
+  };
+
+  const handleApplyCorrectedText = (mode: 'append' | 'replace') => {
+    if (!selectedNote?.handwritingCorrection?.correctedText) return;
+    const polished = selectedNote.handwritingCorrection.correctedText.trim();
+    const nextContent =
+      mode === 'replace' || !selectedNote.content.trim()
+        ? polished
+        : `${selectedNote.content.trim()}\n\n${polished}`;
+    updateSelectedNote({ content: nextContent });
+  };
+
+  const handleRunRobiTopicAnalysis = async (overrideText?: string) => {
+    if (!selectedNote || analyzingTopicNoteId) return;
+    const targetNoteId = selectedNote.id;
+    const textToAnalyze = (
+      overrideText ??
+      (selectedNote.content.trim() || selectedNote.handwritingCorrection?.correctedText || '')
+    ).trim();
+    const canvasDataUrl = canvasRef.current?.exportCleanPngDataUrl() || null;
+
+    if (!canvasDataUrl && textToAnalyze.length < 10) {
+      setSummarizeError(
+        'Robi AI konu analizi için en az birkaç cümlelik not yazın veya el yazısı tuvaline not alın.'
+      );
+      return;
+    }
+
+    setAnalyzingTopicNoteId(targetNoteId);
+    setSummarizeError(null);
+    try {
+      const analysis = await analyzeNoteTopicWithRobiGemini({
+        title: selectedNote.title,
+        subject: selectedNote.subject,
+        content: textToAnalyze,
+        handwritingImageBase64: canvasDataUrl,
+        handwritingImageMimeType: 'image/png',
+        grade: user?.grade,
+      });
+
+      const now = new Date().toISOString();
+      setNotes((prev) => {
+        const updated = prev.map((n) =>
+          n.id === targetNoteId
+            ? {
+                ...n,
+                topicAnalysis: analysis,
+                subject:
+                  n.subject === 'Genel' &&
+                  analysis.detectedSubject &&
+                  NOTE_SUBJECTS.includes(analysis.detectedSubject as any)
+                    ? analysis.detectedSubject
+                    : n.subject,
+                updatedAt: now,
+              }
+            : n
+        );
+        saveNotes(storageKey, updated);
+        return updated;
+      });
+    } catch (err: any) {
+      setSummarizeError(
+        err?.message || 'Robi AI konu analizi sırasında bir hata oluştu. Lütfen tekrar deneyin.'
+      );
+    } finally {
+      setAnalyzingTopicNoteId(null);
+    }
+  };
+
   const formatDate = (iso: string) => {
     try {
       return new Date(iso).toLocaleDateString('tr-TR', {
@@ -469,13 +784,13 @@ export const NotebookPanel: React.FC<NotebookPanelProps> = ({ user }) => {
         <div className="space-y-1.5">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-xs font-bold text-[#0D84FF] dark:text-sky-300">
             <NotebookPen className="w-4 h-4" />
-            <span>Kişisel Çalışma & Hata Analiz Defteri</span>
+            <span>El Yazısı &amp; Robi AI Konu Analiz Stüdyosu</span>
           </div>
           <h1 className="hyper-title text-3xl sm:text-4xl font-bold text-slate-900 dark:text-white">
-            Not Defterim
+            Robi Notes
           </h1>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
-            Ders özetlerini, formülleri ve yanlış soru analizlerini derslere göre düzenli tut.
+            Yazarak veya el yazısıyla not al, otomatik düzeltmeyle temizle ve Robi AI ile konu analizi yap.
           </p>
         </div>
 
@@ -622,14 +937,27 @@ export const NotebookPanel: React.FC<NotebookPanelProps> = ({ user }) => {
                     </h3>
 
                     <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-snug font-medium">
-                      {note.content.trim() || 'Boş sayfa — not yazmak için tıkla.'}
+                      {note.content.trim() ||
+                        (note.handwritingStrokes?.length
+                          ? '✍️ El yazısı notu içeriyor'
+                          : 'Boş sayfa — not yazmak için tıkla.')}
                     </p>
 
-                    {note.checklist.length > 0 && (
-                      <div className="text-[10px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                        ✓ {doneCount}/{note.checklist.length} madde tamamlandı
-                      </div>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2 text-[10px] font-bold">
+                      {note.checklist.length > 0 && (
+                        <span className="text-emerald-700 dark:text-emerald-400 tabular-nums">
+                          ✓ {doneCount}/{note.checklist.length}
+                        </span>
+                      )}
+                      {(note.handwritingStrokes?.length ?? 0) > 0 && (
+                        <span className="text-[#0D84FF] dark:text-sky-300">✍️ El Yazısı</span>
+                      )}
+                      {note.topicAnalysis && (
+                        <span className="text-indigo-600 dark:text-indigo-300">
+                          🤖 Analiz %{note.topicAnalysis.masteryScore}
+                        </span>
+                      )}
+                    </div>
                   </button>
                 );
               })
@@ -686,10 +1014,27 @@ export const NotebookPanel: React.FC<NotebookPanelProps> = ({ user }) => {
                 <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
+                    onClick={() => handleRunRobiTopicAnalysis()}
+                    disabled={analyzingTopicNoteId === selectedNote.id}
+                    title="Notunu Robi AI ile konu bazlı analiz et ve mini test çöz"
+                    className="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#0D84FF] to-indigo-600 hover:from-[#006EE6] hover:to-indigo-700 shadow-sm text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
+                  >
+                    {analyzingTopicNoteId === selectedNote.id ? (
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <RobiMascotIcon className="w-4 h-4 shrink-0" />
+                    )}
+                    <span>
+                      {analyzingTopicNoteId === selectedNote.id ? 'Analiz...' : 'Robi Konu Analizi'}
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
                     onClick={handleSummarizeNote}
                     disabled={summarizingNoteId === selectedNote.id}
                     title="Ders notunu AI ile özetle ve önemli kavramları listele"
-                    className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-sm text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 transition-colors"
+                    className="px-3.5 py-2 rounded-full soft-glass-sub hover:border-[#0D84FF] text-[#0D84FF] dark:text-sky-300 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
                   >
                     {summarizingNoteId === selectedNote.id ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -761,14 +1106,181 @@ export const NotebookPanel: React.FC<NotebookPanelProps> = ({ user }) => {
                   className="w-full text-xl sm:text-2xl font-bold text-slate-900 dark:text-white bg-transparent border-b border-slate-200 dark:border-[#26354E] pb-2.5 focus:border-[#0D84FF] focus:outline-none"
                 />
 
-                {/* Writing Area */}
-                <textarea
-                  value={selectedNote.content}
-                  onChange={(e) => updateSelectedNote({ content: e.target.value })}
-                  rows={10}
-                  placeholder="Buraya ders notlarını, formülleri, öğrendiğin kuralları veya deneme analizlerini yaz..."
-                  className="w-full resize-y rounded-3xl p-4 text-sm font-medium text-slate-900 dark:text-white soft-glass-sub leading-7 focus:border-[#0D84FF] focus:outline-none"
-                />
+                {/* Editor Mode Switcher: Text / Handwriting / Hybrid */}
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="inline-flex items-center gap-1 p-1 rounded-full soft-glass-sub">
+                    {(
+                      [
+                        { id: 'text', label: 'Yazı', icon: AlignLeft },
+                        { id: 'handwriting', label: 'El Yazısı', icon: PenTool },
+                        { id: 'hybrid', label: 'Karma', icon: Columns2 },
+                      ] as const
+                    ).map(({ id, label, icon: Icon }) => {
+                      const active = (selectedNote.editorMode || 'text') === id;
+                      return (
+                        <button
+                          key={id}
+                          type="button"
+                          onClick={() => updateSelectedNote({ editorMode: id })}
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
+                            active
+                              ? 'bg-[#0D84FF] text-white shadow-sm'
+                              : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5" />
+                          <span>{label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                    {(selectedNote.editorMode || 'text') === 'handwriting'
+                      ? 'Kalem/parmakla yaz; çizgi ve yazım otomatik düzeltilir'
+                      : (selectedNote.editorMode || 'text') === 'hybrid'
+                      ? 'Üstte el yazısı al, altta düzeltilmiş metni düzenle'
+                      : 'Metni yaz veya üstten El Yazısı moduna geç'}
+                  </span>
+                </div>
+
+                {/* Handwriting Studio (shown in handwriting & hybrid modes) */}
+                {((selectedNote.editorMode || 'text') === 'handwriting' ||
+                  (selectedNote.editorMode || 'text') === 'hybrid') && (
+                  <HandwritingCanvas
+                    ref={canvasRef}
+                    noteId={selectedNote.id}
+                    strokes={selectedNote.handwritingStrokes || []}
+                    textElements={selectedNote.handwritingTexts || []}
+                    paperStyle={selectedNote.handwritingPaper || 'lined'}
+                    matchedFontId={selectedNote.matchedFontId}
+                    matchedFontReason={selectedNote.matchedFontReason}
+                    liveMode={liveHandwritingMode}
+                    onToggleLiveMode={setLiveHandwritingMode}
+                    onChangeState={(nextStrokes, nextTexts) =>
+                      updateSelectedNote({
+                        handwritingStrokes: nextStrokes,
+                        handwritingTexts: nextTexts,
+                      })
+                    }
+                    onChangePaperStyle={(next) => updateSelectedNote({ handwritingPaper: next })}
+                    onSelectFontId={(fontId) =>
+                      updateSelectedNote({
+                        matchedFontId: fontId,
+                        matchedFontReason: 'Sen seçtin',
+                      })
+                    }
+                    onProcessLiveChunk={handleProcessLiveChunk}
+                    onRequestAiCorrection={handleCorrectHandwritingCanvas}
+                    onUploadHandwritingPhoto={handleUploadHandwritingPhoto}
+                    onSyncTextsToNote={handleSyncTextsToNote}
+                    isCorrectingAi={correctingNoteId === selectedNote.id}
+                    isProcessingLiveChunk={processingLiveNoteId === selectedNote.id}
+                    liveStatusText={liveStatusText}
+                    heightClass={
+                      (selectedNote.editorMode || 'text') === 'hybrid'
+                        ? 'h-[280px] sm:h-[320px]'
+                        : 'h-[380px] sm:h-[440px]'
+                    }
+                  />
+                )}
+
+                {/* Handwriting Auto-Correction Result Card */}
+                {selectedNote.handwritingCorrection && (
+                  <div className="rounded-3xl bg-emerald-50/90 dark:bg-emerald-950/25 border border-emerald-200 dark:border-emerald-800/70 p-4 sm:p-5 space-y-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2 border-b border-emerald-200/70 dark:border-emerald-800/60 pb-2.5">
+                      <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
+                        <Wand2 className="w-4 h-4" />
+                        <span>Otomatik El Yazısı Düzeltme Sonucu</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => updateSelectedNote({ handwritingCorrection: undefined })}
+                        title="Sonucu Kapat"
+                        className="p-1 rounded-full text-emerald-700/70 dark:text-emerald-300/70 hover:text-emerald-900 dark:hover:text-white cursor-pointer"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+
+                    <div className="rounded-2xl soft-glass-sub p-3.5 space-y-1">
+                      <div className="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+                        Düzeltilmiş Temiz Metin
+                      </div>
+                      <p className="text-xs sm:text-sm font-medium text-slate-900 dark:text-white whitespace-pre-wrap leading-relaxed">
+                        {selectedNote.handwritingCorrection.correctedText ||
+                          'Okunabilir metin bulunamadı.'}
+                      </p>
+                    </div>
+
+                    {selectedNote.handwritingCorrection.corrections.length > 0 && (
+                      <div className="space-y-1.5">
+                        <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                          Yapılan Düzeltmeler ({selectedNote.handwritingCorrection.corrections.length})
+                        </div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {selectedNote.handwritingCorrection.corrections.map((c, idx) => (
+                            <div
+                              key={idx}
+                              title={c.reason}
+                              className="px-2.5 py-1 rounded-full soft-glass-sub text-[11px] font-semibold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1"
+                            >
+                              <span className="line-through text-rose-500">{c.original}</span>
+                              <span>→</span>
+                              <span className="text-emerald-700 dark:text-emerald-300 font-bold">
+                                {c.corrected}
+                              </span>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <p className="text-[11px] font-medium text-emerald-800/80 dark:text-emerald-200/80">
+                      {selectedNote.handwritingCorrection.readabilityNote}
+                    </p>
+
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
+                      <button
+                        type="button"
+                        onClick={() => handleApplyCorrectedText('append')}
+                        className="px-3.5 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <ArrowDownToLine className="w-3.5 h-3.5" />
+                        <span>Nota Ekle</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleApplyCorrectedText('replace')}
+                        className="px-3.5 py-1.5 rounded-full soft-glass-sub hover:border-emerald-500 text-emerald-800 dark:text-emerald-300 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                      >
+                        <Replace className="w-3.5 h-3.5" />
+                        <span>Not Metnini Değiştir</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          handleRunRobiTopicAnalysis(selectedNote.handwritingCorrection?.correctedText)
+                        }
+                        disabled={analyzingTopicNoteId === selectedNote.id}
+                        className="px-3.5 py-1.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
+                      >
+                        <RobiMascotIcon className="w-3.5 h-3.5" />
+                        <span>Robi ile Konuyu Analiz Et</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {/* Writing Area (shown in text & hybrid modes) */}
+                {(selectedNote.editorMode || 'text') !== 'handwriting' && (
+                  <textarea
+                    value={selectedNote.content}
+                    onChange={(e) => updateSelectedNote({ content: e.target.value })}
+                    rows={(selectedNote.editorMode || 'text') === 'hybrid' ? 6 : 10}
+                    placeholder="Buraya ders notlarını, formülleri, öğrendiğin kuralları veya deneme analizlerini yaz..."
+                    className="w-full resize-y rounded-3xl p-4 text-sm font-medium text-slate-900 dark:text-white soft-glass-sub leading-7 focus:border-[#0D84FF] focus:outline-none"
+                  />
+                )}
 
                 {/* AI Summary Error */}
                 {summarizeError && (
@@ -785,6 +1297,16 @@ export const NotebookPanel: React.FC<NotebookPanelProps> = ({ user }) => {
                       <X className="w-3.5 h-3.5" />
                     </button>
                   </div>
+                )}
+
+                {/* Robi AI Topic Analysis Card */}
+                {selectedNote.topicAnalysis && (
+                  <NoteTopicAnalysisCard
+                    noteId={selectedNote.id}
+                    analysis={selectedNote.topicAnalysis}
+                    onClose={() => updateSelectedNote({ topicAnalysis: undefined })}
+                    onAddStudyPlanToChecklist={handleAddStudyPlanToChecklist}
+                  />
                 )}
 
                 {/* AI Summary & Key Concepts Card */}
@@ -948,7 +1470,7 @@ export const NotebookPanel: React.FC<NotebookPanelProps> = ({ user }) => {
               </div>
               <div className="space-y-1.5 max-w-md mx-auto">
                 <h2 className="text-xl font-bold text-slate-900 dark:text-white">
-                  Not Defterin Hazır!
+                  Robi Notes Hazır!
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
                   İlk ders notunu veya yanlış soru analizini oluşturarak düzenli çalışmaya başla. Notların cihazında otomatik olarak saklanır.

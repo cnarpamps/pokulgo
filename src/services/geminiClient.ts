@@ -1362,3 +1362,492 @@ Her soru için soru numarasını (questionNumber) ve doğru şıkkı (A, B, C ve
   }
 }
 
+export interface HandwritingCorrectionResult {
+  detectedSubject: string;
+  rawText: string;
+  correctedText: string;
+  corrections: Array<{ original: string; corrected: string; reason: string }>;
+  readabilityNote: string;
+}
+
+export async function recognizeAndPolishHandwritingWithGemini(params: {
+  imageBase64: string;
+  imageMimeType?: string;
+  subjectHint?: string;
+  grade?: string;
+}): Promise<HandwritingCorrectionResult> {
+  const ai = getClient();
+  const targetGrade = params.grade || '7. Sınıf';
+  const subjectText =
+    params.subjectHint && params.subjectHint !== 'Genel' ? params.subjectHint : 'Görselden otomatik algıla';
+
+  const systemInstruction = `Sen okulGO platformunun Türkçe El Yazısı Tanıma ve Otomatik Düzeltme uzmanısın.
+Öğrencinin tablet/telefon ekranına yazdığı el yazısı notlarını veya defter fotoğrafını dikkatlice okuyup:
+1. Yazılan metni harfi harfine oku ("rawText"). Matematiksel formülleri, üslü/köklü ifadeleri (x², √, ÷, ≠, π), kesirleri ve madde işaretlerini koru.
+2. Yazım hatalarını, eksik Türkçe karakterleri (ç, ğ, ı, İ, ö, ş, ü), bozuk noktalama işaretlerini, devrik/yarım kelimeleri ve büyük-küçük harf hatalarını otomatik düzeltip tertemiz, düzenli bir ders notuna çevir ("correctedText").
+3. Yaptığın en önemli düzeltmeleri kısa liste halinde yaz ("corrections": [{ original, corrected, reason }]).
+4. Eğer el yazısının bazı bölümleri okunamadıysa veya boşsa bunu nazikçe "readabilityNote" alanında belirt.
+5. Yanıtı yalnızca geçerli JSON olarak döndür.`;
+
+  const promptText = `Öğrenci Sınıf Seviyesi: ${targetGrade}
+Ders İpucu: ${subjectText}
+
+Ekteki el yazısı görselini oku, yazım ve Türkçe karakter hatalarını otomatik düzelt ve temiz bir ders notu olarak JSON biçiminde döndür.`;
+
+  try {
+    const interaction = await ai.interactions.create({
+      model: DEFAULT_GEMINI_MODEL,
+      input: [
+        {
+          type: 'image',
+          mime_type: params.imageMimeType || 'image/png',
+          data: normalizeBase64(params.imageBase64),
+        },
+        {
+          type: 'text',
+          text: promptText,
+        },
+      ] as any,
+      system_instruction: systemInstruction,
+      generation_config: { thinking_level: 'low' },
+      store: false,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
+          properties: {
+            detectedSubject: { type: 'string' },
+            rawText: { type: 'string' },
+            correctedText: { type: 'string' },
+            corrections: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  original: { type: 'string' },
+                  corrected: { type: 'string' },
+                  reason: { type: 'string' },
+                },
+                required: ['original', 'corrected', 'reason'],
+              },
+            },
+            readabilityNote: { type: 'string' },
+          },
+          required: ['detectedSubject', 'rawText', 'correctedText', 'corrections', 'readabilityNote'],
+        },
+      },
+    });
+
+    const parsed = parseJsonResponse<{
+      detectedSubject?: string;
+      rawText?: string;
+      correctedText?: string;
+      corrections?: Array<{ original?: string; corrected?: string; reason?: string }>;
+      readabilityNote?: string;
+    }>(interaction.output_text);
+
+    return {
+      detectedSubject: (parsed.detectedSubject || params.subjectHint || 'Genel').trim(),
+      rawText: (parsed.rawText || '').trim(),
+      correctedText: (parsed.correctedText || parsed.rawText || '').trim(),
+      corrections: Array.isArray(parsed.corrections)
+        ? parsed.corrections
+            .filter((c) => c && c.original && c.corrected)
+            .slice(0, 12)
+            .map((c) => ({
+              original: String(c.original).trim(),
+              corrected: String(c.corrected).trim(),
+              reason: String(c.reason || 'Yazım / Türkçe karakter düzeltmesi').trim(),
+            }))
+        : [],
+      readabilityNote: (parsed.readabilityNote || 'El yazısı başarıyla okundu ve düzeltildi.').trim(),
+    };
+  } catch (err) {
+    throw mapGeminiError(err);
+  }
+}
+
+export interface NoteTopicAnalysisResult {
+  detectedSubject: string;
+  detectedTopic: string;
+  gradeAlignment: string;
+  masteryLevel: 'Başlangıç' | 'Gelişiyor' | 'İyi' | 'Çok İyi';
+  masteryScore: number;
+  topicOverview: string;
+  keyPoints: Array<{ heading: string; detail: string }>;
+  missingGaps: string[];
+  examTips: string[];
+  quickQuiz: Array<{
+    question: string;
+    options: string[];
+    correctIndex: number;
+    explanation: string;
+  }>;
+  studyPlan: string[];
+  generatedAt: string;
+}
+
+export async function analyzeNoteTopicWithRobiGemini(params: {
+  title?: string;
+  subject?: string;
+  content?: string;
+  handwritingImageBase64?: string | null;
+  handwritingImageMimeType?: string;
+  grade?: string;
+}): Promise<NoteTopicAnalysisResult> {
+  const ai = getClient();
+  const targetGrade = Object.prototype.hasOwnProperty.call(SOLVER_GRADE_RULES, params.grade || '')
+    ? (params.grade as string)
+    : '7. Sınıf';
+  const gradePedagogy = SOLVER_GRADE_RULES[targetGrade];
+  const curriculumSnapshot = buildCurriculumSnapshot(targetGrade);
+
+  const trimmedContent = (params.content || '').trim();
+  const hasImage = Boolean(params.handwritingImageBase64);
+  if (!hasImage && trimmedContent.length < 10) {
+    throw new Error(
+      'Konu analizi yapabilmem için lütfen biraz ders notu yaz ya da el yazısı tuvaline not al.'
+    );
+  }
+
+  const systemInstruction = `Sen Robi'sin — okulGO platformunun sevimli, enerjik ve uzman yapay zeka konu analiz koçusun.
+Öğrencinin aldığı ders notunu (yazılı metin ve/veya el yazısı tuvali görseli) MEB Türkiye Yüzyılı Maarif Modeli (TYMM) açısından analiz et.
+
+${gradePedagogy}
+
+${targetGrade} Güncel Maarif Modeli Temalarından Bazıları:
+${curriculumSnapshot}
+
+GÖREVİN:
+1. Notun ait olduğu dersi ("detectedSubject") ve tam konu/tema başlığını ("detectedTopic") belirle.
+2. Notun ${targetGrade} seviyesine ve müfredata uyumunu kısa açıkla ("gradeAlignment").
+3. Notun kapsayıcılığını 0-100 arasında puanla ("masteryScore") ve seviyeyi seç ("Başlangıç" | "Gelişiyor" | "İyi" | "Çok İyi").
+4. Öğrenciye sıcak, motive edici bir dille genel konu değerlendirmesi yaz ("topicOverview").
+5. Konunun en kritik 3-5 öğrenme noktasını çıkar ("keyPoints": [{ heading, detail }]).
+6. Notta eksik kalmış ama yazılıda veya LGS'de mutlaka sorulan noktaları belirt ("missingGaps": 2-4 madde).
+7. Sınavda dikkat edilmesi gereken tuzakları ve püf noktaları yaz ("examTips": 2-4 madde).
+8. Konuyu pekiştirmek için tam 3 adet çoktan seçmeli mini test sorusu hazırla ("quickQuiz": [{ question, options (4 şık), correctIndex (0-3), explanation }]).
+9. Öğrencinin hemen uygulayabileceği 3 somut çalışma adımı ver ("studyPlan").
+10. Yanıtı yalnızca geçerli JSON olarak döndür.`;
+
+  const promptText = `Not Başlığı: ${params.title || 'Ders Notu'}
+Ders Seçimi: ${params.subject || 'Genel'}
+Sınıf Seviyesi: ${targetGrade}
+
+${trimmedContent ? `YAZILI NOT İÇERİĞİ:\n"""\n${trimmedContent.slice(0, 18000)}\n"""` : 'Yazılı metin girilmedi; lütfen ekli el yazısı görselini analiz et.'}
+
+${hasImage ? 'Ekte öğrencinin el yazısı notu da yer alıyor; görseldeki başlık, formül, şekil ve notları da analize dahil et.' : ''}`;
+
+  const inputBlocks: any = hasImage
+    ? [
+        {
+          type: 'image',
+          mime_type: params.handwritingImageMimeType || 'image/png',
+          data: normalizeBase64(params.handwritingImageBase64!),
+        },
+        {
+          type: 'text',
+          text: promptText,
+        },
+      ]
+    : promptText;
+
+  try {
+    const interaction = await ai.interactions.create({
+      model: DEFAULT_GEMINI_MODEL,
+      input: inputBlocks,
+      system_instruction: systemInstruction,
+      generation_config: { thinking_level: 'low' },
+      store: false,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
+          properties: {
+            detectedSubject: { type: 'string' },
+            detectedTopic: { type: 'string' },
+            gradeAlignment: { type: 'string' },
+            masteryLevel: { type: 'string' },
+            masteryScore: { type: 'integer' },
+            topicOverview: { type: 'string' },
+            keyPoints: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  heading: { type: 'string' },
+                  detail: { type: 'string' },
+                },
+                required: ['heading', 'detail'],
+              },
+            },
+            missingGaps: { type: 'array', items: { type: 'string' } },
+            examTips: { type: 'array', items: { type: 'string' } },
+            quickQuiz: {
+              type: 'array',
+              items: {
+                type: 'object',
+                properties: {
+                  question: { type: 'string' },
+                  options: { type: 'array', items: { type: 'string' } },
+                  correctIndex: { type: 'integer' },
+                  explanation: { type: 'string' },
+                },
+                required: ['question', 'options', 'correctIndex', 'explanation'],
+              },
+            },
+            studyPlan: { type: 'array', items: { type: 'string' } },
+          },
+          required: [
+            'detectedSubject',
+            'detectedTopic',
+            'gradeAlignment',
+            'masteryLevel',
+            'masteryScore',
+            'topicOverview',
+            'keyPoints',
+            'missingGaps',
+            'examTips',
+            'quickQuiz',
+            'studyPlan',
+          ],
+        },
+      },
+    });
+
+    const parsed = parseJsonResponse<any>(interaction.output_text);
+    const rawScore = Math.max(0, Math.min(100, Math.round(Number(parsed.masteryScore) || 65)));
+    const levelRaw = String(parsed.masteryLevel || '');
+    const masteryLevel: 'Başlangıç' | 'Gelişiyor' | 'İyi' | 'Çok İyi' =
+      levelRaw.includes('Çok') || rawScore >= 85
+        ? 'Çok İyi'
+        : levelRaw.includes('İyi') || rawScore >= 70
+        ? 'İyi'
+        : levelRaw.includes('Baş') || rawScore < 45
+        ? 'Başlangıç'
+        : 'Gelişiyor';
+
+    const quickQuiz = Array.isArray(parsed.quickQuiz)
+      ? parsed.quickQuiz
+          .filter(
+            (q: any) =>
+              q &&
+              typeof q.question === 'string' &&
+              Array.isArray(q.options) &&
+              q.options.length >= 2
+          )
+          .slice(0, 4)
+          .map((q: any) => {
+            const opts = q.options.slice(0, 4).map((o: any) => String(o).trim());
+            const idx = Math.max(0, Math.min(opts.length - 1, Math.round(Number(q.correctIndex) || 0)));
+            return {
+              question: q.question.trim(),
+              options: opts,
+              correctIndex: idx,
+              explanation: String(q.explanation || '').trim(),
+            };
+          })
+      : [];
+
+    return {
+      detectedSubject: String(parsed.detectedSubject || params.subject || 'Genel').trim(),
+      detectedTopic: String(parsed.detectedTopic || params.title || 'Konu Analizi').trim(),
+      gradeAlignment: String(
+        parsed.gradeAlignment || `${targetGrade} MEB Maarif Modeli seviyesine uygun.`
+      ).trim(),
+      masteryLevel,
+      masteryScore: rawScore,
+      topicOverview: String(parsed.topicOverview || '').trim(),
+      keyPoints: Array.isArray(parsed.keyPoints)
+        ? parsed.keyPoints
+            .filter((k: any) => k && k.heading && k.detail)
+            .slice(0, 6)
+            .map((k: any) => ({
+              heading: String(k.heading).trim(),
+              detail: String(k.detail).trim(),
+            }))
+        : [],
+      missingGaps: Array.isArray(parsed.missingGaps)
+        ? parsed.missingGaps.map((g: any) => String(g).trim()).filter(Boolean).slice(0, 5)
+        : [],
+      examTips: Array.isArray(parsed.examTips)
+        ? parsed.examTips.map((t: any) => String(t).trim()).filter(Boolean).slice(0, 5)
+        : [],
+      quickQuiz,
+      studyPlan: Array.isArray(parsed.studyPlan)
+        ? parsed.studyPlan.map((s: any) => String(s).trim()).filter(Boolean).slice(0, 5)
+        : [],
+      generatedAt: new Date().toISOString(),
+    };
+  } catch (err) {
+    throw mapGeminiError(err);
+  }
+}
+
+export type HandwritingFontId = 'caveat' | 'patrick' | 'pangolin' | 'itim' | 'shantell';
+
+export interface HandwritingFontOption {
+  id: HandwritingFontId;
+  label: string;
+  cssFamily: string;
+  styleNote: string;
+  sizeFactor: number; // visual x-height balance for canvas rendering
+}
+
+export const HANDWRITING_FONT_OPTIONS: HandwritingFontOption[] = [
+  {
+    id: 'caveat',
+    label: 'Caveat',
+    cssFamily: '"Caveat", cursive',
+    styleNote: 'Doğal eğik ve akıcı el yazısı',
+    sizeFactor: 1.24,
+  },
+  {
+    id: 'patrick',
+    label: 'Patrick Hand',
+    cssFamily: '"Patrick Hand", cursive',
+    styleNote: 'Düzenli, dik ve okunaklı defter yazısı',
+    sizeFactor: 1.04,
+  },
+  {
+    id: 'pangolin',
+    label: 'Pangolin',
+    cssFamily: '"Pangolin", cursive',
+    styleNote: 'Hafif köşeli, uzun öğrenci yazısı',
+    sizeFactor: 0.96,
+  },
+  {
+    id: 'itim',
+    label: 'Itim',
+    cssFamily: '"Itim", cursive',
+    styleNote: 'Yumuşak, yuvarlak ve dolgun el yazısı',
+    sizeFactor: 1.02,
+  },
+  {
+    id: 'shantell',
+    label: 'Shantell Sans',
+    cssFamily: '"Shantell Sans", cursive',
+    styleNote: 'Kalın uçlu, enerjik kalem yazısı',
+    sizeFactor: 0.94,
+  },
+];
+
+export interface LiveHandwritingMatchResult {
+  rawWord: string;
+  correctedText: string;
+  matchedFontId: HandwritingFontId;
+  fontMatchReason: string;
+  wasSpellCorrected: boolean;
+  confidence: number;
+  isDrawingOnly: boolean;
+}
+
+export async function recognizeLiveWordAndMatchFontWithGemini(params: {
+  imageBase64: string;
+  imageMimeType?: string;
+  subjectHint?: string;
+  grade?: string;
+  needFontMatch?: boolean;
+  currentFontId?: HandwritingFontId;
+  surroundingText?: string;
+}): Promise<LiveHandwritingMatchResult> {
+  const ai = getClient();
+  const targetGrade = params.grade || '7. Sınıf';
+  const subjectHint = params.subjectHint && params.subjectHint !== 'Genel' ? params.subjectHint : 'Genel';
+  const needFont = params.needFontMatch !== false;
+
+  const fontGuide = HANDWRITING_FONT_OPTIONS.map(
+    (f) => `- "${f.id}" (${f.label}): ${f.styleNote}`
+  ).join('\n');
+
+  const systemInstruction = `Sen Robi Notes'un gerçek zamanlı El Yazısı Algılama, Yazım Düzeltme ve En Yakın Font Eşleştirme motorusun.
+Öğrencinin tablet/kalemle az önce yazdığı tek bir kelimeyi, kısa ifadeyi veya satırı inceleyeceksin.
+
+GÖREVİN:
+1. Eğer görsel yazı değil de sadece ok, kutu, daire, karalama veya çizim/şekil ise "isDrawingOnly": true döndür ve "correctedText": "" bırak.
+2. Yazı varsa önce harfi harfine oku ("rawWord"). Türkçe karakterleri (ç, ğ, ı, İ, ö, ş, ü), sayıları ve matematik sembollerini (+, -, ×, ÷, =, x², √, π) dikkatle tanı.
+3. Kelimedeki yazım/eksik harf/Türkçe karakter hatalarını ve yarım/bozuk harfleri düzelt ("correctedText"). Eğer bir düzeltme yaptıysan "wasSpellCorrected": true yap.
+4. Öğrencinin gerçek el yazısına (eğim, yuvarlaklık, kalınlık, harf aralığı, düzenlilik) EN YAKIN font ID'sini yalnızca şu listeden seç ("matchedFontId"):
+${fontGuide}
+5. Neden o fontu seçtiğini tek kısa Türkçe cümleyle yaz ("fontMatchReason").
+6. Güven skorunu 0-100 arası tam sayı ver ("confidence").
+7. Yanıtı yalnızca geçerli JSON olarak döndür.`;
+
+  const promptText = `Sınıf Seviyesi: ${targetGrade}
+Ders İpucu: ${subjectHint}
+${params.surroundingText ? `Önceki yazılan bağlam: "${params.surroundingText.slice(-180)}"` : ''}
+${!needFont && params.currentFontId ? `Mevcut seçili font: "${params.currentFontId}" (görseldeki yazı belirgin şekilde farklı değilse bu fontu koruyabilirsin).` : 'Lütfen öğrencinin el yazısına en yakın fontu belirle.'}
+
+Görseldeki son yazılan kelimeyi/satırı algıla, gerekiyorsa yazımını düzelt ve en yakın fontla JSON olarak döndür.`;
+
+  try {
+    const interaction = await ai.interactions.create({
+      model: DEFAULT_GEMINI_MODEL,
+      input: [
+        {
+          type: 'image',
+          mime_type: params.imageMimeType || 'image/png',
+          data: normalizeBase64(params.imageBase64),
+        },
+        {
+          type: 'text',
+          text: promptText,
+        },
+      ] as any,
+      system_instruction: systemInstruction,
+      generation_config: { thinking_level: 'minimal' },
+      store: false,
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
+          properties: {
+            isDrawingOnly: { type: 'boolean' },
+            rawWord: { type: 'string' },
+            correctedText: { type: 'string' },
+            wasSpellCorrected: { type: 'boolean' },
+            matchedFontId: { type: 'string' },
+            fontMatchReason: { type: 'string' },
+            confidence: { type: 'integer' },
+          },
+          required: [
+            'isDrawingOnly',
+            'rawWord',
+            'correctedText',
+            'wasSpellCorrected',
+            'matchedFontId',
+            'fontMatchReason',
+            'confidence',
+          ],
+        },
+      },
+    });
+
+    const parsed = parseJsonResponse<any>(interaction.output_text);
+    const allowedIds = HANDWRITING_FONT_OPTIONS.map((f) => f.id);
+    const rawFontId = String(parsed.matchedFontId || '').trim().toLowerCase() as HandwritingFontId;
+    const matchedFontId: HandwritingFontId = allowedIds.includes(rawFontId)
+      ? rawFontId
+      : params.currentFontId || 'patrick';
+
+    return {
+      isDrawingOnly: Boolean(parsed.isDrawingOnly),
+      rawWord: String(parsed.rawWord || '').trim(),
+      correctedText: String(parsed.correctedText || parsed.rawWord || '').trim(),
+      wasSpellCorrected: Boolean(parsed.wasSpellCorrected),
+      matchedFontId,
+      fontMatchReason: String(
+        parsed.fontMatchReason || 'El yazısının eğimi ve yuvarlaklığına göre eşleştirildi.'
+      ).trim(),
+      confidence: Math.max(0, Math.min(100, Math.round(Number(parsed.confidence) || 85))),
+    };
+  } catch (err) {
+    throw mapGeminiError(err);
+  }
+}
+
+
+

@@ -508,7 +508,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 const idx = pinnedMiniCards.indexOf(cardId);
                 const labels: Record<HomeMiniCardId, string> = {
                   pomodoro: 'Pomodoro',
-                  streak: 'Günlük Seri',
+                  streak: 'okulGO Streak',
                   homework: 'Ödevler',
                   league: 'Lig Durumum',
                 };
@@ -603,7 +603,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 >
                   <div className="flex items-center justify-between gap-2 w-full">
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
-                      Günlük Seri
+                      okulGO Streak
                     </span>
                     <div className="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
                       <Flame className="w-4 h-4" />
@@ -1657,13 +1657,13 @@ export const HomePage: React.FC<HomePageProps> = ({
               </HyperIconTile>
               <div className="space-y-0.5 min-w-0">
                 <span className="text-[11px] font-bold uppercase tracking-wide text-emerald-700 dark:text-emerald-400 block">
-                  Kişisel Çalışma &amp; Hata Analiz Defteri
+                  Yeni · El Yazısı &amp; Konu Analiz Stüdyosu
                 </span>
                 <h3 className="text-base sm:text-xl font-extrabold leading-snug">
-                  Not Defterim: Formülleri, Özetleri &amp; Yanlış Sorularını Kaydet
+                  Robi Notes: Yaz, Otomatik Düzelt &amp; Konu Analizi Yap
                 </h3>
                 <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-                  Derslere göre renkli notlar oluştur, kontrol listesi ekle ve yazılı öncesi hızlıca tekrar et.
+                  El yazısı veya klavyeyle not al, yazım hatalarını otomatik temizle ve Robi AI ile mini test çöz.
                 </p>
               </div>
             </div>
@@ -1674,7 +1674,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               className="relative z-10 w-full sm:w-auto justify-center px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 cursor-pointer rounded-full transition-colors whitespace-nowrap shadow-md"
             >
               <NotebookPen className="w-4 h-4" />
-              <span>Not Defterini Aç</span>
+              <span>Robi Notes’u Aç</span>
             </button>
           </div>
         </div>
@@ -1695,7 +1695,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               okulGO Nasıl Geliştirildi?
             </h2>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-              Türkiye Yüzyılı Maarif Modeli doğrultusunda ders programı oluşturma, Robi yapay zekâ asistanı, Optik AI analizi ve Günlük Seri takibini tek platformda buluşturmak için sıfırdan geliştirildi.
+              Türkiye Yüzyılı Maarif Modeli doğrultusunda ders programı oluşturma, Robi yapay zekâ asistanı, Optik AI analizi ve okulGO Streak takibini tek platformda buluşturmak için sıfırdan geliştirildi.
             </p>
           </div>
 
