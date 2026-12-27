@@ -101,6 +101,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const searchResults = useMemo<QuickSearchResult[]>(() => {
     const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
     const baseActions: QuickSearchResult[] = [
+      { id: 'act-robi-files', label: 'Robi Files (Dosya Merkezi & 2027 Takvimi)', sublabel: 'Dosya yükle, PDF föyleri ve Robi 2027 Takvimi indir', tab: 'robiFiles' },
       { id: 'act-robi-live', label: 'Robi Live (Canlı Sesli Sohbet)', sublabel: 'Gemini Live tarzı sesli konuşma ve Robi sesi seçimi', tab: 'robi' },
       { id: 'act-robi', label: 'Robi Yapay Zekâ Asistanı', sublabel: '7/24 soru sor, konu özeti ve sınav taktiği al', tab: 'robi' },
       { id: 'act-social', label: 'Sosyal Tünel & Başarımlar', sublabel: 'Başarılarını paylaş, arkadaşlarını takip et', tab: 'social' },
@@ -206,33 +207,35 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-2 sm:top-3 z-40 px-2.5 sm:px-5 pointer-events-none transition-all duration-200">
-      <div className="pointer-events-auto max-w-[1400px] mx-auto rounded-full border hyper-glass px-2.5 sm:px-5 shadow-2xl transition-colors duration-200">
-        <div className="flex items-center justify-between gap-1 sm:gap-3 h-[54px] sm:h-[64px] w-full min-w-0">
+      <div className="pointer-events-auto max-w-[1400px] mx-auto rounded-full border hyper-glass px-2.5 sm:px-5 transition-colors duration-200">
+        <div className="flex items-center justify-between gap-1 sm:gap-3 h-[56px] sm:h-[64px] w-full min-w-0">
           {/* Zone 1: Brand Lockup */}
           <div className="flex items-center gap-1 shrink-0 min-w-0">
             <button
               type="button"
               onClick={() => handleMobileNavigate('home')}
-              className="flex items-center gap-1 sm:gap-2 text-left group focus:outline-none cursor-pointer px-1 sm:px-2 py-1 rounded-2xl hover:bg-white/60 dark:hover:bg-white/10 transition-colors"
+              className="flex items-center gap-2 sm:gap-2.5 text-left group focus:outline-none cursor-pointer pl-1 pr-2.5 sm:pr-3 py-1 rounded-full hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] transition-colors"
             >
-              <RobiMascotIcon className="w-7 h-8 sm:w-9 sm:h-10 shrink-0 group-hover:scale-105 transition-transform" />
+              <RobiMascotIcon
+                polyBackdrop
+                className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 group-hover:scale-105 transition-transform"
+              />
               <div className="flex flex-col leading-none">
-                <span className="okulgo-logo-font text-[18px] sm:text-[24px] tracking-[-0.03em] whitespace-nowrap text-slate-900 dark:text-white">
+                <span className="okulgo-logo-font text-[18px] sm:text-[23px] tracking-[-0.03em] whitespace-nowrap text-[#101B2D] dark:text-[#E8EFFA]">
                   <span>okul</span>
-                  <span className="text-[#0D84FF] dark:text-sky-400">GO</span>
+                  <span className="text-[#0D84FF] dark:text-[#5EB2FF]">GO</span>
                 </span>
-                <span className="flex h-[2.5px] w-full rounded-full overflow-hidden mt-0.5 bg-[#0D84FF]" />
               </div>
             </button>
           </div>
 
-          {/* Zone 2: Clean Hyper Search Input */}
+          {/* Zone 2: Material 3 Expressive Tonal Search Bar */}
           <div ref={searchRef} className="relative flex-1 max-w-md lg:max-w-lg hidden md:block">
             <div
-              className={`flex items-center gap-2.5 px-4 h-10 rounded-full border transition-colors ${
+              className={`flex items-center gap-2.5 px-4 h-11 rounded-full border transition-colors ${
                 searchFocused
-                  ? 'ultra-solid-panel border-[#0D84FF] ring-2 ring-[#0D84FF]/40 shadow-md'
-                  : 'soft-glass-sub shadow-xs'
+                  ? 'bg-white dark:bg-[#1E2E4A] border-[#0D84FF] ring-2 ring-[#0D84FF]/25'
+                  : 'bg-[#E5EDF8] dark:bg-[#1E2E4A] border-transparent hover:bg-[#DAE5F5] dark:hover:bg-[#263A5C]'
               }`}
             >
               <Search className="w-4 h-4 shrink-0 text-[#0D84FF] dark:text-sky-400" />
@@ -361,38 +364,53 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* Top-Bar DM Button with Live Unread Badge */}
             {user && (
-              <button
-                type="button"
-                onClick={() => handleMobileNavigate('dm')}
-                aria-label="Direkt Mesajlar (DM)"
-                title="Direkt Mesajlar (DM)"
-                className={`relative hidden sm:inline-flex items-center justify-center w-9 h-9 rounded-full cursor-pointer transition-colors shrink-0 border ${
-                  activeTab === 'dm'
-                    ? 'bg-[#0D84FF] text-white border-[#0D84FF] shadow-md'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                <MessageSquareHeart className="w-4 h-4" />
+              <div className="relative hidden sm:inline-flex shrink-0">
+                <button
+                  type="button"
+                  onClick={() => handleMobileNavigate('dm')}
+                  aria-label="Direkt Mesajlar (DM)"
+                  title="Direkt Mesajlar (DM)"
+                  className={`inline-flex items-center justify-center w-9 h-9 m3-poly cursor-pointer transition-colors shrink-0 ${
+                    activeTab === 'dm'
+                      ? 'bg-[#0D84FF] text-white'
+                      : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] hover:bg-[#0D84FF] hover:text-white'
+                  }`}
+                >
+                  <MessageSquareHeart className="w-4 h-4" />
+                </button>
                 {dmUnreadCount > 0 && (
-                  <span className="absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-extrabold flex items-center justify-center border-2 border-white dark:border-[#151F32] tabular-nums">
+                  <span className="pointer-events-none absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-extrabold flex items-center justify-center border-2 border-white dark:border-[#151F32] tabular-nums">
                     {dmUnreadCount > 99 ? '99+' : dmUnreadCount}
                   </span>
                 )}
-              </button>
+              </div>
             )}
 
             {/* Top-Bar "Diğer" Panel Button */}
             {onOpenOtherPanel && (
-              <button
-                type="button"
-                onClick={onOpenOtherPanel}
-                aria-label="Diğer Araçlar Panelini Aç"
-                title="Diğer (Tüm Araçlar & Özellikler)"
-                className="inline-flex items-center justify-center gap-1.5 w-8 h-8 sm:w-auto sm:px-3.5 sm:h-9 rounded-full text-xs font-extrabold cursor-pointer transition-colors shrink-0 soft-glass-sub text-slate-800 dark:text-white border"
-              >
-                <LayoutGrid className="w-3.5 h-3.5 text-[#0D84FF] dark:text-sky-400 shrink-0" />
-                <span className="hidden sm:inline">Diğer</span>
-              </button>
+              <>
+                <button
+                  type="button"
+                  onClick={onOpenOtherPanel}
+                  aria-label="Diğer Araçlar Panelini Aç"
+                  title="Diğer (Tüm Araçlar & Özellikler)"
+                  className="sm:hidden inline-flex items-center justify-center w-9 h-9 m3-poly-12 cursor-pointer transition-colors shrink-0 bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF]"
+                >
+                  <LayoutGrid className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={onOpenOtherPanel}
+                  aria-label="Diğer Araçlar Panelini Aç"
+                  title="Diğer (Tüm Araçlar & Özellikler)"
+                  className="hidden sm:inline-flex items-center justify-center gap-1.5 pl-1.5 pr-3.5 h-9 rounded-full text-xs font-extrabold cursor-pointer transition-colors shrink-0 bg-[#E5EDF8] dark:bg-[#1E2E4A] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] text-[#101B2D] dark:text-white group"
+                >
+                  <span className="w-7 h-7 m3-poly-12 bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF] flex items-center justify-center shrink-0">
+                    <LayoutGrid className="w-3.5 h-3.5" />
+                  </span>
+                  <span>Diğer</span>
+                </button>
+              </>
             )}
 
             {/* Direct Light / Dark Mode Toggle (always in dropdown/mobile drawer too) */}
@@ -401,7 +419,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               onClick={onToggleDarkMode}
               aria-label={isDarkMode ? 'Açık Moda Geç' : 'Koyu Moda Geç'}
               title={isDarkMode ? 'Açık Moda Geç' : 'Koyu Moda Geç'}
-              className="hidden sm:inline-flex w-9 h-9 rounded-full items-center justify-center cursor-pointer transition-colors shrink-0 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-amber-300"
+              className="hidden sm:inline-flex w-9 h-9 m3-poly-12 items-center justify-center cursor-pointer transition-colors shrink-0 bg-[#E5EDF8] dark:bg-[#1E2E4A] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] text-slate-700 dark:text-amber-300"
             >
               {isDarkMode ? (
                 <Sun className="w-4 h-4 text-amber-400" />

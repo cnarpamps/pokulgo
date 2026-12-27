@@ -23,6 +23,7 @@ import { User } from '../types';
 import { GoogleGLogo } from './GoogleGLogo';
 import { RobiMascotIcon } from './RobiMascotIcon';
 import { SoftGlassColorOrbs } from './SoftGlassColorOrbs';
+import { M3ShapeDefs } from './M3ShapeDefs';
 import { signInWithGoogleAndSync } from '../firebase';
 
 interface WelcomeLandingGateProps {
@@ -90,6 +91,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
 
   return (
     <div className="min-h-screen relative overflow-x-clip soft-glass-viewport text-slate-900 dark:text-slate-50 selection:bg-[#0D84FF] selection:text-white flex flex-col font-sans transition-colors duration-200">
+      <M3ShapeDefs />
       <SoftGlassColorOrbs />
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-50 hyper-glass border-b">
@@ -99,7 +101,10 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
             href="#ust"
             className="flex items-center gap-2.5 text-2xl font-black tracking-tight text-slate-900 dark:text-white group cursor-pointer"
           >
-            <RobiMascotIcon className="w-9 h-10 shrink-0 group-hover:scale-105 transition-transform" />
+            <RobiMascotIcon
+              polyBackdrop
+              className="w-11 h-11 shrink-0 group-hover:scale-105 transition-transform"
+            />
             <span className="okulgo-logo-font tracking-[-0.03em]">
               okul<span className="text-[#0D84FF] dark:text-sky-400">GO</span>
             </span>
@@ -136,7 +141,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
               onClick={onToggleDarkMode}
               aria-label={isDarkMode ? 'Açık moda geç' : 'Koyu moda geç'}
               title={isDarkMode ? 'Açık moda geç' : 'Koyu moda geç'}
-              className="w-10 h-10 rounded-full soft-glass-sub border flex items-center justify-center text-slate-700 dark:text-slate-200 hover:border-[#0D84FF] cursor-pointer transition-colors"
+              className="w-10 h-10 m3-poly-12 bg-[#E5EDF8] dark:bg-[#1E2E4A] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer transition-colors"
             >
               {isDarkMode ? (
                 <Sun className="w-4 h-4 text-amber-400" />
@@ -147,7 +152,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
             <button
               type="button"
               onClick={() => onOpenAuth('login', 'student')}
-              className="px-5.5 py-2.5 rounded-full bg-gradient-to-r from-[#0D84FF] to-blue-600 hover:from-blue-600 hover:to-blue-700 text-white text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg shadow-blue-600/30 transition-all hover:scale-[1.02]"
+              className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006FE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer m3-morph-pill"
             >
               <span>Giriş Yap</span>
               <ArrowRight className="w-4 h-4" />
@@ -276,7 +281,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
                         src={INTRO_VIDEO_SRC}
                         controls
                         playsInline
-                        preload="metadata"
+                        preload="none"
                         className="w-full h-full object-cover"
                       />
                     </div>

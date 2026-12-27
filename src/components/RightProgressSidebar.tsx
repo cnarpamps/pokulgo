@@ -45,10 +45,10 @@ interface RightProgressSidebarProps {
 }
 
 const AVATAR_GRADIENTS = [
-  'bg-sky-600',
-  'bg-emerald-600',
-  'bg-amber-600',
-  'bg-violet-600',
+  'bg-[#0D84FF]',
+  'bg-[#0284C7]',
+  'bg-[#2563EB]',
+  'bg-[#1D4ED8]',
 ];
 
 function formatShortDisplayName(fullName: string): string {
@@ -261,16 +261,16 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
 
   const containerClass =
     variant === 'sidebar'
-      ? 'w-full p-4 rounded-[30px] hyper-glass space-y-4'
-      : 'w-full p-4 sm:p-5 rounded-[30px] soft-glass-card space-y-4';
+      ? 'w-full p-4 rounded-[32px] hyper-glass border space-y-3.5'
+      : 'w-full p-4 sm:p-5 rounded-[32px] soft-glass-card border space-y-3.5';
 
   const cardClass =
-    'rounded-[24px] soft-glass-sub border p-4 shadow-sm';
+    'rounded-[24px] bg-[#EDF2FA] dark:bg-[#1E2E4A] p-4';
 
   return (
     <aside aria-label="İlerleme Paneli" className={containerClass}>
-      <div className="flex items-center justify-between px-1">
-        <h2 className="text-[19px] font-extrabold text-slate-900 dark:text-white tracking-tight">
+      <div className="flex items-center justify-between px-1.5">
+        <h2 className="text-[18px] font-extrabold text-[#101B2D] dark:text-[#E8EFFA] tracking-tight">
           İlerleme Paneli
         </h2>
       </div>
@@ -281,17 +281,17 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
         <div className="space-y-2.5">
           <div className="flex items-center gap-3">
             <div
-              className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 transition-colors ${
+              className={`w-11 h-11 m3-shape-soft-burst flex items-center justify-center shrink-0 transition-colors ${
                 isCompletedToday
-                  ? 'bg-orange-600 text-white shadow-md'
-                  : 'bg-orange-100 dark:bg-[#2E1E12] text-orange-500 border border-orange-300 dark:border-orange-500'
+                  ? 'bg-[#D95E00] text-white'
+                  : 'bg-[#FFE2C7] dark:bg-[#42250F] text-[#C94D1E] dark:text-orange-300'
               }`}
             >
               <Flame className={`w-5 h-5 ${isCompletedToday ? 'fill-current' : ''}`} />
             </div>
 
             <div className="min-w-0 leading-tight">
-              <div className="text-[10px] font-extrabold text-orange-600 dark:text-orange-400 uppercase tracking-wide truncate">
+              <div className="text-[11px] font-bold text-[#C94D1E] dark:text-orange-300 truncate">
                 okulGO Streak
               </div>
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
@@ -467,7 +467,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
             onClick={() => onNavigate('leaderboard')}
             className="w-full p-3 rounded-2xl soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] flex items-center gap-2.5 text-left cursor-pointer transition-colors"
           >
-            <div className="w-8 h-8 rounded-full bg-amber-100 dark:bg-[#2B2010] text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 m3-poly-12 bg-amber-100 dark:bg-[#2B2010] text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
               <Trophy className="w-4 h-4" />
             </div>
             <div className="min-w-0">

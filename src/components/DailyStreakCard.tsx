@@ -155,7 +155,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
           <div
             className={`w-12 h-12 sm:w-14 sm:h-14 rounded-3xl flex items-center justify-center shrink-0 border ${
               isCompletedToday
-                ? 'bg-orange-500 border-orange-400 text-white shadow-md'
+                ? 'bg-[#0D84FF] border-[#0A6CE0] text-white shadow-md'
                 : 'soft-glass-sub text-slate-400'
             }`}
           >
@@ -201,7 +201,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
                     isNewCheckIn: false,
                   })
                 }
-                className="px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+                className="px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
               >
                 <Share2 className="w-3.5 h-3.5" />
                 <span>Paylaş</span>
@@ -212,7 +212,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
               type="button"
               onClick={handleCheckInToday}
               disabled={checkingIn}
-              className="px-4 sm:px-5 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-colors shadow-md"
+              className="px-4 sm:px-5 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006CE6] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-colors shadow-md"
             >
               <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
               <span>{checkingIn ? 'Kaydediliyor...' : 'Bugünü İşaretle'}</span>
@@ -289,7 +289,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
               <div
                 className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold tabular-nums ${
                   day.completed
-                    ? 'bg-orange-600 text-white shadow-sm'
+                    ? 'bg-[#0D84FF] text-white shadow-sm'
                     : day.frozen
                     ? 'bg-[#0D84FF] text-white shadow-sm'
                     : day.isToday
@@ -346,7 +346,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
               <div
                 className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 ${
                   badge.unlocked
-                    ? 'bg-amber-500 text-white shadow-sm'
+                    ? 'bg-[#0284C7] text-white shadow-sm'
                     : 'bg-slate-200 dark:bg-[#26354E] text-slate-500 dark:text-slate-400'
                 }`}
               >

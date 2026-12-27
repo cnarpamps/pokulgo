@@ -175,32 +175,16 @@ export const RobiChatWidget: React.FC<RobiChatWidgetProps> = ({
   const quickQuestions = activeGrade.includes('8') ? QUICK_QUESTIONS_LGS : QUICK_QUESTIONS_DEFAULT;
   const showQuickPrompts = messages.length <= 1 && !isSending;
 
+  if (!isOpen) return null;
+
   return (
     <div className="print:hidden">
-      {/* Floating Robi Launcher Button */}
-      {!isOpen && (
-        <button
-          type="button"
-          onClick={() => onOpenChange(true)}
-          aria-label="Robi Yapay Zeka Botunu Aç"
-          className="rounded-full fixed bottom-[82px] right-3 lg:bottom-6 lg:right-6 z-30 group flex items-center justify-center gap-2 p-1.5 sm:pl-2 sm:pr-5 sm:py-1.5 bg-[#0D84FF] hover:bg-[#006EE6] text-white shadow-xl transition-all cursor-pointer border border-[#005ECA]"
-        >
-          <span className="w-10 h-10 rounded-full bg-white flex items-center justify-center overflow-hidden shrink-0 shadow-sm">
-            <RobiMascotIcon className="w-8 h-8 group-hover:scale-105 transition-transform" />
-          </span>
-          <span className="hidden sm:inline text-xs sm:text-sm font-bold whitespace-nowrap pr-0.5">
-            Robi&apos;ye Sor
-          </span>
-        </button>
-      )}
-
       {/* Open Robi Chat Panel */}
-      {isOpen && (
-        <section
-          role="dialog"
-          aria-label="Robi Yapay Zeka Asistanı"
-          className="fixed inset-x-2.5 bottom-20 lg:inset-x-auto lg:bottom-6 lg:right-6 z-50 w-auto lg:w-[400px] h-[min(74dvh,580px)] lg:h-[min(78vh,590px)] rounded-[32px] ultra-solid-panel border shadow-2xl flex flex-col overflow-hidden text-slate-900 dark:text-white"
-        >
+      <section
+        role="dialog"
+        aria-label="Robi Yapay Zeka Asistanı"
+        className="fixed inset-x-2.5 bottom-20 lg:inset-x-auto lg:bottom-6 lg:right-6 z-50 w-auto lg:w-[400px] h-[min(74dvh,580px)] lg:h-[min(78vh,590px)] rounded-[32px] ultra-solid-panel border shadow-2xl flex flex-col overflow-hidden text-slate-900 dark:text-white"
+      >
           {/* Header */}
           <div className="bg-[#0D84FF] text-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
@@ -348,7 +332,6 @@ export const RobiChatWidget: React.FC<RobiChatWidgetProps> = ({
             </button>
           </form>
         </section>
-      )}
     </div>
   );
 };

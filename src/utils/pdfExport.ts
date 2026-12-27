@@ -87,71 +87,129 @@ function trToAscii(text: string | undefined | null): string {
     .replace(/[“”]/g, '"');
 }
 
-function getSubjectRgb(subjectName: string): [number, number, number] {
-  const s = (subjectName || '').toLowerCase();
-  if (s.includes('matematik')) return [37, 99, 235]; // Royal Blue
-  if (s.includes('fen')) return [5, 150, 105]; // Emerald
-  if (s.includes('türkçe') || s.includes('turkce')) return [217, 119, 6]; // Amber
-  if (s.includes('inkılap') || s.includes('sosyal') || s.includes('tarih')) return [225, 29, 72]; // Rose
-  if (s.includes('ingilizce') || s.includes('dil')) return [14, 165, 233]; // Sky Blue
-  if (s.includes('din')) return [13, 148, 136]; // Teal
-  return [79, 70, 229]; // Indigo
+// Google Material 3 Expressive — okulGO Blue Tonal PDF Tokens
+const M3_PDF = {
+  primary: [13, 132, 255] as [number, number, number],          // #0D84FF
+  primaryDark: [0, 53, 117] as [number, number, number],        // #003575
+  primaryDeep: [11, 79, 168] as [number, number, number],       // #0B4FA8
+  primaryMid: [37, 99, 235] as [number, number, number],        // #2563EB
+  primaryContainer: [211, 231, 255] as [number, number, number],// #D3E7FF
+  primarySoft: [227, 239, 255] as [number, number, number],     // #E3EFFF
+  surfaceLow: [237, 242, 250] as [number, number, number],      // #EDF2FA
+  surfaceContainer: [229, 237, 248] as [number, number, number],// #E5EDF8
+  outline: [207, 217, 232] as [number, number, number],         // #CFD9E8
+  outlineStrong: [168, 199, 238] as [number, number, number],   // #A8C7EE
+  ink: [16, 27, 45] as [number, number, number],                // #101B2D
+  inkVariant: [68, 82, 104] as [number, number, number],        // #445268
+};
+
+// Draws a crisp vector Material 3 Expressive rounded-corner scalloped polygon (matches web M3ShapeDefs)
+function drawM3RoundedPoly(
+  doc: jsPDF,
+  cx: number,
+  cy: number,
+  outerR: number,
+  innerR: number,
+  lobes: number,
+  fillRgb: [number, number, number],
+  rotationOffset = 0,
+  strokeRgb?: [number, number, number],
+  strokeWidth = 0.25
+) {
+  const safeLobes = Math.max(4, Math.round(lobes));
+  const totalSteps = safeLobes * 8;
+  const midR = (outerR + innerR) / 2;
+  const amp = (outerR - innerR) / 2;
+  const points: Array<[number, number]> = [];
+
+  for (let i = 0; i < totalSteps; i++) {
+    const theta = (i / totalSteps) * Math.PI * 2 + rotationOffset;
+    const wave = Math.cos(safeLobes * (theta - rotationOffset));
+    const r = midR + amp * wave;
+    points.push([cx + Math.cos(theta) * r, cy + Math.sin(theta) * r]);
+  }
+
+  const start = points[0];
+  const relSegments: Array<[number, number]> = [];
+  for (let i = 1; i < points.length; i++) {
+    relSegments.push([points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]]);
+  }
+
+  doc.setFillColor(fillRgb[0], fillRgb[1], fillRgb[2]);
+  if (strokeRgb) {
+    doc.setDrawColor(strokeRgb[0], strokeRgb[1], strokeRgb[2]);
+    doc.setLineWidth(strokeWidth);
+    doc.lines(relSegments, start[0], start[1], [1, 1], 'FD', true);
+  } else {
+    doc.lines(relSegments, start[0], start[1], [1, 1], 'F', true);
+  }
 }
 
-// Printer-friendly colorful blue-spectrum palette per weekday
+// Harmonious okulGO Blue / Azure / Indigo / Cobalt M3 tonal subject accents
+function getSubjectRgb(subjectName: string): [number, number, number] {
+  const s = (subjectName || '').toLowerCase();
+  if (s.includes('matematik')) return [13, 132, 255]; // okulGO Primary Blue
+  if (s.includes('fen')) return [2, 132, 199]; // Azure 600
+  if (s.includes('türkçe') || s.includes('turkce')) return [37, 99, 235]; // Royal Blue
+  if (s.includes('inkılap') || s.includes('sosyal') || s.includes('tarih')) return [29, 78, 216]; // Cobalt
+  if (s.includes('ingilizce') || s.includes('dil')) return [14, 165, 233]; // Sky Blue
+  if (s.includes('din')) return [59, 130, 246]; // Bright Blue
+  return [67, 97, 238]; // Harmonious Periwinkle Indigo
+}
+
+// Printer-friendly harmonious okulGO Material 3 Expressive blue-tonal weekday palette
 const DAY_THEME_PALETTE: Array<{
   header: [number, number, number];
   tint: [number, number, number];
   border: [number, number, number];
 }> = [
-  { header: [37, 99, 235], tint: [239, 246, 255], border: [191, 219, 254] }, // Pazartesi - Royal Blue
-  { header: [2, 132, 199], tint: [240, 249, 255], border: [186, 230, 253] }, // Salı - Sky Blue
-  { header: [59, 130, 246], tint: [239, 246, 255], border: [191, 219, 254] }, // Çarşamba - Bright Blue
-  { header: [8, 145, 178], tint: [236, 254, 255], border: [165, 243, 252] }, // Perşembe - Cyan
-  { header: [29, 78, 216], tint: [238, 242, 255], border: [199, 210, 254] }, // Cuma - Cobalt
-  { header: [13, 148, 136], tint: [240, 253, 250], border: [153, 246, 228] }, // Cumartesi - Teal
-  { header: [5, 150, 105], tint: [236, 253, 245], border: [167, 243, 208] }, // Pazar - Emerald
+  { header: [13, 132, 255], tint: [237, 242, 250], border: [200, 219, 244] }, // Pazartesi - okulGO Blue
+  { header: [2, 132, 199], tint: [236, 245, 252], border: [194, 222, 246] },  // Salı - Azure
+  { header: [37, 99, 235], tint: [238, 242, 252], border: [199, 216, 245] },  // Çarşamba - Royal Blue
+  { header: [14, 116, 179], tint: [235, 244, 250], border: [192, 219, 240] }, // Perşembe - Steel Sky
+  { header: [29, 78, 216], tint: [237, 241, 251], border: [197, 212, 244] },  // Cuma - Cobalt
+  { header: [59, 130, 246], tint: [238, 244, 252], border: [201, 220, 246] }, // Cumartesi - Bright Blue
+  { header: [11, 79, 168], tint: [235, 241, 249], border: [194, 211, 238] },  // Pazar - Deep Azure
 ];
 
 // Draws a fallback vector Robi mascot if PNG fetch is unavailable offline
 function drawVectorRobiFallback(doc: jsPDF, cx: number, cy: number, sizeMm: number) {
   const s = sizeMm / 10;
   // Antennae
-  doc.setDrawColor(56, 189, 248);
+  doc.setDrawColor(13, 132, 255);
   doc.setLineWidth(0.75 * s);
   doc.line(cx - 1.4 * s, cy - 2.6 * s, cx - 2.3 * s, cy - 4.3 * s);
   doc.line(cx + 1.4 * s, cy - 2.6 * s, cx + 2.3 * s, cy - 4.3 * s);
 
   // Body
-  doc.setFillColor(37, 99, 235);
-  doc.roundedRect(cx - 3.8 * s, cy - 2.8 * s, 7.6 * s, 7.0 * s, 2.4 * s, 2.4 * s, 'F');
-  doc.setFillColor(56, 189, 248);
-  doc.roundedRect(cx - 3.3 * s, cy - 2.4 * s, 6.6 * s, 6.0 * s, 2.0 * s, 2.0 * s, 'F');
+  doc.setFillColor(0, 53, 117);
+  doc.roundedRect(cx - 3.8 * s, cy - 2.8 * s, 7.6 * s, 7.0 * s, 2.6 * s, 2.6 * s, 'F');
+  doc.setFillColor(13, 132, 255);
+  doc.roundedRect(cx - 3.3 * s, cy - 2.4 * s, 6.6 * s, 6.0 * s, 2.2 * s, 2.2 * s, 'F');
 
   // Eyes & smile
-  doc.setFillColor(15, 23, 42);
+  doc.setFillColor(255, 255, 255);
   doc.circle(cx - 1.3 * s, cy + 0.3 * s, 0.72 * s, 'F');
   doc.circle(cx + 1.3 * s, cy + 0.3 * s, 0.72 * s, 'F');
-  doc.setDrawColor(15, 23, 42);
+  doc.setDrawColor(255, 255, 255);
   doc.setLineWidth(0.45 * s);
   doc.line(cx - 1.1 * s, cy + 1.9 * s, cx, cy + 2.3 * s);
   doc.line(cx, cy + 2.3 * s, cx + 1.1 * s, cy + 1.9 * s);
 }
 
-// Stamps Robi mascot centered at (cx, cy) with optional soft circular badge
+// Stamps Robi mascot centered at (cx, cy) on a Material 3 Expressive rounded polygon badge
 function drawRobiMascotInPdf(
   doc: jsPDF,
   robiDataUrl: string | null,
   cx: number,
   cy: number,
   widthMm: number,
-  haloRgb: [number, number, number] | null = [219, 234, 254]
+  haloRgb: [number, number, number] | null = M3_PDF.primaryContainer
 ) {
   const heightMm = widthMm * ROBI_ASPECT_RATIO;
   if (haloRgb) {
-    const r = Math.max(widthMm, heightMm) * 0.58;
-    doc.setFillColor(haloRgb[0], haloRgb[1], haloRgb[2]);
-    doc.circle(cx, cy, r, 'F');
+    const outerR = Math.max(widthMm, heightMm) * 0.62;
+    drawM3RoundedPoly(doc, cx, cy, outerR, outerR * 0.87, 12, haloRgb, -Math.PI / 12);
   }
   if (robiDataUrl) {
     try {
@@ -164,14 +222,12 @@ function drawRobiMascotInPdf(
   drawVectorRobiFallback(doc, cx, cy, widthMm);
 }
 
-// Draws a crisp vector rocket emblem using jsPDF primitives (zero raster artifacts, printer-friendly)
+// Draws a crisp vector rocket emblem inside an M3 Expressive rounded polygon backdrop
 function drawVectorRocket(doc: jsPDF, cx: number, cy: number, scale = 1) {
-  // Subtle glow circle behind rocket
-  doc.setFillColor(219, 234, 254); // Blue 100
-  doc.circle(cx, cy, 6.2 * scale, 'F');
+  drawM3RoundedPoly(doc, cx, cy, 6.6 * scale, 5.7 * scale, 12, M3_PDF.primaryContainer, -Math.PI / 12);
 
-  // Exhaust Flame (Amber/Orange)
-  doc.setFillColor(245, 158, 11);
+  // Exhaust Flame (Soft Sky Blue -> Azure for cohesive monochrome-blue harmony)
+  doc.setFillColor(125, 211, 252);
   doc.triangle(
     cx - 1.4 * scale,
     cy + 3.2 * scale,
@@ -182,8 +238,8 @@ function drawVectorRocket(doc: jsPDF, cx: number, cy: number, scale = 1) {
     'F'
   );
 
-  // Left & Right Fins (Cyan / Sky)
-  doc.setFillColor(14, 165, 233);
+  // Left & Right Fins (Azure)
+  doc.setFillColor(2, 132, 199);
   doc.triangle(
     cx - 2.0 * scale,
     cy + 0.5 * scale,
@@ -203,12 +259,12 @@ function drawVectorRocket(doc: jsPDF, cx: number, cy: number, scale = 1) {
     'F'
   );
 
-  // Main Rocket Body (Royal Blue)
-  doc.setFillColor(37, 99, 235);
-  doc.roundedRect(cx - 2.1 * scale, cy - 2.4 * scale, 4.2 * scale, 5.8 * scale, 1.4 * scale, 1.4 * scale, 'F');
+  // Main Rocket Body (okulGO Blue)
+  doc.setFillColor(13, 132, 255);
+  doc.roundedRect(cx - 2.1 * scale, cy - 2.4 * scale, 4.2 * scale, 5.8 * scale, 1.5 * scale, 1.5 * scale, 'F');
 
-  // Nose Cone (Cobalt Blue)
-  doc.setFillColor(29, 78, 216);
+  // Nose Cone (Deep Blue)
+  doc.setFillColor(0, 53, 117);
   doc.triangle(
     cx - 2.1 * scale,
     cy - 1.8 * scale,
@@ -219,14 +275,14 @@ function drawVectorRocket(doc: jsPDF, cx: number, cy: number, scale = 1) {
     'F'
   );
 
-  // Porthole Window (White rim + Sky Blue glass)
+  // Porthole Window
   doc.setFillColor(255, 255, 255);
   doc.circle(cx, cy - 0.3 * scale, 1.25 * scale, 'F');
   doc.setFillColor(56, 189, 248);
   doc.circle(cx, cy - 0.3 * scale, 0.85 * scale, 'F');
 }
 
-// Draws printer-friendly blue 3-tone header bar (supports optional single Robi mascot badge on left)
+// Draws Material 3 Expressive printer-friendly tonal header card with rounded-polygon Robi badge
 function drawBluePrinterHeader(
   doc: jsPDF,
   pageWidth: number,
@@ -239,62 +295,84 @@ function drawBluePrinterHeader(
   robiDataUrl?: string | null
 ) {
   const usableWidth = pageWidth - margin * 2;
+  const headerY = 5;
+  const headerH = 19.5;
 
-  // Light sky-blue header card (saves printer ink while remaining colorful)
-  doc.setFillColor(239, 246, 255); // Blue 50
-  doc.setDrawColor(147, 197, 253); // Blue 300
-  doc.setLineWidth(0.4);
-  doc.roundedRect(margin, 5, usableWidth, 19.5, 2.5, 2.5, 'FD');
+  // Expressive tonal container (low ink usage, crisp print contrast)
+  doc.setFillColor(...M3_PDF.surfaceLow);
+  doc.setDrawColor(...M3_PDF.outline);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(margin, headerY, usableWidth, headerH, 4.2, 4.2, 'FD');
 
-  // Top 3-color Blue/Sky/Cyan accent bar inside header
-  const segW = usableWidth / 3;
-  doc.setFillColor(37, 99, 235); // Royal Blue
-  doc.rect(margin, 5, segW, 1.8, 'F');
-  doc.setFillColor(14, 165, 233); // Sky Blue
-  doc.rect(margin + segW, 5, segW, 1.8, 'F');
-  doc.setFillColor(6, 182, 212); // Cyan
-  doc.rect(margin + segW * 2, 5, segW, 1.8, 'F');
+  // Subtle decorative rounded polygon emblem on the right side (stays cleanly inside header bounds)
+  drawM3RoundedPoly(
+    doc,
+    pageWidth - margin - 52,
+    headerY + headerH / 2,
+    6.4,
+    5.6,
+    8,
+    M3_PDF.primarySoft,
+    Math.PI / 8
+  );
+
+  // Left vertical rounded pill accent strip
+  doc.setFillColor(...M3_PDF.primary);
+  doc.roundedRect(margin + 1.6, headerY + 3.2, 1.5, headerH - 6.4, 0.75, 0.75, 'F');
 
   const showRobi = robiDataUrl !== undefined;
   if (showRobi) {
-    drawRobiMascotInPdf(doc, robiDataUrl, margin + 8.8, 15.3, 10.6, [219, 234, 254]);
+    drawRobiMascotInPdf(doc, robiDataUrl, margin + 10.2, headerY + 9.8, 10.2, M3_PDF.primaryContainer);
   } else {
-    drawVectorRocket(doc, margin + 8.5, 15.2, 1.05);
+    drawVectorRocket(doc, margin + 10.0, headerY + 9.8, 1.0);
   }
 
-  // OKULGO Blue Pill
-  doc.setFillColor(37, 99, 235);
-  doc.roundedRect(margin + 17.5, 9.2, 21, 5.8, 1.5, 1.5, 'F');
+  // OKULGO full-pill brand badge
+  doc.setFillColor(...M3_PDF.primary);
+  doc.roundedRect(margin + 19.0, headerY + 3.6, 20.5, 5.6, 2.8, 2.8, 'F');
   doc.setFont(fontName, 'bold');
-  doc.setFontSize(8);
+  doc.setFontSize(7.6);
   doc.setTextColor(255, 255, 255);
-  doc.text('OKULGO', margin + 28, 13.2, { align: 'center' });
+  doc.text('OKULGO', margin + 29.25, headerY + 7.4, { align: 'center' });
 
   // Title
   doc.setFont(fontName, 'bold');
-  doc.setFontSize(12.2);
-  doc.setTextColor(30, 58, 138); // Blue 900
-  const maxChars = 58;
+  doc.setFontSize(11.6);
+  doc.setTextColor(...M3_PDF.primaryDark);
+  const maxChars = pageWidth > 250 ? 60 : 40;
   const clippedTitle = title.length > maxChars ? title.slice(0, maxChars - 3) + '...' : title;
-  doc.text(clippedTitle, margin + 41, 13.5);
+  doc.text(clippedTitle, margin + 42.0, headerY + 8.0);
 
   // Subtitle
   doc.setFont(fontName, 'normal');
-  doc.setFontSize(7.8);
-  doc.setTextColor(51, 65, 85);
-  doc.text(subtitle, margin + 17.5, 20.8);
+  doc.setFontSize(7.5);
+  doc.setTextColor(...M3_PDF.inkVariant);
+  const maxSub = pageWidth > 250 ? 115 : 74;
+  const clippedSub = subtitle.length > maxSub ? subtitle.slice(0, maxSub - 3) + '...' : subtitle;
+  doc.text(clippedSub, margin + 19.0, headerY + 15.2);
 
-  // Right Info
-  const rightTextX = pageWidth - margin - 4;
+  // Right Tonal Info Pill
+  const maxRightLen = Math.max(rightTitle.length, rightSub.length);
+  const pillW = Math.min(pageWidth > 250 ? 52 : 43, Math.max(33, maxRightLen * 1.68 + 8));
+  const pillX = pageWidth - margin - pillW - 3.0;
+  const pillY = headerY + 3.1;
+  const pillH = headerH - 6.2;
+
+  doc.setFillColor(...M3_PDF.primaryContainer);
+  doc.setDrawColor(...M3_PDF.outlineStrong);
+  doc.setLineWidth(0.22);
+  doc.roundedRect(pillX, pillY, pillW, pillH, 3.3, 3.3, 'FD');
+
+  const rightCenterX = pillX + pillW / 2;
   doc.setFont(fontName, 'bold');
-  doc.setFontSize(8.5);
-  doc.setTextColor(29, 78, 216);
-  doc.text(rightTitle, rightTextX, 13.2, { align: 'right' });
+  doc.setFontSize(7.8);
+  doc.setTextColor(...M3_PDF.primaryDark);
+  doc.text(rightTitle, rightCenterX, pillY + 5.2, { align: 'center' });
 
   doc.setFont(fontName, 'normal');
-  doc.setFontSize(7.6);
-  doc.setTextColor(71, 85, 105);
-  doc.text(rightSub, rightTextX, 20.5, { align: 'right' });
+  doc.setFontSize(6.9);
+  doc.setTextColor(...M3_PDF.primaryDeep);
+  doc.text(rightSub, rightCenterX, pillY + 10.2, { align: 'center' });
 }
 
 export async function exportScheduleToPDF(
@@ -349,52 +427,52 @@ export async function exportScheduleToPDF(
     {
       label: 'HAFTALIK HEDEF',
       value: `${schedule.totalWeeklyHours || 18} Saat`,
-      accent: [37, 99, 235] as [number, number, number],
-      bg: [239, 246, 255] as [number, number, number],
+      accent: M3_PDF.primary,
+      bg: M3_PDF.surfaceLow,
     },
     {
       label: 'POMODORO RİTMİ',
       value: schedule.pomodoroPattern || '25 dk + 5 dk Mola',
-      accent: [14, 165, 233] as [number, number, number],
-      bg: [240, 249, 255] as [number, number, number],
+      accent: [2, 132, 199] as [number, number, number],
+      bg: M3_PDF.primarySoft,
     },
     {
       label: 'ÇALIŞMA MODU',
       value: schedule.studyMode || 'Normal Okul Haftası',
-      accent: [8, 145, 178] as [number, number, number],
-      bg: [236, 254, 255] as [number, number, number],
+      accent: M3_PDF.primaryMid,
+      bg: M3_PDF.surfaceLow,
     },
     {
       label: 'ÖNCELİKLİ DERSLER',
       value: topSubjects || 'Matematik, Fen Bilimleri',
-      accent: [5, 150, 105] as [number, number, number],
-      bg: [236, 253, 245] as [number, number, number],
+      accent: M3_PDF.primaryDeep,
+      bg: M3_PDF.primarySoft,
     },
   ];
 
   kpiCards.forEach((card, idx) => {
     const cx = margin + idx * (kpiW + kpiGap);
     doc.setFillColor(card.bg[0], card.bg[1], card.bg[2]);
-    doc.setDrawColor(card.accent[0], card.accent[1], card.accent[2]);
-    doc.setLineWidth(0.35);
-    doc.roundedRect(cx, kpiY, kpiW, kpiH, 2.2, 2.2, 'FD');
+    doc.setDrawColor(...M3_PDF.outline);
+    doc.setLineWidth(0.3);
+    doc.roundedRect(cx, kpiY, kpiW, kpiH, 3.2, 3.2, 'FD');
 
     doc.setFillColor(card.accent[0], card.accent[1], card.accent[2]);
-    doc.roundedRect(cx + 3, kpiY + 2.5, 12, 1.3, 0.5, 0.5, 'F');
+    doc.roundedRect(cx + 3.2, kpiY + 2.4, 13, 1.4, 0.7, 0.7, 'F');
 
-    // Mini Robi mascot on top-right of every KPI card
-    drawRobiMascotInPdf(doc, robiDataUrl, cx + kpiW - 5.5, kpiY + 7.2, 6.8, [255, 255, 255]);
+    // Mini Robi mascot inside M3 rounded polygon on right of each KPI card
+    drawRobiMascotInPdf(doc, robiDataUrl, cx + kpiW - 6.0, kpiY + 7.2, 6.4, M3_PDF.primaryContainer);
 
     doc.setFont(fontName, 'bold');
     doc.setFontSize(6.5);
     doc.setTextColor(card.accent[0], card.accent[1], card.accent[2]);
-    doc.text(txt(card.label), cx + 3, kpiY + 6.8);
+    doc.text(txt(card.label), cx + 3.2, kpiY + 6.9);
 
     doc.setFontSize(8.6);
-    doc.setTextColor(15, 23, 42);
+    doc.setTextColor(...M3_PDF.ink);
     const valText = txt(card.value);
     const clippedVal = valText.length > 26 ? valText.slice(0, 23) + '...' : valText;
-    doc.text(clippedVal, cx + 3, kpiY + 12);
+    doc.text(clippedVal, cx + 3.2, kpiY + 12.1);
   });
 
   // 7-Day Kanban Grid (y = 45 .. 181.5, leaving generous bottom space for Robi tips)
@@ -411,20 +489,20 @@ export async function exportScheduleToPDF(
     // Column Frame
     doc.setFillColor(palette.tint[0], palette.tint[1], palette.tint[2]);
     doc.setDrawColor(palette.border[0], palette.border[1], palette.border[2]);
-    doc.setLineWidth(0.35);
-    doc.roundedRect(x, gridY, colW, gridH, 2.5, 2.5, 'FD');
+    doc.setLineWidth(0.32);
+    doc.roundedRect(x, gridY, colW, gridH, 3.4, 3.4, 'FD');
 
-    // Colorful Day Header with mini Robi emblem
+    // Material 3 Expressive Day Header with rounded polygon Robi emblem
     doc.setFillColor(palette.header[0], palette.header[1], palette.header[2]);
-    doc.roundedRect(x, gridY, colW, 8.5, 2.5, 2.5, 'F');
-    doc.rect(x, gridY + 5, colW, 3.5, 'F');
+    doc.roundedRect(x, gridY, colW, 8.8, 3.4, 3.4, 'F');
+    doc.rect(x, gridY + 5.2, colW, 3.6, 'F');
 
-    drawRobiMascotInPdf(doc, robiDataUrl, x + colW - 4.4, gridY + 4.3, 5.4, [255, 255, 255]);
+    drawRobiMascotInPdf(doc, robiDataUrl, x + colW - 4.8, gridY + 4.4, 5.1, M3_PDF.primaryContainer);
 
     doc.setFont(fontName, 'bold');
-    doc.setFontSize(8.2);
+    doc.setFontSize(8.1);
     doc.setTextColor(255, 255, 255);
-    doc.text(txt(day.dayName), x + (colW - 6) / 2, gridY + 5.7, { align: 'center' });
+    doc.text(txt(day.dayName), x + (colW - 6.5) / 2, gridY + 5.8, { align: 'center' });
 
     const slots = (day.timeSlots || []).slice(0, 5);
     const innerPad = 1.8;
@@ -437,28 +515,28 @@ export async function exportScheduleToPDF(
     );
 
     slots.forEach((slot, sIdx) => {
-      const sy = gridY + 10.2 + sIdx * (cardH + slotGap);
+      const sy = gridY + 10.4 + sIdx * (cardH + slotGap);
       const sx = x + innerPad;
       const rgb = getSubjectRgb(slot.subject);
 
       doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(203, 213, 225);
-      doc.setLineWidth(0.28);
-      doc.roundedRect(sx, sy, cardW, cardH, 1.8, 1.8, 'FD');
+      doc.setDrawColor(...M3_PDF.outline);
+      doc.setLineWidth(0.26);
+      doc.roundedRect(sx, sy, cardW, cardH, 2.4, 2.4, 'FD');
 
-      // Left Color Accent Strip
+      // Left Color Accent Pill Strip
       doc.setFillColor(rgb[0], rgb[1], rgb[2]);
-      doc.rect(sx, sy + 1.5, 1.5, cardH - 3, 'F');
+      doc.roundedRect(sx + 0.9, sy + 2.0, 1.3, cardH - 4.0, 0.65, 0.65, 'F');
 
       // Time Range & Checkbox
       doc.setFont(fontName, 'bold');
       doc.setFontSize(6.3);
-      doc.setTextColor(71, 85, 105);
-      doc.text(txt(slot.timeRange), sx + 3, sy + 4.1);
+      doc.setTextColor(...M3_PDF.inkVariant);
+      doc.text(txt(slot.timeRange), sx + 3.4, sy + 4.1);
 
-      doc.setDrawColor(37, 99, 235);
-      doc.setLineWidth(0.32);
-      doc.roundedRect(sx + cardW - 4.4, sy + 2.0, 2.6, 2.6, 0.5, 0.5, 'S');
+      doc.setDrawColor(...M3_PDF.primary);
+      doc.setLineWidth(0.3);
+      doc.roundedRect(sx + cardW - 4.5, sy + 1.9, 2.7, 2.7, 0.8, 0.8, 'S');
 
       // Subject Title
       doc.setFont(fontName, 'bold');
@@ -466,32 +544,32 @@ export async function exportScheduleToPDF(
       doc.setTextColor(rgb[0], rgb[1], rgb[2]);
       const subjRaw = txt(slot.subject);
       const subjText = subjRaw.length > 18 ? subjRaw.slice(0, 16) + '..' : subjRaw;
-      doc.text(subjText, sx + 3, sy + 8.2);
+      doc.text(subjText, sx + 3.4, sy + 8.2);
 
       // MEB Topic
       doc.setFont(fontName, 'normal');
       doc.setFontSize(6.2);
-      doc.setTextColor(30, 41, 59);
-      const topicLines = doc.splitTextToSize(txt(slot.mebTopic), cardW - 4.8).slice(0, 2);
-      doc.text(topicLines, sx + 3, sy + 11.9);
+      doc.setTextColor(...M3_PDF.ink);
+      const topicLines = doc.splitTextToSize(txt(slot.mebTopic), cardW - 5.2).slice(0, 2);
+      doc.text(topicLines, sx + 3.4, sy + 11.9);
 
       // Bottom Activity & Duration
       doc.setFont(fontName, 'bold');
       doc.setFontSize(5.7);
-      doc.setTextColor(100, 116, 139);
+      doc.setTextColor(...M3_PDF.inkVariant);
       const actRaw = txt(slot.activityType);
       const actText = actRaw.length > 14 ? actRaw.slice(0, 12) + '..' : actRaw;
-      doc.text(`${actText} · ${slot.durationMinutes} dk`, sx + 3, sy + cardH - 2.0);
+      doc.text(`${actText} · ${slot.durationMinutes} dk`, sx + 3.4, sy + cardH - 2.0);
     });
   });
 
-  // Page 1 Bottom Tips Strip with single Robi Mascot (y = 183.5 .. 201.5)
-  doc.setFillColor(239, 246, 255);
-  doc.setDrawColor(147, 197, 253);
-  doc.setLineWidth(0.38);
-  doc.roundedRect(margin, 183.5, usableWidth, 18, 2.5, 2.5, 'FD');
+  // Page 1 Bottom Tips Strip with single Robi Mascot on M3 rounded polygon (y = 183.5 .. 201.5)
+  doc.setFillColor(...M3_PDF.surfaceLow);
+  doc.setDrawColor(...M3_PDF.outline);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(margin, 183.5, usableWidth, 18, 3.6, 3.6, 'FD');
 
-  drawRobiMascotInPdf(doc, robiDataUrl, margin + 9.5, 192.5, 11.5, [255, 255, 255]);
+  drawRobiMascotInPdf(doc, robiDataUrl, margin + 10.2, 192.5, 11.0, M3_PDF.primaryContainer);
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(8.2);
@@ -801,33 +879,33 @@ export async function exportTemplateToPDF(selectedGrade = '8. Sınıf (LGS)'): P
     fg: [number, number, number];
     bar: [number, number, number];
   }> = [
-    { label: '1. Etüt / Ders', bg: [219, 234, 254], fg: [29, 78, 216], bar: [37, 99, 235] },
-    { label: '2. Etüt / Ders', bg: [224, 242, 254], fg: [3, 105, 161], bar: [14, 165, 233] },
-    { label: '3. Etüt / Ders', bg: [207, 250, 254], fg: [14, 116, 144], bar: [6, 182, 212] },
-    { label: '4. Etüt / Ders', bg: [209, 250, 229], fg: [4, 120, 87], bar: [16, 185, 129] },
+    { label: '1. Etüt / Ders', bg: [211, 231, 255], fg: [0, 53, 117], bar: [13, 132, 255] },
+    { label: '2. Etüt / Ders', bg: [220, 237, 255], fg: [3, 85, 150], bar: [2, 132, 199] },
+    { label: '3. Etüt / Ders', bg: [227, 239, 255], fg: [29, 78, 216], bar: [37, 99, 235] },
+    { label: '4. Etüt / Ders', bg: [229, 237, 248], fg: [11, 79, 168], bar: [59, 130, 246] },
   ];
 
   days.forEach((dayName, dIdx) => {
     const x = margin + dIdx * (colW + colGap);
     const palette = DAY_THEME_PALETTE[dIdx % DAY_THEME_PALETTE.length];
 
-    // Soft pastel column fill
+    // Soft M3 tonal column fill
     doc.setFillColor(palette.tint[0], palette.tint[1], palette.tint[2]);
     doc.setDrawColor(palette.border[0], palette.border[1], palette.border[2]);
-    doc.setLineWidth(0.35);
-    doc.roundedRect(x, gridY, colW, gridH, 2.5, 2.5, 'FD');
+    doc.setLineWidth(0.32);
+    doc.roundedRect(x, gridY, colW, gridH, 3.4, 3.4, 'FD');
 
-    // Vibrant day header with mini Robi emblem
+    // okulGO Blue day header with M3 rounded-polygon Robi emblem
     doc.setFillColor(palette.header[0], palette.header[1], palette.header[2]);
-    doc.roundedRect(x, gridY, colW, 8.5, 2.5, 2.5, 'F');
-    doc.rect(x, gridY + 5, colW, 3.5, 'F');
+    doc.roundedRect(x, gridY, colW, 8.8, 3.4, 3.4, 'F');
+    doc.rect(x, gridY + 5.2, colW, 3.6, 'F');
 
-    drawRobiMascotInPdf(doc, robiDataUrl, x + colW - 4.4, gridY + 4.3, 5.4, [255, 255, 255]);
+    drawRobiMascotInPdf(doc, robiDataUrl, x + colW - 4.8, gridY + 4.4, 5.1, M3_PDF.primaryContainer);
 
     doc.setFont(fontName, 'bold');
-    doc.setFontSize(8.2);
+    doc.setFontSize(8.1);
     doc.setTextColor(255, 255, 255);
-    doc.text(txt(dayName), x + (colW - 6) / 2, gridY + 5.7, { align: 'center' });
+    doc.text(txt(dayName), x + (colW - 6.5) / 2, gridY + 5.8, { align: 'center' });
 
     const cardH = 30.2;
     const cardGap = 2.2;
@@ -837,41 +915,41 @@ export async function exportTemplateToPDF(selectedGrade = '8. Sınıf (LGS)'): P
       const sx = x + 1.8;
       const cw = colW - 3.6;
 
-      // Clean white writing surface
+      // Clean white writing surface with softer M3 corner radius
       doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(203, 213, 225);
-      doc.setLineWidth(0.28);
-      doc.roundedRect(sx, sy, cw, cardH, 1.8, 1.8, 'FD');
+      doc.setDrawColor(...M3_PDF.outline);
+      doc.setLineWidth(0.26);
+      doc.roundedRect(sx, sy, cw, cardH, 2.4, 2.4, 'FD');
 
-      // Colorful Left Strip
+      // Left Pill Accent Strip
       doc.setFillColor(slotStyle.bar[0], slotStyle.bar[1], slotStyle.bar[2]);
-      doc.rect(sx, sy + 1.5, 1.4, cardH - 3, 'F');
+      doc.roundedRect(sx + 0.9, sy + 2.0, 1.25, cardH - 4.0, 0.6, 0.6, 'F');
 
-      // Pastel Slot Title Pill
+      // Full-pill Slot Title Badge
       doc.setFillColor(slotStyle.bg[0], slotStyle.bg[1], slotStyle.bg[2]);
-      doc.roundedRect(sx + 2.5, sy + 2, cw - 8.2, 4.2, 1, 1, 'F');
+      doc.roundedRect(sx + 3.0, sy + 2.0, cw - 8.8, 4.3, 2.15, 2.15, 'F');
 
       doc.setFont(fontName, 'bold');
-      doc.setFontSize(6.2);
+      doc.setFontSize(6.1);
       doc.setTextColor(slotStyle.fg[0], slotStyle.fg[1], slotStyle.fg[2]);
-      doc.text(txt(slotStyle.label), sx + 3.6, sy + 4.9);
+      doc.text(txt(slotStyle.label), sx + 4.4, sy + 4.9);
 
-      // Printable Checkbox
+      // Printable Rounded Checkbox
       doc.setDrawColor(slotStyle.bar[0], slotStyle.bar[1], slotStyle.bar[2]);
-      doc.setLineWidth(0.32);
-      doc.roundedRect(sx + cw - 4.4, sy + 2.2, 2.7, 2.7, 0.5, 0.5, 'S');
+      doc.setLineWidth(0.3);
+      doc.roundedRect(sx + cw - 4.6, sy + 2.3, 2.8, 2.8, 0.85, 0.85, 'S');
 
       // Crisp Light Writing Lines
-      doc.setDrawColor(219, 234, 254);
+      doc.setDrawColor(...M3_PDF.primaryContainer);
       doc.setLineWidth(0.25);
-      doc.line(sx + 2.6, sy + 11.0, sx + cw - 2.2, sy + 11.0);
-      doc.line(sx + 2.6, sy + 17.5, sx + cw - 2.2, sy + 17.5);
-      doc.line(sx + 2.6, sy + 24.0, sx + cw - 2.2, sy + 24.0);
+      doc.line(sx + 2.8, sy + 11.0, sx + cw - 2.2, sy + 11.0);
+      doc.line(sx + 2.8, sy + 17.5, sx + cw - 2.2, sy + 17.5);
+      doc.line(sx + 2.8, sy + 24.0, sx + cw - 2.2, sy + 24.0);
 
       doc.setFont(fontName, 'normal');
       doc.setFontSize(5.4);
-      doc.setTextColor(148, 163, 184);
-      doc.text(txt('Saat · Ders · Maarif Teması'), sx + 2.6, sy + cardH - 1.8);
+      doc.setTextColor(130, 148, 174);
+      doc.text(txt('Saat · Ders · Maarif Teması'), sx + 2.8, sy + cardH - 1.8);
     });
   });
 
@@ -883,33 +961,33 @@ export async function exportTemplateToPDF(selectedGrade = '8. Sınıf (LGS)'): P
   const rightTipW = usableWidth - leftGoalW - 5;
 
   // Left: Weekly Goals & Notes Box
-  doc.setFillColor(239, 246, 255);
-  doc.setDrawColor(147, 197, 253);
-  doc.setLineWidth(0.35);
-  doc.roundedRect(margin, bottomY, leftGoalW, bottomH, 2.5, 2.5, 'FD');
+  doc.setFillColor(...M3_PDF.surfaceLow);
+  doc.setDrawColor(...M3_PDF.outline);
+  doc.setLineWidth(0.34);
+  doc.roundedRect(margin, bottomY, leftGoalW, bottomH, 3.6, 3.6, 'FD');
 
-  drawRobiMascotInPdf(doc, robiDataUrl, margin + 8.5, bottomY + bottomH / 2, 10.5, [255, 255, 255]);
+  drawRobiMascotInPdf(doc, robiDataUrl, margin + 9.2, bottomY + bottomH / 2, 10.2, M3_PDF.primaryContainer);
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(8.0);
-  doc.setTextColor(29, 78, 216);
-  doc.text(txt('HAFTANIN HEDEFLERİ & DENEME NOTLARI'), margin + 17, bottomY + 5.6);
-  doc.setDrawColor(191, 219, 254);
-  doc.line(margin + 17, bottomY + 12.2, margin + leftGoalW - 4, bottomY + 12.2);
-  doc.line(margin + 17, bottomY + 18.4, margin + leftGoalW - 4, bottomY + 18.4);
-  doc.line(margin + 17, bottomY + 24.4, margin + leftGoalW - 4, bottomY + 24.4);
+  doc.setTextColor(...M3_PDF.primaryDark);
+  doc.text(txt('HAFTANIN HEDEFLERİ & DENEME NOTLARI'), margin + 17.8, bottomY + 5.6);
+  doc.setDrawColor(...M3_PDF.outlineStrong);
+  doc.line(margin + 17.8, bottomY + 12.2, margin + leftGoalW - 4, bottomY + 12.2);
+  doc.line(margin + 17.8, bottomY + 18.4, margin + leftGoalW - 4, bottomY + 18.4);
+  doc.line(margin + 17.8, bottomY + 24.4, margin + leftGoalW - 4, bottomY + 24.4);
 
   // Right: Robi's Template Filling & Study Tips Box
-  doc.setFillColor(240, 249, 255);
-  doc.setDrawColor(125, 211, 252);
-  doc.setLineWidth(0.35);
-  doc.roundedRect(rightTipX, bottomY, rightTipW, bottomH, 2.5, 2.5, 'FD');
+  doc.setFillColor(...M3_PDF.primarySoft);
+  doc.setDrawColor(...M3_PDF.outlineStrong);
+  doc.setLineWidth(0.34);
+  doc.roundedRect(rightTipX, bottomY, rightTipW, bottomH, 3.6, 3.6, 'FD');
 
-  drawRobiMascotInPdf(doc, robiDataUrl, rightTipX + rightTipW - 9, bottomY + bottomH / 2, 11, [255, 255, 255]);
+  drawRobiMascotInPdf(doc, robiDataUrl, rightTipX + rightTipW - 9.2, bottomY + bottomH / 2, 10.6, M3_PDF.primaryContainer);
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(8.0);
-  doc.setTextColor(3, 105, 161);
+  doc.setTextColor(...M3_PDF.primaryDark);
   doc.text(txt("ROBİ'DEN PROGRAM HAZIRLAMA İPUÇLARI"), rightTipX + 4.5, bottomY + 5.6);
 
   const tmplTips = [
@@ -1093,26 +1171,26 @@ export async function exportOpticalFormToPDF(options?: OpticalFormOptions): Prom
     robiDataUrl
   );
 
-  // Öğrenci Bilgi Şeridi (y = 27 .. 41)
+  // Öğrenci Bilgi Şeridi (y = 27 .. 41) — M3 Expressive tonal strip
   const metaY = 27;
   const metaH = 14;
   doc.setFillColor(255, 255, 255);
-  doc.setDrawColor(147, 197, 253);
+  doc.setDrawColor(...M3_PDF.outline);
   doc.setLineWidth(0.35);
-  doc.roundedRect(margin, metaY, usableWidth, metaH, 2.2, 2.2, 'FD');
+  doc.roundedRect(margin, metaY, usableWidth, metaH, 3.2, 3.2, 'FD');
 
-  doc.setFillColor(239, 246, 255);
-  doc.roundedRect(margin, metaY, 39, metaH, 2.2, 2.2, 'F');
+  doc.setFillColor(...M3_PDF.surfaceLow);
+  doc.roundedRect(margin, metaY, 39, metaH, 3.2, 3.2, 'F');
   doc.rect(margin + 35, metaY, 4, metaH, 'F');
 
-  // Öğrenci bilgileri kutusunda mini Robi
-  drawRobiMascotInPdf(doc, robiDataUrl, margin + 6.5, metaY + 7.0, 7.6, [255, 255, 255]);
+  // Öğrenci bilgileri kutusunda M3 çokgenli Robi
+  drawRobiMascotInPdf(doc, robiDataUrl, margin + 6.9, metaY + 7.0, 7.2, M3_PDF.primaryContainer);
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(7.3);
-  doc.setTextColor(30, 58, 138);
-  doc.text(txt('ÖĞRENCİ'), margin + 24.5, metaY + 6.0, { align: 'center' });
-  doc.text(txt('BİLGİLERİ'), margin + 24.5, metaY + 10.2, { align: 'center' });
+  doc.setTextColor(...M3_PDF.primaryDark);
+  doc.text(txt('ÖĞRENCİ'), margin + 24.8, metaY + 6.0, { align: 'center' });
+  doc.text(txt('BİLGİLERİ'), margin + 24.8, metaY + 10.2, { align: 'center' });
 
   const studentName = options?.studentName?.trim();
   const gradeLabel = options?.grade?.trim();
@@ -1181,7 +1259,7 @@ export async function exportOpticalFormToPDF(options?: OpticalFormOptions): Prom
     {
       title: '1. TEST',
       subtitle: '15 Soru · 4 Şık',
-      headerRgb: [37, 99, 235],
+      headerRgb: M3_PDF.primary,
       colX: margin,
     },
     {
@@ -1195,46 +1273,46 @@ export async function exportOpticalFormToPDF(options?: OpticalFormOptions): Prom
   columns.forEach((col, colIdx) => {
     const { colX, headerRgb } = col;
 
-    // Sütun dış çerçevesi
+    // Sütun dış çerçevesi (OMR koordinatları korunur)
     doc.setFillColor(255, 255, 255);
-    doc.setDrawColor(147, 197, 253);
-    doc.setLineWidth(0.4);
-    doc.roundedRect(colX, gridY, colW, gridH, 2.5, 2.5, 'FD');
+    doc.setDrawColor(...M3_PDF.outline);
+    doc.setLineWidth(0.38);
+    doc.roundedRect(colX, gridY, colW, gridH, 3.4, 3.4, 'FD');
 
     // Sütun başlık bandı
     doc.setFillColor(headerRgb[0], headerRgb[1], headerRgb[2]);
-    doc.roundedRect(colX, gridY, colW, colHeaderH, 2.5, 2.5, 'F');
-    doc.rect(colX, gridY + colHeaderH - 3.5, colW, 3.5, 'F');
+    doc.roundedRect(colX, gridY, colW, colHeaderH, 3.4, 3.4, 'F');
+    doc.rect(colX, gridY + colHeaderH - 4.0, colW, 4.0, 'F');
 
     // Sol kısım: 1. TEST / 2. TEST etiketi
     doc.setFont(fontName, 'bold');
     doc.setFontSize(9.8);
     doc.setTextColor(255, 255, 255);
-    doc.text(txt(col.title), colX + 3.5, gridY + 6.0);
+    doc.text(txt(col.title), colX + 3.8, gridY + 6.0);
 
     doc.setFont(fontName, 'normal');
     doc.setFontSize(6.4);
-    doc.setTextColor(219, 234, 254);
-    doc.text(txt(col.subtitle), colX + 3.5, gridY + 11.0);
+    doc.setTextColor(...M3_PDF.primaryContainer);
+    doc.text(txt(col.subtitle), colX + 3.8, gridY + 11.0);
 
-    // Başlık ortasında sevimli Robi rozeti
-    drawRobiMascotInPdf(doc, robiDataUrl, colX + 28.5, gridY + 7.0, 6.8, [255, 255, 255]);
+    // Başlık ortasında M3 yuvarlatılmış çokgenli Robi rozeti
+    drawRobiMascotInPdf(doc, robiDataUrl, colX + 28.5, gridY + 7.0, 6.4, M3_PDF.primaryContainer);
 
-    // Sağ kısım: Test Numarası Yazma Boşluğu
+    // Sağ kısım: Test Numarası Yazma Boşluğu (pill biçimli)
     const testNoBoxX = colX + 35.5;
     const testNoBoxY = gridY + 2.2;
     const testNoBoxW = colW - 38.5; // 52.5mm
     const testNoBoxH = 9.6;
 
     doc.setFillColor(255, 255, 255);
-    doc.setDrawColor(191, 219, 254);
-    doc.setLineWidth(0.3);
-    doc.roundedRect(testNoBoxX, testNoBoxY, testNoBoxW, testNoBoxH, 1.6, 1.6, 'FD');
+    doc.setDrawColor(...M3_PDF.primaryContainer);
+    doc.setLineWidth(0.28);
+    doc.roundedRect(testNoBoxX, testNoBoxY, testNoBoxW, testNoBoxH, 2.8, 2.8, 'FD');
 
     doc.setFont(fontName, 'bold');
     doc.setFontSize(7.0);
-    doc.setTextColor(30, 58, 138);
-    doc.text(txt('TEST NO:'), testNoBoxX + 2.2, testNoBoxY + 6.2);
+    doc.setTextColor(...M3_PDF.primaryDark);
+    doc.text(txt('TEST NO:'), testNoBoxX + 2.5, testNoBoxY + 6.2);
 
     if (colIdx === 0 && testTitle) {
       doc.setFont(fontName, 'normal');
@@ -1315,19 +1393,19 @@ export async function exportOpticalFormToPDF(options?: OpticalFormOptions): Prom
     doc.line(colX + 18, subY, colX + 18, footerStartY);
 
     // Doğru / Yanlış / Boş / Net sonuç alanı
-    doc.setFillColor(239, 246, 255);
-    doc.roundedRect(colX + 0.2, footerStartY, colW - 0.4, colFooterH - 0.2, 2.2, 2.2, 'F');
+    doc.setFillColor(...M3_PDF.surfaceLow);
+    doc.roundedRect(colX + 0.2, footerStartY, colW - 0.4, colFooterH - 0.2, 3.0, 3.0, 'F');
     doc.rect(colX + 0.2, footerStartY, colW - 0.4, 3.5, 'F');
 
-    doc.setDrawColor(147, 197, 253);
-    doc.setLineWidth(0.35);
+    doc.setDrawColor(...M3_PDF.outline);
+    doc.setLineWidth(0.32);
     doc.line(colX, footerStartY, colX + colW, footerStartY);
 
     const miniStats: Array<{ label: string; color: [number, number, number] }> = [
-      { label: 'DOĞRU', color: [22, 163, 74] },
-      { label: 'YANLIŞ', color: [225, 29, 72] },
-      { label: 'BOŞ', color: [100, 116, 139] },
-      { label: 'NET', color: [37, 99, 235] },
+      { label: 'DOĞRU', color: M3_PDF.primary },
+      { label: 'YANLIŞ', color: M3_PDF.primaryDeep },
+      { label: 'BOŞ', color: M3_PDF.inkVariant },
+      { label: 'NET', color: M3_PDF.primaryDark },
     ];
     const mGap = 2.0;
     const mPad = 3.0;
@@ -1338,9 +1416,9 @@ export async function exportOpticalFormToPDF(options?: OpticalFormOptions): Prom
     miniStats.forEach((st, idx) => {
       const sx = colX + mPad + idx * (mW + mGap);
       doc.setFillColor(255, 255, 255);
-      doc.setDrawColor(st.color[0], st.color[1], st.color[2]);
+      doc.setDrawColor(...M3_PDF.outlineStrong);
       doc.setLineWidth(0.28);
-      doc.roundedRect(sx, mY, mW, mH, 1.3, 1.3, 'FD');
+      doc.roundedRect(sx, mY, mW, mH, 2.0, 2.0, 'FD');
 
       doc.setFont(fontName, 'bold');
       doc.setFontSize(5.6);
@@ -1349,30 +1427,30 @@ export async function exportOpticalFormToPDF(options?: OpticalFormOptions): Prom
     });
   });
 
-  // İki sütun arasında kesik çizgi ve ortada küçük Robi işareti
+  // İki sütun arasında kesik çizgi ve ortada M3 çokgenli Robi işareti
   const centerGapX = margin + colW + colGap / 2;
-  doc.setDrawColor(203, 213, 225);
+  doc.setDrawColor(...M3_PDF.outlineStrong);
   doc.setLineWidth(0.3);
   doc.setLineDashPattern([2, 2], 0);
   doc.line(centerGapX, gridY, centerGapX, gridY + gridH);
   doc.setLineDashPattern([], 0);
-  drawRobiMascotInPdf(doc, robiDataUrl, centerGapX, gridY + gridH / 2, 5.4, [239, 246, 255]);
+  drawRobiMascotInPdf(doc, robiDataUrl, centerGapX, gridY + gridH / 2, 5.2, M3_PDF.primaryContainer);
 
   // Zengin Alt Kodlama ve Çözüm İpuçları Kartı (y = 267.5 .. 291.5, h = 24mm)
   const tipsBoxY = 267.5;
   const tipsBoxH = 24.0;
-  doc.setFillColor(239, 246, 255);
-  doc.setDrawColor(147, 197, 253);
-  doc.setLineWidth(0.38);
-  doc.roundedRect(margin, tipsBoxY, usableWidth, tipsBoxH, 2.4, 2.4, 'FD');
+  doc.setFillColor(...M3_PDF.surfaceLow);
+  doc.setDrawColor(...M3_PDF.outline);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(margin, tipsBoxY, usableWidth, tipsBoxH, 3.6, 3.6, 'FD');
 
-  // Alt ipucu kutusunun solunda tek Robi maskotu
-  drawRobiMascotInPdf(doc, robiDataUrl, margin + 10.5, tipsBoxY + tipsBoxH / 2, 13.5, [255, 255, 255]);
+  // Alt ipucu kutusunun solunda M3 çokgenli Robi maskotu
+  drawRobiMascotInPdf(doc, robiDataUrl, margin + 10.8, tipsBoxY + tipsBoxH / 2, 13.0, M3_PDF.primaryContainer);
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(8.0);
-  doc.setTextColor(29, 78, 216);
-  doc.text(txt("ROBİ'DEN OPTİK KODLAMA VE ÇÖZÜM İPUÇLARI"), margin + 21, tipsBoxY + 5.2);
+  doc.setTextColor(...M3_PDF.primaryDark);
+  doc.text(txt("ROBİ'DEN OPTİK KODLAMA VE ÇÖZÜM İPUÇLARI"), margin + 21.5, tipsBoxY + 5.2);
 
   const optikTips = [
     '1. Daireyi taşırmadan koyu kurşun kalemle tamamen doldur; aynı soruda birden fazla şık işaretleme.',
@@ -1437,25 +1515,25 @@ export async function exportDenemeOpticalForm20ToPDF(options?: OpticalFormOption
     robiDataUrl
   );
 
-  // Öğrenci Bilgi Şeridi (y = 27 .. 41)
+  // Öğrenci Bilgi Şeridi (y = 27 .. 41) — M3 Expressive tonal strip
   const metaY = 27;
   const metaH = 14;
   doc.setFillColor(255, 255, 255);
-  doc.setDrawColor(147, 197, 253);
+  doc.setDrawColor(...M3_PDF.outline);
   doc.setLineWidth(0.35);
-  doc.roundedRect(margin, metaY, usableWidth, metaH, 2.2, 2.2, 'FD');
+  doc.roundedRect(margin, metaY, usableWidth, metaH, 3.2, 3.2, 'FD');
 
-  doc.setFillColor(239, 246, 255);
-  doc.roundedRect(margin, metaY, 39, metaH, 2.2, 2.2, 'F');
+  doc.setFillColor(...M3_PDF.surfaceLow);
+  doc.roundedRect(margin, metaY, 39, metaH, 3.2, 3.2, 'F');
   doc.rect(margin + 35, metaY, 4, metaH, 'F');
 
-  drawRobiMascotInPdf(doc, robiDataUrl, margin + 6.5, metaY + 7.0, 7.6, [255, 255, 255]);
+  drawRobiMascotInPdf(doc, robiDataUrl, margin + 6.9, metaY + 7.0, 7.2, M3_PDF.primaryContainer);
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(7.3);
-  doc.setTextColor(30, 58, 138);
-  doc.text(txt('ÖĞRENCİ'), margin + 24.5, metaY + 6.0, { align: 'center' });
-  doc.text(txt('BİLGİLERİ'), margin + 24.5, metaY + 10.2, { align: 'center' });
+  doc.setTextColor(...M3_PDF.primaryDark);
+  doc.text(txt('ÖĞRENCİ'), margin + 24.8, metaY + 6.0, { align: 'center' });
+  doc.text(txt('BİLGİLERİ'), margin + 24.8, metaY + 10.2, { align: 'center' });
 
   const studentName = options?.studentName?.trim();
   const gradeLabel = options?.grade?.trim();
@@ -1511,16 +1589,16 @@ export async function exportDenemeOpticalForm20ToPDF(options?: OpticalFormOption
   const optionLetters = ['A', 'B', 'C', 'D'];
   const optionOffsets = [29.0, 46.5, 64.0, 81.5];
 
-  // Dış Çerçeve
+  // Dış Çerçeve (OMR koordinatları korunur)
   doc.setFillColor(255, 255, 255);
-  doc.setDrawColor(147, 197, 253);
-  doc.setLineWidth(0.45);
-  doc.roundedRect(margin, gridY, usableWidth, gridH, 2.8, 2.8, 'FD');
+  doc.setDrawColor(...M3_PDF.outline);
+  doc.setLineWidth(0.42);
+  doc.roundedRect(margin, gridY, usableWidth, gridH, 3.6, 3.6, 'FD');
 
   // Üst Başlık Bandı
-  doc.setFillColor(37, 99, 235);
-  doc.roundedRect(margin, gridY, usableWidth, headerH, 2.8, 2.8, 'F');
-  doc.rect(margin, gridY + headerH - 4, usableWidth, 4, 'F');
+  doc.setFillColor(...M3_PDF.primary);
+  doc.roundedRect(margin, gridY, usableWidth, headerH, 3.6, 3.6, 'F');
+  doc.rect(margin, gridY + headerH - 4.2, usableWidth, 4.2, 'F');
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(10.8);
@@ -1529,26 +1607,26 @@ export async function exportDenemeOpticalForm20ToPDF(options?: OpticalFormOption
 
   doc.setFont(fontName, 'normal');
   doc.setFontSize(7.3);
-  doc.setTextColor(219, 234, 254);
+  doc.setTextColor(...M3_PDF.primaryContainer);
   doc.text(txt('Sol: Soru 01 – 10  |  Sağ: Soru 11 – 20  ·  4 Şık (A, B, C, D)'), margin + 5, gridY + 11.6);
 
-  // Başlıkta Robi rozeti
-  drawRobiMascotInPdf(doc, robiDataUrl, margin + 103.5, gridY + 7.5, 9.2, [255, 255, 255]);
+  // Başlıkta M3 çokgenli Robi rozeti
+  drawRobiMascotInPdf(doc, robiDataUrl, margin + 103.5, gridY + 7.5, 8.6, M3_PDF.primaryContainer);
 
-  // Deneme No / Ders Yazma Kutusu
+  // Deneme No / Ders Yazma Kutusu (pill biçimli)
   const boxX = margin + usableWidth - 76;
   const boxY = gridY + 2.4;
   const boxW = 71;
   const boxH = 10.2;
   doc.setFillColor(255, 255, 255);
-  doc.setDrawColor(191, 219, 254);
-  doc.setLineWidth(0.3);
-  doc.roundedRect(boxX, boxY, boxW, boxH, 1.8, 1.8, 'FD');
+  doc.setDrawColor(...M3_PDF.primaryContainer);
+  doc.setLineWidth(0.28);
+  doc.roundedRect(boxX, boxY, boxW, boxH, 3.0, 3.0, 'FD');
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(7.2);
-  doc.setTextColor(30, 58, 138);
-  doc.text(txt('DENEME NO / DERS:'), boxX + 2.2, boxY + 6.5);
+  doc.setTextColor(...M3_PDF.primaryDark);
+  doc.text(txt('DENEME NO / DERS:'), boxX + 2.6, boxY + 6.5);
   if (testTitle) {
     doc.setFont(fontName, 'normal');
     doc.setFontSize(7.2);
@@ -1639,22 +1717,22 @@ export async function exportDenemeOpticalForm20ToPDF(options?: OpticalFormOption
     }
   });
 
-  // Alt Birleşik 20 Soru Sonuç Kutuları + Solda Tek Robi
-  doc.setFillColor(239, 246, 255);
-  doc.roundedRect(margin + 0.2, footerStartY, usableWidth - 0.4, footerH - 0.2, 2.5, 2.5, 'F');
+  // Alt Birleşik 20 Soru Sonuç Kutuları + Solda M3 çokgenli Robi
+  doc.setFillColor(...M3_PDF.surfaceLow);
+  doc.roundedRect(margin + 0.2, footerStartY, usableWidth - 0.4, footerH - 0.2, 3.2, 3.2, 'F');
   doc.rect(margin + 0.2, footerStartY, usableWidth - 0.4, 4, 'F');
 
-  doc.setDrawColor(147, 197, 253);
-  doc.setLineWidth(0.4);
+  doc.setDrawColor(...M3_PDF.outline);
+  doc.setLineWidth(0.35);
   doc.line(margin, footerStartY, margin + usableWidth, footerStartY);
 
-  drawRobiMascotInPdf(doc, robiDataUrl, margin + 7.5, footerStartY + footerH / 2, 9.2, [255, 255, 255]);
+  drawRobiMascotInPdf(doc, robiDataUrl, margin + 7.8, footerStartY + footerH / 2, 8.8, M3_PDF.primaryContainer);
 
   const denemeStats: Array<{ label: string; color: [number, number, number] }> = [
-    { label: 'TOPLAM DOĞRU', color: [22, 163, 74] },
-    { label: 'TOPLAM YANLIŞ', color: [225, 29, 72] },
-    { label: 'BOŞ SORU', color: [100, 116, 139] },
-    { label: 'NET (3Y = 1D)', color: [37, 99, 235] },
+    { label: 'TOPLAM DOĞRU', color: M3_PDF.primary },
+    { label: 'TOPLAM YANLIŞ', color: M3_PDF.primaryDeep },
+    { label: 'BOŞ SORU', color: M3_PDF.inkVariant },
+    { label: 'NET (3Y = 1D)', color: M3_PDF.primaryDark },
   ];
   const dLeftPad = 15.5;
   const dRightPad = 4.0;
@@ -1666,9 +1744,9 @@ export async function exportDenemeOpticalForm20ToPDF(options?: OpticalFormOption
   denemeStats.forEach((st, idx) => {
     const sx = margin + dLeftPad + idx * (dW + dGap);
     doc.setFillColor(255, 255, 255);
-    doc.setDrawColor(st.color[0], st.color[1], st.color[2]);
-    doc.setLineWidth(0.35);
-    doc.roundedRect(sx, dY, dW, dH, 1.8, 1.8, 'FD');
+    doc.setDrawColor(...M3_PDF.outlineStrong);
+    doc.setLineWidth(0.32);
+    doc.roundedRect(sx, dY, dW, dH, 2.4, 2.4, 'FD');
 
     doc.setFont(fontName, 'bold');
     doc.setFontSize(6.5);
@@ -1679,17 +1757,17 @@ export async function exportDenemeOpticalForm20ToPDF(options?: OpticalFormOption
   // Zengin Alt Deneme Sınavı & Optik İpuçları Kartı (y = 267.5 .. 291.5, h = 24mm)
   const tipsBoxY = 267.5;
   const tipsBoxH = 24.0;
-  doc.setFillColor(239, 246, 255);
-  doc.setDrawColor(147, 197, 253);
-  doc.setLineWidth(0.38);
-  doc.roundedRect(margin, tipsBoxY, usableWidth, tipsBoxH, 2.4, 2.4, 'FD');
+  doc.setFillColor(...M3_PDF.surfaceLow);
+  doc.setDrawColor(...M3_PDF.outline);
+  doc.setLineWidth(0.35);
+  doc.roundedRect(margin, tipsBoxY, usableWidth, tipsBoxH, 3.6, 3.6, 'FD');
 
-  drawRobiMascotInPdf(doc, robiDataUrl, margin + 10.5, tipsBoxY + tipsBoxH / 2, 13.5, [255, 255, 255]);
+  drawRobiMascotInPdf(doc, robiDataUrl, margin + 10.8, tipsBoxY + tipsBoxH / 2, 13.0, M3_PDF.primaryContainer);
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(8.0);
-  doc.setTextColor(29, 78, 216);
-  doc.text(txt("ROBİ'DEN DENEME SINAVI VE OPTİK İPUÇLARI"), margin + 21, tipsBoxY + 5.2);
+  doc.setTextColor(...M3_PDF.primaryDark);
+  doc.text(txt("ROBİ'DEN DENEME SINAVI VE OPTİK İPUÇLARI"), margin + 21.5, tipsBoxY + 5.2);
 
   const denemeTips = [
     "1. Kodlamayı soruları çözdükçe ya da 5'erli gruplar halinde yap; son dakikaya bırakıp acele etme.",
@@ -2738,6 +2816,7 @@ export async function exportResourceLessonToPDF(
   const hasTr = await ensureTurkishFonts(doc);
   const fontName = hasTr ? 'LiberationSans' : 'helvetica';
   const txt = (s: string | undefined | null) => (hasTr ? s || '' : trToAscii(s));
+  const robiDataUrl = await ensureRobiImageDataUrl();
 
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -2745,29 +2824,19 @@ export async function exportResourceLessonToPDF(
   const usableWidth = pageWidth - margin * 2;
   const accent = getSubjectRgb(lesson.detectedSubject);
 
-  doc.setFillColor(13, 132, 255);
-  doc.roundedRect(margin, margin, usableWidth, 24, 3, 3, 'F');
+  drawBluePrinterHeader(
+    doc,
+    pageWidth,
+    margin,
+    fontName,
+    txt('Kaynaktan Ders Özeti'),
+    txt(`${lesson.grade} · ${lesson.detectedSubject} · ${lesson.detectedTopic} · ${lesson.estimatedMinutes} dk`),
+    txt(studentName ? studentName.slice(0, 18) : 'DERS ÖZETİ'),
+    txt(lesson.sourceLabel.slice(0, 22)),
+    robiDataUrl
+  );
 
-  doc.setFont(fontName, 'bold');
-  doc.setFontSize(13);
-  doc.setTextColor(255, 255, 255);
-  doc.text(txt('okulGO AI · Kaynaktan Ders Özeti'), margin + 5, margin + 8.5);
-
-  doc.setFont(fontName, 'normal');
-  doc.setFontSize(8.5);
-  doc.setTextColor(226, 240, 255);
-  const metaLine = `${lesson.grade} · ${lesson.detectedSubject} · ${lesson.detectedTopic} · ${lesson.estimatedMinutes} dk`;
-  doc.text(txt(metaLine), margin + 5, margin + 15.5);
-  if (studentName) {
-    doc.text(txt(`Öğrenci: ${studentName}`), pageWidth - margin - 5, margin + 8.5, {
-      align: 'right',
-    });
-  }
-  doc.text(txt(`Kaynak: ${lesson.sourceLabel.slice(0, 42)}`), pageWidth - margin - 5, margin + 15.5, {
-    align: 'right',
-  });
-
-  let y = margin + 30;
+  let y = 31;
 
   doc.setFont(fontName, 'bold');
   doc.setFontSize(12.5);
@@ -2857,28 +2926,27 @@ export async function exportTrialReportToPDF(
   const hasTrFont = await ensureTurkishFonts(doc);
   const fontName = hasTrFont ? 'LiberationSans' : 'helvetica';
   const txt = (value: string) => (hasTrFont ? value : trToAscii(value));
+  const robiDataUrl = await ensureRobiImageDataUrl();
 
   const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
   const margin = 12;
   const contentWidth = pageWidth - margin * 2;
-  const brandBlue: [number, number, number] = [13, 132, 255];
+  const brandBlue: [number, number, number] = M3_PDF.primary;
 
-  doc.setFillColor(...brandBlue);
-  doc.rect(0, 0, pageWidth, 24, 'F');
-  doc.setTextColor(255, 255, 255);
-  doc.setFont(fontName, 'bold');
-  doc.setFontSize(13.5);
-  doc.text(txt(`okulGO AI · ${report.examTitle}`), margin, 10);
-  doc.setFont(fontName, 'normal');
-  doc.setFontSize(8.5);
-  doc.text(
-    txt(`Öğrenci: ${studentName || 'Öğrenci'}   |   Sınıf: ${report.grade}   |   Tarih: ${report.examDate}`),
+  drawBluePrinterHeader(
+    doc,
+    pageWidth,
     margin,
-    18
+    fontName,
+    txt(report.examTitle),
+    txt(`Öğrenci: ${studentName || 'Öğrenci'} · Sınıf: ${report.grade} · Tarih: ${report.examDate}`),
+    txt('DENEME RAPORU'),
+    txt(`${report.totalNet.toFixed(2)} Net`),
+    robiDataUrl
   );
 
-  let y = 30;
+  let y = 29;
   const stats = [
     { label: 'Toplam Net', val: report.totalNet.toFixed(2) },
     { label: 'İsabet', val: `%${report.overallAccuracyPercent}` },
@@ -2889,16 +2957,17 @@ export async function exportTrialReportToPDF(
   const boxW = (contentWidth - 12) / 5;
   stats.forEach((st, idx) => {
     const x = margin + idx * (boxW + 3);
-    doc.setFillColor(248, 250, 252);
-    doc.setDrawColor(203, 213, 225);
-    doc.roundedRect(x, y, boxW, 13, 2, 2, 'FD');
-    doc.setTextColor(100, 116, 139);
+    doc.setFillColor(...M3_PDF.surfaceLow);
+    doc.setDrawColor(...M3_PDF.outline);
+    doc.setLineWidth(0.3);
+    doc.roundedRect(x, y, boxW, 13.5, 3.0, 3.0, 'FD');
+    doc.setTextColor(...M3_PDF.primaryDeep);
     doc.setFont(fontName, 'bold');
     doc.setFontSize(7.2);
     doc.text(txt(st.label), x + boxW / 2, y + 4.8, { align: 'center' });
-    doc.setTextColor(15, 23, 42);
+    doc.setTextColor(...M3_PDF.primaryDark);
     doc.setFontSize(10);
-    doc.text(txt(st.val), x + boxW / 2, y + 10.5, { align: 'center' });
+    doc.text(txt(st.val), x + boxW / 2, y + 10.6, { align: 'center' });
   });
 
   y += 18;
@@ -3009,3 +3078,161 @@ export async function exportTrialReportToPDF(
 
 
 
+export async function exportOkulGo2027CalendarToPDF(): Promise<void> {
+  const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a4' });
+  const hasTrFont = await ensureTurkishFonts(doc);
+  const fontName = hasTrFont ? 'LiberationSans' : 'helvetica';
+  const txt = (value: string) => (hasTrFont ? value : trToAscii(value));
+  const robiDataUrl = await ensureRobiImageDataUrl();
+
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const margin = 10;
+  const contentWidth = pageWidth - margin * 2;
+  const brandBlue: [number, number, number] = [13, 132, 255];
+
+  const months2027 = [
+    { name: 'Ocak 2027', days: 31, startDay: 4 },
+    { name: 'Şubat 2027', days: 28, startDay: 0 },
+    { name: 'Mart 2027', days: 31, startDay: 0 },
+    { name: 'Nisan 2027', days: 30, startDay: 3 },
+    { name: 'Mayıs 2027', days: 31, startDay: 5 },
+    { name: 'Haziran 2027', days: 30, startDay: 1 },
+    { name: 'Temmuz 2027', days: 31, startDay: 3 },
+    { name: 'Ağustos 2027', days: 31, startDay: 6 },
+    { name: 'Eylül 2027', days: 30, startDay: 2 },
+    { name: 'Ekim 2027', days: 31, startDay: 4 },
+    { name: 'Kasım 2027', days: 30, startDay: 0 },
+    { name: 'Aralık 2027', days: 31, startDay: 2 },
+  ];
+
+  const drawCalendarPage = (monthSlice: typeof months2027, pageNum: number) => {
+    if (pageNum > 1) doc.addPage();
+
+    drawBluePrinterHeader(
+      doc,
+      pageWidth,
+      margin,
+      fontName,
+      txt(`2027 Eğitim & Sınav Takvimi`),
+      txt('Türkiye Yüzyılı Maarif Modeli · Yazılı Haftaları, LGS Provaları & Robi Günlük Çalışma Planı'),
+      txt('ROBİ TAKVİM'),
+      txt(`Bölüm ${pageNum} / 2 · A4 Yatay`),
+      robiDataUrl
+    );
+
+    const startY = 28;
+    const colW = (contentWidth - 8) / 3;
+    const rowH = (pageHeight - startY - 14) / 2;
+
+    monthSlice.forEach((m, idx) => {
+      const col = idx % 3;
+      const row = Math.floor(idx / 3);
+      const x = margin + col * (colW + 4);
+      const y = startY + row * (rowH + 3.5);
+      const palette = DAY_THEME_PALETTE[(idx + (pageNum - 1) * 3) % DAY_THEME_PALETTE.length];
+
+      // M3 Expressive tonal month card
+      doc.setFillColor(...M3_PDF.surfaceLow);
+      doc.setDrawColor(...M3_PDF.outline);
+      doc.setLineWidth(0.32);
+      doc.roundedRect(x, y, colW, rowH, 3.8, 3.8, 'FD');
+
+      // Rounded pill month header
+      doc.setFillColor(...M3_PDF.primaryContainer);
+      doc.roundedRect(x + 2.5, y + 2.5, colW - 5, 7.6, 3.8, 3.8, 'F');
+      drawM3RoundedPoly(doc, x + 7.2, y + 6.3, 2.3, 1.95, 8, palette.header, Math.PI / 8);
+
+      doc.setTextColor(...M3_PDF.primaryDark);
+      doc.setFont(fontName, 'bold');
+      doc.setFontSize(9.2);
+      doc.text(txt(m.name), x + colW / 2, y + 7.4, { align: 'center' });
+
+      const daysOfWeek = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'];
+      const cellW = (colW - 6) / 7;
+      const cellH = (rowH - 19) / 6;
+      let curY = y + 11.4;
+
+      doc.setTextColor(...M3_PDF.primaryDeep);
+      doc.setFont(fontName, 'bold');
+      doc.setFontSize(7.1);
+      daysOfWeek.forEach((d, dIdx) => {
+        doc.text(txt(d), x + 3 + dIdx * cellW + cellW / 2, curY + 3.2, { align: 'center' });
+      });
+
+      curY += 5.4;
+      doc.setFont(fontName, 'normal');
+      doc.setFontSize(7.6);
+
+      let dayNum = 1;
+      const dayOfWeek = m.startDay;
+
+      for (let week = 0; week < 6; week++) {
+        if (dayNum > m.days) break;
+        let curX = x + 3;
+
+        for (let d = 0; d < 7; d++) {
+          if (week === 0 && d < dayOfWeek) {
+            // empty
+          } else if (dayNum > m.days) {
+            // empty
+          } else {
+            const isWeekend = d >= 5;
+            let isSpecial = false;
+
+            if (m.name.includes('Ocak') && dayNum === 15) isSpecial = true;
+            if (m.name.includes('Şubat') && dayNum === 8) isSpecial = true;
+            if (m.name.includes('Nisan') && (dayNum === 12 || dayNum === 23)) isSpecial = true;
+            if (m.name.includes('Haziran') && dayNum === 18) isSpecial = true;
+            if (m.name.includes('Eylül') && dayNum === 6) isSpecial = true;
+            if (m.name.includes('Kasım') && dayNum === 10) isSpecial = true;
+
+            if (isSpecial) {
+              drawM3RoundedPoly(
+                doc,
+                curX + cellW / 2,
+                curY + cellH / 2 - 0.5,
+                3.4,
+                2.85,
+                8,
+                brandBlue,
+                Math.PI / 8
+              );
+              doc.setTextColor(255, 255, 255);
+              doc.setFont(fontName, 'bold');
+            } else if (isWeekend) {
+              doc.setTextColor(122, 140, 168);
+              doc.setFont(fontName, 'normal');
+            } else {
+              doc.setTextColor(...M3_PDF.ink);
+              doc.setFont(fontName, 'normal');
+            }
+
+            doc.text(String(dayNum), curX + cellW / 2, curY + cellH / 2 + 0.6, { align: 'center' });
+            dayNum++;
+          }
+          curX += cellW;
+        }
+        curY += cellH;
+      }
+    });
+
+    // Subtle M3 polygon legend & footer
+    drawM3RoundedPoly(doc, margin + 2.5, pageHeight - 6.0, 2.2, 1.85, 8, brandBlue, Math.PI / 8);
+    doc.setFont(fontName, 'bold');
+    doc.setFontSize(7.2);
+    doc.setTextColor(...M3_PDF.primaryDark);
+    doc.text(txt('Önemli Okul / Sınav Günü'), margin + 6.5, pageHeight - 5.0);
+
+    doc.setFont(fontName, 'normal');
+    doc.setTextColor(...M3_PDF.primary);
+    doc.text(txt('· okulGO AI · Robi Destekli 2027 Yıllık Çalışma & Sınav Takvimi'), margin + 40.5, pageHeight - 5.0);
+    doc.setTextColor(...M3_PDF.inkVariant);
+    doc.text(`Sayfa ${pageNum} / 2`, pageWidth - margin, pageHeight - 5.0, { align: 'right' });
+  };
+
+  drawCalendarPage(months2027.slice(0, 6), 1);
+  drawCalendarPage(months2027.slice(6, 12), 2);
+
+  doc.save('okulGO_Robi_2027_Egitim_Takvimi.pdf');
+}

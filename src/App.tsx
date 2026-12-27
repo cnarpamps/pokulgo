@@ -1,23 +1,18 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import {
   Home,
   Plus,
   ChevronRight,
-  FlaskConical,
   Trophy,
-  HelpCircle,
-  Camera,
   Clock,
   LayoutGrid,
   X,
   Bot,
-  Sparkles,
   Moon,
   Sun,
   GraduationCap,
   Check,
   Rocket,
-  FileUp,
   MailCheck,
   Palette,
   MessageSquareHeart,
@@ -26,51 +21,20 @@ import {
   Gamepad2,
   LogOut,
   ShieldCheck,
+  FolderOpen,
 } from 'lucide-react';
 import { NAV_CATEGORIES } from './data/navCategories';
 import { Navbar } from './components/Navbar';
-import { AuthModal } from './components/AuthModal';
-import { AccountSecurityModal, AccountSecurityTab } from './components/AccountSecurityModal';
-import { RobiAvatarStudioModal } from './components/RobiAvatarStudioModal';
-import { SubscriptionModal } from './components/SubscriptionModal';
-import { UltraModal } from './components/UltraModal';
-import { IntroModal } from './components/IntroModal';
-import { RobiChatWidget } from './components/RobiChatWidget';
-import { ScheduleForm } from './components/ScheduleForm';
-import { ScheduleView } from './components/ScheduleView';
-import { PomodoroTimer } from './components/PomodoroTimer';
-import { MebCurriculumGuide } from './components/MebCurriculumGuide';
-import { Grade7GamesHub } from './components/Grade7GamesHub';
-import { NotebookPanel } from './components/NotebookPanel';
+import type { AccountSecurityTab } from './components/AccountSecurityModal';
 import { RobiMascotIcon } from './components/RobiMascotIcon';
-import { RobiPage } from './components/RobiPage';
-import { AdminFilesPanel } from './components/AdminFilesPanel';
-import { LeaderboardPanel } from './components/LeaderboardPanel';
-import { PlansBlogPage } from './components/PlansBlogPage';
-import { OpticalAnalysisPanel } from './components/OpticalAnalysisPanel';
-import { AboutPage } from './components/AboutPage';
-import { QuestionTrackerPanel } from './components/QuestionTrackerPanel';
-import { ExamWeekPanel } from './components/ExamWeekPanel';
-import { FlashcardsPanel } from './components/FlashcardsPanel';
-import { TeacherResourcesPanel } from './components/TeacherResourcesPanel';
-import { BetaTesterPanel } from './components/BetaTesterPanel';
-import { ResourceLessonStudio } from './components/ResourceLessonStudio';
-import { TrialReportPanel } from './components/TrialReportPanel';
-import { PhotoSolverPanel } from './components/PhotoSolverPanel';
-import { Recap2026Panel } from './components/Recap2026Panel';
-import { FaqPage } from './components/FaqPage';
-import { DirectMessagesPanel } from './components/DirectMessagesPanel';
-import { SocialTunnelPanel } from './components/SocialTunnelPanel';
-import { StandaloneMistakeBoxPage } from './components/MistakeBoxPanel';
 import { publishFriendStudyActivityInFirestore } from './services/firestoreSocial';
-import { FullScreenProfileModal } from './components/FullScreenProfileModal';
-import { CategoryHubScreen } from './components/CategoryHubScreen';
 import { HomePage, AppTab } from './components/HomePage';
 import { RightProgressSidebar } from './components/RightProgressSidebar';
-import { BannerPresetPayload } from './components/HomeBanners';
+import type { BannerPresetPayload } from './components/HomeBanners';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { OkulGoStreakShareModal, triggerOkulGoStreakShareModal } from './components/OkulGoStreakShareModal';
 import { SoftGlassColorOrbs } from './components/SoftGlassColorOrbs';
+import { M3ShapeDefs } from './components/M3ShapeDefs';
 import { WelcomeLandingGate } from './components/WelcomeLandingGate';
 import { AdminFileItem, AISchedule, SavedScheduleItem, User } from './types';
 import { maskEmail } from './utils/maskSensitive';
@@ -108,6 +72,50 @@ import {
 import { subscribeDmConversationsFromFirestore } from './services/firestoreSocial';
 import { joinClassLeagueByCodeInFirestore } from './services/firestoreClassLeague';
 
+// Lazy-loaded pages & modals (cuts initial JS parse & memory dramatically on budget phones)
+const AuthModal = lazy(() => import('./components/AuthModal').then((m) => ({ default: m.AuthModal })));
+const AccountSecurityModal = lazy(() => import('./components/AccountSecurityModal').then((m) => ({ default: m.AccountSecurityModal })));
+const RobiAvatarStudioModal = lazy(() => import('./components/RobiAvatarStudioModal').then((m) => ({ default: m.RobiAvatarStudioModal })));
+const SubscriptionModal = lazy(() => import('./components/SubscriptionModal').then((m) => ({ default: m.SubscriptionModal })));
+const UltraModal = lazy(() => import('./components/UltraModal').then((m) => ({ default: m.UltraModal })));
+const IntroModal = lazy(() => import('./components/IntroModal').then((m) => ({ default: m.IntroModal })));
+const RobiChatWidget = lazy(() => import('./components/RobiChatWidget').then((m) => ({ default: m.RobiChatWidget })));
+const ScheduleForm = lazy(() => import('./components/ScheduleForm').then((m) => ({ default: m.ScheduleForm })));
+const ScheduleView = lazy(() => import('./components/ScheduleView').then((m) => ({ default: m.ScheduleView })));
+const PomodoroTimer = lazy(() => import('./components/PomodoroTimer').then((m) => ({ default: m.PomodoroTimer })));
+const MebCurriculumGuide = lazy(() => import('./components/MebCurriculumGuide').then((m) => ({ default: m.MebCurriculumGuide })));
+const Grade7GamesHub = lazy(() => import('./components/Grade7GamesHub').then((m) => ({ default: m.Grade7GamesHub })));
+const NotebookPanel = lazy(() => import('./components/NotebookPanel').then((m) => ({ default: m.NotebookPanel })));
+const RobiPage = lazy(() => import('./components/RobiPage').then((m) => ({ default: m.RobiPage })));
+const RobiFilesPanel = lazy(() => import('./components/RobiFilesPanel').then((m) => ({ default: m.RobiFilesPanel })));
+const AdminFilesPanel = lazy(() => import('./components/AdminFilesPanel').then((m) => ({ default: m.AdminFilesPanel })));
+const LeaderboardPanel = lazy(() => import('./components/LeaderboardPanel').then((m) => ({ default: m.LeaderboardPanel })));
+const PlansBlogPage = lazy(() => import('./components/PlansBlogPage').then((m) => ({ default: m.PlansBlogPage })));
+const OpticalAnalysisPanel = lazy(() => import('./components/OpticalAnalysisPanel').then((m) => ({ default: m.OpticalAnalysisPanel })));
+const AboutPage = lazy(() => import('./components/AboutPage').then((m) => ({ default: m.AboutPage })));
+const QuestionTrackerPanel = lazy(() => import('./components/QuestionTrackerPanel').then((m) => ({ default: m.QuestionTrackerPanel })));
+const ExamWeekPanel = lazy(() => import('./components/ExamWeekPanel').then((m) => ({ default: m.ExamWeekPanel })));
+const FlashcardsPanel = lazy(() => import('./components/FlashcardsPanel').then((m) => ({ default: m.FlashcardsPanel })));
+const TeacherResourcesPanel = lazy(() => import('./components/TeacherResourcesPanel').then((m) => ({ default: m.TeacherResourcesPanel })));
+const BetaTesterPanel = lazy(() => import('./components/BetaTesterPanel').then((m) => ({ default: m.BetaTesterPanel })));
+const ResourceLessonStudio = lazy(() => import('./components/ResourceLessonStudio').then((m) => ({ default: m.ResourceLessonStudio })));
+const TrialReportPanel = lazy(() => import('./components/TrialReportPanel').then((m) => ({ default: m.TrialReportPanel })));
+const PhotoSolverPanel = lazy(() => import('./components/PhotoSolverPanel').then((m) => ({ default: m.PhotoSolverPanel })));
+const Recap2026Panel = lazy(() => import('./components/Recap2026Panel').then((m) => ({ default: m.Recap2026Panel })));
+const FaqPage = lazy(() => import('./components/FaqPage').then((m) => ({ default: m.FaqPage })));
+const DirectMessagesPanel = lazy(() => import('./components/DirectMessagesPanel').then((m) => ({ default: m.DirectMessagesPanel })));
+const SocialTunnelPanel = lazy(() => import('./components/SocialTunnelPanel').then((m) => ({ default: m.SocialTunnelPanel })));
+const StandaloneMistakeBoxPage = lazy(() => import('./components/MistakeBoxPanel').then((m) => ({ default: m.StandaloneMistakeBoxPage })));
+const FullScreenProfileModal = lazy(() => import('./components/FullScreenProfileModal').then((m) => ({ default: m.FullScreenProfileModal })));
+const CategoryHubScreen = lazy(() => import('./components/CategoryHubScreen').then((m) => ({ default: m.CategoryHubScreen })));
+
+const TabLoadingFallback: React.FC = () => (
+  <div className="w-full min-h-[260px] flex flex-col items-center justify-center gap-3 p-8 text-center">
+    <span className="w-12 h-12 m3-poly-12 bg-[#D3E7FF] dark:bg-[#0C4388] m3-spin-poly" aria-hidden="true" />
+    <span className="text-xs font-extrabold text-[#445268] dark:text-[#B4C4DB]">Yükleniyor...</span>
+  </div>
+);
+
 const VALID_URL_TABS: ReadonlySet<AppTab> = new Set<AppTab>([
   'home',
   'robi',
@@ -117,6 +125,7 @@ const VALID_URL_TABS: ReadonlySet<AppTab> = new Set<AppTab>([
   'curriculum',
   'games',
   'notes',
+  'robiFiles',
   'leaderboard',
   'admin',
   'plans',
@@ -563,6 +572,7 @@ export default function App() {
 
   return (
     <>
+      <M3ShapeDefs />
       {!user ? (
         <WelcomeLandingGate
           onOpenAuth={openAuthModalWith}
@@ -590,7 +600,7 @@ export default function App() {
         hasSchedule={!!currentSchedule}
         isDarkMode={isDarkMode}
         onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
-        onOpenRobiChat={() => setIsRobiChatOpen(true)}
+        onOpenRobiChat={() => navigateToTab('robi')}
         onSelectGame={(gameId) => {
           setPendingGameId(gameId);
           navigateToTab('games');
@@ -647,29 +657,29 @@ export default function App() {
 
       {/* Desktop Shell: Soft Glass Left Rail + Center Canvas + Right Progress Sidebar */}
       <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto flex items-start gap-4 lg:px-5 lg:pt-5">
-        <div className="hidden lg:flex flex-col sticky top-[88px] z-30 shrink-0 print:hidden w-[204px] xl:w-[214px]">
+        <div className="hidden lg:flex flex-col sticky top-[88px] z-30 shrink-0 print:hidden w-[188px] xl:w-[198px]">
           <aside
             aria-label="Ana Gezinme Çubuğu"
-            className="flex flex-col w-full p-3 rounded-[30px] hyper-glass gap-1.5"
+            className="flex flex-col w-full p-2.5 rounded-[28px] hyper-glass gap-1.5"
           >
             <nav className="flex flex-col gap-1 w-full">
               <button
                 type="button"
                 onClick={() => navigateToTab('home')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
                   activeTab === 'home' && !openCategoryId
-                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                    : 'border-transparent hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                    ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
+                    : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
                 }`}
               >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                <span className={`w-8 h-8 m3-poly-12 flex items-center justify-center shrink-0 ${
                   activeTab === 'home' && !openCategoryId
-                    ? 'bg-[#005ECA] text-white'
-                    : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400'
+                    ? 'bg-[#0D84FF] text-white'
+                    : 'bg-[#E5EDF8] dark:bg-[#1E2E4A] text-[#0D84FF] dark:text-[#82C4FF]'
                 }`}>
                   <Home className="w-4 h-4" />
                 </span>
-                <span className="text-[13px] font-bold whitespace-nowrap">
+                <span className="text-[13px] whitespace-nowrap">
                   Ana Sayfa
                 </span>
               </button>
@@ -677,261 +687,121 @@ export default function App() {
               <button
                 type="button"
                 onClick={() => navigateToTab('robi')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
                   activeTab === 'robi' && !openCategoryId
-                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                    : 'border-transparent hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                    ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
+                    : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
                 }`}
               >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                <span className={`w-8 h-8 m3-poly-12 flex items-center justify-center shrink-0 ${
                   activeTab === 'robi' && !openCategoryId
-                    ? 'bg-[#005ECA] text-white'
-                    : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400'
+                    ? 'bg-[#0D84FF] text-white'
+                    : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF]'
                 }`}>
                   <Bot className="w-4 h-4" />
                 </span>
-                <span className="text-[13px] font-bold whitespace-nowrap flex items-center gap-1.5">
-                  <span>Robi AI</span>
-                  <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-sky-200/80 dark:bg-sky-900/60 text-[#0D84FF] dark:text-sky-300 font-extrabold">Yeni</span>
+                <span className="text-[13px] whitespace-nowrap">
+                  Robi AI
                 </span>
               </button>
 
               <button
                 type="button"
-                onClick={() => navigateToTab('resourceLesson')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                  activeTab === 'resourceLesson' && !openCategoryId
-                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                    : 'border-transparent hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                onClick={() => navigateToTab('robiFiles')}
+                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
+                  activeTab === 'robiFiles' && !openCategoryId
+                    ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
+                    : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
                 }`}
               >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                  activeTab === 'resourceLesson' && !openCategoryId
-                    ? 'bg-[#005ECA] text-white'
-                    : 'bg-emerald-100 dark:bg-[#133227] text-emerald-600 dark:text-emerald-400'
+                <span className={`w-8 h-8 m3-poly flex items-center justify-center shrink-0 ${
+                  activeTab === 'robiFiles' && !openCategoryId
+                    ? 'bg-[#0D84FF] text-white'
+                    : 'bg-[#DCEBFF] dark:bg-[#163461] text-[#1565C0] dark:text-[#82C4FF]'
                 }`}>
-                  <FileUp className="w-4 h-4" />
+                  <FolderOpen className="w-4 h-4" />
                 </span>
-                <span className="text-[13px] font-bold whitespace-nowrap">
-                  Kaynaktan Ders
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateToTab('solver')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                  activeTab === 'solver' && !openCategoryId
-                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                    : 'border-transparent hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                  activeTab === 'solver' && !openCategoryId
-                    ? 'bg-[#005ECA] text-white'
-                    : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400'
-                }`}>
-                  <Camera className="w-4 h-4" />
-                </span>
-                <span className="text-[13px] font-bold whitespace-nowrap">
-                  Soru Çözücü
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateToTab('leaderboard')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                  activeTab === 'leaderboard' && !openCategoryId
-                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                    : 'border-transparent hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                  activeTab === 'leaderboard' && !openCategoryId
-                    ? 'bg-[#005ECA] text-white'
-                    : 'bg-amber-100 dark:bg-[#2D2212] text-amber-600 dark:text-amber-400'
-                }`}>
-                  <Trophy className="w-4 h-4" />
-                </span>
-                <span className="text-[13px] font-bold whitespace-nowrap">
-                  Ligler
+                <span className="text-[13px] whitespace-nowrap">
+                  Robi Files
                 </span>
               </button>
 
               <button
                 type="button"
                 onClick={() => navigateToTab('social')}
-                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
                   activeTab === 'social' && !openCategoryId
-                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                    : 'border-transparent hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                    ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
+                    : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
                 }`}
               >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                <span className={`w-8 h-8 m3-poly-7 flex items-center justify-center shrink-0 ${
                   activeTab === 'social' && !openCategoryId
-                    ? 'bg-[#005ECA] text-white'
-                    : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400'
+                    ? 'bg-[#0D84FF] text-white'
+                    : 'bg-[#E1E9FF] dark:bg-[#1F2F57] text-[#3B5BDB] dark:text-[#9CB8FF]'
                 }`}>
                   <Users className="w-4 h-4" />
                 </span>
-                <span className="text-[13px] font-bold whitespace-nowrap">
+                <span className="text-[13px] whitespace-nowrap">
                   Sosyal Tünel
                 </span>
               </button>
 
-              <button
-                type="button"
-                onClick={() => navigateToTab('dm')}
-                className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border text-left transition-all cursor-pointer ${
-                  activeTab === 'dm' && !openCategoryId
-                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                    : 'border-transparent hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                <span className="flex items-center gap-3 min-w-0">
-                  <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                    activeTab === 'dm' && !openCategoryId
-                      ? 'bg-[#005ECA] text-white'
-                      : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400'
-                  }`}>
-                    <MessageSquareHeart className="w-4 h-4" />
-                  </span>
-                  <span className="text-[13px] font-bold whitespace-nowrap truncate">
-                    Mesajlar (DM)
-                  </span>
-                </span>
-                {dmUnreadCount > 0 && (
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold tabular-nums shrink-0 ${
-                      activeTab === 'dm' && !openCategoryId
-                        ? 'bg-white text-[#0D84FF]'
-                        : 'bg-rose-500 text-white'
-                    }`}
-                  >
-                    {dmUnreadCount > 99 ? '99+' : dmUnreadCount}
-                  </span>
-                )}
-              </button>
+              <div className="h-px bg-[#CFD9E8] dark:bg-[#293A57] my-1 mx-2" />
 
-              <div className="h-px bg-slate-200 dark:bg-[#1F2A3E] my-1 mx-2" />
+              {railCategories
+                .filter((cat) => ['study', 'exams', 'maarif'].includes(cat.id))
+                .map((cat) => {
+                  const CatIcon = cat.icon;
+                  const hasActiveChild = cat.items.some((i) => i.id === activeTab);
+                  const isExpanded = openCategoryId === cat.id;
+                  const highlighted = openCategoryId ? isExpanded : hasActiveChild;
 
-              {railCategories.map((cat) => {
-                const CatIcon = cat.icon;
-                const hasActiveChild = cat.items.some((i) => i.id === activeTab);
-                const isExpanded = openCategoryId === cat.id;
-                const highlighted = openCategoryId ? isExpanded : hasActiveChild;
-
-                return (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    aria-expanded={isExpanded}
-                    onClick={() => {
-                      setOpenCategoryId((prev) => (prev === cat.id ? null : cat.id));
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
-                    }}
-                    className={`w-full flex items-center justify-between gap-2.5 px-3 py-2 rounded-2xl border text-left transition-all cursor-pointer ${
-                      highlighted
-                        ? 'bg-gradient-to-r from-[#0D84FF]/95 to-[#2563EB]/95 border-white/30 text-white shadow-[0_8px_20px_-6px_rgba(13,132,255,0.5),inset_0_1px_0_rgba(255,255,255,0.45)]'
-                        : 'border-transparent hover:bg-white/65 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200'
-                    }`}
-                  >
-                    <span className="flex items-center gap-3 min-w-0">
-                      <span
-                        className={`w-8 h-8 rounded-full ${cat.accentGradient} text-white flex items-center justify-center shrink-0 shadow-sm`}
-                      >
-                        <CatIcon className="w-4 h-4" />
-                      </span>
-                      <span className="text-[13px] font-bold truncate">
-                        {cat.label}
-                      </span>
-                    </span>
-                    <ChevronRight
-                      className={`w-4 h-4 shrink-0 transition-transform ${
-                        highlighted ? 'translate-x-0.5 text-white' : 'text-slate-400'
+                  return (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      aria-expanded={isExpanded}
+                      onClick={() => {
+                        setOpenCategoryId((prev) => (prev === cat.id ? null : cat.id));
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
+                        highlighted
+                          ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
+                          : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
                       }`}
-                    />
-                  </button>
-                );
-              })}
-
-              <div className="h-px bg-slate-200 dark:bg-[#1F2A3E] my-1 mx-2" />
-
-              <button
-                type="button"
-                onClick={() => navigateToTab('recap')}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-2xl border text-left transition-all cursor-pointer ${
-                  activeTab === 'recap' && !openCategoryId
-                    ? 'bg-gradient-to-r from-[#0D84FF]/95 to-[#2563EB]/95 border-white/30 text-white shadow-[0_8px_20px_-6px_rgba(13,132,255,0.5),inset_0_1px_0_rgba(255,255,255,0.45)]'
-                    : 'border-transparent hover:bg-white/65 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                  activeTab === 'recap' && !openCategoryId
-                    ? 'bg-white/20 text-white'
-                    : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400'
-                }`}>
-                  <Sparkles className="w-4 h-4" />
-                </span>
-                <span className="text-xs font-bold whitespace-nowrap">
-                  2026 Recap
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateToTab('faq')}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-2xl border text-left transition-all cursor-pointer ${
-                  activeTab === 'faq' && !openCategoryId
-                    ? 'bg-gradient-to-r from-[#0D84FF]/95 to-[#2563EB]/95 border-white/30 text-white shadow-[0_8px_20px_-6px_rgba(13,132,255,0.5),inset_0_1px_0_rgba(255,255,255,0.45)]'
-                    : 'border-transparent hover:bg-white/65 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                  activeTab === 'faq' && !openCategoryId
-                    ? 'bg-white/20 text-white'
-                    : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400'
-                }`}>
-                  <HelpCircle className="w-4 h-4" />
-                </span>
-                <span className="text-xs font-bold whitespace-nowrap">
-                  SSS
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateToTab('beta')}
-                className={`w-full flex items-center gap-3 px-3 py-2 rounded-2xl border text-left transition-all cursor-pointer ${
-                  activeTab === 'beta' && !openCategoryId
-                    ? 'bg-gradient-to-r from-[#0D84FF]/95 to-[#2563EB]/95 border-white/30 text-white shadow-[0_8px_20px_-6px_rgba(13,132,255,0.5),inset_0_1px_0_rgba(255,255,255,0.45)]'
-                    : 'border-transparent hover:bg-white/65 dark:hover:bg-white/10 text-slate-700 dark:text-slate-200'
-                }`}
-              >
-                <span className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                  activeTab === 'beta' && !openCategoryId
-                    ? 'bg-white/20 text-white'
-                    : 'bg-violet-100 dark:bg-[#231C3A] text-violet-600 dark:text-violet-400'
-                }`}>
-                  <FlaskConical className="w-4 h-4" />
-                </span>
-                <span className="text-xs font-bold whitespace-nowrap">
-                  Beta Tester
-                </span>
-              </button>
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`w-8 h-8 m3-shape-squircle ${cat.accentGradient} text-white flex items-center justify-center shrink-0`}
+                        >
+                          <CatIcon className="w-4 h-4" />
+                        </span>
+                        <span className="text-[13px] truncate">
+                          {cat.label}
+                        </span>
+                      </span>
+                      <ChevronRight
+                        className={`w-4 h-4 shrink-0 transition-transform ${
+                          highlighted ? 'translate-x-0.5 text-[#003575] dark:text-[#D3E7FF]' : 'text-[#73829A]'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
             </nav>
 
             <button
               type="button"
               onClick={() => navigateToTab('creator')}
-              className={`mt-1.5 w-full py-2.5 px-4 rounded-full flex items-center justify-center gap-2 text-xs font-bold cursor-pointer transition-colors shadow-[0_10px_24px_-6px_rgba(13,132,255,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] border border-white/25 ${
+              className={`mt-1.5 w-full py-2.5 px-3.5 rounded-[20px] hover:rounded-full flex items-center justify-center gap-2 text-xs font-extrabold cursor-pointer shadow-[0_6px_18px_-6px_rgba(13,132,255,0.45)] ${
                 activeTab === 'creator' && !openCategoryId
-                  ? 'bg-[#005ECA] text-white'
-                  : 'bg-[#0D84FF] hover:bg-[#006EE6] text-white'
+                  ? 'bg-[#005ECA] text-white rounded-full'
+                  : 'bg-[#0D84FF] hover:bg-[#006FE6] text-white'
               }`}
             >
-              <Plus className="w-4 h-4 stroke-[2.5]" />
+              <Plus className="w-4 h-4 stroke-[2.75]" />
               <span>Program Kur</span>
             </button>
           </aside>
@@ -966,6 +836,7 @@ export default function App() {
               </div>
             </div>
           )}
+          <Suspense fallback={<TabLoadingFallback />}>
           {activeCategory ? (
             <CategoryHubScreen
               category={activeCategory}
@@ -987,7 +858,7 @@ export default function App() {
                   onNavigate={navigateToTab}
                   onApplyBannerPreset={handleApplyBannerPresetFromHome}
                   onOpenTemplateFromBanner={handleOpenTemplateFromHome}
-                  onOpenRobiChat={() => setIsRobiChatOpen(true)}
+                  onOpenRobiChat={() => navigateToTab('robi')}
                   onPlayGame={(gameId) => {
                     setPendingGameId(gameId);
                     navigateToTab('games');
@@ -1154,7 +1025,19 @@ export default function App() {
               {activeTab === 'faq' && (
                 <FaqPage
                   onNavigate={navigateToTab}
-                  onOpenRobiChat={() => setIsRobiChatOpen(true)}
+                  onOpenRobiChat={() => navigateToTab('robi')}
+                />
+              )}
+
+              {activeTab === 'robiFiles' && (
+                <RobiFilesPanel
+                  user={user}
+                  onUseInGenerator={handleUseAdminFileInGenerator}
+                  onNavigate={navigateToTab}
+                  onOpenAuth={() => {
+                    setAuthInitialRole('student');
+                    setIsAuthModalOpen(true);
+                  }}
                 />
               )}
 
@@ -1179,7 +1062,7 @@ export default function App() {
                 <ResourceLessonStudio
                   user={user}
                   onStreakTouch={handleTouchStreak}
-                  onOpenRobiChat={() => setIsRobiChatOpen(true)}
+                  onOpenRobiChat={() => navigateToTab('robi')}
                   onNavigate={navigateToTab}
                 />
               )}
@@ -1215,7 +1098,7 @@ export default function App() {
                 <PhotoSolverPanel
                   user={user}
                   onStreakTouch={handleTouchStreak}
-                  onOpenRobiChat={() => setIsRobiChatOpen(true)}
+                  onOpenRobiChat={() => navigateToTab('robi')}
                 />
               )}
 
@@ -1239,7 +1122,7 @@ export default function App() {
                 <Recap2026Panel
                   user={user}
                   onNavigate={navigateToTab}
-                  onOpenRobiChat={() => setIsRobiChatOpen(true)}
+                  onOpenRobiChat={() => navigateToTab('robi')}
                   onOpenDuel={handleOpenDuel}
                   onOpenAuth={() => {
                     setAuthInitialRole('student');
@@ -1280,6 +1163,7 @@ export default function App() {
               )}
             </>
           )}
+          </Suspense>
         </main>
 
         {/* Right Progress Sidebar ("İlerleme Paneli") on Desktop Home */}
@@ -1342,27 +1226,29 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile Floating Rounded Solid Bottom Dock (< lg) */}
+      {/* Mobile Floating Rounded Solid Bottom Dock (< lg) — All items rendered with selected pill & rounded polygon */}
       <nav
         aria-label="Mobil Alt Gezinme Çubuğu"
-        className="lg:hidden fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-3 right-3 max-w-lg mx-auto z-50 print:hidden hyper-glass border rounded-full px-3 py-2 shadow-2xl"
+        className="lg:hidden fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-3 right-3 max-w-lg mx-auto z-50 print:hidden hyper-glass border rounded-full px-2.5 py-2 shadow-2xl"
       >
-        <div className="grid grid-cols-5 items-center h-[54px] gap-0.5">
+        <div className="grid grid-cols-5 items-center h-[58px] gap-1">
           {[
-            { id: 'home' as const, label: 'Ana Sayfa', icon: Home },
-            { id: 'social' as const, label: 'Sosyal', icon: Users },
-            { id: 'robi' as const, label: 'Robi', icon: Bot, featured: true },
+            { id: 'home' as const, label: 'Ana Sayfa', icon: Home, poly: 'm3-poly-12' },
+            { id: 'social' as const, label: 'Sosyal', icon: Users, poly: 'm3-poly-7' },
+            { id: 'robi' as const, label: 'Robi', icon: Bot, featured: true, poly: 'm3-poly-12' },
             {
               id: 'dm' as const,
               label: 'DM',
               icon: MessageSquareHeart,
               badge: dmUnreadCount > 0 ? dmUnreadCount : 0,
+              poly: 'm3-poly',
             },
             {
               id: 'more' as const,
               label: 'Diğer',
               icon: LayoutGrid,
               badge: mistakeSummary.totalDue > 0 ? mistakeSummary.totalDue : 0,
+              poly: 'm3-poly-12',
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -1370,41 +1256,6 @@ export default function App() {
             const isActive = isMore
               ? mobileSheetOpen
               : !openCategoryId && activeTab === item.id;
-            if (item.featured) {
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => navigateToTab(item.id)}
-                  className={`flex flex-col items-center justify-center min-h-[46px] py-1 px-1 rounded-full transition-colors cursor-pointer group ${
-                    isActive
-                      ? 'bg-sky-100/80 dark:bg-sky-500/20'
-                      : 'bg-transparent border-transparent hover:bg-white/60 dark:hover:bg-white/10'
-                  }`}
-                >
-                  <span
-                    className={`w-9 h-7 rounded-full flex items-center justify-center transition-all p-0.5 ${
-                      isActive
-                        ? 'bg-[#0D84FF] text-white shadow-md scale-105'
-                        : 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 group-hover:bg-[#0D84FF] group-hover:text-white'
-                    }`}
-                  >
-                    {item.id === 'robi' ? (
-                      <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-5 h-5" />
-                    ) : (
-                      <Icon className="w-4 h-4" />
-                    )}
-                  </span>
-                  <span
-                    className={`text-[10px] font-extrabold mt-0.5 truncate max-w-full ${
-                      isActive ? 'text-[#0D84FF] dark:text-sky-300' : 'text-slate-700 dark:text-slate-200'
-                    }`}
-                  >
-                    {item.label}
-                  </span>
-                </button>
-              );
-            }
             return (
               <button
                 key={item.id}
@@ -1416,30 +1267,56 @@ export default function App() {
                     navigateToTab(item.id);
                   }
                 }}
-                className={`relative flex flex-col items-center justify-center min-h-[46px] py-1 px-1 rounded-full transition-colors cursor-pointer ${
-                  isActive
-                    ? 'text-white bg-gradient-to-b from-[#0D84FF] to-[#006EE6] shadow-[0_6px_18px_-4px_rgba(13,132,255,0.5),inset_0_1px_0_rgba(255,255,255,0.4)]'
-                    : 'bg-transparent border-transparent text-slate-600 dark:text-slate-200 hover:bg-white/60 dark:hover:bg-white/10'
-                }`}
+                className="relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 rounded-full bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] transition-all cursor-pointer group"
               >
-                <Icon className="w-[18px] h-[18px] mb-0.5" />
+                <span className="relative w-8 h-8 flex items-center justify-center">
+                  <span
+                    aria-hidden="true"
+                    className={`absolute inset-0 ${item.poly} transition-colors ${
+                      isActive
+                        ? 'bg-[#0D84FF] scale-105 m3-spin-poly'
+                        : 'bg-white dark:bg-[#163461] group-hover:bg-[#0D84FF]'
+                    }`}
+                  />
+                  <span
+                    className={`relative z-10 inline-flex items-center justify-center transition-colors ${
+                      isActive
+                        ? 'text-white'
+                        : 'text-[#0D84FF] dark:text-[#82C4FF] group-hover:text-white'
+                    }`}
+                  >
+                    {item.featured ? (
+                      <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-5 h-5" />
+                    ) : (
+                      <Icon className="w-4 h-4" />
+                    )}
+                  </span>
+                </span>
                 {item.badge && item.badge > 0 ? (
                   <span
-                    className={`absolute top-1 right-2 px-1 min-w-[14px] h-[14px] rounded-full text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums ${
+                    className={`absolute top-0.5 right-1.5 px-1 min-w-[15px] h-[15px] rounded-full text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums border border-white dark:border-[#0C4388] ${
                       item.id === 'dm' ? 'bg-rose-500' : 'bg-amber-500'
                     }`}
                   >
                     {item.badge > 9 ? '9+' : item.badge}
                   </span>
                 ) : null}
-                <span className="text-[10px] font-bold truncate max-w-full">{item.label}</span>
+                <span
+                  className={`text-[9.5px] leading-tight mt-0.5 truncate max-w-full font-extrabold ${
+                    isActive
+                      ? 'text-[#003575] dark:text-white'
+                      : 'text-[#003575] dark:text-[#D3E7FF]'
+                  }`}
+                >
+                  {item.label}
+                </span>
               </button>
             );
           })}
         </div>
       </nav>
 
-      {/* "Diğer" All Tools Panel Drawer / Modal (Accessible from Top Bar on all screens) */}
+      {/* "Diğer" All Tools Panel — Material 3 Expressive Directory */}
       {mobileSheetOpen && (
         <div
           className="fixed inset-0 z-50 print:hidden flex flex-col justify-end lg:items-center lg:justify-center lg:p-6"
@@ -1451,24 +1328,29 @@ export default function App() {
             onClick={() => setMobileSheetOpen(false)}
             className="absolute inset-0 bg-[#070B14]"
           />
-          <div className="relative z-10 w-full lg:max-w-3xl rounded-t-[32px] lg:rounded-[32px] ultra-solid-panel border shadow-2xl max-h-[86dvh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
-            {/* Drag Handle & Header */}
-            <div className="pt-2.5 pb-3 px-4 border-b border-slate-200 dark:border-[#1F2A3E] shrink-0 space-y-2.5">
-              <div className="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-[#2D4060] mx-auto" />
-              <div className="flex items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                    Tüm Ders ve Sınav Araçları
-                  </h2>
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                    {user?.grade || '7. Sınıf'} · Maarif Modeli Çalışma Merkezi
-                  </p>
+          <div className="relative z-10 w-full lg:max-w-[780px] rounded-t-[36px] lg:rounded-[36px] bg-white dark:bg-[#101A2C] text-[#101B2D] dark:text-[#E8EFFA] shadow-2xl max-h-[86dvh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
+            {/* Expressive Sheet Header */}
+            <div className="px-5 sm:px-6 pt-3 pb-4 shrink-0 space-y-3 bg-white dark:bg-[#101A2C]">
+              <div className="w-10 h-1.5 rounded-full bg-[#CFD9E8] dark:bg-[#293A57] mx-auto lg:hidden" />
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-3 min-w-0">
+                  <span className="w-11 h-11 m3-poly-12 bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF] flex items-center justify-center shrink-0">
+                    <LayoutGrid className="w-5 h-5" />
+                  </span>
+                  <div className="min-w-0">
+                    <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-[#101B2D] dark:text-white truncate">
+                      Tüm Araçlar
+                    </h2>
+                    <p className="text-[11px] font-semibold text-[#445268] dark:text-[#B4C4DB] truncate">
+                      {user?.grade || '7. Sınıf'} · Maarif Çalışma Merkezi
+                    </p>
+                  </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setMobileSheetOpen(false)}
                   aria-label="Menüyü kapat"
-                  className="w-9 h-9 rounded-full soft-glass-sub flex items-center justify-center text-slate-700 dark:text-slate-200 cursor-pointer"
+                  className="w-10 h-10 m3-poly bg-[#EDF2FA] dark:bg-[#1B2B47] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] flex items-center justify-center text-[#1E2C42] dark:text-[#D4E0F0] cursor-pointer shrink-0"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1476,26 +1358,26 @@ export default function App() {
             </div>
 
             {/* Scrollable Body */}
-            <div className="flex-1 overflow-y-auto px-3.5 py-3.5 space-y-4">
-              {/* Mobile Account Bar (Profile, Super okulGO & Logout) */}
+            <div className="flex-1 overflow-y-auto px-4 sm:px-6 pb-6 space-y-4">
+              {/* Mobile Account Strip */}
               {user && (
-                <div className="lg:hidden rounded-3xl soft-glass-sub p-3 flex items-center justify-between gap-2.5 border">
+                <div className="lg:hidden rounded-[26px] bg-[#EDF2FA] dark:bg-[#17243B] p-3 flex items-center justify-between gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setMobileSheetOpen(false);
                       setActiveProfileUserId(auth.currentUser?.uid || user.firebaseUid || user.id);
                     }}
-                    className="flex items-center gap-2.5 min-w-0 flex-1 text-left cursor-pointer"
+                    className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer"
                   >
-                    <div className="w-10 h-10 rounded-full bg-[#0D84FF] text-white font-extrabold text-sm flex items-center justify-center shrink-0 shadow-sm">
+                    <div className="w-10 h-10 m3-poly-12 bg-[#0D84FF] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
                       {(user.name || 'O').slice(0, 1).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                      <div className="text-xs font-extrabold text-[#101B2D] dark:text-white truncate">
                         {user.username ? `@${user.username}` : user.name}
                       </div>
-                      <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                      <div className="text-[10.5px] font-semibold text-[#445268] dark:text-[#B4C4DB] truncate">
                         {user.role === 'admin'
                           ? 'Super okulGO · Profili Aç'
                           : user.role === 'teacher'
@@ -1513,10 +1395,10 @@ export default function App() {
                       }}
                       title="Super okulGO"
                       aria-label="Super okulGO"
-                      className={`w-9 h-9 rounded-full flex items-center justify-center cursor-pointer transition-colors ${
+                      className={`w-9 h-9 m3-poly flex items-center justify-center cursor-pointer ${
                         user.role === 'admin'
-                          ? 'bg-[#0D84FF] text-white shadow-sm'
-                          : 'soft-glass-card text-slate-700 dark:text-slate-200 border'
+                          ? 'bg-[#0D84FF] text-white'
+                          : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF]'
                       }`}
                     >
                       <ShieldCheck className="w-4 h-4" />
@@ -1529,7 +1411,7 @@ export default function App() {
                       }}
                       title="Çıkış Yap"
                       aria-label="Çıkış Yap"
-                      className="w-9 h-9 rounded-full bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center cursor-pointer"
+                      className="w-9 h-9 m3-poly bg-white dark:bg-[#1E2E4A] text-[#445268] dark:text-[#D4E0F0] hover:text-rose-600 flex items-center justify-center cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                     </button>
@@ -1537,209 +1419,255 @@ export default function App() {
                 </div>
               )}
 
-              {/* Quick Actions Strip */}
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              {/* Balanced 4x2 Expressive Quick Actions Grid */}
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {[
+                  {
+                    id: 'creator',
+                    label: 'Program Kur',
+                    icon: Rocket,
+                    poly: 'm3-poly-12',
+                    featured: true,
+                    onClick: () => navigateToTab('creator'),
+                  },
+                  {
+                    id: 'robi',
+                    label: 'Robi AI',
+                    icon: Bot,
+                    poly: 'm3-poly-12',
+                    onClick: () => navigateToTab('robi'),
+                  },
+                  {
+                    id: 'robiFiles',
+                    label: 'Robi Files',
+                    icon: FolderOpen,
+                    poly: 'm3-poly',
+                    onClick: () => navigateToTab('robiFiles'),
+                  },
+                  {
+                    id: 'avatar',
+                    label: 'Robi Avatar',
+                    icon: Palette,
+                    poly: 'm3-poly-7',
+                    onClick: () => {
+                      setMobileSheetOpen(false);
+                      setIsAvatarStudioOpen(true);
+                    },
+                  },
+                  {
+                    id: 'mistakes',
+                    label: 'Hata Kutusu',
+                    icon: AlertCircle,
+                    poly: 'm3-poly-7',
+                    badge: mistakeSummary.totalDue,
+                    badgeColor: 'bg-[#0D84FF]',
+                    onClick: () => navigateToTab('mistakes'),
+                  },
+                  {
+                    id: 'dm',
+                    label: 'Mesajlar',
+                    icon: MessageSquareHeart,
+                    poly: 'm3-poly',
+                    badge: dmUnreadCount,
+                    badgeColor: 'bg-rose-500',
+                    onClick: () => navigateToTab('dm'),
+                  },
+                  {
+                    id: 'leaderboard',
+                    label: 'Ligler',
+                    icon: Trophy,
+                    poly: 'm3-poly-12',
+                    onClick: () => navigateToTab('leaderboard'),
+                  },
+                  {
+                    id: 'teacher',
+                    label: 'Öğretmen',
+                    icon: GraduationCap,
+                    poly: 'm3-poly',
+                    onClick: () => navigateToTab('teacher'),
+                  },
+                ].map((action) => {
+                  const ActionIcon = action.icon;
+                  const isCurrent = !action.featured && action.id === activeTab;
+                  return (
+                    <button
+                      key={action.id}
+                      type="button"
+                      onClick={action.onClick}
+                      className={`relative rounded-[24px] p-3 flex items-center gap-2.5 text-left cursor-pointer group transition-colors ${
+                        action.featured || isCurrent
+                          ? 'bg-[#0D84FF] hover:bg-[#006FE6] text-white'
+                          : 'bg-[#EDF2FA] dark:bg-[#17243B] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] text-[#101B2D] dark:text-[#E8EFFA]'
+                      }`}
+                    >
+                      <span
+                        className={`w-9 h-9 ${action.poly} flex items-center justify-center shrink-0 ${
+                          action.featured || isCurrent
+                            ? 'bg-white/20 text-white'
+                            : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF]'
+                        }`}
+                      >
+                        <ActionIcon className="w-4 h-4" />
+                      </span>
+                      <span className="text-[11.5px] font-extrabold truncate">
+                        {action.label}
+                      </span>
+                      {action.badge && action.badge > 0 ? (
+                        <span
+                          className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full ${action.badgeColor} text-white text-[9px] font-extrabold flex items-center justify-center border-2 border-white dark:border-[#101A2C] tabular-nums`}
+                        >
+                          {action.badge > 99 ? '99+' : action.badge}
+                        </span>
+                      ) : null}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Expressive Settings Strip: Grade Switcher + Theme */}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                {user && (
+                  <div className="sm:col-span-8 rounded-[26px] bg-[#EDF2FA] dark:bg-[#17243B] p-3 flex flex-col gap-2">
+                    <div className="flex items-center gap-1.5 px-1 text-[11px] font-extrabold text-[#445268] dark:text-[#B4C4DB]">
+                      <GraduationCap className="w-3.5 h-3.5 text-[#0D84FF] dark:text-[#82C4FF]" />
+                      <span>Sınıf Seçimi</span>
+                    </div>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {(['5. Sınıf', '6. Sınıf', '7. Sınıf', '8. Sınıf (LGS)'] as MaarifGradeKey[]).map((gr) => {
+                        const active = user.grade === gr;
+                        return (
+                          <button
+                            key={gr}
+                            type="button"
+                            disabled={changingGrade}
+                            onClick={() => handleChangeGrade(gr)}
+                            className={`h-9 px-2 text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer m3-morph-pill ${
+                              active
+                                ? 'bg-[#0D84FF] text-white'
+                                : 'bg-white dark:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388]'
+                            }`}
+                          >
+                            <span>{gr.replace(' (LGS)', '')}</span>
+                            {active && <Check className="w-3 h-3 shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 <button
                   type="button"
-                  onClick={() => navigateToTab('mistakes')}
-                  className="relative min-h-[54px] p-2.5 rounded-2xl bg-amber-50 dark:bg-[#2B2010] text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700 text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer shadow-sm"
+                  onClick={() => setIsDarkMode((prev) => !prev)}
+                  className={`${
+                    user ? 'sm:col-span-4' : 'sm:col-span-12'
+                  } rounded-[26px] bg-[#EDF2FA] dark:bg-[#17243B] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] p-3 flex sm:flex-col items-center sm:items-start justify-between gap-2 text-left cursor-pointer group`}
                 >
-                  <AlertCircle className="w-4 h-4" />
-                  <span className="truncate max-w-full">Hata Kutusu</span>
-                  {mistakeSummary.totalDue > 0 && (
-                    <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-amber-500 text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums">
-                      {mistakeSummary.totalDue > 99 ? '99+' : mistakeSummary.totalDue}
+                  <div className="flex items-center gap-2.5">
+                    <span className="w-9 h-9 m3-poly-12 bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF] flex items-center justify-center shrink-0">
+                      {isDarkMode ? (
+                        <Sun className="w-4 h-4" />
+                      ) : (
+                        <Moon className="w-4 h-4" />
+                      )}
                     </span>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigateToTab('teacher')}
-                  className="min-h-[54px] p-2.5 rounded-2xl bg-emerald-50 dark:bg-[#133227] text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700 text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer shadow-sm"
-                >
-                  <GraduationCap className="w-4 h-4" />
-                  <span className="truncate max-w-full">Öğretmen</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigateToTab('leaderboard')}
-                  className="min-h-[54px] p-2.5 rounded-2xl bg-sky-50 dark:bg-[#192C4A] text-[#0D84FF] dark:text-sky-300 border border-sky-300 dark:border-sky-700 text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer shadow-sm"
-                >
-                  <Trophy className="w-4 h-4" />
-                  <span className="truncate max-w-full">Ligler</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigateToTab('dm')}
-                  className="relative min-h-[54px] p-2.5 rounded-2xl bg-sky-50 dark:bg-[#192C4A] text-[#0D84FF] dark:text-sky-300 border border-sky-300 dark:border-sky-700 text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer shadow-sm"
-                >
-                  <MessageSquareHeart className="w-4 h-4" />
-                  <span className="truncate max-w-full">Mesajlar (DM)</span>
-                  {dmUnreadCount > 0 && (
-                    <span className="absolute top-1.5 right-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums">
-                      {dmUnreadCount > 99 ? '99+' : dmUnreadCount}
-                    </span>
-                  )}
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigateToTab('creator')}
-                  className="min-h-[54px] p-2.5 rounded-2xl bg-[#0D84FF] text-white text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer shadow-sm"
-                >
-                  <Rocket className="w-4 h-4" />
-                  <span className="truncate max-w-full">Program Kur</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileSheetOpen(false);
-                    setIsRobiChatOpen(true);
-                  }}
-                  className="min-h-[54px] p-2.5 rounded-2xl bg-[#102A4C] dark:bg-[#173054] text-[#0D84FF] dark:text-sky-300 border border-[#0D84FF] text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer"
-                >
-                  <Bot className="w-4 h-4 text-sky-300" />
-                  <span className="truncate max-w-full text-white">Robi AI</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileSheetOpen(false);
-                    setIsAvatarStudioOpen(true);
-                  }}
-                  className="min-h-[54px] p-2.5 rounded-2xl soft-glass-sub text-slate-800 dark:text-white text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer border"
-                >
-                  <Palette className="w-4 h-4 text-[#0D84FF]" />
-                  <span className="truncate max-w-full">Robi Avatar</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigateToTab('curriculum')}
-                  className="col-span-2 sm:col-span-1 min-h-[54px] p-2.5 rounded-2xl soft-glass-sub text-slate-800 dark:text-white text-[11px] font-bold flex flex-col items-center justify-center gap-1 cursor-pointer"
-                >
-                  <Sparkles className="w-4 h-4 text-indigo-400" />
-                  <span className="truncate max-w-full">Müfredat</span>
+                    <div>
+                      <div className="text-[11.5px] font-extrabold text-[#101B2D] dark:text-white leading-tight">
+                        Görünüm
+                      </div>
+                      <div className="text-[10.5px] font-semibold text-[#0D84FF] dark:text-[#82C4FF]">
+                        {isDarkMode ? 'Koyu Mod' : 'Açık Mod'}
+                      </div>
+                    </div>
+                  </div>
+                  <span className="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2E4A] text-[10px] font-extrabold text-[#003575] dark:text-[#D3E7FF] shrink-0">
+                    Değiştir
+                  </span>
                 </button>
               </div>
 
-              {/* Quick Grade Switcher */}
-              {user && (
-                <div className="rounded-3xl soft-glass-sub p-3 space-y-2">
-                  <div className="flex items-center gap-1.5 text-[11px] font-extrabold text-slate-600 dark:text-slate-300">
-                    <GraduationCap className="w-3.5 h-3.5 text-[#0D84FF]" />
-                    <span>Hızlı Sınıf Değiştir</span>
-                  </div>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {(['5. Sınıf', '6. Sınıf', '7. Sınıf', '8. Sınıf (LGS)'] as MaarifGradeKey[]).map((gr) => {
-                      const active = user.grade === gr;
-                      return (
-                        <button
-                          key={gr}
-                          type="button"
-                          disabled={changingGrade}
-                          onClick={() => handleChangeGrade(gr)}
-                          className={`min-h-[38px] px-2 rounded-full text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer ${
-                            active
-                              ? 'bg-[#0D84FF] text-white shadow-xs'
-                              : 'bg-slate-200 dark:bg-[#151F32] text-slate-700 dark:text-slate-200'
-                          }`}
-                        >
-                          <span>{gr.replace(' (LGS)', '')}</span>
-                          {active && <Check className="w-3 h-3" />}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-              )}
-
-              {/* Appearance Mode Toggle */}
-              <button
-                type="button"
-                onClick={() => setIsDarkMode((prev) => !prev)}
-                className="w-full min-h-[44px] px-4 rounded-2xl soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold flex items-center justify-between cursor-pointer border"
-              >
-                <span className="inline-flex items-center gap-2">
-                  {isDarkMode ? (
-                    <Sun className="w-4 h-4 text-amber-400" />
-                  ) : (
-                    <Moon className="w-4 h-4 text-[#0D84FF]" />
-                  )}
-                  <span>Görünüm Teması</span>
-                </span>
-                <span className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-300">
-                  {isDarkMode ? 'Koyu Mod · Açık Moda Geç' : 'Açık Mod · Koyu Moda Geç'}
-                </span>
-              </button>
-
-              {/* Categorized Navigation Grid */}
+              {/* Clean Expressive Categorized Directory */}
               <div className="space-y-3">
                 {NAV_CATEGORIES.map((cat) => {
                   const CatIcon = cat.icon;
                   return (
-                    <div key={cat.id} className="rounded-3xl soft-glass-sub p-3 space-y-2">
-                      <div className="flex items-center gap-2.5">
-                        <div
-                          className={`w-8 h-8 rounded-2xl ${cat.accentGradient} text-white flex items-center justify-center shrink-0 shadow-sm`}
-                        >
-                          <CatIcon className="w-4 h-4" />
-                        </div>
-                        <div className="min-w-0">
-                          <div className="text-xs font-extrabold text-slate-900 dark:text-white">
-                            {cat.title}
+                    <section
+                      key={cat.id}
+                      className="rounded-[28px] bg-[#F3F6FC] dark:bg-[#142036] p-3.5 sm:p-4 space-y-3"
+                    >
+                      <div className="flex items-center justify-between gap-2.5 px-0.5">
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            className={`w-9 h-9 m3-poly-12 ${cat.accentGradient} text-white flex items-center justify-center shrink-0`}
+                          >
+                            <CatIcon className="w-4 h-4" />
+                          </span>
+                          <div className="min-w-0">
+                            <h3 className="text-[13px] font-extrabold text-[#101B2D] dark:text-white leading-tight truncate">
+                              {cat.title}
+                            </h3>
+                            <p className="text-[10.5px] font-medium text-[#445268] dark:text-[#B4C4DB] truncate">
+                              {cat.subtitle}
+                            </p>
                           </div>
-                          <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">
-                            {cat.subtitle}
-                          </div>
                         </div>
+                        <span className="px-2.5 py-1 rounded-full bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] text-[10px] font-extrabold shrink-0 tabular-nums">
+                          {cat.items.length}
+                        </span>
                       </div>
 
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                        {cat.items.map((item) => {
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        {cat.items.map((item, idx) => {
                           const ItemIcon = item.icon;
                           const isCurrent = activeTab === item.id;
+                          const polyClass =
+                            idx % 3 === 0 ? 'm3-poly-12' : idx % 3 === 1 ? 'm3-poly' : 'm3-poly-7';
                           return (
                             <button
                               key={item.id}
                               type="button"
                               onClick={() => navigateToTab(item.id)}
-                              className={`w-full min-h-[48px] p-2.5 rounded-2xl text-left flex items-center gap-2.5 transition-colors cursor-pointer ${
+                              className={`w-full min-h-[54px] p-2.5 rounded-[22px] text-left flex items-center gap-3 transition-colors cursor-pointer group ${
                                 isCurrent
-                                  ? 'bg-[#0D84FF] text-white border border-[#0D84FF]'
-                                  : 'soft-glass-card hover:border-[#0D84FF]'
+                                  ? 'bg-[#0D84FF] text-white'
+                                  : 'bg-white dark:bg-[#1B2B47] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] text-[#101B2D] dark:text-white'
                               }`}
                             >
-                              <div
-                                className={`w-8 h-8 rounded-2xl flex items-center justify-center shrink-0 ${item.iconTint}`}
+                              <span
+                                className={`w-9 h-9 ${polyClass} flex items-center justify-center shrink-0 ${
+                                  isCurrent
+                                    ? 'bg-white/20 text-white'
+                                    : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF]'
+                                }`}
                               >
                                 <ItemIcon className="w-4 h-4" />
-                              </div>
+                              </span>
                               <div className="min-w-0 flex-1">
                                 <div
-                                  className={`text-xs font-bold truncate ${
-                                    isCurrent
-                                      ? 'text-white'
-                                      : 'text-slate-900 dark:text-white'
+                                  className={`text-xs font-extrabold truncate ${
+                                    isCurrent ? 'text-white' : 'text-[#101B2D] dark:text-white'
                                   }`}
                                 >
                                   {item.label}
                                 </div>
-                                <div className={`text-[10px] font-medium truncate ${isCurrent ? 'text-sky-100' : 'text-slate-500 dark:text-slate-400'}`}>
+                                <div
+                                  className={`text-[10.5px] font-medium truncate ${
+                                    isCurrent ? 'text-white/85' : 'text-[#445268] dark:text-[#B4C4DB]'
+                                  }`}
+                                >
                                   {item.description}
                                 </div>
                               </div>
-                              <ChevronRight className={`w-3.5 h-3.5 shrink-0 ${isCurrent ? 'text-white' : 'text-slate-400'}`} />
+                              <ChevronRight
+                                className={`w-4 h-4 shrink-0 ${
+                                  isCurrent ? 'text-white' : 'text-[#73829A] dark:text-[#82C4FF]'
+                                }`}
+                              />
                             </button>
                           );
                         })}
                       </div>
-                    </div>
+                    </section>
                   );
                 })}
               </div>
@@ -1748,115 +1676,122 @@ export default function App() {
         </div>
       )}
 
-      {/* Floating Robi AI Assistant (shown on other pages when not on dedicated Robi page) */}
-      {!showIntro && activeTab !== 'robi' && (
-        <RobiChatWidget
-          isOpen={isRobiChatOpen}
-          onOpenChange={setIsRobiChatOpen}
-          user={user}
-          currentSchedule={currentSchedule}
-          onNavigateToRobiPage={() => {
-            setIsRobiChatOpen(false);
-            navigateToTab('robi');
-          }}
-        />
+      {/* Floating Robi AI Assistant (only mounted when opened) */}
+      {!showIntro && activeTab !== 'robi' && isRobiChatOpen && (
+        <Suspense fallback={null}>
+          <RobiChatWidget
+            isOpen={isRobiChatOpen}
+            onOpenChange={setIsRobiChatOpen}
+            user={user}
+            currentSchedule={currentSchedule}
+            onNavigateToRobiPage={() => {
+              setIsRobiChatOpen(false);
+              navigateToTab('robi');
+            }}
+          />
+        </Suspense>
       )}
 
-      {/* Startup Intro Overlay */}
-      <IntroModal
-        isOpen={showIntro}
-        onClose={() => setShowIntro(false)}
-      />
+      {/* Startup Intro Overlay (only mounted when opened) */}
+      {showIntro && (
+        <Suspense fallback={null}>
+          <IntroModal
+            isOpen={showIntro}
+            onClose={() => setShowIntro(false)}
+          />
+        </Suspense>
+      )}
         </div>
       )}
 
-      {/* Auth Modal (Shared across pre-login gate and authenticated session) */}
-      <AuthModal
-        isOpen={isAuthModalOpen}
-        onClose={() => setIsAuthModalOpen(false)}
-        onLoginSuccess={handleLoginSuccess}
-        initialRegisterRole={authInitialRole}
-        initialMode={authInitialMode}
-      />
+      {/* Lazy-mounted Modals (Shared across pre-login gate and authenticated session) */}
+      <Suspense fallback={null}>
+        {isAuthModalOpen && (
+          <AuthModal
+            isOpen={isAuthModalOpen}
+            onClose={() => setIsAuthModalOpen(false)}
+            onLoginSuccess={handleLoginSuccess}
+            initialRegisterRole={authInitialRole}
+            initialMode={authInitialMode}
+          />
+        )}
 
-      {/* Subscription Modal */}
-      {user && (
-        <SubscriptionModal
-          isOpen={isSubscriptionModalOpen}
-          onClose={() => setIsSubscriptionModalOpen(false)}
-          user={user}
-          onAuthUpdated={handleLoginSuccess}
-          onOpenAuth={() => {
-            setIsSubscriptionModalOpen(false);
-            openAuthModalWith('login', 'student');
-          }}
-          onOpenPlansPage={() => {
-            setIsSubscriptionModalOpen(false);
-            navigateToTab('plans');
-          }}
-        />
-      )}
+        {user && isSubscriptionModalOpen && (
+          <SubscriptionModal
+            isOpen={isSubscriptionModalOpen}
+            onClose={() => setIsSubscriptionModalOpen(false)}
+            user={user}
+            onAuthUpdated={handleLoginSuccess}
+            onOpenAuth={() => {
+              setIsSubscriptionModalOpen(false);
+              openAuthModalWith('login', 'student');
+            }}
+            onOpenPlansPage={() => {
+              setIsSubscriptionModalOpen(false);
+              navigateToTab('plans');
+            }}
+          />
+        )}
 
-      {/* Ultra Modal (Shared across pre-login gate and authenticated session) */}
-      <UltraModal
-        isOpen={isUltraModalOpen}
-        onClose={() => setIsUltraModalOpen(false)}
-        user={user}
-        onAuthUpdated={handleLoginSuccess}
-        onGoToUltraPanel={() => navigateToTab('admin')}
-        isDarkMode={isDarkMode}
-        onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
-      />
+        {isUltraModalOpen && (
+          <UltraModal
+            isOpen={isUltraModalOpen}
+            onClose={() => setIsUltraModalOpen(false)}
+            user={user}
+            onAuthUpdated={handleLoginSuccess}
+            onGoToUltraPanel={() => navigateToTab('admin')}
+            isDarkMode={isDarkMode}
+            onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
+          />
+        )}
 
-      {/* Account Security Modal (Password Change & Email Verification) */}
-      {user && (
-        <AccountSecurityModal
-          isOpen={accountSecurityTab !== null}
-          initialTab={accountSecurityTab || 'password'}
-          onClose={() => setAccountSecurityTab(null)}
-          user={user}
-          onUserUpdated={handleUserUpdated}
-        />
-      )}
+        {user && accountSecurityTab !== null && (
+          <AccountSecurityModal
+            isOpen={accountSecurityTab !== null}
+            initialTab={accountSecurityTab || 'password'}
+            onClose={() => setAccountSecurityTab(null)}
+            user={user}
+            onUserUpdated={handleUserUpdated}
+          />
+        )}
 
-      {/* Robi Avatar & Username Studio Modal */}
-      {user && (
-        <RobiAvatarStudioModal
-          isOpen={isAvatarStudioOpen}
-          onClose={() => setIsAvatarStudioOpen(false)}
-          user={user}
-          onUserUpdated={handleUserUpdated}
-        />
-      )}
+        {user && isAvatarStudioOpen && (
+          <RobiAvatarStudioModal
+            isOpen={isAvatarStudioOpen}
+            onClose={() => setIsAvatarStudioOpen(false)}
+            user={user}
+            onUserUpdated={handleUserUpdated}
+          />
+        )}
 
-      {/* Full-Screen User Profile Modal */}
-      {activeProfileUserId && (
-        <FullScreenProfileModal
-          targetUserId={activeProfileUserId}
-          currentUser={user}
-          token={getAuthToken()}
-          isDarkMode={isDarkMode}
-          onClose={() => setActiveProfileUserId(null)}
-          onSelectProfile={(uid) => setActiveProfileUserId(uid)}
-          onUserUpdated={handleUserUpdated}
-          onOpenAuth={() => {
-            setAuthInitialRole('student');
-            setIsAuthModalOpen(true);
-          }}
-          onOpenDmWithUser={(target) => {
-            setPendingDmTargetUserId(target.id);
-            navigateToTab('dm');
-          }}
-          onOpenSocialTunnel={() => navigateToTab('social')}
-          onChangeGrade={handleChangeGrade}
-          changingGrade={changingGrade}
-          onOpenAvatarStudio={() => setIsAvatarStudioOpen(true)}
-          onOpenSubscription={() => setIsSubscriptionModalOpen(true)}
-          onOpenAccountSecurity={(tab) => setAccountSecurityTab(tab)}
-          onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
-          onLogout={handleLogout}
-        />
-      )}
+        {activeProfileUserId && (
+          <FullScreenProfileModal
+            targetUserId={activeProfileUserId}
+            currentUser={user}
+            token={getAuthToken()}
+            isDarkMode={isDarkMode}
+            onClose={() => setActiveProfileUserId(null)}
+            onSelectProfile={(uid) => setActiveProfileUserId(uid)}
+            onUserUpdated={handleUserUpdated}
+            onOpenAuth={() => {
+              setAuthInitialRole('student');
+              setIsAuthModalOpen(true);
+            }}
+            onOpenDmWithUser={(target) => {
+              setPendingDmTargetUserId(target.id);
+              navigateToTab('dm');
+            }}
+            onOpenSocialTunnel={() => navigateToTab('social')}
+            onChangeGrade={handleChangeGrade}
+            changingGrade={changingGrade}
+            onOpenAvatarStudio={() => setIsAvatarStudioOpen(true)}
+            onOpenSubscription={() => setIsSubscriptionModalOpen(true)}
+            onOpenAccountSecurity={(tab) => setAccountSecurityTab(tab)}
+            onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
+            onLogout={handleLogout}
+          />
+        )}
+      </Suspense>
 
       {/* okulGO Streak Celebration & Share Modal */}
       <OkulGoStreakShareModal user={user} streakRefreshTick={streakRefreshTick} />

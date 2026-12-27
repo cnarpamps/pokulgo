@@ -286,7 +286,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
               src="/assets/aistudio/okulgo-pro-plus-yatay-30sn_9114a6b9.mp4"
               autoPlay
               playsInline
-              preload="auto"
+              preload="metadata"
               onEnded={handleVideoEnded}
               onPlay={() => setIsPlaying(true)}
               onPause={() => setIsPlaying(false)}

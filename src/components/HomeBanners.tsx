@@ -13,6 +13,9 @@ import {
   AlertCircle,
   PenTool,
   Wand2,
+  FolderOpen,
+  FileText,
+  Calendar,
 } from 'lucide-react';
 import type { AppTab } from './HomePage';
 import { HyperIconTile, HyperClockRing } from './HyperWidgets';
@@ -59,6 +62,26 @@ interface BannerSlide {
 
 const BANNER_SLIDES: BannerSlide[] = [
   {
+    id: 'robi-files',
+    kicker: 'Robi Files · PDF, Föy ve 2027 Takvimi',
+    titleLine1: 'Robi Files ile',
+    titleLine2: 'Tüm Dosyaların Tek Yerde!',
+    ctaLabel: 'Robi Files’ı Aç',
+    footnote: 'Ders föylerini yükle, Robi 2027 Takvimi ve optik formları tek tıkla PDF indir.',
+    tabLabel: 'ROBİ FİLES',
+    sheetHeader: 'ROBİ FİLES',
+    sheetSub: 'DOSYA MERKEZİ',
+    surfaceClass: 'hyper-vivid-glass bg-[#0D84FF] text-white',
+    titleClass: 'text-white',
+    footnoteClass: 'text-[#E3F1FF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#D3E7FF] text-[#003575]',
+    ctaBgClass: 'bg-white text-[#0055BA] hover:bg-[#EDF5FF] m3-morph-pill',
+    ctaArrowBgClass: 'bg-[#0D84FF] text-white',
+    actionType: 'tab',
+    targetTab: 'robiFiles',
+  },
+  {
     id: 'robi-notes',
     kicker: 'Yeni · El Yazısı Düzeltme & Robi AI',
     titleLine1: 'Robi Notes ile',
@@ -68,14 +91,13 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'ROBİ NOTES',
     sheetHeader: 'ROBİ NOTES',
     sheetSub: 'EL YAZISI AI',
-    surfaceClass:
-      'hyper-vivid-glass bg-gradient-to-br from-emerald-500/95 via-teal-600/95 to-sky-600/95 text-white border border-white/30',
+    surfaceClass: 'hyper-vivid-glass bg-[#0070B8] text-white',
     titleClass: 'text-white',
-    footnoteClass: 'text-emerald-50',
-    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white',
-    kickerBgClass: 'bg-white/20 backdrop-blur-md text-white border border-white/30',
-    ctaBgClass: 'bg-white/95 text-teal-700 hover:bg-white shadow-md',
-    ctaArrowBgClass: 'bg-emerald-600 text-white',
+    footnoteClass: 'text-[#DCEFFF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#CBEAFF] text-[#003961]',
+    ctaBgClass: 'bg-white text-[#00558C] hover:bg-[#ECF8FF] m3-morph-pill',
+    ctaArrowBgClass: 'bg-[#0070B8] text-white',
     actionType: 'tab',
     targetTab: 'notes',
   },
@@ -89,13 +111,13 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'HATA KUTUSU',
     sheetHeader: 'HATA KUTUSU',
     sheetSub: 'ROBİ ANALİZİ',
-    surfaceClass: 'hyper-vivid-glass bg-gradient-to-br from-orange-500/95 via-orange-600/95 to-rose-600/95 text-white border border-white/30',
+    surfaceClass: 'hyper-vivid-glass bg-[#1D4ED8] text-white',
     titleClass: 'text-white',
-    footnoteClass: 'text-orange-50',
-    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white',
-    kickerBgClass: 'bg-white/20 backdrop-blur-md text-white border border-white/30',
-    ctaBgClass: 'bg-white/95 text-orange-600 hover:bg-white shadow-md',
-    ctaArrowBgClass: 'bg-orange-500 text-white',
+    footnoteClass: 'text-[#DCE6FF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#D6E3FF] text-[#112C7A]',
+    ctaBgClass: 'bg-white text-[#1840B3] hover:bg-[#EEF3FF] m3-morph-pill',
+    ctaArrowBgClass: 'bg-[#1D4ED8] text-white',
     actionType: 'tab',
     targetTab: 'mistakes',
   },
@@ -109,13 +131,13 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'ROBİ PLAN',
     sheetHeader: 'ROBİ AKILLI PLAN',
     sheetSub: 'HOŞ GELDİN',
-    surfaceClass: 'hyper-vivid-glass bg-[#0D84FF]/88 text-white border border-white/30',
+    surfaceClass: 'hyper-vivid-glass bg-[#0A6CE0] text-white',
     titleClass: 'text-white',
-    footnoteClass: 'text-blue-50',
-    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white',
-    kickerBgClass: 'bg-white/20 backdrop-blur-md text-white border border-white/30',
-    ctaBgClass: 'bg-white/95 text-[#005ECA] hover:bg-white shadow-md',
-    ctaArrowBgClass: 'bg-[#0D84FF] text-white',
+    footnoteClass: 'text-[#DCEEFF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#D3E7FF] text-[#003575]',
+    ctaBgClass: 'bg-white text-[#004EB0] hover:bg-[#EDF5FF] m3-morph-pill',
+    ctaArrowBgClass: 'bg-[#0A6CE0] text-white',
     actionType: 'preset',
     preset: {
       studyMode: 'Normal Hafta',
@@ -133,13 +155,13 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'OYUN & TEST',
     sheetHeader: `${TOTAL_MAARIF_GAMES_COUNT} KONU OYUNU`,
     sheetSub: 'OYNA ÖĞREN',
-    surfaceClass: 'hyper-vivid-glass bg-indigo-600/88 text-white border border-white/30',
+    surfaceClass: 'hyper-vivid-glass bg-[#2E52CC] text-white',
     titleClass: 'text-white',
-    footnoteClass: 'text-indigo-100',
-    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white',
-    kickerBgClass: 'bg-white/20 backdrop-blur-md text-white border border-white/30',
-    ctaBgClass: 'bg-white/95 text-indigo-700 hover:bg-white shadow-md',
-    ctaArrowBgClass: 'bg-indigo-600 text-white',
+    footnoteClass: 'text-[#E0E7FF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#DCE3FF] text-[#172B7A]',
+    ctaBgClass: 'bg-white text-[#223FA6] hover:bg-[#F0F4FF] m3-morph-pill',
+    ctaArrowBgClass: 'bg-[#2E52CC] text-white',
     actionType: 'tab',
     targetTab: 'games',
   },
@@ -153,13 +175,13 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'POMODORO',
     sheetHeader: 'ODAK ZAMANLAYICI',
     sheetSub: '25 DK ODAK',
-    surfaceClass: 'hyper-vivid-glass bg-orange-600/88 text-white border border-white/30',
+    surfaceClass: 'hyper-vivid-glass bg-[#0284C7] text-white',
     titleClass: 'text-white',
-    footnoteClass: 'text-orange-50',
-    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white',
-    kickerBgClass: 'bg-white/20 backdrop-blur-md text-white border border-white/30',
-    ctaBgClass: 'bg-white/95 text-orange-600 hover:bg-white shadow-md',
-    ctaArrowBgClass: 'bg-orange-600 text-white',
+    footnoteClass: 'text-[#DFF4FF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#CBEAFF] text-[#003E63]',
+    ctaBgClass: 'bg-white text-[#036599] hover:bg-[#ECF8FF] m3-morph-pill',
+    ctaArrowBgClass: 'bg-[#0284C7] text-white',
     actionType: 'tab',
     targetTab: 'pomodoro',
   },
@@ -173,13 +195,13 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'YAZILILAR',
     sheetHeader: 'ORTAK YAZILI PLANI',
     sheetSub: 'HEDEF 100',
-    surfaceClass: 'hyper-vivid-glass bg-violet-600/88 text-white border border-white/30',
+    surfaceClass: 'hyper-vivid-glass bg-[#3B55C4] text-white',
     titleClass: 'text-white',
-    footnoteClass: 'text-purple-100',
-    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md text-white',
-    kickerBgClass: 'bg-white/20 backdrop-blur-md text-white border border-white/30',
-    ctaBgClass: 'bg-white/95 text-violet-700 hover:bg-white shadow-md',
-    ctaArrowBgClass: 'bg-violet-600 text-white',
+    footnoteClass: 'text-[#E3E8FF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#DDE4FF] text-[#182975]',
+    ctaBgClass: 'bg-white text-[#2A3FA3] hover:bg-[#F1F4FF] m3-morph-pill',
+    ctaArrowBgClass: 'bg-[#3B55C4] text-white',
     actionType: 'preset',
     publishAt: '2027-01-04T00:00:00+03:00',
     preset: {
@@ -198,12 +220,12 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'ROBİ AI',
     sheetHeader: 'ROBİ AI SOHBET',
     sheetSub: '7/24 DESTEK',
-    surfaceClass: 'hyper-vivid-glass bg-[#0A3482]/88 text-white border border-sky-300/35',
+    surfaceClass: 'hyper-vivid-glass bg-[#0A3E8C] text-white',
     titleClass: 'text-white',
-    footnoteClass: 'text-sky-100',
-    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white',
-    kickerBgClass: 'bg-white/15 backdrop-blur-md text-sky-100 border border-white/25',
-    ctaBgClass: 'bg-white/95 text-[#003E96] hover:bg-white shadow-md',
+    footnoteClass: 'text-[#D6E8FF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#D3E7FF] text-[#003575]',
+    ctaBgClass: 'bg-white text-[#083270] hover:bg-[#EDF5FF] m3-morph-pill',
     ctaArrowBgClass: 'bg-[#0D84FF] text-white',
     actionType: 'robi_chat',
   },
@@ -217,13 +239,13 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'ARA TATİL',
     sheetHeader: 'ARA TATİL KAMPI',
     sheetSub: 'SABAH ODAK',
-    surfaceClass: 'hyper-vivid-glass bg-sky-600/88 text-white border border-white/30',
+    surfaceClass: 'hyper-vivid-glass bg-[#0073B8] text-white',
     titleClass: 'text-white',
-    footnoteClass: 'text-cyan-50',
-    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white',
-    kickerBgClass: 'bg-white/20 backdrop-blur-md text-white border border-white/30',
-    ctaBgClass: 'bg-white/95 text-sky-700 hover:bg-white shadow-md',
-    ctaArrowBgClass: 'bg-sky-600 text-white',
+    footnoteClass: 'text-[#D9F1FF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#CBEAFF] text-[#003D66]',
+    ctaBgClass: 'bg-white text-[#00588F] hover:bg-[#ECF8FF] m3-morph-pill',
+    ctaArrowBgClass: 'bg-[#0073B8] text-white',
     actionType: 'preset',
     publishAt: '2027-01-25T00:00:00+03:00',
     preset: {
@@ -243,13 +265,13 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'LGS ROTASI',
     sheetHeader: '8. SINIF LGS ROTASI',
     sheetSub: '450+ PUAN',
-    surfaceClass: 'hyper-vivid-glass bg-rose-600/88 text-white border border-white/30',
+    surfaceClass: 'hyper-vivid-glass bg-[#0B4FA8] text-white',
     titleClass: 'text-white',
-    footnoteClass: 'text-rose-50',
-    secondaryBtnClass: 'bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white',
-    kickerBgClass: 'bg-white/20 backdrop-blur-md text-white border border-white/30',
-    ctaBgClass: 'bg-white/95 text-rose-600 hover:bg-white shadow-md',
-    ctaArrowBgClass: 'bg-rose-600 text-white',
+    footnoteClass: 'text-[#DCEBFF]',
+    secondaryBtnClass: 'bg-white/18 hover:bg-white/28 text-white',
+    kickerBgClass: 'bg-[#CFE3FF] text-[#002E6B]',
+    ctaBgClass: 'bg-white text-[#093F87] hover:bg-[#EDF4FF] m3-morph-pill',
+    ctaArrowBgClass: 'bg-[#0B4FA8] text-white',
     actionType: 'preset',
     preset: {
       grade: '8. Sınıf (LGS)',
@@ -268,12 +290,12 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'MÜFREDAT',
     sheetHeader: 'TYMM MÜFREDAT',
     sheetSub: '5–8. SINIF',
-    surfaceClass: 'soft-glass-card text-slate-900 dark:text-white',
-    titleClass: 'text-slate-900 dark:text-white',
-    footnoteClass: 'text-slate-600 dark:text-slate-300',
-    secondaryBtnClass: 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200',
-    kickerBgClass: 'bg-sky-100 text-[#0D84FF] dark:bg-[#1D2A42] dark:text-sky-400 border border-sky-200 dark:border-[#2D4060]',
-    ctaBgClass: 'bg-[#0D84FF] text-white hover:bg-[#006EE6] shadow-sm',
+    surfaceClass: 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#E8F2FF] border border-transparent',
+    titleClass: 'text-[#002B61] dark:text-white',
+    footnoteClass: 'text-[#0E3F7A] dark:text-[#D3E7FF]',
+    secondaryBtnClass: 'bg-white/70 dark:bg-white/10 text-[#003575] dark:text-white',
+    kickerBgClass: 'bg-white/85 dark:bg-[#093266] text-[#0D84FF] dark:text-[#82C4FF]',
+    ctaBgClass: 'bg-[#0D84FF] text-white hover:bg-[#006FE6] m3-morph-pill',
     ctaArrowBgClass: 'bg-white text-[#0D84FF]',
     actionType: 'tab',
     targetTab: 'curriculum',
@@ -288,12 +310,12 @@ const BANNER_SLIDES: BannerSlide[] = [
     tabLabel: 'PDF ŞABLON',
     sheetHeader: 'DERS PROGRAMI',
     sheetSub: 'MAVİ PDF',
-    surfaceClass: 'soft-glass-card text-slate-900 dark:text-white border',
-    titleClass: 'text-slate-900 dark:text-white',
-    footnoteClass: 'text-slate-600 dark:text-slate-300',
-    secondaryBtnClass: 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200',
-    kickerBgClass: 'bg-[#0D84FF] text-white',
-    ctaBgClass: 'bg-[#0D84FF] text-white hover:bg-[#006EE6] shadow-sm',
+    surfaceClass: 'bg-[#FFFFFF] dark:bg-[#17243B] text-[#101B2D] dark:text-[#E8EFFA] border border-[#CFD9E8] dark:border-[#293A57]',
+    titleClass: 'text-[#101B2D] dark:text-white',
+    footnoteClass: 'text-[#445268] dark:text-[#B4C4DB]',
+    secondaryBtnClass: 'bg-[#E5EDF8] dark:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0]',
+    kickerBgClass: 'bg-[#D3E7FF] text-[#003575]',
+    ctaBgClass: 'bg-[#0D84FF] text-white hover:bg-[#006FE6] m3-morph-pill',
     ctaArrowBgClass: 'bg-white text-[#0D84FF]',
     actionType: 'template',
   },
@@ -326,8 +348,8 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
     const initialSlides = BANNER_SLIDES.filter(
       (slide) => !slide.publishAt || Date.now() >= new Date(slide.publishAt).getTime()
     );
-    const robiNotesIdx = initialSlides.findIndex((slide) => slide.id === 'robi-notes');
-    return robiNotesIdx >= 0 ? robiNotesIdx : 0;
+    const robiFilesIdx = initialSlides.findIndex((slide) => slide.id === 'robi-files');
+    return robiFilesIdx >= 0 ? robiFilesIdx : 0;
   });
   const [isPaused, setIsPaused] = useState(false);
 
@@ -340,6 +362,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
     if (isPaused || prefersReducedMotion || visibleSlides.length <= 1) return;
 
     const timer = setInterval(() => {
+      if (typeof document !== 'undefined' && document.hidden) return;
       setActiveIndex((prev) => (prev + 1) % visibleSlides.length);
     }, 6200);
 
@@ -370,38 +393,74 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
   };
 
   const renderRightWidget = () => {
-    if (currentSlide.id === 'robi-notes') {
+    if (currentSlide.id === 'robi-files') {
       return (
-        <div className="relative flex flex-col items-center justify-center w-full max-w-[300px] select-none">
-          <div className="w-full rounded-3xl bg-white/95 dark:bg-[#101A2D]/95 text-slate-900 dark:text-white p-3.5 shadow-xl border border-white/60 space-y-2.5">
-            {/* Mini handwriting auto-correction preview */}
-            <div className="rounded-2xl bg-emerald-50 dark:bg-[#122D28] border border-emerald-200 dark:border-emerald-500/30 px-3 py-2.5 flex items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shrink-0">
-                  <PenTool className="w-4 h-4" />
+        <div className="relative flex flex-col items-center justify-center w-full max-w-[235px] select-none">
+          <div className="w-full rounded-[22px] bg-white/95 dark:bg-[#101A2D]/95 text-slate-900 dark:text-white p-2.5 shadow-md border border-white/60 space-y-1.5">
+            <div className="rounded-xl bg-[#EDF5FF] dark:bg-[#162742] border border-[#C6E0FF] dark:border-[#294A78] px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 m3-poly-12 bg-[#0D84FF] text-white flex items-center justify-center shrink-0">
+                  <Calendar className="w-3.5 h-3.5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-extrabold text-slate-900 dark:text-white truncate">
-                    El Yazısı Oto-Düzeltme
+                  <div className="text-[10.5px] font-extrabold text-slate-900 dark:text-white truncate">
+                    Robi 2027 Takvimi PDF
                   </div>
-                  <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">
-                    Çizgi, şekil &amp; yazım temizlenir
+                  <div className="text-[9.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    Tatil, yazılı ve LGS hazır
                   </div>
                 </div>
               </div>
-              <Wand2 className="w-4 h-4 text-emerald-600 dark:text-emerald-300 shrink-0" />
+              <FolderOpen className="w-3.5 h-3.5 text-[#0D84FF] dark:text-[#7CC8FF] shrink-0" />
             </div>
 
-            {/* Mini Robi AI topic analysis preview */}
-            <div className="rounded-2xl bg-sky-50 dark:bg-[#162742] border border-sky-200 dark:border-sky-500/30 px-3 py-2.5 flex items-center gap-2.5">
-              <RobiMascotIcon useUserAvatar={false} className="w-8 h-9 shrink-0 robi-float" />
+            <div className="rounded-xl bg-[#E4ECFF] dark:bg-[#1B2A52] border border-[#C7D7FF] dark:border-[#2D4580] px-2.5 py-1.5 flex items-center gap-2">
+              <RobiMascotIcon useUserAvatar={false} className="w-7 h-7 shrink-0 robi-float" />
               <div className="min-w-0">
-                <div className="text-[11px] font-extrabold text-[#0D84FF] dark:text-sky-300 flex items-center gap-1">
-                  <span>Robi AI Konu Analizi</span>
+                <div className="text-[10.5px] font-extrabold text-[#1E3F9E] dark:text-[#A6C0FF] flex items-center gap-1">
+                  <span className="truncate">Föyler &amp; Optik Form</span>
+                  <FileText className="w-3 h-3 shrink-0" />
+                </div>
+                <div className="text-[9.5px] font-medium text-slate-700 dark:text-slate-200 truncate">
+                  Yükle, önizle ve indir.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    if (currentSlide.id === 'robi-notes') {
+      return (
+        <div className="relative flex flex-col items-center justify-center w-full max-w-[235px] select-none">
+          <div className="w-full rounded-[22px] bg-white/95 dark:bg-[#101A2D]/95 text-slate-900 dark:text-white p-2.5 shadow-md border border-white/60 space-y-1.5">
+            <div className="rounded-xl bg-[#E3F3FF] dark:bg-[#122D4A] border border-[#BDE0FF] dark:border-[#254A75] px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 m3-poly-7 bg-[#0284C7] text-white flex items-center justify-center shrink-0">
+                  <PenTool className="w-3.5 h-3.5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10.5px] font-extrabold text-slate-900 dark:text-white truncate">
+                    El Yazısı Oto-Düzeltme
+                  </div>
+                  <div className="text-[9.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    Çizgi ve yazım temizlenir
+                  </div>
+                </div>
+              </div>
+              <Wand2 className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#7CC8FF] shrink-0" />
+            </div>
+
+            <div className="rounded-xl bg-[#EDF5FF] dark:bg-[#162742] border border-[#C6E0FF] dark:border-[#294A78] px-2.5 py-1.5 flex items-center gap-2">
+              <RobiMascotIcon useUserAvatar={false} className="w-7 h-7 shrink-0 robi-float" />
+              <div className="min-w-0">
+                <div className="text-[10.5px] font-extrabold text-[#0D84FF] dark:text-[#7CC8FF] flex items-center gap-1">
+                  <span className="truncate">Robi AI Konu Analizi</span>
                   <Sparkles className="w-3 h-3 shrink-0" />
                 </div>
-                <div className="text-[10px] font-medium text-slate-700 dark:text-slate-200 leading-snug">
-                  Konu puanı, eksikler ve 3 soruluk mini test.
+                <div className="text-[9.5px] font-medium text-slate-700 dark:text-slate-200 truncate">
+                  Eksikler ve 3 soruluk test.
                 </div>
               </div>
             </div>
@@ -412,36 +471,34 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
 
     if (currentSlide.id === 'mistake-box') {
       return (
-        <div className="relative flex flex-col items-center justify-center w-full max-w-[290px] select-none">
-          <div className="w-full rounded-3xl bg-white/95 dark:bg-[#101A2D]/95 text-slate-900 dark:text-white p-3.5 shadow-xl border border-white/60 space-y-2.5">
-            {/* Mini captured question photo frame */}
-            <div className="rounded-2xl bg-slate-100 dark:bg-[#18253E] border border-slate-200 dark:border-[#2A3D5F] px-3 py-2.5 flex items-center justify-between gap-2.5">
-              <div className="flex items-center gap-2.5 min-w-0">
-                <div className="w-9 h-9 rounded-xl bg-orange-100 dark:bg-[#2E1E12] text-orange-600 dark:text-orange-300 flex items-center justify-center shrink-0">
-                  <Camera className="w-4.5 h-4.5" />
+        <div className="relative flex flex-col items-center justify-center w-full max-w-[235px] select-none">
+          <div className="w-full rounded-[22px] bg-white/95 dark:bg-[#101A2D]/95 text-slate-900 dark:text-white p-2.5 shadow-md border border-white/60 space-y-1.5">
+            <div className="rounded-xl bg-[#E8F1FF] dark:bg-[#182848] border border-[#C4DCFF] dark:border-[#2B4370] px-2.5 py-1.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-8 h-8 m3-poly bg-[#1D4ED8] text-white flex items-center justify-center shrink-0">
+                  <Camera className="w-3.5 h-3.5" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[11px] font-extrabold text-slate-900 dark:text-white truncate">
+                  <div className="text-[10.5px] font-extrabold text-slate-900 dark:text-white truncate">
                     Çekilen Soru Fotoğrafı
                   </div>
-                  <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 truncate">
-                    Kameradan veya galeriden ekle
+                  <div className="text-[9.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    Kameradan veya galeriden
                   </div>
                 </div>
               </div>
-              <AlertCircle className="w-4 h-4 text-orange-500 shrink-0" />
+              <AlertCircle className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#90B4FF] shrink-0" />
             </div>
 
-            {/* Mini Robi Analizi panel underneath */}
-            <div className="rounded-2xl bg-sky-50 dark:bg-[#162742] border border-sky-200 dark:border-sky-500/30 px-3 py-2.5 flex items-center gap-2.5">
-              <RobiMascotIcon useUserAvatar={false} className="w-8 h-9 shrink-0 robi-float" />
+            <div className="rounded-xl bg-[#EDF5FF] dark:bg-[#162742] border border-[#C6E0FF] dark:border-[#294A78] px-2.5 py-1.5 flex items-center gap-2">
+              <RobiMascotIcon useUserAvatar={false} className="w-7 h-7 shrink-0 robi-float" />
               <div className="min-w-0">
-                <div className="text-[11px] font-extrabold text-[#0D84FF] dark:text-sky-300 flex items-center gap-1">
+                <div className="text-[10.5px] font-extrabold text-[#0D84FF] dark:text-[#7CC8FF] flex items-center gap-1">
                   <span>Robi Analizi</span>
                   <Sparkles className="w-3 h-3 shrink-0" />
                 </div>
-                <div className="text-[10px] font-medium text-slate-700 dark:text-slate-200 leading-snug">
-                  Konuyu bulur, çözüm ipucu ve özel öneriler verir.
+                <div className="text-[9.5px] font-medium text-slate-700 dark:text-slate-200 truncate">
+                  İpucu ve özel öneriler.
                 </div>
               </div>
             </div>
@@ -452,16 +509,16 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
 
     if (currentSlide.id === 'games') {
       return (
-        <div className="relative flex flex-col items-center justify-center w-full max-w-[270px] h-[140px] sm:h-[205px] select-none">
+        <div className="relative flex flex-col items-center justify-center w-full max-w-[220px] h-[104px] sm:h-[126px] select-none">
           <HyperIconTile
             shape="squircle"
-            bgClass="bg-indigo-700 text-white rounded-3xl border border-indigo-400"
-            sizeClass="w-24 h-24 sm:w-36 sm:h-36"
+            bgClass="bg-[#1D3FA6] text-white"
+            sizeClass="w-16 h-16 sm:w-20 sm:h-20"
           >
-            <Gamepad2 className="w-11 h-11 sm:w-16 sm:h-16" />
+            <Gamepad2 className="w-8 h-8 sm:w-10 sm:h-10" />
           </HyperIconTile>
-          <span className="mt-2 sm:mt-3 px-3 sm:px-3.5 py-1 rounded-full bg-white text-[11px] sm:text-xs font-bold text-indigo-700 shadow-sm">
-            5–8. Sınıf · {TOTAL_MAARIF_GAMES_COUNT} Oyun &amp; Test
+          <span className="mt-2 px-3 py-0.5 rounded-full bg-white text-[10px] sm:text-[10.5px] font-bold text-[#1D3FA6] shadow-sm whitespace-nowrap">
+            5–8. Sınıf · {TOTAL_MAARIF_GAMES_COUNT} Oyun
           </span>
         </div>
       );
@@ -469,37 +526,36 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
 
     if (currentSlide.id === 'pomodoro') {
       return (
-        <div className="relative flex flex-col items-center justify-center w-full max-w-[270px] h-[150px] sm:h-[210px] select-none">
+        <div className="relative flex flex-col items-center justify-center w-full max-w-[220px] h-[108px] sm:h-[130px] select-none">
           <HyperClockRing
             progressPercent={68}
-            sizeClass="w-32 h-32 sm:w-44 sm:h-44"
-            trackColor="#FB923C"
+            sizeClass="w-20 h-20 sm:w-24 sm:h-24"
+            trackColor="#7DD3FC"
             activeColor="#FFFFFF"
-            strokeWidth={8}
+            strokeWidth={7}
           >
-            <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-full bg-white text-orange-600 flex items-center justify-center shadow-md">
-              {isPaused ? <Play className="w-6 h-6 sm:w-8 sm:h-8 fill-current" /> : <Pause className="w-6 h-6 sm:w-8 sm:h-8 fill-current" />}
+            <div className="w-10 h-10 sm:w-12 sm:h-12 m3-poly-12 bg-white text-[#0284C7] flex items-center justify-center shadow-sm">
+              {isPaused ? <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-current" /> : <Pause className="w-4 h-4 sm:w-5 sm:h-5 fill-current" />}
             </div>
           </HyperClockRing>
-          <span className="mt-2 px-3 sm:px-3.5 py-1 rounded-full bg-orange-700 text-[11px] sm:text-xs font-bold text-white border border-orange-400 tabular-nums">
-            25:00 Odak · Akıllı &amp; Ortak Sayaç
+          <span className="mt-1.5 px-2.5 py-0.5 rounded-full bg-[#0369A1] text-[10px] font-bold text-white border border-sky-300/60 tabular-nums whitespace-nowrap">
+            25:00 Odak Sayacı
           </span>
         </div>
       );
     }
 
-
     if (currentSlide.id === 'curriculum') {
       return (
-        <div className="relative flex flex-col items-center justify-center w-full max-w-[270px] h-[140px] sm:h-[205px] select-none">
+        <div className="relative flex flex-col items-center justify-center w-full max-w-[220px] h-[104px] sm:h-[126px] select-none">
           <HyperIconTile
-            shape="squircle"
-            bgClass="bg-[#0D84FF] text-white rounded-3xl"
-            sizeClass="w-24 h-24 sm:w-36 sm:h-36"
+            shape="cookie"
+            bgClass="bg-[#0D84FF] text-white"
+            sizeClass="w-16 h-16 sm:w-20 sm:h-20"
           >
-            <BookOpen className="w-11 h-11 sm:w-16 sm:h-16" />
+            <BookOpen className="w-8 h-8 sm:w-10 sm:h-10" />
           </HyperIconTile>
-          <span className="mt-2 sm:mt-3 px-3 sm:px-3.5 py-1 rounded-full bg-sky-100 dark:bg-[#1D2A42] text-[11px] sm:text-xs font-bold text-[#0D84FF] dark:text-sky-400 border border-sky-200 dark:border-[#2D4060]">
+          <span className="mt-2 px-3 py-0.5 rounded-full bg-[#EDF4FF] dark:bg-[#132A4F] text-[10px] sm:text-[10.5px] font-bold text-[#0D84FF] dark:text-[#7CC8FF] border border-[#C2D5EE] dark:border-[#25406B] whitespace-nowrap">
             Maarif Modeli Müfredatı
           </span>
         </div>
@@ -508,29 +564,29 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
 
     if (currentSlide.id === 'robi' || currentSlide.id === 'ai-tutor') {
       return (
-        <div className="relative flex items-center justify-center w-full max-w-[260px] sm:max-w-[300px] h-[145px] sm:h-[200px] select-none">
-          <div className="w-36 h-36 sm:w-48 sm:h-48 rounded-full bg-white/15 backdrop-blur-md border border-white/25 absolute" />
+        <div className="relative flex items-center justify-center w-full max-w-[225px] h-[106px] sm:h-[128px] select-none">
+          <div className="w-24 h-24 sm:w-32 sm:h-32 m3-poly-12 bg-white/18 absolute" />
 
-          <div className="absolute left-0 sm:left-2 top-1 sm:top-2 z-20 ultra-solid-panel border px-3.5 py-2 rounded-2xl rounded-br-sm text-[11px] sm:text-xs leading-tight">
-            <span className="block font-extrabold text-[#0044A0] dark:text-sky-400">
-              {currentSlide.id === 'ai-tutor' ? 'Sorunu Yaz!' : 'Merhaba, ben Robi!'}
+          <div className="absolute left-0 top-1 z-20 ultra-solid-panel border px-2.5 py-1.5 rounded-2xl rounded-br-sm text-[10px] leading-tight">
+            <span className="block font-extrabold text-[#0044A0] dark:text-[#7CC8FF]">
+              {currentSlide.id === 'ai-tutor' ? 'Sorunu Yaz!' : 'Merhaba!'}
             </span>
-            <span className="block text-[9.5px] sm:text-[10.5px] font-medium text-slate-600 dark:text-slate-300">
+            <span className="block text-[9px] font-medium text-slate-600 dark:text-slate-300">
               {currentSlide.id === 'ai-tutor' ? 'Adım adım anlatayım.' : 'Hadi plan yapalım.'}
             </span>
           </div>
 
-          <RobiMascotIcon className="relative z-10 w-28 h-32 sm:w-36 sm:h-40 robi-float" />
+          <RobiMascotIcon className="relative z-10 w-20 h-24 sm:w-24 sm:h-28 robi-float" />
         </div>
       );
     }
 
     return (
-      <div className="relative flex items-center justify-center w-full max-w-[230px] sm:max-w-[290px] h-[145px] sm:h-[205px] select-none">
-        <div className="w-32 h-32 sm:w-44 sm:h-44 rounded-3xl bg-[#005ECA] absolute rotate-6" />
+      <div className="relative flex items-center justify-center w-full max-w-[200px] sm:max-w-[225px] h-[104px] sm:h-[126px] select-none">
+        <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-[#005ECA] absolute rotate-6" />
         <svg
           viewBox="0 0 280 185"
-          className="relative z-10 w-full max-w-[210px] sm:max-w-[265px] h-auto drop-shadow-md select-none"
+          className="relative z-10 w-full max-w-[165px] sm:max-w-[190px] h-auto drop-shadow-md select-none"
           aria-hidden="true"
         >
           <g transform="translate(132, 16) rotate(6)">
@@ -545,27 +601,9 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
             <line x1="14" y1="96" x2="108" y2="96" stroke="#E2E8F0" strokeWidth="1.5" />
             <line x1="14" y1="116" x2="108" y2="116" stroke="#E2E8F0" strokeWidth="1.5" />
 
-            <path
-              d="M16 50 Q24 46 32 50 T48 50 T62 49"
-              fill="none"
-              stroke="#0D84FF"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <path
-              d="M16 70 Q22 66 29 70 T42 70"
-              fill="none"
-              stroke="#F97316"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
-            <path
-              d="M16 90 Q24 86 33 90 T48 90"
-              fill="none"
-              stroke="#10B981"
-              strokeWidth="3"
-              strokeLinecap="round"
-            />
+            <path d="M16 50 Q24 46 32 50 T48 50 T62 49" fill="none" stroke="#0D84FF" strokeWidth="3" strokeLinecap="round" />
+            <path d="M16 70 Q22 66 29 70 T42 70" fill="none" stroke="#2E52CC" strokeWidth="3" strokeLinecap="round" />
+            <path d="M16 90 Q24 86 33 90 T48 90" fill="none" stroke="#0284C7" strokeWidth="3" strokeLinecap="round" />
 
             <g transform="translate(82, 108) rotate(-6)">
               <rect x="-26" y="-15" width="52" height="30" rx="10" fill="#0D84FF" />
@@ -579,8 +617,8 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
           </g>
 
           <g transform="translate(92, 98) rotate(36)">
-            <path d="M-8 30 Q0 54 8 30 Z" fill="#F97316" />
-            <path d="M-4 30 Q0 45 4 30 Z" fill="#FACC15" />
+            <path d="M-8 30 Q0 54 8 30 Z" fill="#38BDF8" />
+            <path d="M-4 30 Q0 45 4 30 Z" fill="#BAE6FD" />
             <path d="M-15 10 L-27 28 L-12 24 Z" fill="#0D84FF" />
             <path d="M15 10 L27 28 L12 24 Z" fill="#0D84FF" />
             <path d="M0 -36 C16 -18 18 8 13 26 L-13 26 C-18 8 -16 -18 0 -36 Z" fill="#FFFFFF" />
@@ -597,39 +635,52 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
       aria-label="Dönemsel Çalışma Duyuruları"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="space-y-3"
+      className="space-y-2"
     >
-      {/* Hero Showcase Widget */}
+      {/* Material 3 Expressive Compact Hero Showcase Card */}
       <div
         className={`relative rounded-[28px] overflow-hidden transition-colors duration-300 ${currentSlide.surfaceClass}`}
       >
+        {/* Expressive tonal background geometry */}
+        <svg
+          viewBox="0 0 240 240"
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -bottom-12 w-44 h-44 sm:w-56 sm:h-56 text-white/[0.12]"
+          fill="currentColor"
+        >
+          <path d="M120 12C139 12 146 31 163 39C180 47 200 39 211 55C222 71 209 88 214 107C219 126 234 139 228 158C222 177 201 178 189 192C177 206 177 226 158 231C139 236 125 220 107 220C89 220 75 236 56 230C37 224 41 203 29 189C17 175 -2 172 -4 152C-6 132 13 121 15 102C17 83 3 66 15 50C27 34 48 42 66 34C84 26 92 12 120 12Z" />
+        </svg>
 
-        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-4 sm:gap-6 px-5 sm:px-9 py-6 sm:py-8">
-          <div className="md:col-span-7 space-y-4">
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-3.5 sm:gap-5 px-5 sm:px-7 py-4 sm:py-5">
+          <div className="md:col-span-7 space-y-2.5">
             <span
-              className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-bold tracking-wide uppercase ${currentSlide.kickerBgClass}`}
+              className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10.5px] font-bold tracking-tight ${currentSlide.kickerBgClass}`}
             >
               <Sparkles className="w-3 h-3 shrink-0" />
               <span className="truncate">{currentSlide.kicker}</span>
             </span>
 
-            <h1 className={`hyper-title text-[26px] leading-[1.08] sm:text-4xl lg:text-[40px] ${currentSlide.titleClass}`}>
+            <h1 className={`m3-headline text-[21px] leading-[1.1] sm:text-[26px] lg:text-[29px] ${currentSlide.titleClass}`}>
               <span className="block">{currentSlide.titleLine1}</span>
               <span className="block">{currentSlide.titleLine2}</span>
             </h1>
 
-            <div className="pt-1 flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <p className={`text-[11px] sm:text-xs font-medium max-w-lg leading-snug line-clamp-2 opacity-95 ${currentSlide.footnoteClass}`}>
+              {currentSlide.footnote}
+            </p>
+
+            <div className="pt-0.5 flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleCtaClick}
                 title={currentSlide.footnote}
-                className={`group inline-flex items-center gap-2.5 sm:gap-3 pl-5 pr-2 py-2 sm:py-2.5 text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap rounded-full transition-all ${currentSlide.ctaBgClass}`}
+                className={`group inline-flex items-center gap-2 pl-4 pr-1.5 py-1.5 text-xs font-bold cursor-pointer whitespace-nowrap rounded-full m3-morph-pill ${currentSlide.ctaBgClass}`}
               >
                 <span>{currentSlide.ctaLabel}</span>
                 <span
-                  className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition-transform group-hover:translate-x-0.5 ${currentSlide.ctaArrowBgClass}`}
+                  className={`w-6 h-6 sm:w-7 sm:h-7 m3-poly-12 flex items-center justify-center transition-transform group-hover:translate-x-0.5 ${currentSlide.ctaArrowBgClass}`}
                 >
-                  <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </button>
 
@@ -637,24 +688,24 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
                 <button
                   type="button"
                   onClick={onOpenRobiChat}
-                  className={`inline-flex items-center gap-1.5 sm:gap-2 px-4 sm:px-5 py-2.5 sm:py-3 text-xs sm:text-sm font-bold cursor-pointer whitespace-nowrap rounded-full transition-all ${currentSlide.secondaryBtnClass}`}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold cursor-pointer whitespace-nowrap rounded-full m3-morph-pill ${currentSlide.secondaryBtnClass}`}
                 >
-                  <Sparkles className="w-3.5 h-3.5" />
+                  <Sparkles className="w-3 h-3" />
                   <span>Robi&apos;ye Soru Sor</span>
                 </button>
               )}
             </div>
           </div>
 
-          <div className="md:col-span-5 flex items-center justify-center md:justify-end">
+          <div className="md:col-span-5 hidden sm:flex items-center justify-center md:justify-end">
             {renderRightWidget()}
           </div>
         </div>
       </div>
 
-      {/* Segment Switcher Bar */}
-      <div className="flex items-center justify-between gap-2 px-0.5 pt-0.5">
-        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+      {/* Material 3 Expressive Connected Morphing Button Group */}
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar py-0.5">
           {visibleSlides.map((slide, idx) => {
             const isActive = idx === safeIndex;
             return (
@@ -662,10 +713,10 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
                 key={slide.id}
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className={`px-3.5 sm:px-4 py-1.5 rounded-full text-[10.5px] sm:text-[11px] font-bold tracking-wide transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
+                className={`px-3 py-1.5 text-[10.5px] font-bold tracking-tight whitespace-nowrap shrink-0 cursor-pointer transition-all ${
                   isActive
-                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-[#0D84FF]'
+                    ? 'rounded-full bg-[#0D84FF] text-white px-4'
+                    : 'rounded-[10px] bg-[#E5EDF8] dark:bg-[#17243B] text-[#1E2C42] dark:text-[#D4E0F0] hover:bg-[#D3E7FF] dark:hover:bg-[#1E355A] hover:rounded-full'
                 }`}
               >
                 {slide.tabLabel}
@@ -674,22 +725,22 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
           })}
         </div>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1 shrink-0">
           <button
             type="button"
             onClick={handlePrev}
             aria-label="Önceki Duyuru"
-            className="w-8 h-8 flex items-center justify-center rounded-full soft-glass-sub border text-slate-700 dark:text-slate-200 hover:border-[#0D84FF] cursor-pointer"
+            className="w-7 h-7 m3-poly flex items-center justify-center bg-[#E5EDF8] dark:bg-[#1E2E4A] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] text-slate-700 dark:text-slate-200 cursor-pointer"
           >
-            <ChevronLeft className="w-4 h-4" />
+            <ChevronLeft className="w-3.5 h-3.5" />
           </button>
           <button
             type="button"
             onClick={handleNext}
             aria-label="Sonraki Duyuru"
-            className="w-8 h-8 flex items-center justify-center rounded-full soft-glass-sub border text-slate-700 dark:text-slate-200 hover:border-[#0D84FF] cursor-pointer"
+            className="w-7 h-7 m3-poly flex items-center justify-center bg-[#E5EDF8] dark:bg-[#1E2E4A] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] text-slate-700 dark:text-slate-200 cursor-pointer"
           >
-            <ChevronRight className="w-4 h-4" />
+            <ChevronRight className="w-3.5 h-3.5" />
           </button>
         </div>
       </div>

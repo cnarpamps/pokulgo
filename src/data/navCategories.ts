@@ -98,7 +98,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     title: 'Sınav & Soru Çözüm',
     subtitle: 'Fotoğraflı soru çözücü, takip, yazılı ve Optik AI',
     icon: Target,
-    accentGradient: 'bg-orange-600',
+    accentGradient: 'bg-[#1565C0]',
     items: [
       {
         id: 'solver',
@@ -150,7 +150,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     title: 'Maarif & Oyun',
     subtitle: 'Müfredat, oyunlar, düello ve kartlar',
     icon: Gamepad2,
-    accentGradient: 'bg-violet-600',
+    accentGradient: 'bg-[#3B5BDB]',
     items: [
       {
         id: 'resourceLesson',
@@ -188,8 +188,15 @@ export const NAV_CATEGORIES: NavCategory[] = [
     title: 'Öğretmen & Dosya Merkezi',
     subtitle: 'Ödevler, ders notları ve Super okulGO',
     icon: FolderOpen,
-    accentGradient: 'bg-sky-600',
+    accentGradient: 'bg-[#0284C7]',
     items: [
+      {
+        id: 'robiFiles',
+        label: 'Robi Files',
+        description: 'Dosyaların, ders föyleri, Robi 2027 Takvimi ve hazır PDF şablonlar',
+        icon: FolderOpen,
+        iconTint: 'bg-sky-100 text-[#0D84FF] dark:bg-[#1D2A42] dark:text-sky-400',
+      },
       {
         id: 'teacher',
         label: 'Öğretmen Merkezi',
@@ -199,10 +206,10 @@ export const NAV_CATEGORIES: NavCategory[] = [
       },
       {
         id: 'admin',
-        label: 'Dosyalar & Super okulGO',
-        description: 'PDF föyleri, ders programları ve Super okulGO yönetim',
+        label: 'Super okulGO & Yönetim',
+        description: 'Super okulGO paneli ve üye yetkilendirme araçları',
         icon: FolderOpen,
-        iconTint: 'bg-sky-100 text-[#0D84FF] dark:bg-[#1D2A42] dark:text-sky-400',
+        iconTint: 'bg-indigo-100 text-indigo-600 dark:bg-[#1E1F3A] dark:text-indigo-400',
       },
     ],
   },
@@ -212,7 +219,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     title: 'Topluluk & Bilgi',
     subtitle: 'Ligler (Bronz–Obsidyen), planlar, SSS ve hakkımızda',
     icon: Trophy,
-    accentGradient: 'bg-amber-600',
+    accentGradient: 'bg-[#1D4ED8]',
     items: [
       {
         id: 'recap',

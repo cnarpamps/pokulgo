@@ -13,6 +13,7 @@ interface RobiMascotIconProps {
   className?: string;
   avatarConfig?: RobiAvatarConfig;
   useUserAvatar?: boolean;
+  polyBackdrop?: boolean;
 }
 
 function useActiveRobiConfig(explicit?: RobiAvatarConfig, useUserAvatar = true): RobiAvatarConfig {
@@ -270,20 +271,38 @@ export const RobiMascotIcon: React.FC<RobiMascotIconProps> = ({
   className = 'w-8 h-9',
   avatarConfig,
   useUserAvatar = true,
+  polyBackdrop = false,
 }) => {
   const cfg = useActiveRobiConfig(avatarConfig, useUserAvatar);
   const colorPreset = getRobiColorPreset(cfg.colorPreset);
+  const polyBg =
+    cfg.colorPreset === 'azure'
+      ? 'bg-[#D3E7FF] dark:bg-[#0C4388]'
+      : colorPreset.badgeBgClass;
 
   return (
     <span className={`relative inline-flex items-center justify-center select-none ${className}`}>
-      {renderAuraOverlay(cfg.aura)}
-      <img
-        src="/assets/robi-mascot.png"
-        alt="Robi"
-        style={colorPreset.cssFilter !== 'none' ? { filter: colorPreset.cssFilter } : undefined}
-        className="w-full h-full object-contain transition-all duration-200"
-      />
-      {renderAccessoryOverlay(cfg.accessory)}
+      {polyBackdrop && (
+        <span
+          aria-hidden="true"
+          className={`absolute inset-0 m3-poly-12 transition-colors duration-200 ${polyBg}`}
+        />
+      )}
+      <span
+        className={`relative z-10 inline-flex items-center justify-center ${
+          polyBackdrop ? 'w-[78%] h-[78%]' : 'w-full h-full'
+        }`}
+      >
+        {renderAuraOverlay(cfg.aura)}
+        <img
+          src="/assets/robi-mascot.png"
+          alt="Robi"
+          decoding="async"
+          style={colorPreset.cssFilter !== 'none' ? { filter: colorPreset.cssFilter } : undefined}
+          className="w-full h-full object-contain transition-all duration-200"
+        />
+        {renderAccessoryOverlay(cfg.accessory)}
+      </span>
     </span>
   );
 };

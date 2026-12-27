@@ -25,6 +25,7 @@ import {
   LayoutGrid,
   Radio,
   Cloud,
+  Calendar,
 } from 'lucide-react';
 import { ActiveSessionInfo, AdminFileItem, User } from '../types';
 import {
@@ -47,6 +48,7 @@ import { RegisteredUsersTable } from './RegisteredUsersTable';
 import { AddMemberModal, CreateMemberPayload } from './AddMemberModal';
 import { UpdateMemberPayload } from './MemberInspectorDrawer';
 import { AccountSecurityTab } from './AccountSecurityModal';
+import { exportOkulGo2027CalendarToPDF } from '../utils/pdfExport';
 
 interface StoredAdminFileItem extends AdminFileItem {
   dataUrl?: string;
@@ -1353,15 +1355,41 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
             </p>
           </div>
 
-          <div className="relative w-full lg:w-72">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Dosya veya konu ara..."
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
-            />
+          <div className="flex flex-wrap items-center gap-3">
+            {/* 2027 Calendar PDF Download Feature Card with Robi */}
+            <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-sky-500/10 via-blue-500/10 to-indigo-500/10 border border-sky-300/40 dark:border-sky-800/50 shadow-sm shrink-0">
+              <div className="w-10 h-10 rounded-xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <Calendar className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                  <span>Robi 2027 Takvimi</span>
+                  <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] font-bold">PDF</span>
+                </div>
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                  Müfredat, Yazılı &amp; LGS Günleri
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => void exportOkulGo2027CalendarToPDF()}
+                className="px-4 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold rounded-xl shadow-md transition-all cursor-pointer hover:scale-105 active:scale-95 inline-flex items-center gap-1.5 shrink-0 ml-1"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>İndir</span>
+              </button>
+            </div>
+
+            <div className="relative w-full lg:w-72">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Dosya veya konu ara..."
+                className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+              />
+            </div>
           </div>
         </div>
 

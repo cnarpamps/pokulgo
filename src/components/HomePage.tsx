@@ -40,8 +40,12 @@ import {
   Flame,
   Trophy,
   Check,
+  BarChart3,
+  ListTodo,
+  CheckCircle2,
+  Star,
 } from 'lucide-react';
-import { HomeBanners, BannerPresetPayload } from './HomeBanners';
+import type { BannerPresetPayload } from './HomeBanners';
 import { DailyStreakCard } from './DailyStreakCard';
 import { ProgressDashboard } from './ProgressDashboard';
 import { RightProgressSidebar } from './RightProgressSidebar';
@@ -74,6 +78,17 @@ import {
   loadCachedTeacherResources,
   subscribeTeacherResourcesFromFirestore,
 } from '../services/firestoreTeacher';
+import {
+  DAILY_QUESTS_UPDATED_EVENT,
+  DailyQuestProgressState,
+  getDailyQuestsForToday,
+  getTimeUntilDailyResetLabel,
+  loadDailyQuestProgress,
+} from '../utils/dailyQuests';
+import {
+  getTodayTurkishDayName,
+  loadWeeklyStudyLog,
+} from '../utils/studyProgress';
 
 export type AppTab =
   | 'home'
@@ -84,6 +99,7 @@ export type AppTab =
   | 'curriculum'
   | 'games'
   | 'notes'
+  | 'robiFiles'
   | 'leaderboard'
   | 'admin'
   | 'plans'
@@ -131,7 +147,7 @@ const WEEKDAY_SHOWCASE = [
   {
     shortDay: 'PZT',
     subject: 'Fen Bilimleri',
-    tint: 'bg-emerald-100 dark:bg-[#133227] text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-700',
+    tint: 'bg-[#D6E9FF] dark:bg-[#0E3568] text-[#026AA2] dark:text-[#7CC8FF] border border-[#BDD5F2] dark:border-[#25406B]',
   },
   {
     shortDay: 'SAL',
@@ -141,17 +157,17 @@ const WEEKDAY_SHOWCASE = [
   {
     shortDay: 'ÇAR',
     subject: 'Sosyal Bilgiler',
-    tint: 'bg-orange-100 dark:bg-[#2E1E12] text-orange-700 dark:text-orange-300 border border-orange-200 dark:border-orange-800',
+    tint: 'bg-[#DCE4FF] dark:bg-[#1F2F6B] text-[#2446B8] dark:text-[#A6C0FF] border border-[#BDD5F2] dark:border-[#25406B]',
   },
   {
     shortDay: 'PER',
     subject: 'Türkçe',
-    tint: 'bg-rose-100 dark:bg-[#3A1624] text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800',
+    tint: 'bg-[#DFEBF9] dark:bg-[#193156] text-[#0B4FA8] dark:text-[#8AC8FF] border border-[#BDD5F2] dark:border-[#25406B]',
   },
   {
     shortDay: 'CUM',
     subject: 'Din Kültürü ve A.B.',
-    tint: 'bg-violet-100 dark:bg-[#231C3A] text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800',
+    tint: 'bg-[#CBEAFF] dark:bg-[#0D3C66] text-[#00558C] dark:text-[#82D0FF] border border-[#BDD5F2] dark:border-[#25406B]',
   },
 ];
 
@@ -204,6 +220,12 @@ export const HomePage: React.FC<HomePageProps> = ({
   const [teacherResources, setTeacherResources] = useState<TeacherResourceItem[]>(() =>
     loadCachedTeacherResources()
   );
+  const [dailyQuestProgress, setDailyQuestProgress] = useState<DailyQuestProgressState>(() =>
+    loadDailyQuestProgress(user?.id)
+  );
+  const [dailyResetLabel, setDailyResetLabel] = useState<string>(() =>
+    getTimeUntilDailyResetLabel()
+  );
 
   React.useEffect(() => {
     try {
@@ -221,6 +243,20 @@ export const HomePage: React.FC<HomePageProps> = ({
     } catch {}
     setPinnedMiniCards(ALL_MINI_CARD_IDS);
   }, [miniCardsStorageKey]);
+
+  React.useEffect(() => {
+    const syncDaily = () => {
+      setDailyQuestProgress(loadDailyQuestProgress(user?.id));
+      setDailyResetLabel(getTimeUntilDailyResetLabel());
+    };
+    syncDaily();
+    window.addEventListener(DAILY_QUESTS_UPDATED_EVENT, syncDaily);
+    const intervalId = window.setInterval(syncDaily, 30000);
+    return () => {
+      window.removeEventListener(DAILY_QUESTS_UPDATED_EVENT, syncDaily);
+      window.clearInterval(intervalId);
+    };
+  }, [user?.id, streakRefreshTick]);
 
   React.useEffect(() => {
     const unsubscribe = subscribeTeacherResourcesFromFirestore(
@@ -284,6 +320,20 @@ export const HomePage: React.FC<HomePageProps> = ({
       !user?.section || rSec === 'Tüm Şubeler' || rSec === user.section;
     return matchGrade && matchSection;
   }).length;
+
+  const todayQuests = React.useMemo(
+    () => getDailyQuestsForToday(dailyQuestProgress),
+    [dailyQuestProgress]
+  );
+  const completedQuestsCount = todayQuests.filter((q) => q.completed).length;
+  const totalStudyMinutes =
+    user?.totalStudyMinutes || (user?.pomodoroCount || 0) * 25;
+  const todayLoggedMinutes = React.useMemo(() => {
+    const log = loadWeeklyStudyLog();
+    return Math.max(0, Number(log[getTodayTurkishDayName()] || 0));
+  }, [streakRefreshTick, dailyQuestProgress.pomodorosToday]);
+  const totalCompletedActivities =
+    (user?.testsCompletedCount || 0) + (user?.gamesPlayedCount || 0);
 
   const activeGrade = user?.grade || currentSchedule?.studentGrade || '7. Sınıf';
   const userGradeKey = user ? normalizeGradeKey(user.grade) : null;
@@ -394,14 +444,14 @@ export const HomePage: React.FC<HomePageProps> = ({
         'Türkiye Yüzyılı Maarif Modeli güncel tema, öğrenme alanı ve ünite başlıklarını incele.',
       icon: <BookOpen className="w-6 h-6" />,
       accentText: 'Konuları İncele',
-      iconBgClass: 'bg-indigo-600 text-white',
-      cardBg: 'soft-glass-card hover:border-indigo-500 hover:shadow-lg',
+      iconBgClass: 'bg-[#2E52CC] text-white',
+      cardBg: 'soft-glass-card hover:border-[#2E52CC] hover:shadow-lg',
       titleColor: 'text-slate-900 dark:text-white',
       descColor: 'text-slate-600 dark:text-slate-300',
-      textAccent: 'text-indigo-600 dark:text-indigo-400',
+      textAccent: 'text-[#2E52CC] dark:text-[#A6C0FF]',
       dividerColor: 'border-slate-200 dark:border-[#26354E]',
       chipClass:
-        'bg-indigo-100 text-indigo-700 dark:bg-[#231C3A] dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800',
+        'bg-[#DCE4FF] text-[#1D358A] dark:bg-[#1F2F6B] dark:text-[#A6C0FF] border border-[#C2D5EE] dark:border-[#25406B]',
     },
     {
       id: 'admin',
@@ -411,14 +461,14 @@ export const HomePage: React.FC<HomePageProps> = ({
         'Super okulGO kaynaklarını, okul ders programlarını ve PDF föylerini görüntüle veya yükle.',
       icon: <FolderOpen className="w-6 h-6" />,
       accentText: 'Dosyalara Git',
-      iconBgClass: 'bg-orange-600 text-white',
-      cardBg: 'soft-glass-card hover:border-orange-500 hover:shadow-lg',
+      iconBgClass: 'bg-[#0284C7] text-white',
+      cardBg: 'soft-glass-card hover:border-[#0284C7] hover:shadow-lg',
       titleColor: 'text-slate-900 dark:text-white',
       descColor: 'text-slate-600 dark:text-slate-300',
-      textAccent: 'text-orange-600 dark:text-orange-400',
+      textAccent: 'text-[#0284C7] dark:text-[#7CC8FF]',
       dividerColor: 'border-slate-200 dark:border-[#26354E]',
       chipClass:
-        'bg-orange-100 text-orange-700 dark:bg-[#2E1E12] dark:text-orange-300 border border-orange-200 dark:border-orange-800',
+        'bg-[#CBEAFF] text-[#004A7A] dark:bg-[#0D3C66] dark:text-[#82D0FF] border border-[#C2D5EE] dark:border-[#25406B]',
     },
   ];
 
@@ -465,15 +515,42 @@ export const HomePage: React.FC<HomePageProps> = ({
     }
   };
 
+  const greetingName =
+    user?.name?.trim()?.split(/\s+/)[0] ||
+    user?.username?.trim() ||
+    '';
+
   return (
-    <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-4 sm:py-6 space-y-6 sm:space-y-8">
-      {/* Hero Banner */}
-      <HomeBanners
-        onApplyPreset={onApplyBannerPreset}
-        onOpenTemplateModal={onOpenTemplateFromBanner}
-        onOpenRobiChat={onOpenRobiChat}
-        onNavigate={onNavigate}
-      />
+    <div className="max-w-5xl mx-auto px-3.5 sm:px-6 py-3.5 sm:py-5 space-y-4 sm:space-y-6">
+      {/* Robi Karşılama */}
+      <section
+        aria-label="Robi Karşılama"
+        className="soft-glass-card rounded-[28px] px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between gap-3 sm:gap-4"
+      >
+        <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+          <div className="w-14 h-14 sm:w-16 sm:h-16 m3-poly-12 bg-[#FFF2B8] dark:bg-[#3A2E07] flex items-center justify-center shrink-0">
+            <RobiMascotIcon useUserAvatar={false} className="w-11 h-12 sm:w-12 sm:h-13" />
+          </div>
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-extrabold tracking-wide text-[#0D84FF] dark:text-[#7CC8FF]">
+              <span className="w-2 h-2 rounded-full bg-[#FFD43B] inline-block shrink-0" />
+              <span>Robi</span>
+            </span>
+            <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug tracking-tight">
+              Merhaba{greetingName ? ` ${greetingName}` : ''}, bugün ne yapıyoruz?
+            </h1>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => (onOpenRobiChat ? onOpenRobiChat() : onNavigate('robi'))}
+          className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006FE6] text-white text-xs font-bold cursor-pointer transition-colors shrink-0"
+        >
+          <Sparkles className="w-3.5 h-3.5 text-[#FFE066]" />
+          <span>Robi&apos;ye Sor</span>
+        </button>
+      </section>
 
       {/* Sabitlenebilir Mini Kartlar */}
       <section aria-label="Sabitlenebilir Mini Kartlar" className="space-y-3">
@@ -578,7 +655,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                       Pomodoro
                     </span>
-                    <div className="w-8 h-8 rounded-xl bg-orange-500/15 text-orange-600 dark:text-orange-300 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 m3-poly bg-[#D6E9FF] dark:bg-[#0E3568] text-[#0D84FF] dark:text-[#7CC8FF] flex items-center justify-center shrink-0">
                       <Clock className="w-4 h-4" />
                     </div>
                   </div>
@@ -586,7 +663,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <div className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">
                       {user?.pomodoroCount || 0} Oturum
                     </div>
-                    <div className="text-[11px] font-bold text-orange-600 dark:text-orange-400 truncate">
+                    <div className="text-[11px] font-bold text-[#0D84FF] dark:text-[#7CC8FF] truncate">
                       {formatStudyDuration(user?.totalStudyMinutes || (user?.pomodoroCount || 0) * 25)} · Odaklan
                     </div>
                   </div>
@@ -600,13 +677,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key="streak"
                   type="button"
                   onClick={() => onNavigate('tracker')}
-                  className="min-h-[104px] rounded-[24px] soft-glass-card hover:border-orange-500 p-4 flex flex-col justify-between text-left cursor-pointer transition-all"
+                  className="min-h-[104px] rounded-[24px] soft-glass-card hover:border-[#0D84FF] p-4 flex flex-col justify-between text-left cursor-pointer transition-all"
                 >
                   <div className="flex items-center justify-between gap-2 w-full">
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                       okulGO Streak
                     </span>
-                    <div className="w-8 h-8 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-300 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 m3-poly-12 bg-[#FFF2B8] dark:bg-[#3A2E07] text-[#B86E00] dark:text-[#FFE066] flex items-center justify-center shrink-0">
                       <Flame className="w-4 h-4" />
                     </div>
                   </div>
@@ -628,13 +705,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key="homework"
                   type="button"
                   onClick={() => onNavigate('teacher')}
-                  className="min-h-[104px] rounded-[24px] soft-glass-card hover:border-emerald-500 p-4 flex flex-col justify-between text-left cursor-pointer transition-all"
+                  className="min-h-[104px] rounded-[24px] soft-glass-card hover:border-[#0D84FF] p-4 flex flex-col justify-between text-left cursor-pointer transition-all"
                 >
                   <div className="flex items-center justify-between gap-2 w-full">
                     <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                       Öğretmen Ödevleri
                     </span>
-                    <div className="w-8 h-8 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 m3-poly-7 bg-[#DCE4FF] dark:bg-[#1F2F6B] text-[#2446B8] dark:text-[#A6C0FF] flex items-center justify-center shrink-0">
                       <BookOpenCheck className="w-4 h-4" />
                     </div>
                   </div>
@@ -642,7 +719,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <div className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white tabular-nums">
                       {pendingHomeworksCount} Bekleyen
                     </div>
-                    <div className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 truncate">
+                    <div className="text-[11px] font-bold text-[#026AA2] dark:text-[#7CC8FF] truncate">
                       {pendingHomeworksCount > 0 ? 'Ödevlerini incele' : 'Hepsi güncel'}
                     </div>
                   </div>
@@ -655,13 +732,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key="league"
                 type="button"
                 onClick={() => onNavigate('leaderboard')}
-                className="min-h-[104px] rounded-[24px] soft-glass-card hover:border-amber-500 p-4 flex flex-col justify-between text-left cursor-pointer transition-all"
+                className="min-h-[104px] rounded-[24px] soft-glass-card hover:border-[#0D84FF] p-4 flex flex-col justify-between text-left cursor-pointer transition-all"
               >
                 <div className="flex items-center justify-between gap-2 w-full">
                   <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
                     Ligim
                   </span>
-                  <div className="w-8 h-8 rounded-xl bg-amber-500/15 text-amber-600 dark:text-amber-300 flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 m3-poly bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center shrink-0">
                     <Trophy className="w-4 h-4" />
                   </div>
                 </div>
@@ -676,6 +753,213 @@ export const HomePage: React.FC<HomePageProps> = ({
               </button>
             );
           })}
+        </div>
+      </section>
+
+      {/* İstatistikler & Görevler */}
+      <section
+        aria-label="İstatistikler ve Günlük Görevler"
+        className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4 items-stretch"
+      >
+        {/* Sol: İstatistikler */}
+        <div className="md:col-span-6 soft-glass-card rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 m3-poly-12 bg-[#0D84FF] text-white flex items-center justify-center shrink-0">
+                <BarChart3 className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight truncate">
+                  İstatistikler
+                </h2>
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                  Bugün: {formatStudyDuration(todayLoggedMinutes)} çalışma
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('tracker')}
+              className="px-3 py-1.5 rounded-full bg-[#DCEBFF] dark:bg-[#132C52] hover:bg-[#CBE3FF] dark:hover:bg-[#183868] text-[#0D84FF] dark:text-[#7CC8FF] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+            >
+              <span>Tümü</span>
+              <ArrowRight className="w-3 h-3" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => onNavigate('tracker')}
+              className="rounded-[20px] bg-[#EDF4FF] dark:bg-[#13233E] hover:bg-[#DFECFF] dark:hover:bg-[#193055] p-3 flex items-center gap-2.5 text-left cursor-pointer transition-colors"
+            >
+              <div className="w-9 h-9 m3-poly bg-[#FFF2B8] dark:bg-[#3A2E07] text-[#B86E00] dark:text-[#FFE066] flex items-center justify-center shrink-0">
+                <Flame className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight">
+                  {effectiveStreak.currentStreak} Gün
+                </div>
+                <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                  Seri · Rekor {effectiveStreak.longestStreak}
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('pomodoro')}
+              className="rounded-[20px] bg-[#EDF4FF] dark:bg-[#13233E] hover:bg-[#DFECFF] dark:hover:bg-[#193055] p-3 flex items-center gap-2.5 text-left cursor-pointer transition-colors"
+            >
+              <div className="w-9 h-9 m3-poly-12 bg-[#CBEAFF] dark:bg-[#0D3C66] text-[#0284C7] dark:text-[#82D0FF] flex items-center justify-center shrink-0">
+                <Clock className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight truncate">
+                  {formatStudyDuration(totalStudyMinutes)}
+                </div>
+                <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                  {user?.pomodoroCount || 0} Pomodoro
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('games')}
+              className="rounded-[20px] bg-[#EDF4FF] dark:bg-[#13233E] hover:bg-[#DFECFF] dark:hover:bg-[#193055] p-3 flex items-center gap-2.5 text-left cursor-pointer transition-colors"
+            >
+              <div className="w-9 h-9 m3-poly-7 bg-[#DCE4FF] dark:bg-[#1F2F6B] text-[#2446B8] dark:text-[#A6C0FF] flex items-center justify-center shrink-0">
+                <Gamepad2 className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight">
+                  {totalCompletedActivities}
+                </div>
+                <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                  Test &amp; Oyun
+                </div>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => onNavigate('leaderboard')}
+              className="rounded-[20px] bg-[#EDF4FF] dark:bg-[#13233E] hover:bg-[#DFECFF] dark:hover:bg-[#193055] p-3 flex items-center gap-2.5 text-left cursor-pointer transition-colors"
+            >
+              <div className="w-9 h-9 m3-poly bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center shrink-0">
+                <Trophy className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tabular-nums leading-tight">
+                  {myScore} P
+                </div>
+                <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                  {myLeague.shortName} Ligi
+                </div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        {/* Sağ: Görevler */}
+        <div className="md:col-span-6 soft-glass-card rounded-[28px] p-4 sm:p-5 flex flex-col justify-between gap-3">
+          <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-9 h-9 m3-poly-7 bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center shrink-0">
+                <ListTodo className="w-4 h-4" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-tight truncate">
+                  Görevler ({completedQuestsCount}/{todayQuests.length})
+                </h2>
+                <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 truncate">
+                  {dailyResetLabel}
+                </p>
+              </div>
+            </div>
+            {pendingHomeworksCount > 0 ? (
+              <button
+                type="button"
+                onClick={() => onNavigate('teacher')}
+                className="px-3 py-1.5 rounded-full bg-[#0D84FF] hover:bg-[#006FE6] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+              >
+                <span>{pendingHomeworksCount} Ödev</span>
+                <ArrowRight className="w-3 h-3" />
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => onNavigate('view')}
+                className="px-3 py-1.5 rounded-full bg-[#DCEBFF] dark:bg-[#132C52] hover:bg-[#CBE3FF] dark:hover:bg-[#183868] text-[#0D84FF] dark:text-[#7CC8FF] text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+              >
+                <span>Program</span>
+                <ArrowRight className="w-3 h-3" />
+              </button>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            {todayQuests.map((quest) => {
+              const pct = Math.min(
+                100,
+                Math.round((quest.current / Math.max(1, quest.target)) * 100)
+              );
+              return (
+                <button
+                  key={quest.id}
+                  type="button"
+                  onClick={() => onNavigate(quest.actionTab)}
+                  className="w-full rounded-[18px] bg-[#EDF4FF] dark:bg-[#13233E] hover:bg-[#DFECFF] dark:hover:bg-[#193055] px-3 py-2.5 flex items-center gap-2.5 text-left cursor-pointer transition-colors"
+                >
+                  <div
+                    className={`w-7 h-7 m3-poly-12 flex items-center justify-center shrink-0 ${
+                      quest.completed
+                        ? 'bg-[#FFD43B] text-[#3B2A00]'
+                        : quest.metric === 'stars'
+                        ? 'bg-[#FFF2B8] dark:bg-[#3A2E07] text-[#B86E00] dark:text-[#FFE066]'
+                        : 'bg-[#D3E7FF] dark:bg-[#0E3568] text-[#0D84FF] dark:text-[#7CC8FF]'
+                    }`}
+                  >
+                    {quest.completed ? (
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                    ) : quest.metric === 'pomodoros' ? (
+                      <Clock className="w-3.5 h-3.5" />
+                    ) : quest.metric === 'stars' ? (
+                      <Star className="w-3.5 h-3.5 fill-current" />
+                    ) : (
+                      <Target className="w-3.5 h-3.5" />
+                    )}
+                  </div>
+
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-xs font-bold truncate ${
+                          quest.completed
+                            ? 'text-[#B86E00] dark:text-[#FFE066] line-through'
+                            : 'text-slate-900 dark:text-white'
+                        }`}
+                      >
+                        {quest.title}
+                      </span>
+                      <span className="text-[10.5px] font-extrabold text-slate-600 dark:text-slate-300 tabular-nums shrink-0">
+                        {quest.current}/{quest.target}
+                      </span>
+                    </div>
+                    <div className="w-full h-1.5 rounded-full bg-[#D3E7FF] dark:bg-[#1E345A] overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-[width] duration-300 ${
+                          quest.completed ? 'bg-[#F5B700]' : 'bg-[#0D84FF]'
+                        }`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -698,7 +982,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           className="w-full rounded-[26px] soft-glass-card hover:border-[#0D84FF] p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 m3-poly-12 bg-[#0D84FF] text-white flex items-center justify-center shrink-0">
               <Camera className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -724,10 +1008,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('resourceLesson')}
-          className="w-full rounded-[26px] soft-glass-card hover:border-emerald-500 p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+          className="w-full rounded-[26px] soft-glass-card hover:border-[#0284C7] p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 m3-poly-7 bg-[#0284C7] text-white flex items-center justify-center shrink-0">
               <FileUp className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -735,7 +1019,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span className="text-sm sm:text-[15px] font-extrabold text-slate-900 dark:text-white truncate">
                   Kaynaktan Ders Öğren
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-[#133227] text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#CBEAFF] dark:bg-[#0D3C66] text-[#00558C] dark:text-[#82D0FF] text-[10px] font-bold">
                   PDF &amp; Not AI
                 </span>
               </div>
@@ -744,7 +1028,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </div>
           </div>
-          <span className="px-3 py-2 rounded-full bg-emerald-600 group-hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 shadow-sm">
+          <span className="px-3 py-2 rounded-full bg-[#0284C7] group-hover:bg-[#0369A1] text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 shadow-sm">
             <span className="hidden sm:inline">Aç</span>
             <ArrowRight className="w-4 h-4" />
           </span>
@@ -753,10 +1037,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         <button
           type="button"
           onClick={() => onNavigate('trialReport')}
-          className="w-full md:col-span-2 lg:col-span-1 rounded-[26px] soft-glass-card hover:border-amber-500 p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+          className="w-full md:col-span-2 lg:col-span-1 rounded-[26px] soft-glass-card hover:border-[#2E52CC] p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
         >
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+            <div className="w-12 h-12 m3-poly bg-[#2E52CC] text-white flex items-center justify-center shrink-0">
               <ClipboardList className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -764,7 +1048,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <span className="text-sm sm:text-[15px] font-extrabold text-slate-900 dark:text-white truncate">
                   Deneme Raporu
                 </span>
-                <span className="px-2 py-0.5 rounded-full bg-amber-100 dark:bg-[#2B2010] text-amber-700 dark:text-amber-300 text-[10px] font-bold">
+                <span className="px-2 py-0.5 rounded-full bg-[#DCE4FF] dark:bg-[#1F2F6B] text-[#1D358A] dark:text-[#A6C0FF] text-[10px] font-bold">
                   AI Koç &amp; Program
                 </span>
               </div>
@@ -773,7 +1057,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </p>
             </div>
           </div>
-          <span className="px-3 py-2 rounded-full bg-amber-600 group-hover:bg-amber-700 text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 shadow-sm">
+          <span className="px-3 py-2 rounded-full bg-[#2E52CC] group-hover:bg-[#1E40AF] text-white text-xs font-bold inline-flex items-center gap-1 shrink-0 shadow-sm">
             <span className="hidden sm:inline">Analiz</span>
             <ArrowRight className="w-4 h-4" />
           </span>
@@ -787,7 +1071,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         className="w-full rounded-[26px] soft-glass-card border hover:border-[#0D84FF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 text-left cursor-pointer group"
       >
         <div className="flex items-center gap-3.5 min-w-0">
-          <div className="w-12 h-12 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+          <div className="w-13 h-13 m3-poly-12 bg-[#0D84FF] text-white flex items-center justify-center shrink-0">
             <Sparkles className="w-6 h-6" />
           </div>
           <div className="min-w-0">
@@ -805,29 +1089,29 @@ export const HomePage: React.FC<HomePageProps> = ({
         </span>
       </button>
 
-      {/* Asymmetric Subject Bento Grid (Matching Reference Showcase) */}
+      {/* Asymmetric Material 3 Expressive Subject Bento Grid */}
       <section aria-label="Ana Ders Kartları" className="space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-3.5 sm:gap-4">
           {/* Left Tall Matematik Card */}
           <button
             type="button"
             onClick={() => handleOpenSubjectCard('Matematik')}
-            className="md:col-span-6 rounded-[28px] soft-glass-card border hover:border-[#0D84FF] p-5 sm:p-6 flex flex-col justify-between min-h-[190px] sm:min-h-[214px] text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+            className="md:col-span-6 rounded-[32px] bg-white dark:bg-[#17243B] border border-[#CFD9E8] dark:border-[#293A57] hover:border-[#0D84FF] p-5 sm:p-6 flex flex-col justify-between min-h-[190px] sm:min-h-[214px] text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="w-16 h-16 sm:w-[74px] sm:h-[74px] rounded-full bg-sky-100/80 dark:bg-[#1D2A42]/80 backdrop-blur-md border border-white/60 dark:border-white/10 text-[#2E7BF6] dark:text-sky-400 flex items-center justify-center text-3xl sm:text-[36px] font-extrabold select-none group-hover:scale-105 transition-transform shadow-sm">
+              <div className="w-16 h-16 sm:w-[76px] sm:h-[76px] m3-shape-cookie bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF] flex items-center justify-center text-3xl sm:text-[38px] font-extrabold select-none">
                 π
               </div>
-              <span className="w-9 h-9 rounded-full soft-glass-sub text-slate-500 dark:text-slate-300 group-hover:bg-[#0D84FF] group-hover:text-white flex items-center justify-center transition-colors">
+              <span className="w-10 h-10 m3-shape-squircle bg-[#EDF2FA] dark:bg-[#1E2E4A] text-[#445268] dark:text-[#B4C4DB] group-hover:bg-[#0D84FF] group-hover:text-white flex items-center justify-center transition-colors">
                 <ArrowRight className="w-4 h-4" />
               </span>
             </div>
 
             <div className="space-y-1 pt-4">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#101B2D] dark:text-[#E8EFFA] tracking-tight">
                 Matematik
               </h2>
-              <p className="text-xs sm:text-[13px] font-medium text-slate-600 dark:text-slate-300 truncate">
+              <p className="text-xs sm:text-[13px] font-medium text-[#445268] dark:text-[#B4C4DB] truncate">
                 Konu: {mathTopic}
               </p>
             </div>
@@ -838,43 +1122,43 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => handleOpenSubjectCard('Fen')}
-              className="flex-1 rounded-[26px] soft-glass-card border hover:border-emerald-500 p-5 flex items-center justify-between gap-4 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+              className="flex-1 rounded-[28px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#0284C7] p-5 flex items-center justify-between gap-4 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-emerald-100/80 dark:bg-[#133227]/80 backdrop-blur-md border border-white/60 dark:border-white/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
+                <div className="w-14 h-14 m3-poly bg-[#CBEAFF] dark:bg-[#0D3C66] text-[#026AA2] dark:text-[#7CC8FF] flex items-center justify-center shrink-0">
                   <Atom className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-lg sm:text-[19px] font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+                  <h2 className="text-lg sm:text-[19px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] tracking-tight truncate">
                     Fen Bilimleri
                   </h2>
-                  <p className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate mt-0.5">
+                  <p className="text-xs font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate mt-0.5">
                     Konu: {fenTopic}
                   </p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-400 dark:text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 shrink-0 transition-all" />
+              <ArrowRight className="w-4 h-4 text-[#6880A3] dark:text-[#ACC2E0] group-hover:text-[#0284C7] group-hover:translate-x-0.5 shrink-0 transition-all" />
             </button>
 
             <button
               type="button"
               onClick={() => handleOpenSubjectCard('Türkçe')}
-              className="flex-1 rounded-[26px] soft-glass-card border hover:border-amber-500 p-5 flex items-center justify-between gap-4 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+              className="flex-1 rounded-[28px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#0B4FA8] p-5 flex items-center justify-between gap-4 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-amber-100/80 dark:bg-[#2B2010]/80 backdrop-blur-md border border-white/60 dark:border-white/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-sm">
+                <div className="w-14 h-14 m3-poly-12 bg-[#D6E9FF] dark:bg-[#0C4388] text-[#0B4FA8] dark:text-[#8AC8FF] flex items-center justify-center shrink-0">
                   <BookOpen className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-lg sm:text-[19px] font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+                  <h2 className="text-lg sm:text-[19px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] tracking-tight truncate">
                     Türkçe
                   </h2>
-                  <p className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate mt-0.5">
+                  <p className="text-xs font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate mt-0.5">
                     Konu: {turkceTopic}
                   </p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-slate-400 dark:text-slate-300 group-hover:text-amber-500 group-hover:translate-x-0.5 shrink-0 transition-all" />
+              <ArrowRight className="w-4 h-4 text-[#6880A3] dark:text-[#ACC2E0] group-hover:text-[#0B4FA8] group-hover:translate-x-0.5 shrink-0 transition-all" />
             </button>
           </div>
         </div>
@@ -884,16 +1168,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => handleOpenSubjectCard(activeGrade.includes('8.') ? 'İnkılap' : 'Sosyal')}
-            className="rounded-2xl soft-glass-card border hover:border-orange-400 px-4 py-3 flex items-center gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+            className="rounded-[24px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#0D84FF] px-4 py-3.5 flex items-center gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
           >
-            <div className="w-10 h-10 rounded-full bg-orange-100/80 dark:bg-[#2E1E12]/80 backdrop-blur-md text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly-7 bg-[#DFEBF9] dark:bg-[#193156] text-[#0B4FA8] dark:text-[#8AC8FF] flex items-center justify-center shrink-0">
               <Globe className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-extrabold text-slate-900 dark:text-white truncate">
+              <div className="text-[13px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] truncate">
                 {activeGrade.includes('8.') ? 'T.C. İnkılap Tarihi' : 'Sosyal Bilgiler'}
               </div>
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+              <div className="text-[11px] font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate">
                 {sosyalTopic}
               </div>
             </div>
@@ -902,16 +1186,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => handleOpenSubjectCard('İngilizce')}
-            className="rounded-2xl soft-glass-card border hover:border-indigo-400 px-4 py-3 flex items-center gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+            className="rounded-[24px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#2E52CC] px-4 py-3.5 flex items-center gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
           >
-            <div className="w-10 h-10 rounded-full bg-indigo-100/80 dark:bg-[#231C3A]/80 backdrop-blur-md text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly bg-[#DCE4FF] dark:bg-[#1F2F6B] text-[#2446B8] dark:text-[#A6C0FF] flex items-center justify-center shrink-0">
               <Languages className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-extrabold text-slate-900 dark:text-white truncate">
+              <div className="text-[13px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] truncate">
                 İngilizce
               </div>
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+              <div className="text-[11px] font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate">
                 {ingilizceTopic}
               </div>
             </div>
@@ -920,16 +1204,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => handleOpenSubjectCard('Din')}
-            className="rounded-2xl soft-glass-card border hover:border-violet-400 px-4 py-3 flex items-center gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+            className="rounded-[24px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#0284C7] px-4 py-3.5 flex items-center gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
           >
-            <div className="w-10 h-10 rounded-full bg-violet-100/80 dark:bg-[#231C3A]/80 backdrop-blur-md text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly-12 bg-[#CBEAFF] dark:bg-[#0D3C66] text-[#00558C] dark:text-[#82D0FF] flex items-center justify-center shrink-0">
               <BookOpenCheck className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-extrabold text-slate-900 dark:text-white truncate">
+              <div className="text-[13px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] truncate">
                 Din Kültürü ve A.B.
               </div>
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+              <div className="text-[11px] font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate">
                 {dinTopic}
               </div>
             </div>
@@ -1048,7 +1332,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('mistakes')}
-              className="flex-1 sm:flex-initial justify-center px-5 py-3 bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer rounded-full transition-colors whitespace-nowrap shadow-md"
+              className="flex-1 sm:flex-initial justify-center px-5 py-3 bg-[#1D4ED8] hover:bg-[#1E40AF] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer rounded-full transition-colors whitespace-nowrap shadow-md"
             >
               <AlertCircle className="w-4 h-4" />
               <span>Hata Kutusu</span>
@@ -1076,7 +1360,7 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Dedicated Hata Kutusu Banner */}
-        <div className="mt-4 relative overflow-hidden rounded-[30px] bg-gradient-to-r from-orange-500 via-orange-600 to-rose-500 border border-orange-300/60 dark:border-orange-400/30 text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_16px_38px_-14px_rgba(249,115,22,0.45)]">
+        <div className="mt-4 relative overflow-hidden rounded-[30px] bg-gradient-to-r from-[#0D84FF] via-[#0A6CE0] to-[#2E52CC] border border-white/25 text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_14px_34px_-14px_rgba(13,132,255,0.45)]">
           <div className="relative z-10 flex items-start sm:items-center gap-4 min-w-0">
             <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shrink-0">
               <Camera className="w-7 h-7 text-white" />
@@ -1227,7 +1511,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => (onOpenTeacherAuth ? onOpenTeacherAuth() : onNavigate('teacher'))}
-                className="px-4.5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shadow-md"
+                className="px-4.5 py-2.5 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shadow-md"
               >
                 <GraduationCap className="w-4 h-4" />
                 <span>Öğretmen Kaydı Ol</span>
@@ -1382,7 +1666,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   onClick={handleDeneme20Download}
                   disabled={exportingDeneme20}
                   title="Tek sayfa, 20 soruluk deneme sınavı optik cevap formu (01–20)"
-                  className="px-3 py-1.5 bg-violet-100 dark:bg-[#231C3A] hover:bg-violet-600 hover:text-white text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-800 text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 rounded-full transition-colors whitespace-nowrap"
+                  className="px-3 py-1.5 bg-[#DCE4FF] dark:bg-[#1F2F6B] hover:bg-[#2E52CC] hover:text-white text-[#1D358A] dark:text-[#A6C0FF] border border-[#BDD5F2] dark:border-[#25406B] text-[11px] font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 rounded-full transition-colors whitespace-nowrap"
                 >
                   <ClipboardCheck className="w-3.5 h-3.5" />
                   <span>{exportingDeneme20 ? 'Hazırlanıyor...' : '20 Soruluk Optiği'}</span>
@@ -1492,10 +1776,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           </div>
 
           {/* Banner 2: Orange Pomodoro Card */}
-          <div className="relative overflow-hidden rounded-[30px] hyper-vivid-glass bg-gradient-to-br from-orange-500/90 via-orange-600/88 to-amber-600/90 border border-white/30 p-6 text-white flex flex-col justify-between gap-4">
+          <div className="relative overflow-hidden rounded-[30px] hyper-vivid-glass bg-gradient-to-br from-[#0D84FF] via-[#0A6CE0] to-[#0B4FA8] border border-white/25 p-6 text-white flex flex-col justify-between gap-4">
             <div className="relative z-10 flex items-start justify-between gap-3">
               <div className="space-y-1.5 min-w-0">
-                <span className="text-[11px] font-bold uppercase tracking-wide text-orange-100 block">
+                <span className="text-[11px] font-bold uppercase tracking-wide text-[#DCEEFF] block">
                   Kişisel &amp; Ortak Pomodoro Odası
                 </span>
                 <h3 className="text-lg sm:text-xl font-extrabold text-white leading-snug">
@@ -1630,7 +1914,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <button
                   type="button"
                   onClick={() => onNavigate('optical')}
-                  className="px-3 sm:px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer rounded-full transition-colors shadow-sm"
+                  className="px-3 sm:px-3.5 py-2 bg-[#2E52CC] hover:bg-[#1E40AF] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer rounded-full transition-colors shadow-sm"
                 >
                   <ScanLine className="w-3.5 h-3.5" />
                   <span>Cevap Anahtarı &amp; Optik AI</span>
@@ -1651,7 +1935,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="relative z-10 flex items-start sm:items-center gap-3.5 sm:gap-4 min-w-0">
               <HyperIconTile
                 shape="squircle"
-                bgClass="bg-emerald-600 text-white"
+                bgClass="bg-[#0284C7] text-white"
                 sizeClass="w-12 h-12 sm:w-16 sm:h-16"
               >
                 <NotebookPen className="w-6 h-6 sm:w-7 sm:h-7" />
@@ -1672,7 +1956,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('notes')}
-              className="relative z-10 w-full sm:w-auto justify-center px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 cursor-pointer rounded-full transition-colors whitespace-nowrap shadow-md"
+              className="relative z-10 w-full sm:w-auto justify-center px-5 py-2.5 bg-[#0284C7] hover:bg-[#0369A1] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 cursor-pointer rounded-full transition-colors whitespace-nowrap shadow-md"
             >
               <NotebookPen className="w-4 h-4" />
               <span>Robi Notes’u Aç</span>
@@ -1750,7 +2034,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="rounded-3xl soft-glass-sub p-4 flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-full bg-violet-600 text-white flex items-center justify-center text-sm font-extrabold shrink-0 shadow-sm">
+              <div className="w-11 h-11 m3-poly bg-[#2E52CC] text-white flex items-center justify-center text-sm font-extrabold shrink-0 shadow-sm">
                 OE
               </div>
               <div className="min-w-0">
@@ -1767,7 +2051,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             </div>
 
             <div className="rounded-3xl soft-glass-sub p-4 flex items-center gap-3.5">
-              <div className="w-11 h-11 rounded-full bg-emerald-600 text-white flex items-center justify-center text-sm font-extrabold shrink-0 shadow-sm">
+              <div className="w-11 h-11 m3-poly-12 bg-[#0284C7] text-white flex items-center justify-center text-sm font-extrabold shrink-0 shadow-sm">
                 MD
               </div>
               <div className="min-w-0">

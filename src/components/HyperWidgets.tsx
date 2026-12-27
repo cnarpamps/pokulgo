@@ -1,6 +1,6 @@
 import React from 'react';
 
-export type HyperTileShape = 'squircle' | 'circle';
+export type HyperTileShape = 'squircle' | 'circle' | 'cookie' | 'arch' | 'leaf';
 
 interface HyperIconTileProps {
   shape?: HyperTileShape;
@@ -11,7 +11,7 @@ interface HyperIconTileProps {
 }
 
 /**
- * Clean Crisp Icon Tile with subtle squircle/circle elevation.
+ * Material 3 Expressive Icon Container with organic shape morphing.
  */
 export const HyperIconTile: React.FC<HyperIconTileProps> = ({
   shape = 'squircle',
@@ -20,15 +20,21 @@ export const HyperIconTile: React.FC<HyperIconTileProps> = ({
   className = '',
   children,
 }) => {
-  const radiusClass = shape === 'circle' ? 'rounded-full' : 'rounded-[22px]';
+  const shapeClass =
+    shape === 'circle'
+      ? 'rounded-full'
+      : shape === 'cookie'
+      ? 'm3-shape-cookie'
+      : shape === 'arch'
+      ? 'm3-shape-arch'
+      : shape === 'leaf'
+      ? 'm3-shape-leaf'
+      : 'm3-shape-squircle';
+
   return (
     <div
-      className={`relative inline-flex items-center justify-center shrink-0 overflow-hidden backdrop-blur-md shadow-[0_10px_24px_-8px_rgba(13,132,255,0.38),inset_0_1.5px_0_rgba(255,255,255,0.48)] border border-white/40 dark:border-white/15 ${radiusClass} ${sizeClass} ${bgClass} ${className}`}
+      className={`relative inline-flex items-center justify-center shrink-0 overflow-hidden ${shapeClass} ${sizeClass} ${bgClass} ${className}`}
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/25 via-transparent to-black/10"
-      />
       <span className="relative z-10 inline-flex items-center justify-center">
         {children}
       </span>
@@ -46,18 +52,18 @@ interface HyperClockRingProps {
 }
 
 /**
- * Clean circular precision gauge for Pomodoro & Focus widgets.
+ * Material 3 Expressive Progress Ring (thick rounded track with spring easing).
  */
 export const HyperClockRing: React.FC<HyperClockRingProps> = ({
   progressPercent = 72,
   sizeClass = 'w-52 h-52',
   trackColor,
   activeColor = '#0D84FF',
-  strokeWidth = 10,
+  strokeWidth = 12,
   children,
 }) => {
   const clamped = Math.max(2, Math.min(100, progressPercent));
-  const radius = 84;
+  const radius = 82;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - clamped / 100);
 
@@ -70,8 +76,9 @@ export const HyperClockRing: React.FC<HyperClockRingProps> = ({
           r={radius}
           fill="none"
           stroke={trackColor}
-          className={trackColor ? undefined : 'stroke-slate-200 dark:stroke-[#26354E]'}
+          className={trackColor ? undefined : 'stroke-[#D3E7FF] dark:stroke-[#1E2E4A]'}
           strokeWidth={strokeWidth}
+          strokeOpacity={trackColor ? 0.35 : 1}
         />
         <circle
           cx="100"
@@ -83,7 +90,7 @@ export const HyperClockRing: React.FC<HyperClockRingProps> = ({
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
-          className="transition-[stroke-dashoffset] duration-500 ease-out"
+          className="transition-[stroke-dashoffset] duration-700 ease-out"
         />
       </svg>
       <div className="absolute inset-0 flex items-center justify-center">

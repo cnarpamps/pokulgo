@@ -20,6 +20,9 @@
     "streakFreezes": 0,
     "frozenDates": [
       "2026-11-26"
-    ]
+    ],
+    "authProvider": "password",
+    "emailVerified": true,
+    "username": "cinar_cetin"
   }
 ]

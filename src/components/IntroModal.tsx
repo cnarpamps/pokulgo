@@ -145,7 +145,7 @@ export const IntroModal: React.FC<IntroModalProps> = ({ isOpen, onClose }) => {
               src={INTRO_VIDEO_PATH}
               autoPlay
               playsInline
-              preload="auto"
+              preload="metadata"
               onPlay={() => {
                 setIsPlaying(true);
                 setHasEnded(false);
