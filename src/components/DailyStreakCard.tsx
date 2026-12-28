@@ -189,7 +189,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           {isCompletedToday ? (
             <>
-              <div className="px-4 py-2 rounded-full bg-emerald-100 dark:bg-[#133227] border border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300 text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5">
+              <div className="px-4 py-2 rounded-full bg-[#FFF2B8] dark:bg-[#3A2E07] text-[#5C4300] dark:text-[#FFE88A] text-[11.5px] sm:text-xs font-extrabold inline-flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[2.5]" />
                 <span>Bugün Tamamlandı</span>
               </div>
@@ -201,9 +201,9 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
                     isNewCheckIn: false,
                   })
                 }
-                className="px-4 py-2 rounded-full bg-[#0284C7] hover:bg-[#0369A1] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+                className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006FE6] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
-                <Share2 className="w-3.5 h-3.5" />
+                <Share2 className="w-3.5 h-3.5 text-[#FFE066]" />
                 <span>Paylaş</span>
               </button>
             </>

@@ -1360,38 +1360,39 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Dedicated Hata Kutusu Banner */}
-        <div className="mt-4 relative overflow-hidden rounded-[30px] bg-gradient-to-r from-[#0D84FF] via-[#0A6CE0] to-[#2E52CC] border border-white/25 text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_14px_34px_-14px_rgba(13,132,255,0.45)]">
+        <div className="mt-4 relative overflow-hidden rounded-[32px] bg-[#0D84FF] text-white p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_14px_34px_-14px_rgba(13,132,255,0.45)]">
+          <div className="pointer-events-none absolute -right-10 -bottom-12 w-44 h-44 m3-poly-12 bg-white/[0.10]" />
           <div className="relative z-10 flex items-start sm:items-center gap-4 min-w-0">
-            <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 flex items-center justify-center shrink-0">
-              <Camera className="w-7 h-7 text-white" />
+            <div className="w-14 h-14 m3-poly-12 bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center shrink-0">
+              <Camera className="w-7 h-7" />
             </div>
             <div className="space-y-1 min-w-0">
-              <div className="text-[11px] font-extrabold uppercase tracking-wider text-orange-100 flex items-center gap-1.5">
+              <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#FFE88A] flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 shrink-0" />
                 <span>Fotoğraflı Hata Kutusu · Robi Analizi</span>
               </div>
               <h3 className="text-lg sm:text-2xl font-extrabold text-white leading-snug">
                 Çözemediğin Soruyu Çek, Hata Kutusuna Ekle!
               </h3>
-              <p className="text-xs sm:text-sm text-orange-50 font-medium leading-relaxed max-w-2xl">
+              <p className="text-xs sm:text-sm text-[#E3F1FF] font-medium leading-relaxed max-w-2xl">
                 Sorunun fotoğrafını eklediğinde görselin kutunda saklanır; hemen altında{' '}
-                <strong className="text-white underline decoration-white/60">Robi Analizi</strong> ile sana özel çözüm önerileri ve ipuçları çıkar.
+                <strong className="text-white underline decoration-[#FFD43B]">Robi Analizi</strong> ile sana özel çözüm önerileri ve ipuçları çıkar.
               </p>
             </div>
           </div>
 
           <div className="relative z-10 flex items-center gap-3 shrink-0">
-            <div className="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/15 backdrop-blur-md border border-white/25">
+            <div className="hidden lg:flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-[#004499]/60 border border-white/20">
               <RobiMascotIcon useUserAvatar={false} className="w-8 h-9 shrink-0" />
               <div className="text-[11px] leading-tight">
                 <div className="font-extrabold text-white">Robi Analizi</div>
-                <div className="text-orange-100 font-medium">Fotoğrafın altında hazır</div>
+                <div className="text-[#DCEEFF] font-medium">Fotoğrafın altında hazır</div>
               </div>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('mistakes')}
-              className="w-full md:w-auto justify-center px-6 py-3 rounded-full bg-white hover:bg-orange-50 text-orange-600 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg transition-colors whitespace-nowrap"
+              className="w-full md:w-auto justify-center px-6 py-3 rounded-full bg-[#FFD43B] hover:bg-[#F5C518] text-[#3B2A00] text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap"
             >
               <Camera className="w-4 h-4" />
               <span>Fotoğraf Çek &amp; Ekle</span>
@@ -1405,9 +1406,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('tracker')}
-            className="p-4 rounded-[26px] soft-glass-card hover:border-[#0D84FF] hover:shadow-md text-left flex items-center gap-3.5 cursor-pointer transition-all"
+            className="p-4 rounded-[28px] soft-glass-card hover:border-[#4DA8FF] text-left flex items-center gap-3.5 cursor-pointer transition-all group"
           >
-            <div className="w-11 h-11 rounded-2xl bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly bg-[#D3E7FF] dark:bg-[#0F4796] text-[#0D84FF] dark:text-[#7CC8FF] flex items-center justify-center shrink-0">
               <Target className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -1423,9 +1424,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('exams')}
-            className="p-4 rounded-[26px] soft-glass-card hover:border-amber-500 hover:shadow-md text-left flex items-center gap-3.5 cursor-pointer transition-all"
+            className="p-4 rounded-[28px] soft-glass-card hover:border-[#FFD43B] text-left flex items-center gap-3.5 cursor-pointer transition-all group"
           >
-            <div className="w-11 h-11 rounded-2xl bg-amber-100 dark:bg-[#2B2010] text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly-12 bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center shrink-0">
               <CalendarClock className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -1441,9 +1442,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('flashcards')}
-            className="p-4 rounded-[26px] soft-glass-card hover:border-blue-500 hover:shadow-md text-left flex items-center gap-3.5 cursor-pointer transition-all"
+            className="p-4 rounded-[28px] soft-glass-card hover:border-[#4DA8FF] text-left flex items-center gap-3.5 cursor-pointer transition-all group"
           >
-            <div className="w-11 h-11 rounded-2xl bg-blue-100 dark:bg-[#1D2A42] text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly-7 bg-[#CBEAFF] dark:bg-[#0D3C66] text-[#0284C7] dark:text-[#82D0FF] flex items-center justify-center shrink-0">
               <Layers className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -1459,9 +1460,9 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => (onOpenDuel ? onOpenDuel() : onNavigate('games'))}
-            className="p-4 rounded-[26px] soft-glass-card hover:border-violet-500 hover:shadow-md text-left flex items-center gap-3.5 cursor-pointer transition-all"
+            className="p-4 rounded-[28px] soft-glass-card hover:border-[#4DA8FF] text-left flex items-center gap-3.5 cursor-pointer transition-all group"
           >
-            <div className="w-11 h-11 rounded-2xl bg-violet-100 dark:bg-[#231C3A] text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly bg-[#DCE4FF] dark:bg-[#1D3780] text-[#2446B8] dark:text-[#A6C0FF] flex items-center justify-center shrink-0">
               <Swords className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -1476,10 +1477,10 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
 
         {/* Teacher Hub & Teacher Registration Spotlight */}
-        <div className="mt-4 relative overflow-hidden rounded-[30px] bg-sky-50/65 dark:bg-[#14233C]/65 backdrop-blur-xl border border-sky-200/85 dark:border-sky-400/25 p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-[0_14px_34px_-12px_rgba(13,132,255,0.16),inset_0_1.5px_0_rgba(255,255,255,0.88)]">
+        <div className="mt-4 relative overflow-hidden rounded-[32px] soft-glass-card border p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="relative z-10 flex items-center gap-4 min-w-0">
             <HyperIconTile
-              shape="squircle"
+              shape="cookie"
               bgClass="bg-[#0D84FF] text-white"
               sizeClass="w-14 h-14"
             >

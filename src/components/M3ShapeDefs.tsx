@@ -1,50 +1,35 @@
 import React from 'react';
 
 /**
- * Generates a smooth Material 3 Expressive rounded-corner polygon SVG path
- * normalized to [0..1] objectBoundingBox coordinates.
+ * Generates an ultra-smooth Material 3 Expressive rounded-corner polygon SVG path
+ * normalized to [0..1] objectBoundingBox coordinates without sharp corners or edge clipping.
  */
 function buildRoundedPolygonPath(
   sides: number,
-  outerRadius: number,
-  innerRadius: number,
+  avgRadius: number,
+  lobeAmplitude: number,
   rotationOffset = 0
 ): string {
   const cx = 0.5;
   const cy = 0.5;
-  const steps = sides * 2;
-  const pts: Array<{ x: number; y: number }> = [];
+  const samples = Math.max(64, sides * 10);
+  const parts: string[] = [];
 
-  for (let i = 0; i < steps; i++) {
-    const angle = (i * Math.PI) / sides - Math.PI / 2 + rotationOffset;
-    const r = i % 2 === 0 ? outerRadius : innerRadius;
-    pts.push({
-      x: cx + Math.cos(angle) * r,
-      y: cy + Math.sin(angle) * r,
-    });
+  for (let i = 0; i < samples; i++) {
+    const theta = (i / samples) * Math.PI * 2 - Math.PI / 2 + rotationOffset;
+    const r = avgRadius + lobeAmplitude * Math.cos(sides * (theta - rotationOffset));
+    const x = cx + Math.cos(theta) * r;
+    const y = cy + Math.sin(theta) * r;
+    parts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(4)} ${y.toFixed(4)}`);
   }
 
-  // Smooth closed quadratic curve connecting midpoints (classic M3 Expressive rounded polygon)
-  const mid = (a: { x: number; y: number }, b: { x: number; y: number }) => ({
-    x: (a.x + b.x) / 2,
-    y: (a.y + b.y) / 2,
-  });
-
-  const start = mid(pts[pts.length - 1], pts[0]);
-  let d = `M ${start.x.toFixed(4)} ${start.y.toFixed(4)}`;
-  for (let i = 0; i < pts.length; i++) {
-    const curr = pts[i];
-    const next = pts[(i + 1) % pts.length];
-    const m = mid(curr, next);
-    d += ` Q ${curr.x.toFixed(4)} ${curr.y.toFixed(4)} ${m.x.toFixed(4)} ${m.y.toFixed(4)}`;
-  }
-  return `${d} Z`;
+  return `${parts.join(' ')} Z`;
 }
 
-// Precomputed normalized clip-path definitions
-const POLY_8_PATH = buildRoundedPolygonPath(8, 0.51, 0.445);
-const POLY_12_PATH = buildRoundedPolygonPath(12, 0.51, 0.425);
-const POLY_7_PATH = buildRoundedPolygonPath(7, 0.515, 0.415, 0.12);
+// Precomputed normalized clip-path definitions (kept within [0.008..0.992] so rounded tips stay unclipped)
+const POLY_8_PATH = buildRoundedPolygonPath(8, 0.464, 0.028);
+const POLY_12_PATH = buildRoundedPolygonPath(12, 0.471, 0.021);
+const POLY_7_PATH = buildRoundedPolygonPath(7, 0.459, 0.033, 0.12);
 
 /**
  * Shared hidden SVG clipPath definitions for Google Material 3 Expressive

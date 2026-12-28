@@ -112,44 +112,45 @@
 html.dark {
   color-scheme: dark;
 
-  --md-sys-color-background: #07101F;
-  --md-sys-color-surface: #0D192E;
-  --md-sys-color-surface-container-lowest: #091324;
-  --md-sys-color-surface-container-low: #0D192E;
-  --md-sys-color-surface-container: #13233E;
-  --md-sys-color-surface-container-high: #1A2F52;
-  --md-sys-color-surface-container-highest: #223B66;
+  /* Rich Royal Deep Dark-Blue Material You Tonal Scale */
+  --md-sys-color-background: #061838;
+  --md-sys-color-surface: #0B224A;
+  --md-sys-color-surface-container-lowest: #081B3D;
+  --md-sys-color-surface-container-low: #0B224A;
+  --md-sys-color-surface-container: #102D5E;
+  --md-sys-color-surface-container-high: #163B78;
+  --md-sys-color-surface-container-highest: #1F4C96;
 
-  --md-sys-color-primary: #60B5FF;
-  --md-sys-color-primary-hover: #85C7FF;
-  --md-sys-color-on-primary: #002756;
-  --md-sys-color-primary-container: #0D4288;
-  --md-sys-color-on-primary-container: #D3E7FF;
+  --md-sys-color-primary: #4DA8FF;
+  --md-sys-color-primary-hover: #75BEFF;
+  --md-sys-color-on-primary: #00234D;
+  --md-sys-color-primary-container: #0F4796;
+  --md-sys-color-on-primary-container: #DCEEFF;
 
-  --md-sys-color-secondary: #9CC2F0;
-  --md-sys-color-secondary-container: #1B355C;
-  --md-sys-color-on-secondary-container: #D6E7FF;
-  --md-sys-color-tertiary: #AEBFFF;
-  --md-sys-color-tertiary-container: #203170;
-  --md-sys-color-on-tertiary-container: #E0E6FF;
+  --md-sys-color-secondary: #A6CCFA;
+  --md-sys-color-secondary-container: #173B75;
+  --md-sys-color-on-secondary-container: #DFEEFF;
+  --md-sys-color-tertiary: #B5C7FF;
+  --md-sys-color-tertiary-container: #1D3780;
+  --md-sys-color-on-tertiary-container: #E4EBFF;
 
   /* Expressive Contrast Accent: Warm Sun Yellow (Dark) */
   --md-sys-color-accent-yellow: #FFE066;
   --md-sys-color-accent-yellow-strong: #FFD43B;
-  --md-sys-color-accent-yellow-container: #3A2E07;
-  --md-sys-color-on-accent-yellow-container: #FFE88A;
+  --md-sys-color-accent-yellow-container: #423308;
+  --md-sys-color-on-accent-yellow-container: #FFE991;
 
-  --md-sys-color-on-surface: #E6F0FD;
-  --md-sys-color-on-surface-variant: #ACC2E0;
-  --md-sys-color-outline: #5C779C;
-  --md-sys-color-outline-variant: #253D66;
+  --md-sys-color-on-surface: #EEF5FF;
+  --md-sys-color-on-surface-variant: #B5CEF2;
+  --md-sys-color-outline: #4B78BD;
+  --md-sys-color-outline-variant: #234E91;
 
   --hyper-bg: var(--md-sys-color-background);
   --hyper-surface: var(--md-sys-color-surface-container-low);
   --hyper-surface-sub: var(--md-sys-color-surface-container);
   --hyper-surface-tile: var(--md-sys-color-surface-container-high);
   --hyper-ink: var(--md-sys-color-on-surface);
-  --hyper-ink-secondary: #D4E4F7;
+  --hyper-ink-secondary: #DAE9FC;
   --hyper-ink-muted: var(--md-sys-color-on-surface-variant);
   --hyper-border: var(--md-sys-color-outline-variant);
   --hyper-blue: var(--md-sys-color-primary);
@@ -285,15 +286,15 @@ html.dark {
 
 html.dark .soft-glass-viewport,
 html.dark .soft-glass-app {
-  background-color: var(--md-sys-color-background) !important;
+  background-color: #061838 !important;
   background-image:
-    radial-gradient(ellipse 65% 42% at 12% 0%, rgba(13, 132, 255, 0.18), transparent 68%),
-    radial-gradient(ellipse 44% 30% at 92% 8%, rgba(255, 212, 59, 0.08), transparent 66%),
-    radial-gradient(ellipse 56% 38% at 94% 32%, rgba(58, 86, 196, 0.14), transparent 66%),
-    radial-gradient(ellipse 58% 40% at 48% 100%, rgba(14, 116, 179, 0.12), transparent 70%) !important;
+    radial-gradient(ellipse 72% 48% at 10% 0%, rgba(13, 132, 255, 0.34), transparent 68%),
+    radial-gradient(ellipse 46% 32% at 92% 6%, rgba(255, 212, 59, 0.13), transparent 64%),
+    radial-gradient(ellipse 62% 46% at 95% 42%, rgba(30, 86, 200, 0.28), transparent 68%),
+    radial-gradient(ellipse 68% 48% at 45% 100%, rgba(2, 132, 199, 0.24), transparent 72%) !important;
 }
 
-/* Main Content Region: Tonal Surface Container Low (Crisp Flat Material 3 Sheet) */
+/* Main Content Region: Heavy Material 3 Expressive Tonal Sheet */
 .hyper-canvas {
   background-color: var(--md-sys-color-surface-container-low) !important;
   border-color: var(--md-sys-color-outline-variant) !important;
@@ -303,7 +304,7 @@ html.dark .soft-glass-app {
 html.dark .hyper-canvas {
   background-color: var(--md-sys-color-surface-container-low) !important;
   border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: none !important;
+  box-shadow: inset 0 1px 0 rgba(125, 190, 255, 0.12) !important;
 }
 
 /* Chrome: Top Navigation Pill, Left Rail, Right Sidebar, Bottom Dock */
@@ -311,35 +312,39 @@ html.dark .hyper-canvas {
   background-color: var(--md-sys-color-surface-container-lowest) !important;
   color: var(--md-sys-color-on-surface) !important;
   border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 2px 10px -2px rgba(13, 38, 76, 0.07) !important;
+  box-shadow: 0 2px 10px -2px rgba(13, 38, 76, 0.08) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
 html.dark .hyper-glass {
-  background-color: var(--md-sys-color-surface-container) !important;
+  background-color: #0E2959 !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.35) !important;
+  border-color: #2A5BA8 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(135, 198, 255, 0.18),
+    0 10px 26px -8px rgba(2, 10, 28, 0.55) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
-/* Primary Cards: Surface Container Lowest in Light / Surface Container in Dark */
+/* Primary Cards: Surface Container Lowest in Light / Rich Tonal Deep Blue in Dark */
 .soft-glass-card,
 .notebook-paper-bg {
   background-color: var(--md-sys-color-surface-container-lowest) !important;
   color: var(--md-sys-color-on-surface) !important;
   border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 1px 2px rgba(13, 38, 76, 0.04) !important;
+  box-shadow: 0 1px 3px rgba(13, 38, 76, 0.05) !important;
 }
 
 html.dark .soft-glass-card,
 html.dark .notebook-paper-bg {
   background-color: var(--md-sys-color-surface-container) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: none !important;
+  border-color: #255299 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(130, 194, 255, 0.14),
+    0 6px 18px -10px rgba(2, 10, 28, 0.45) !important;
 }
 
 /* Material 3 Expressive Vivid Hero Banner Surface (Clean solid vibrancy, no glass sheen) */
@@ -364,10 +369,12 @@ html.dark .notebook-paper-bg {
 }
 
 html.dark .ultra-solid-panel {
-  background-color: #1A2842 !important;
+  background-color: #102D5E !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.58) !important;
+  border-color: #2E63B8 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(145, 204, 255, 0.20),
+    0 24px 56px -12px rgba(2, 10, 28, 0.68) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -560,8 +567,38 @@ html.dark .text-orange-700, html.dark .text-orange-600, html.dark .text-orange-4
 html.dark .bg-slate-900\/80,
 html.dark .bg-slate-900\/90,
 html.dark .bg-slate-800\/80,
-html.dark .bg-slate-800\/90 {
-  background-color: #13233E !important;
+html.dark .bg-slate-800\/90,
+html.dark .dark\:bg-\[\#0F172A\],
+html.dark .dark\:bg-\[\#0B1220\],
+html.dark .dark\:bg-\[\#121D31\],
+html.dark .dark\:bg-\[\#151F32\],
+html.dark .dark\:bg-\[\#13233E\] {
+  background-color: #0E2957 !important;
+}
+html.dark .dark\:bg-\[\#17243B\],
+html.dark .dark\:bg-\[\#1D2A42\],
+html.dark .dark\:bg-\[\#1E2E4A\],
+html.dark .dark\:bg-\[\#1A2F52\],
+html.dark .dark\:bg-\[\#223149\],
+html.dark .dark\:bg-\[\#26354E\] {
+  background-color: #14366E !important;
+}
+html.dark .dark\:border-\[\#26354E\],
+html.dark .dark\:border-\[\#293A57\],
+html.dark .dark\:border-\[\#2D4060\],
+html.dark .dark\:border-\[\#253D66\] {
+  border-color: #2756A1 !important;
+}
+
+/* Heavy Material 3 Expressive Pill & Container Accent Polish */
+html.dark .rounded-full.bg-\[\#0D84FF\] {
+  box-shadow: 0 6px 18px -6px rgba(13, 132, 255, 0.55);
+}
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2B5DAD;
+}
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #4DA8FF;
 }
 
 /* ============================================================================
@@ -896,3 +933,42 @@ a[href*='netlify.com'][class*='badge'] {
   max-height: 0 !important;
   overflow: hidden !important;
 }
+
+@keyframes splashLogoEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes splashProgressFill {
+  0% {
+    transform: scaleX(0.08);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.splash-logo-enter {
+  animation: splashLogoEnter 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.splash-progress-fill {
+  transform-origin: left center;
+  animation: splashProgressFill 2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-logo-enter,
+  .splash-progress-fill {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+

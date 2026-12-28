@@ -1,4 +1,4 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import React, { useState, useEffect, useRef, useCallback, Suspense, lazy } from 'react';
 import {
   Home,
   Plus,
@@ -35,6 +35,7 @@ import { OfflineIndicator } from './components/OfflineIndicator';
 import { OkulGoStreakShareModal, triggerOkulGoStreakShareModal } from './components/OkulGoStreakShareModal';
 import { SoftGlassColorOrbs } from './components/SoftGlassColorOrbs';
 import { M3ShapeDefs } from './components/M3ShapeDefs';
+import { AndroidSplashScreen, isAndroidDevice } from './components/AndroidSplashScreen';
 import { WelcomeLandingGate } from './components/WelcomeLandingGate';
 import { AdminFileItem, AISchedule, SavedScheduleItem, User } from './types';
 import { maskEmail } from './utils/maskSensitive';
@@ -168,6 +169,7 @@ export default function App() {
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
   const [isUltraModalOpen, setIsUltraModalOpen] = useState(false);
   const [showIntro, setShowIntro] = useState(false);
+  const [showAndroidSplash, setShowAndroidSplash] = useState<boolean>(() => isAndroidDevice());
   const [isRobiChatOpen, setIsRobiChatOpen] = useState(false);
   const [currentSchedule, setCurrentSchedule] = useState<AISchedule | null>(null);
   const [activeScheduleId, setActiveScheduleId] = useState<string | null>(null);
@@ -212,13 +214,26 @@ export default function App() {
   );
   const [isDarkMode, setIsDarkMode] = useState<boolean>(() => {
     try {
-      const v4 = localStorage.getItem('okulgo_theme_v4');
-      if (v4 === 'light' || v4 === 'dark') return v4 === 'dark';
+      const v6 = localStorage.getItem('okulgo_theme_v6');
+      if (v6 === 'light' || v6 === 'dark') return v6 === 'dark';
       return false;
     } catch {
       return false;
     }
   });
+
+  const userRef = useRef<User | null>(user);
+  userRef.current = user;
+
+  const handleAndroidSplashComplete = useCallback(() => {
+    setShowAndroidSplash(false);
+    if (!userRef.current) {
+      setAuthInitialMode('login');
+      setAuthInitialRole('student');
+      setIsAuthModalOpen(true);
+    }
+  }, []);
+
 
   useEffect(() => {
     const root = document.documentElement;
@@ -227,10 +242,12 @@ export default function App() {
     root.style.colorScheme = isDarkMode ? 'dark' : 'light';
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDarkMode ? '#070B14' : '#EEF4FC');
+      themeColorMeta.setAttribute('content', isDarkMode ? '#06193A' : '#E4EFFC');
     }
     try {
-      localStorage.setItem('okulgo_theme_v4', isDarkMode ? 'dark' : 'light');
+      localStorage.setItem('okulgo_theme_v6', isDarkMode ? 'dark' : 'light');
+      localStorage.removeItem('okulgo_theme_v5');
+      localStorage.removeItem('okulgo_theme_v4');
       localStorage.removeItem('okulgo_theme_v3');
       localStorage.removeItem('okulgo_theme_v2');
       localStorage.removeItem('okulgo_theme');
@@ -573,6 +590,9 @@ export default function App() {
   return (
     <>
       <M3ShapeDefs />
+      {showAndroidSplash && (
+        <AndroidSplashScreen durationMs={2200} onComplete={handleAndroidSplashComplete} />
+      )}
       {!user ? (
         <WelcomeLandingGate
           onOpenAuth={openAuthModalWith}

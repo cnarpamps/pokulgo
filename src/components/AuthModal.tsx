@@ -501,17 +501,17 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           onClose();
         }
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#070B14] overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#E4EFFC] dark:bg-[#061838] overflow-y-auto transition-colors duration-200"
     >
       <div className="relative w-full max-w-md my-auto max-h-[92dvh] overflow-y-auto ultra-solid-panel rounded-[32px] shadow-2xl border">
         {/* Header */}
-        <div className="p-5 sm:p-6 pb-4 sm:pb-5 border-b border-slate-200/70 dark:border-[#1F2A3E]/80 text-center relative bg-white/35 dark:bg-slate-900/35">
+        <div className="p-5 sm:p-6 pb-4 sm:pb-5 border-b border-[#D0E0F7] dark:border-[#1E3B6E] text-center relative bg-[#F5F9FF] dark:bg-[#0D234A]">
           <button
             type="button"
             onClick={onClose}
             disabled={isBusy}
             aria-label="Kapat"
-            className="absolute top-4 right-4 p-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-500 dark:text-slate-300 transition-colors cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400"
+            className="absolute top-3 right-3 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-500 dark:text-slate-300 transition-colors cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400"
           >
             <X className="w-4 h-4" />
           </button>

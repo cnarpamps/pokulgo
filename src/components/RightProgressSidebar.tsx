@@ -281,17 +281,17 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
         <div className="space-y-2.5">
           <div className="flex items-center gap-3">
             <div
-              className={`w-11 h-11 m3-shape-soft-burst flex items-center justify-center shrink-0 transition-colors ${
+              className={`w-11 h-11 m3-poly-12 flex items-center justify-center shrink-0 transition-colors ${
                 isCompletedToday
-                  ? 'bg-[#D95E00] text-white'
-                  : 'bg-[#FFE2C7] dark:bg-[#42250F] text-[#C94D1E] dark:text-orange-300'
+                  ? 'bg-[#FFD43B] text-[#3B2A00]'
+                  : 'bg-[#FFF2B8] dark:bg-[#3A2E07] text-[#B86E00] dark:text-[#FFE066]'
               }`}
             >
-              <Flame className={`w-5 h-5 ${isCompletedToday ? 'fill-current' : ''}`} />
+              <Flame className={`w-5 h-5 ${isCompletedToday ? 'fill-[#FFF2B8]' : ''}`} />
             </div>
 
             <div className="min-w-0 leading-tight">
-              <div className="text-[11px] font-bold text-[#C94D1E] dark:text-orange-300 truncate">
+              <div className="text-[11px] font-bold text-[#B86E00] dark:text-[#FFE066] truncate">
                 okulGO Streak
               </div>
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
@@ -308,7 +308,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
             {isCompletedToday ? (
               <div className="space-y-2 pt-0.5">
                 <div className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
-                  <Check className="w-3.5 h-3.5 text-emerald-500 stroke-[2.5] shrink-0" />
+                  <Check className="w-3.5 h-3.5 text-[#0D84FF] stroke-[2.5] shrink-0" />
                   <span>Bugünkü hedefin güvende</span>
                 </div>
                 <button
@@ -319,9 +319,9 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                       isNewCheckIn: false,
                     })
                   }
-                  className="w-full py-1.5 px-3 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-sm"
+                  className="w-full py-1.5 px-3 rounded-full bg-[#0D84FF] hover:bg-[#006FE6] text-white text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <Share2 className="w-3.5 h-3.5" />
+                  <Share2 className="w-3.5 h-3.5 text-[#FFE066]" />
                   <span>Streak’i Paylaş</span>
                 </button>
               </div>
@@ -330,7 +330,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                 type="button"
                 onClick={handleCheckInToday}
                 disabled={checkingIn}
-                className="mt-1 w-full py-1.5 px-3 rounded-full bg-orange-500 hover:bg-orange-600 text-white text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 transition-colors shadow-sm"
+                className="mt-1 w-full py-1.5 px-3 rounded-full bg-[#FFD43B] hover:bg-[#F5C518] text-[#3B2A00] text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
               >
                 <Flame className="w-3.5 h-3.5 fill-current" />
                 <span>{checkingIn ? 'Kaydediliyor...' : 'Bugünü İşaretle'}</span>

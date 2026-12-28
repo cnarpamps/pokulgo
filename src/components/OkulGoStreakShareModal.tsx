@@ -102,6 +102,67 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
+function drawRoundedPoly(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  outerR: number,
+  lobes: number,
+  amplitude: number,
+  rotation = 0
+) {
+  const steps = Math.max(48, lobes * 12);
+  ctx.beginPath();
+  for (let i = 0; i <= steps; i++) {
+    const theta = (i / steps) * Math.PI * 2 + rotation;
+    const r = outerR * (1 - amplitude + amplitude * Math.cos(lobes * (theta - rotation)));
+    const x = cx + r * Math.cos(theta);
+    const y = cy + r * Math.sin(theta);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+}
+
+function drawVectorFlame(
+  ctx: CanvasRenderingContext2D,
+  cx: number,
+  cy: number,
+  scale = 1,
+  outerColor = '#3B2A00',
+  innerColor = '#FFF2B8'
+) {
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(scale, scale);
+
+  // Outer flame silhouette
+  ctx.beginPath();
+  ctx.moveTo(0, -46);
+  ctx.bezierCurveTo(18, -28, 36, -6, 36, 16);
+  ctx.bezierCurveTo(36, 38, 20, 50, 0, 50);
+  ctx.bezierCurveTo(-20, 50, -36, 38, -36, 16);
+  ctx.bezierCurveTo(-36, -2, -24, -14, -16, -24);
+  ctx.bezierCurveTo(-14, -12, -8, -8, -6, -8);
+  ctx.bezierCurveTo(-10, -24, -4, -36, 0, -46);
+  ctx.closePath();
+  ctx.fillStyle = outerColor;
+  ctx.fill();
+
+  // Inner warm highlight
+  ctx.beginPath();
+  ctx.moveTo(0, -8);
+  ctx.bezierCurveTo(10, 4, 18, 14, 18, 24);
+  ctx.bezierCurveTo(18, 36, 10, 42, 0, 42);
+  ctx.bezierCurveTo(-10, 42, -18, 36, -18, 24);
+  ctx.bezierCurveTo(-18, 14, -10, 4, 0, -8);
+  ctx.closePath();
+  ctx.fillStyle = innerColor;
+  ctx.fill();
+
+  ctx.restore();
+}
+
 function renderStreakCardBlob(params: {
   streakCount: number;
   longestStreak: number;
@@ -123,138 +184,160 @@ function renderStreakCardBlob(params: {
       return;
     }
 
-    // Vibrant Duolingo-inspired warm sunset gradient background
-    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-    bgGrad.addColorStop(0, '#FF7A00');
-    bgGrad.addColorStop(0.5, '#FF4D2A');
-    bgGrad.addColorStop(1, '#E11D48');
-    ctx.fillStyle = bgGrad;
+    const fontStack = `'MiSans', system-ui, -apple-system, sans-serif`;
+
+    // Material 3 Expressive okulGO Blue hero canvas
+    ctx.fillStyle = '#0D84FF';
     ctx.fillRect(0, 0, W, H);
 
-    // Soft decorative radial glow circles (zero harsh lines)
-    const glow1 = ctx.createRadialGradient(W * 0.2, H * 0.18, 20, W * 0.2, H * 0.18, 420);
-    glow1.addColorStop(0, 'rgba(255, 232, 120, 0.45)');
-    glow1.addColorStop(1, 'rgba(255, 232, 120, 0)');
-    ctx.fillStyle = glow1;
-    ctx.fillRect(0, 0, W, H);
-
-    const glow2 = ctx.createRadialGradient(W * 0.85, H * 0.8, 20, W * 0.85, H * 0.8, 440);
-    glow2.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
-    glow2.addColorStop(1, 'rgba(255, 255, 255, 0)');
-    ctx.fillStyle = glow2;
-    ctx.fillRect(0, 0, W, H);
-
-    // Top brand pill
-    ctx.save();
-    drawRoundedRect(ctx, W / 2 - 210, 96, 420, 74, 37);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+    // Subtle tonal deep cobalt & warm sun-yellow geometric motifs
+    drawRoundedPoly(ctx, W - 70, 120, 260, 12, 0.08, 0.15);
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.42)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
+
+    drawRoundedPoly(ctx, 80, H - 110, 290, 8, 0.09, 0.35);
+    ctx.fillStyle = 'rgba(0, 56, 130, 0.28)';
+    ctx.fill();
+
+    drawRoundedPoly(ctx, 115, 200, 110, 10, 0.1, 0.2);
+    ctx.fillStyle = 'rgba(255, 212, 59, 0.28)';
+    ctx.fill();
+
+    // Top brand pill (Warm Yellow contrast)
+    ctx.save();
+    drawRoundedRect(ctx, W / 2 - 215, 86, 430, 74, 37);
+    ctx.fillStyle = '#FFD43B';
+    ctx.fill();
+    ctx.fillStyle = '#3B2A00';
+    ctx.font = `800 30px ${fontStack}`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('OKULGO STREAK', W / 2, 124);
+    ctx.restore();
+
+    // Central crisp white Material 3 surface card
+    ctx.save();
+    drawRoundedRect(ctx, 76, 206, W - 152, 910, 60);
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 32px system-ui, -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('🔥 okulGO Streak', W / 2, 133);
-    ctx.restore();
-
-    // Central glossy glass badge
-    ctx.save();
-    drawRoundedRect(ctx, 84, 230, W - 168, 860, 56);
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
     ctx.fill();
+    ctx.strokeStyle = '#CBE3FF';
+    ctx.lineWidth = 4;
+    ctx.stroke();
     ctx.restore();
 
-    // Giant flame circle emblem
+    // Giant Sun-Yellow 12-lobe polygon badge with crisp vector flame
     ctx.save();
-    const emblemGrad = ctx.createLinearGradient(W / 2 - 90, 290, W / 2 + 90, 470);
-    emblemGrad.addColorStop(0, '#FFB020');
-    emblemGrad.addColorStop(1, '#FF4D00');
-    ctx.fillStyle = emblemGrad;
-    ctx.beginPath();
-    ctx.arc(W / 2, 380, 92, 0, Math.PI * 2);
+    drawRoundedPoly(ctx, W / 2, 368, 106, 12, 0.07, 0.08);
+    ctx.fillStyle = '#FFD43B';
     ctx.fill();
-    ctx.font = '90px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    ctx.fillText('🔥', W / 2, 385);
+    drawVectorFlame(ctx, W / 2, 366, 1.08, '#3B2A00', '#FFF2B8');
     ctx.restore();
 
-    // Giant streak number
-    ctx.fillStyle = '#EA580C';
-    ctx.font = '900 184px system-ui, -apple-system, sans-serif';
+    // Giant okulGO Blue streak number
+    ctx.fillStyle = '#0D84FF';
+    ctx.font = `800 198px ${fontStack}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText(String(params.streakCount), W / 2, 578);
 
-    ctx.fillStyle = '#0F172A';
-    ctx.font = '800 44px system-ui, -apple-system, sans-serif';
-    ctx.fillText('GÜNLÜK OKULGO STREAK', W / 2, 682);
+    ctx.fillStyle = '#0D1B30';
+    ctx.font = `800 40px ${fontStack}`;
+    ctx.fillText('GÜNLÜK OKULGO STREAK', W / 2, 690);
 
-    // Headline + subline
-    ctx.fillStyle = '#EA580C';
-    ctx.font = '800 34px system-ui, -apple-system, sans-serif';
-    ctx.fillText(params.headline, W / 2, 748);
+    // Warm yellow tonal milestone pill
+    ctx.save();
+    ctx.font = `800 32px ${fontStack}`;
+    const headlineWidth = Math.min(800, Math.max(360, ctx.measureText(params.headline).width + 88));
+    drawRoundedRect(ctx, W / 2 - headlineWidth / 2, 738, headlineWidth, 66, 33);
+    ctx.fillStyle = '#FFF2B8';
+    ctx.fill();
+    ctx.fillStyle = '#5C4300';
+    ctx.fillText(params.headline, W / 2, 772);
+    ctx.restore();
 
-    ctx.fillStyle = '#475569';
-    ctx.font = '600 26px system-ui, -apple-system, sans-serif';
-    ctx.fillText(`${params.displayName} · ${params.gradeLabel} · En Uzun: ${params.longestStreak} Gün`, W / 2, 804);
+    // Student meta line
+    ctx.fillStyle = '#3D5270';
+    ctx.font = `700 26px ${fontStack}`;
+    ctx.fillText(
+      `${params.displayName} · ${params.gradeLabel} · Rekor: ${params.longestStreak} Gün`,
+      W / 2,
+      844
+    );
 
-    // 7-day strip inside card
-    const stripY = 885;
-    const itemW = 104;
-    const gap = 16;
+    // 7-day strip inside card with Material 3 rounded-polygon badges
+    const stripY = 905;
+    const itemW = 108;
+    const gap = 14;
     const totalStripW = params.weekDays.length * itemW + (params.weekDays.length - 1) * gap;
     const startX = (W - totalStripW) / 2;
 
     params.weekDays.forEach((day, idx) => {
       const dx = startX + idx * (itemW + gap);
-      drawRoundedRect(ctx, dx, stripY, itemW, 138, 28);
+      drawRoundedRect(ctx, dx, stripY, itemW, 146, 30);
       if (day.completed) {
-        ctx.fillStyle = '#FFEDD5';
+        ctx.fillStyle = '#FFF2B8';
         ctx.fill();
-        ctx.strokeStyle = '#FB923C';
+        ctx.strokeStyle = '#FFD43B';
         ctx.lineWidth = 3;
         ctx.stroke();
       } else if (day.frozen) {
-        ctx.fillStyle = '#E0F2FE';
+        ctx.fillStyle = '#CBE3FF';
         ctx.fill();
-        ctx.strokeStyle = '#38BDF8';
+        ctx.strokeStyle = '#60B5FF';
         ctx.lineWidth = 3;
         ctx.stroke();
       } else {
-        ctx.fillStyle = '#F1F5F9';
+        ctx.fillStyle = '#EDF4FF';
         ctx.fill();
       }
 
-      ctx.fillStyle = day.completed ? '#C2410C' : day.frozen ? '#0369A1' : '#64748B';
-      ctx.font = '700 24px system-ui, -apple-system, sans-serif';
+      ctx.fillStyle = day.completed ? '#5C4300' : day.frozen ? '#003575' : '#3D5270';
+      ctx.font = `800 24px ${fontStack}`;
       ctx.textAlign = 'center';
       ctx.fillText(day.shortDay, dx + itemW / 2, stripY + 38);
 
-      ctx.beginPath();
-      ctx.arc(dx + itemW / 2, stripY + 90, 28, 0, Math.PI * 2);
-      ctx.fillStyle = day.completed ? '#EA580C' : day.frozen ? '#0D84FF' : '#CBD5E1';
+      // Rounded polygon indicator
+      drawRoundedPoly(ctx, dx + itemW / 2, stripY + 95, 30, 8, 0.08, 0.2);
+      ctx.fillStyle = day.completed ? '#FFD43B' : day.frozen ? '#0D84FF' : '#C2D5EE';
       ctx.fill();
 
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '800 26px system-ui, sans-serif';
-      ctx.fillText(day.completed ? '✓' : day.frozen ? '❄' : '·', dx + itemW / 2, stripY + 92);
+      if (day.completed) {
+        // Vector checkmark
+        ctx.save();
+        ctx.strokeStyle = '#3B2A00';
+        ctx.lineWidth = 6;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(dx + itemW / 2 - 11, stripY + 96);
+        ctx.lineTo(dx + itemW / 2 - 3, stripY + 104);
+        ctx.lineTo(dx + itemW / 2 + 12, stripY + 86);
+        ctx.stroke();
+        ctx.restore();
+      } else if (day.frozen) {
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `800 24px ${fontStack}`;
+        ctx.fillText('*', dx + itemW / 2, stripY + 98);
+      } else {
+        ctx.beginPath();
+        ctx.arc(dx + itemW / 2, stripY + 95, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fill();
+      }
     });
 
-    // Bottom footer message & domain
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.96)';
-    ctx.font = '700 32px system-ui, -apple-system, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('Sen de her gün çalış, okulGO Streak’ini yakala!', W / 2, 1175);
-
-    drawRoundedRect(ctx, W / 2 - 185, 1218, 370, 62, 31);
-    ctx.fillStyle = 'rgba(15, 23, 42, 0.24)';
-    ctx.fill();
+    // Bottom footer message & domain pill
     ctx.fillStyle = '#FFFFFF';
-    ctx.font = '800 28px system-ui, -apple-system, sans-serif';
-    ctx.fillText('okulgoai.com.tr', W / 2, 1250);
+    ctx.font = `800 32px ${fontStack}`;
+    ctx.textAlign = 'center';
+    ctx.fillText('Sen de her gün çalış, okulGO Streak’ini yakala!', W / 2, 1184);
+
+    drawRoundedRect(ctx, W / 2 - 190, 1226, 380, 62, 31);
+    ctx.fillStyle = '#003B80';
+    ctx.fill();
+    ctx.fillStyle = '#FFE066';
+    ctx.font = `800 28px ${fontStack}`;
+    ctx.fillText('okulgoai.com.tr', W / 2, 1258);
 
     canvas.toBlob((blob) => resolve(blob), 'image/png', 0.95);
   });
@@ -437,14 +520,14 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[90] flex items-center justify-center p-4 bg-[#07101F]/70"
       role="dialog"
       aria-modal="true"
       aria-label="okulGO Streak Paylaşım Kartı"
       onClick={closeModal}
     >
       <div
-        className="relative w-full max-w-md rounded-[32px] ultra-solid-panel border border-white/40 dark:border-white/15 overflow-hidden shadow-2xl"
+        className="relative w-full max-w-md rounded-[34px] ultra-solid-panel border overflow-hidden shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}
@@ -452,54 +535,65 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
           type="button"
           onClick={closeModal}
           aria-label="Kapat"
-          className="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-white flex items-center justify-center cursor-pointer transition-colors"
+          className="absolute top-3.5 right-3.5 z-20 w-9 h-9 m3-poly bg-[#003B80]/60 hover:bg-[#003B80] text-white flex items-center justify-center cursor-pointer transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
-        {/* Duolingo-style celebratory hero card */}
-        <div className="bg-gradient-to-br from-amber-400 via-orange-500 to-rose-600 text-white px-6 pt-7 pb-6 text-center space-y-3.5 relative overflow-hidden">
-          <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/20 border border-white/35 text-[11px] font-extrabold uppercase tracking-wider">
+        {/* Material 3 Expressive Blue + Yellow Hero Card */}
+        <div className="bg-[#0D84FF] text-white px-6 pt-7 pb-6 text-center space-y-3.5 relative overflow-hidden">
+          {/* Decorative rounded polygon silhouettes */}
+          <svg
+            viewBox="0 0 240 240"
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-14 -top-14 w-48 h-48 text-white/[0.12]"
+            fill="currentColor"
+          >
+            <path d="M120 12C139 12 146 31 163 39C180 47 200 39 211 55C222 71 209 88 214 107C219 126 234 139 228 158C222 177 201 178 189 192C177 206 177 226 158 231C139 236 125 220 107 220C89 220 75 236 56 230C37 224 41 203 29 189C17 175 -2 172 -4 152C-6 132 13 121 15 102C17 83 3 66 15 50C27 34 48 42 66 34C84 26 92 12 120 12Z" />
+          </svg>
+          <div className="pointer-events-none absolute -left-8 -bottom-10 w-28 h-28 m3-poly bg-[#FFD43B]/[0.20]" />
+
+          <div className="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFD43B] text-[#3B2A00] text-[11px] font-extrabold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isNewCheckIn ? 'Seri Uzadı · okulGO Streak' : 'okulGO Streak'}</span>
           </div>
 
-          <div className="flex flex-col items-center">
-            <div className="w-20 h-20 rounded-full bg-white/25 border-2 border-white/50 flex items-center justify-center shadow-lg mb-1">
-              <Flame className="w-11 h-11 text-white fill-amber-200" />
+          <div className="relative z-10 flex flex-col items-center">
+            <div className="w-20 h-20 m3-poly-12 bg-[#FFD43B] flex items-center justify-center shadow-md mb-2">
+              <Flame className="w-10 h-10 text-[#3B2A00] fill-[#FFF2B8]" />
             </div>
-            <div className="text-6xl font-black leading-none tracking-tight tabular-nums drop-shadow-sm">
+            <div className="text-6xl font-extrabold leading-none tracking-tight tabular-nums">
               {streakCount}
             </div>
-            <div className="text-xs font-extrabold uppercase tracking-[0.18em] text-amber-100 mt-1">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#DCEEFF] mt-1">
               Günlük okulGO Streak
             </div>
           </div>
 
-          <div className="space-y-0.5">
-            <h3 className="text-lg font-extrabold">
-              {milestone.emoji} {milestone.headline}
+          <div className="relative z-10 space-y-1">
+            <h3 className="text-lg font-extrabold text-white">
+              {milestone.headline}
             </h3>
-            <p className="text-xs font-semibold text-orange-50/95 max-w-xs mx-auto">
+            <p className="text-xs font-semibold text-[#E3F1FF] max-w-xs mx-auto leading-snug">
               {milestone.subline}
             </p>
           </div>
 
-          {/* 7-day flame strip */}
-          <div className="grid grid-cols-7 gap-1.5 pt-2">
+          {/* 7-day Material 3 polygon strip */}
+          <div className="relative z-10 grid grid-cols-7 gap-1.5 pt-1">
             {weekDays.map((day) => (
               <div
                 key={day.dateKey}
                 className="flex flex-col items-center gap-1"
               >
-                <span className="text-[10px] font-bold text-white/90">{day.shortDay}</span>
+                <span className="text-[10px] font-bold text-[#E3F1FF]">{day.shortDay}</span>
                 <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-extrabold ${
+                  className={`w-8 h-8 m3-poly flex items-center justify-center text-[11px] font-extrabold ${
                     day.completed
-                      ? 'bg-white text-orange-600 shadow-sm'
+                      ? 'bg-[#FFD43B] text-[#3B2A00]'
                       : day.frozen
-                      ? 'bg-sky-200 text-sky-800'
-                      : 'bg-white/20 text-white/75'
+                      ? 'bg-[#CBE3FF] text-[#003575]'
+                      : 'bg-white/18 text-white/80'
                   }`}
                 >
                   {day.completed ? (
@@ -516,9 +610,9 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
         </div>
 
         {/* Share actions body */}
-        <div className="p-5 space-y-3">
+        <div className="p-5 space-y-3 bg-white dark:bg-[#13233E]">
           {feedback && (
-            <div className="px-3.5 py-2 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[11.5px] font-bold text-emerald-700 dark:text-emerald-300 text-center">
+            <div className="px-3.5 py-2 rounded-2xl bg-[#FFF2B8] dark:bg-[#3A2E07] text-[11.5px] font-bold text-[#5C4300] dark:text-[#FFE88A] text-center">
               {feedback}
             </div>
           )}
@@ -527,12 +621,12 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             type="button"
             onClick={handleNativeShare}
             disabled={sharingImage}
-            className="w-full py-3 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 shadow-md cursor-pointer disabled:opacity-60 transition-colors"
+            className="w-full py-3 rounded-full bg-[#0D84FF] hover:bg-[#006FE6] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
           >
             {sharingImage ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <Share2 className="w-4 h-4" />
+              <Share2 className="w-4 h-4 text-[#FFE066]" />
             )}
             <span>Streak Kartını Paylaş</span>
           </button>
@@ -541,9 +635,11 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             <button
               type="button"
               onClick={handleWhatsAppShare}
-              className="py-2.5 px-2 rounded-2xl soft-glass-sub hover:border-emerald-500 text-emerald-700 dark:text-emerald-300 text-[11px] font-bold flex flex-col items-center gap-1 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-[20px] bg-[#EDF4FF] dark:bg-[#1A2F52] hover:bg-[#DCEBFF] dark:hover:bg-[#223B66] text-[#0D1B30] dark:text-[#E6F0FD] text-[11px] font-bold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <MessageCircle className="w-4 h-4" />
+              <span className="w-8 h-8 m3-poly-12 bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center">
+                <MessageCircle className="w-4 h-4" />
+              </span>
               <span>WhatsApp</span>
             </button>
 
@@ -551,22 +647,28 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
               type="button"
               onClick={handleDownloadPng}
               disabled={sharingImage}
-              className="py-2.5 px-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-slate-100 text-[11px] font-bold flex flex-col items-center gap-1 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-[20px] bg-[#EDF4FF] dark:bg-[#1A2F52] hover:bg-[#DCEBFF] dark:hover:bg-[#223B66] text-[#0D1B30] dark:text-[#E6F0FD] text-[11px] font-bold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <Download className="w-4 h-4 text-[#0D84FF]" />
+              <span className="w-8 h-8 m3-poly bg-[#D3E7FF] dark:bg-[#0D4288] text-[#0D84FF] dark:text-[#7CC8FF] flex items-center justify-center">
+                <Download className="w-4 h-4" />
+              </span>
               <span>PNG İndir</span>
             </button>
 
             <button
               type="button"
               onClick={handleCopyText}
-              className="py-2.5 px-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-slate-100 text-[11px] font-bold flex flex-col items-center gap-1 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-[20px] bg-[#EDF4FF] dark:bg-[#1A2F52] hover:bg-[#DCEBFF] dark:hover:bg-[#223B66] text-[#0D1B30] dark:text-[#E6F0FD] text-[11px] font-bold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
             >
-              {copied ? (
-                <Check className="w-4 h-4 text-emerald-500" />
-              ) : (
-                <Copy className="w-4 h-4 text-[#0D84FF]" />
-              )}
+              <span
+                className={`w-8 h-8 m3-poly-7 flex items-center justify-center ${
+                  copied
+                    ? 'bg-[#FFD43B] text-[#3B2A00]'
+                    : 'bg-[#D3E7FF] dark:bg-[#0D4288] text-[#0D84FF] dark:text-[#7CC8FF]'
+                }`}
+              >
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+              </span>
               <span>{copied ? 'Kopyalandı' : 'Kopyala'}</span>
             </button>
           </div>
@@ -576,10 +678,10 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
               type="button"
               onClick={handleShareToTunnel}
               disabled={postingTunnel || postedTunnel}
-              className={`w-full py-2.5 rounded-full border text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
+              className={`w-full py-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                 postedTunnel
-                  ? 'bg-emerald-100 dark:bg-emerald-950/50 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
-                  : 'soft-glass-sub hover:border-[#0D84FF] text-[#0D84FF] dark:text-sky-300'
+                  ? 'bg-[#FFF2B8] dark:bg-[#3A2E07] text-[#5C4300] dark:text-[#FFE88A]'
+                  : 'bg-[#EDF4FF] dark:bg-[#1A2F52] hover:bg-[#DCEBFF] dark:hover:bg-[#223B66] text-[#0D84FF] dark:text-[#7CC8FF]'
               }`}
             >
               {postingTunnel ? (

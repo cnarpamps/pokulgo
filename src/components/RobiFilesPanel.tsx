@@ -796,9 +796,9 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
 
       {/* Preview Modal */}
       {previewFile && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-          <div className="w-full max-w-4xl bg-white dark:bg-[#151F32] rounded-[32px] border border-slate-200 dark:border-[#26354E] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-[#26354E] bg-slate-100 dark:bg-[#0F172A] flex items-center justify-between gap-4">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040E24]/80">
+          <div className="w-full max-w-4xl ultra-solid-panel rounded-[34px] border shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="px-6 py-4 border-b border-[#C2D5EE] dark:border-[#255299] bg-[#EDF4FF] dark:bg-[#0B224A] flex items-center justify-between gap-4">
               <div className="min-w-0">
                 <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
                   {previewFile.title}
