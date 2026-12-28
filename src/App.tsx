@@ -54,6 +54,7 @@ import {
   recordLocalStreakDay,
 } from './utils/streakStorage';
 import { notifyLocalUsersUpdated } from './utils/liveUsersSync';
+import { settleUserWeeklyLeague } from './utils/weeklyLeague';
 import { DEFAULT_ROBI_AVATAR_CONFIG, saveRobiAvatarConfigLocal } from './utils/robiAvatar';
 import { MaarifGradeKey, normalizeGradeKey } from './data/maarifGamesRegistry';
 import {
@@ -325,10 +326,15 @@ export default function App() {
           const idToken = await fbUser.getIdToken();
           const firestoreUser = await getUserProfileFromFirestore(fbUser.uid);
           if (firestoreUser) {
-            setUser(firestoreUser);
-            refreshStoredAuth(idToken, firestoreUser);
-            void savePublicProfileToFirestore(firestoreUser);
-            fetchUserSchedules(idToken, false, firestoreUser.id);
+            const { user: settledUser, changed } = settleUserWeeklyLeague(firestoreUser);
+            setUser(settledUser);
+            refreshStoredAuth(idToken, settledUser);
+            if (changed) {
+              void saveUserProfileToFirestore(settledUser);
+            } else {
+              void savePublicProfileToFirestore(settledUser);
+            }
+            fetchUserSchedules(idToken, false, settledUser.id);
           } else {
             const cleanEmail = (fbUser.email || '').trim().toLowerCase();
             const isCoreAdmin = ['cnarniz@gmail.com', 'admin@okulgo.com'].includes(cleanEmail);

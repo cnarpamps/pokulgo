@@ -184,7 +184,7 @@ function renderStreakCardBlob(params: {
       return;
     }
 
-    const fontStack = `'MiSans', system-ui, -apple-system, sans-serif`;
+    const fontStack = `'Google Sans Flex', system-ui, -apple-system, sans-serif`;
 
     // Material 3 Expressive okulGO Blue hero canvas
     ctx.fillStyle = '#0D84FF';

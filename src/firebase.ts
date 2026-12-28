@@ -36,6 +36,11 @@ import { User } from './types';
 import { setAuthSession } from './utils/authStorage';
 import { notifyLocalUsersUpdated } from './utils/liveUsersSync';
 import { isValidUsername, normalizeUsername, sanitizeRobiAvatarConfig } from './utils/robiAvatar';
+import {
+  getUserEffectiveLeagueState,
+  isValidLeagueId,
+  isValidLeagueWeekKey,
+} from './utils/weeklyLeague';
 
 const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
 
@@ -234,6 +239,7 @@ export function buildPublicProfilePayload(
 ): Record<string, unknown> {
   const uid = String(overrideDocUid || user.firebaseUid || user.id).slice(0, 128);
   const name = String(user.name || 'okulGO Üyesi').slice(0, 100);
+  const leagueState = getUserEffectiveLeagueState(user);
   const payload: Record<string, unknown> = {
     id: uid,
     name,
@@ -247,9 +253,18 @@ export function buildPublicProfilePayload(
       user.subscriptionTier === 'pro' || user.subscriptionTier === 'plus'
         ? user.subscriptionTier
         : 'free',
-    totalScore: clampNonNegInt(computeUserTotalScore(user), 50000000) ?? 0,
+    totalScore: clampNonNegInt(leagueState.weeklyScore, 50000000) ?? 0,
+    leagueWeekKey: leagueState.weekKey,
+    activeLeague: leagueState.activeLeague,
+    weeklyLeagueScore: clampNonNegInt(leagueState.weeklyScore, 50000000) ?? 0,
     updatedAt: new Date().toISOString().slice(0, 64),
   };
+  if (leagueState.lastWeekLeagueScore !== undefined) {
+    payload.lastWeekLeagueScore = clampNonNegInt(leagueState.lastWeekLeagueScore, 50000000) ?? 0;
+  }
+  if (leagueState.lastWeekLeagueFrom) {
+    payload.lastWeekLeagueFrom = leagueState.lastWeekLeagueFrom;
+  }
 
   const normalizedUsername =
     user.username && typeof user.username === 'string'
@@ -386,6 +401,17 @@ function buildSanitizedFirestoreProfile(
     payload.avatarConfig = sanitizeRobiAvatarConfig(user.avatarConfig);
   }
 
+  const leagueState = getUserEffectiveLeagueState(user);
+  payload.leagueWeekKey = leagueState.weekKey;
+  payload.activeLeague = leagueState.activeLeague;
+  payload.weeklyLeagueScore = clampNonNegInt(leagueState.weeklyScore, 50000000) ?? 0;
+  if (leagueState.lastWeekLeagueScore !== undefined) {
+    payload.lastWeekLeagueScore = clampNonNegInt(leagueState.lastWeekLeagueScore, 50000000) ?? 0;
+  }
+  if (leagueState.lastWeekLeagueFrom) {
+    payload.lastWeekLeagueFrom = leagueState.lastWeekLeagueFrom;
+  }
+
   return payload;
 }
 
@@ -428,6 +454,11 @@ export function mapFirestoreDocToUser(docSnap: DocumentSnapshot<DocumentData>): 
     dailyQuestionTarget: typeof data.dailyQuestionTarget === 'number' ? data.dailyQuestionTarget : undefined,
     followersCount: typeof data.followersCount === 'number' ? data.followersCount : undefined,
     followingCount: typeof data.followingCount === 'number' ? data.followingCount : undefined,
+    leagueWeekKey: isValidLeagueWeekKey(data.leagueWeekKey) ? data.leagueWeekKey : undefined,
+    activeLeague: isValidLeagueId(data.activeLeague) ? data.activeLeague : undefined,
+    weeklyLeagueScore: typeof data.weeklyLeagueScore === 'number' ? data.weeklyLeagueScore : undefined,
+    lastWeekLeagueScore: typeof data.lastWeekLeagueScore === 'number' ? data.lastWeekLeagueScore : undefined,
+    lastWeekLeagueFrom: isValidLeagueId(data.lastWeekLeagueFrom) ? data.lastWeekLeagueFrom : undefined,
     authProvider: data.authProvider === 'google' ? 'google' : 'password',
     emailVerified: Boolean(data.emailVerified),
     emailVerifiedAt: typeof data.emailVerifiedAt === 'string' ? data.emailVerifiedAt : undefined,

@@ -62,6 +62,14 @@ service cloud.firestore {
       return (val is int || val is float) && val >= 0 && val <= maxVal;
     }
 
+    function isValidLeagueId(val) {
+      return val is string && val in ['bronz', 'altin', 'elmas', 'obsidyen'];
+    }
+
+    function isValidLeagueWeekKey(val) {
+      return val is string && val.size() == 10 && val.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
     function isValidUserProfile(data) {
       return data.keys().hasAll(['id', 'name', 'email', 'grade', 'role', 'subscriptionTier', 'createdAt']) &&
         data.keys().hasOnly([
@@ -70,6 +78,7 @@ service cloud.firestore {
           'currentStreak', 'longestStreak', 'lastActiveDate', 'streakDates', 'streakFreezes', 'frozenDates',
           'totalStudyMinutes', 'pomodoroCount', 'gamesPlayedCount', 'testsCompletedCount',
           'opticalReportsCount', 'dailyQuestionTarget', 'followersCount', 'followingCount',
+          'leagueWeekKey', 'activeLeague', 'weeklyLeagueScore', 'lastWeekLeagueScore', 'lastWeekLeagueFrom',
           'authProvider', 'emailVerified', 'emailVerifiedAt', 'createdAt', 'lastLoginAt'
         ]) &&
         data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
@@ -95,6 +104,11 @@ service cloud.firestore {
         (!('dailyQuestionTarget' in data) || isNonNegNumber(data.dailyQuestionTarget, 10000)) &&
         (!('followersCount' in data) || isNonNegNumber(data.followersCount, 1000000)) &&
         (!('followingCount' in data) || isNonNegNumber(data.followingCount, 1000000)) &&
+        (!('leagueWeekKey' in data) || isValidLeagueWeekKey(data.leagueWeekKey)) &&
+        (!('activeLeague' in data) || isValidLeagueId(data.activeLeague)) &&
+        (!('weeklyLeagueScore' in data) || isNonNegNumber(data.weeklyLeagueScore, 50000000)) &&
+        (!('lastWeekLeagueScore' in data) || isNonNegNumber(data.lastWeekLeagueScore, 50000000)) &&
+        (!('lastWeekLeagueFrom' in data) || isValidLeagueId(data.lastWeekLeagueFrom)) &&
         data.createdAt is string && data.createdAt.size() > 0 && data.createdAt.size() <= 64 &&
         (!('firebaseUid' in data) || (data.firebaseUid is string && data.firebaseUid.size() <= 128)) &&
         (!('section' in data) || (data.section is string && data.section.size() <= 40)) &&
@@ -113,7 +127,8 @@ service cloud.firestore {
           'role', 'branch', 'subscriptionTier', 'avatarConfig', 'bio',
           'currentStreak', 'longestStreak', 'totalStudyMinutes', 'pomodoroCount',
           'gamesPlayedCount', 'testsCompletedCount', 'opticalReportsCount',
-          'totalScore', 'followersCount', 'followingCount', 'lastSeenAt', 'updatedAt', 'createdAt'
+          'totalScore', 'leagueWeekKey', 'activeLeague', 'weeklyLeagueScore', 'lastWeekLeagueScore', 'lastWeekLeagueFrom',
+          'followersCount', 'followingCount', 'lastSeenAt', 'updatedAt', 'createdAt'
         ]) &&
         !('email' in data) &&
         data.id is string && data.id.size() > 0 && data.id.size() <= 128 &&
@@ -133,6 +148,11 @@ service cloud.firestore {
         (!('testsCompletedCount' in data) || isNonNegNumber(data.testsCompletedCount, 100000)) &&
         (!('opticalReportsCount' in data) || isNonNegNumber(data.opticalReportsCount, 100000)) &&
         isNonNegNumber(data.totalScore, 50000000) &&
+        (!('leagueWeekKey' in data) || isValidLeagueWeekKey(data.leagueWeekKey)) &&
+        (!('activeLeague' in data) || isValidLeagueId(data.activeLeague)) &&
+        (!('weeklyLeagueScore' in data) || isNonNegNumber(data.weeklyLeagueScore, 50000000)) &&
+        (!('lastWeekLeagueScore' in data) || isNonNegNumber(data.lastWeekLeagueScore, 50000000)) &&
+        (!('lastWeekLeagueFrom' in data) || isValidLeagueId(data.lastWeekLeagueFrom)) &&
         (!('followersCount' in data) || isNonNegNumber(data.followersCount, 1000000)) &&
         (!('followingCount' in data) || isNonNegNumber(data.followingCount, 1000000)) &&
         (!('section' in data) || (data.section is string && data.section.size() <= 40)) &&

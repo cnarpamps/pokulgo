@@ -786,8 +786,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
         </div>
 
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-4xl">
-          okulGO Ligler sistemi (Bronz, Altın, Elmas ve Obsidyen), düzenli çalışan öğrencileri ödüllendirmek için tasarlandı. En çok Pomodoro tamamlayan, en çok oyun oynayıp test çözen öğrenci zirveye çıkarak{' '}
-          <strong className="text-slate-900 dark:text-white">1 Aylık okulGO Pro</strong> ödülünü alır. Tüm aktivitelerin puan katkısı şöyledir:
+          okulGO Ligler sistemi (Bronz, Altın, Elmas ve Obsidyen) <strong>1 haftalık sezonlar</strong> halinde işler. Her Pazartesi 00:00&apos;da haftalık puanlar sıfırlanır ve yeni lige geçmeye hak kazananlar <strong>hafta sonunda</strong> lig değiştirir. Tüm aktivitelerin haftalık puan katkısı şöyledir:
         </p>
 
         {/* Scoring Breakdown Cards */}

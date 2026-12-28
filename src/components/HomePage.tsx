@@ -67,7 +67,7 @@ import {
 } from '../utils/pdfExport';
 import { getGamesForGrade, normalizeGradeKey } from '../data/maarifGamesRegistry';
 import { RobiMascotIcon, RobiUserAvatar } from './RobiMascotIcon';
-import { getLeagueForScore, getNextLeagueProgress } from '../data/leagues';
+import { getUserEffectiveLeagueState } from '../utils/weeklyLeague';
 import {
   formatStudyDuration,
   getEffectiveStreakState,
@@ -301,13 +301,10 @@ export const HomePage: React.FC<HomePageProps> = ({
     streakRefreshTick >= 0 ? loadLocalStreak() : loadLocalStreak(),
     todayKey
   );
-  const myScore = user
-    ? (user.pomodoroCount || 0) * 30 +
-      (user.testsCompletedCount || 0) * 25 +
-      (user.gamesPlayedCount || 0) * 20
-    : 0;
-  const myLeague = getLeagueForScore(myScore);
-  const nextLeague = getNextLeagueProgress(myScore);
+  const myLeagueState = getUserEffectiveLeagueState(user);
+  const myScore = myLeagueState.weeklyScore;
+  const myLeague = myLeagueState.transition.currentTier;
+  const myTransition = myLeagueState.transition;
 
   const pendingHomeworksCount = teacherResources.filter((r) => {
     if (r.type !== 'homework' || r.completedByMe) return false;
@@ -747,7 +744,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                     {myLeague.shortName} Ligi
                   </div>
                   <div className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-300 tabular-nums truncate">
-                    {myScore} Puan{nextLeague.next ? ` · +${nextLeague.pointsToNext} p` : ' · Zirve'}
+                    {myScore} P ·{' '}
+                    {myTransition.status === 'promote'
+                      ? `↑ ${myTransition.targetTier.shortName}`
+                      : myTransition.nextPromotionTier
+                      ? `+${myTransition.pointsToPromote} P`
+                      : 'Zirve'}
                   </div>
                 </div>
               </button>
@@ -855,7 +857,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {myScore} P
                 </div>
                 <div className="text-[10.5px] font-semibold text-slate-500 dark:text-slate-400 truncate">
-                  {myLeague.shortName} Ligi
+                  {myLeague.shortName} · Bu hafta
                 </div>
               </div>
             </button>

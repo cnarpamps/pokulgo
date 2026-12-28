@@ -20,6 +20,7 @@ import { subscribeToLiveUsersUpdates } from '../utils/liveUsersSync';
 import { syncUserProfileToFirestore } from '../firebase';
 import { triggerOkulGoStreakShareModal } from './OkulGoStreakShareModal';
 import { fetchLeaderboardFromFirestore } from '../services/firestoreSocial';
+import { getUserEffectiveLeagueState } from '../utils/weeklyLeague';
 import { RobiUserAvatar } from './RobiMascotIcon';
 import {
   canViewUncensoredLeagueNames,
@@ -134,7 +135,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
       active = false;
       unsubscribeLive();
     };
-  }, [user?.id, user?.pomodoroCount, user?.gamesPlayedCount, user?.testsCompletedCount]);
+  }, [user?.id, user?.weeklyLeagueScore, user?.leagueWeekKey, user?.pomodoroCount, user?.gamesPlayedCount, user?.testsCompletedCount]);
 
   // Compute today's goal completion % from real study minutes, question logs, schedule tasks & streak
   const goalPercent = useMemo(() => {
@@ -237,10 +238,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
     }
 
     if (user) {
-      const score =
-        (user.pomodoroCount || 0) * 30 +
-        (user.testsCompletedCount || 0) * 25 +
-        (user.gamesPlayedCount || 0) * 20;
+      const score = getUserEffectiveLeagueState(user).weeklyScore;
       return [
         {
           id: user.id,
@@ -396,7 +394,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
       <div className={`${cardClass} space-y-3`}>
         <div className="flex items-center justify-between gap-2">
           <span className="text-[10.5px] font-extrabold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
-            LİGLER ÖNİZLEMESİ:
+            HAFTALIK LİG:
           </span>
           <button
             type="button"

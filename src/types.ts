@@ -80,6 +80,11 @@ export interface User {
   firebaseUid?: string;
   teacherVerified?: boolean;
   eDevletVerified?: boolean;
+  leagueWeekKey?: string;
+  activeLeague?: 'bronz' | 'altin' | 'elmas' | 'obsidyen';
+  weeklyLeagueScore?: number;
+  lastWeekLeagueScore?: number;
+  lastWeekLeagueFrom?: 'bronz' | 'altin' | 'elmas' | 'obsidyen';
 }
 
 export interface PublicUserCard {
@@ -323,6 +328,10 @@ export interface LeaderboardEntry {
   gamesPlayedCount: number;
   testsCompletedCount: number;
   totalScore: number;
+  activeLeague: 'bronz' | 'altin' | 'elmas' | 'obsidyen';
+  targetLeague: 'bronz' | 'altin' | 'elmas' | 'obsidyen';
+  transitionStatus: 'promote' | 'stay' | 'demote';
+  lifetimeScore?: number;
   isMonthlyProWinner: boolean;
 }
 

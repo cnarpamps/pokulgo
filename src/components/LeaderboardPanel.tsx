@@ -13,6 +13,10 @@ import {
   Users,
   Search,
   MessageSquareHeart,
+  TrendingUp,
+  TrendingDown,
+  CalendarClock,
+  X,
 } from 'lucide-react';
 import { LeaderboardEntry, User } from '../types';
 import { subscribeToLiveUsersUpdates } from '../utils/liveUsersSync';
@@ -25,9 +29,14 @@ import {
   LEAGUE_TIERS,
   LeagueId,
   LeagueShieldIcon,
-  getLeagueForScore,
-  getNextLeagueProgress,
 } from '../data/leagues';
+import {
+  formatLeagueCountdown,
+  getLeagueById,
+  getLeagueRankIndex,
+  getLeagueWeekBounds,
+  getUserEffectiveLeagueState,
+} from '../utils/weeklyLeague';
 import { RobiUserAvatar } from './RobiMascotIcon';
 import {
   canViewUncensoredLeagueNames,
@@ -59,6 +68,23 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
   const [scopeFilter, setScopeFilter] = useState<'all' | 'grade' | 'section' | 'friends'>('all');
   const [selectedLeague, setSelectedLeague] = useState<'all' | LeagueId>('all');
   const [searchQuery, setSearchQuery] = useState('');
+  const [countdownLabel, setCountdownLabel] = useState(() => formatLeagueCountdown());
+  const [dismissedRolloverWeek, setDismissedRolloverWeek] = useState<string | null>(() => {
+    try {
+      return localStorage.getItem('okulgo_dismissed_league_rollover_week');
+    } catch {
+      return null;
+    }
+  });
+
+  const weekBounds = useMemo(() => getLeagueWeekBounds(), [countdownLabel]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setCountdownLabel(formatLeagueCountdown());
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const fetchLeaderboard = async (silent = false) => {
     if (!silent) {
@@ -88,14 +114,35 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
     return () => {
       unsubscribeLive();
     };
-  }, [user?.id, user?.role, user?.pomodoroCount, user?.gamesPlayedCount, user?.testsCompletedCount]);
+  }, [user?.id, user?.role, user?.weeklyLeagueScore, user?.leagueWeekKey, user?.pomodoroCount, user?.gamesPlayedCount, user?.testsCompletedCount]);
 
   const myEntry = user ? entries.find((e) => e.id === user.id) : null;
-  const fallbackUserScore = user
-    ? (user.pomodoroCount || 0) * 30 + (user.testsCompletedCount || 0) * 25 + (user.gamesPlayedCount || 0) * 20
-    : 0;
-  const myScore = myEntry ? myEntry.totalScore : fallbackUserScore;
-  const myLeagueProgress = getNextLeagueProgress(myScore);
+  const myLeagueState = useMemo(() => getUserEffectiveLeagueState(user), [user, weekBounds.weekKey]);
+  const myScore = myEntry ? Math.max(myEntry.totalScore, myLeagueState.weeklyScore) : myLeagueState.weeklyScore;
+  const myActiveLeagueId: LeagueId = myLeagueState.activeLeague;
+  const myTransition = myLeagueState.transition;
+  const showLastWeekBanner = Boolean(
+    user &&
+      myLeagueState.lastWeekLeagueFrom &&
+      myLeagueState.lastWeekLeagueScore !== undefined &&
+      dismissedRolloverWeek !== myLeagueState.weekKey
+  );
+  const lastWeekFromTier = myLeagueState.lastWeekLeagueFrom
+    ? getLeagueById(myLeagueState.lastWeekLeagueFrom)
+    : null;
+  const lastWeekDelta =
+    myLeagueState.lastWeekLeagueFrom
+      ? getLeagueRankIndex(myActiveLeagueId) - getLeagueRankIndex(myLeagueState.lastWeekLeagueFrom)
+      : 0;
+
+  const handleDismissRolloverBanner = () => {
+    setDismissedRolloverWeek(myLeagueState.weekKey);
+    try {
+      localStorage.setItem('okulgo_dismissed_league_rollover_week', myLeagueState.weekKey);
+    } catch {
+      // ignore storage issues
+    }
+  };
 
   const followingSet = useMemo(() => new Set(followingIds), [followingIds]);
 
@@ -129,8 +176,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
       obsidyen: 0,
     };
     scopedEntries.forEach((entry) => {
-      const league = getLeagueForScore(entry.totalScore);
-      counts[league.id] += 1;
+      counts[entry.activeLeague] += 1;
     });
     return counts;
   }, [scopedEntries]);
@@ -152,7 +198,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
   const filteredEntries = useMemo(() => {
     const q = searchQuery.trim().toLocaleLowerCase('tr-TR');
     return scopedEntries.filter((entry) => {
-      if (selectedLeague !== 'all' && getLeagueForScore(entry.totalScore).id !== selectedLeague) {
+      if (selectedLeague !== 'all' && entry.activeLeague !== selectedLeague) {
         return false;
       }
       if (q) {
@@ -214,24 +260,25 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
       {/* Hero Banner */}
       <div className="rounded-[30px] soft-glass-card text-slate-900 dark:text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="flex items-start sm:items-center gap-5">
-          <div className="w-20 h-20 rounded-3xl bg-amber-100 dark:bg-[#2B2010] border border-amber-200 dark:border-amber-700 shadow-sm flex items-center justify-center shrink-0">
-            <LeagueShieldIcon tier={myLeagueProgress.current.id} className="w-14 h-14" />
+          <div className="w-20 h-20 m3-poly-12 bg-[#FFD43B] flex items-center justify-center shrink-0">
+            <LeagueShieldIcon tier={myActiveLeagueId} className="w-14 h-14" />
           </div>
 
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-100 dark:bg-[#2B2010] border border-amber-200 dark:border-amber-700 text-amber-800 dark:text-amber-300 text-xs font-bold">
-              <Trophy className="w-3.5 h-3.5" />
-              <span>Bronz → Altın → Elmas → Obsidyen · Şampiyonluk Ödülü: 1 Aylık Pro</span>
+            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-bold text-[#0D84FF] dark:text-[#FFD43B]">
+              <span className="inline-flex items-center gap-1.5">
+                <CalendarClock className="w-3.5 h-3.5" />
+                <span>Haftalık Sezon: {weekBounds.labelTr}</span>
+              </span>
+              <span aria-hidden="true">·</span>
+              <span className="tabular-nums">{countdownLabel} kaldı</span>
             </div>
             <h1 className="hyper-title text-2xl sm:text-4xl text-slate-900 dark:text-white">
-              okulGO Ligler
+              okulGO Haftalık Ligler
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl font-medium leading-relaxed">
-              Pomodoro oturumları, konu oyunları ve testlerle puan topla;{' '}
-              <strong className="text-orange-600 dark:text-orange-400">Bronz</strong>&apos;dan başlayıp{' '}
-              <strong className="text-amber-600 dark:text-amber-400">Altın</strong>,{' '}
-              <strong className="text-[#0D84FF] dark:text-sky-400">Elmas</strong> ve zirvedeki{' '}
-              <strong className="text-violet-600 dark:text-violet-400">Obsidyen Ligi</strong>&apos;ne yüksel!
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl font-medium leading-relaxed">
+              Her hafta puanlar sıfırlanır; yeni lige geçişler ise yalnızca <strong>hafta sonunda (Pazartesi 00:00)</strong> gerçekleşir.
+              Bu hafta puanlarını topla ve lig yükselme bölgesinde kal!
             </p>
           </div>
         </div>
@@ -268,6 +315,43 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
           </button>
         </div>
       </div>
+
+      {/* End-of-Week Transition Summary Banner */}
+      {showLastWeekBanner && lastWeekFromTier && (
+        <div className="rounded-[26px] border border-[#FFD43B] bg-[#FFF8DB] dark:bg-[#2B240C] p-4 sm:p-5 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3.5 min-w-0">
+            <div className="w-11 h-11 m3-poly-12 bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center shrink-0">
+              {lastWeekDelta > 0 ? (
+                <TrendingUp className="w-5 h-5" />
+              ) : lastWeekDelta < 0 ? (
+                <TrendingDown className="w-5 h-5" />
+              ) : (
+                <Trophy className="w-5 h-5" />
+              )}
+            </div>
+            <div className="min-w-0">
+              <div className="text-sm font-extrabold text-[#3B2A00] dark:text-[#FFE37A]">
+                {lastWeekDelta > 0
+                  ? `Tebrikler! ${lastWeekFromTier.shortName} → ${myTransition.currentTier.name}'ne yükseldin!`
+                  : lastWeekDelta < 0
+                  ? `Yeni hafta başladı: ${lastWeekFromTier.shortName} → ${myTransition.currentTier.name}`
+                  : `Yeni hafta başladı: ${myTransition.currentTier.name} korundu!`}
+              </div>
+              <p className="text-xs font-semibold text-[#694E06] dark:text-[#F5DC89] tabular-nums">
+                Geçen hafta {myLeagueState.lastWeekLeagueScore} puan topladın · Bu haftanın puanları sıfırlandı.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={handleDismissRolloverBanner}
+            aria-label="Bildirimi kapat"
+            className="min-w-[40px] min-h-[40px] m3-poly bg-[#F5E096] dark:bg-[#403513] text-[#3B2A00] dark:text-[#FFE37A] flex items-center justify-center shrink-0 cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
 
       {/* Private Class League Section */}
       <ClassLeagueCard
@@ -341,7 +425,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
           {LEAGUE_TIERS.map((tier, idx) => {
             const isSelected = selectedLeague === tier.id;
-            const isMyLeague = Boolean(user && myLeagueProgress.current.id === tier.id);
+            const isMyLeague = Boolean(user && myActiveLeagueId === tier.id);
             const count = leagueCounts[tier.id];
             const rangeText =
               tier.maxScore !== null ? `${tier.minScore} – ${tier.maxScore} Puan` : `${tier.minScore}+ Puan`;
@@ -359,8 +443,8 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
               >
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-2xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] flex items-center justify-center shrink-0 shadow-sm">
-                      <LeagueShieldIcon tier={tier.id} className="w-9 h-9" />
+                    <div className="w-12 h-12 flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105">
+                      <LeagueShieldIcon tier={tier.id} className="w-12 h-12" />
                     </div>
                     <div>
                       <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
@@ -403,13 +487,13 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
               avatarConfig={user.avatarConfig}
               sizeClass="w-14 h-14"
             />
-            <div className="w-14 h-14 rounded-2xl bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] flex items-center justify-center shrink-0">
-              <LeagueShieldIcon tier={myLeagueProgress.current.id} className="w-11 h-11" />
+            <div className="w-14 h-14 m3-poly-12 bg-sky-100 dark:bg-[#1D2A42] flex items-center justify-center shrink-0">
+              <LeagueShieldIcon tier={myActiveLeagueId} className="w-10 h-10" />
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
-                  {user.name} · {myLeagueProgress.current.name}
+                  {user.name} · {myTransition.currentTier.name}
                 </span>
                 {user.username && (
                   <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-400">
@@ -418,32 +502,57 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                 )}
                 {myEntry && (
                   <span className="px-2.5 py-0.5 rounded-full bg-[#0D84FF] text-white text-[11px] font-bold tabular-nums">
-                    Genel #{myEntry.rank}
+                    Bu Hafta #{myEntry.rank}
                   </span>
                 )}
               </div>
               <p className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                {user.pomodoroCount || 0} Pomodoro · {user.gamesPlayedCount || 0} Oyun · {user.testsCompletedCount || 0} Test · Toplam{' '}
-                <strong className="text-slate-900 dark:text-white">{myScore} Puan</strong>
+                Bu hafta: <strong className="text-slate-900 dark:text-white">{myScore} Puan</strong> ·{' '}
+                {myTransition.status === 'promote' ? (
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                    Hafta sonunda {myTransition.targetTier.name}&apos;ne geçecek!
+                  </span>
+                ) : myTransition.status === 'demote' ? (
+                  <span className="font-bold text-amber-600 dark:text-amber-300">
+                    Hafta sonu {myTransition.targetTier.shortName} düşüş riski ({myTransition.pointsToStay} P gerekli)
+                  </span>
+                ) : (
+                  <span className="font-semibold text-slate-600 dark:text-slate-300">
+                    Mevcut lig korunuyor
+                  </span>
+                )}
               </p>
             </div>
           </div>
 
-          <div className="w-full md:w-72 space-y-1.5">
-            <div className="flex items-center justify-between text-xs font-bold">
-              <span className={myLeagueProgress.current.textClass}>{myLeagueProgress.current.name}</span>
-              <span className="text-slate-500 dark:text-slate-400 tabular-nums">
-                {myLeagueProgress.next
-                  ? `${myLeagueProgress.next.name} için ${myLeagueProgress.pointsToNext} Puan kaldı`
-                  : 'En üst Obsidyen Ligi!'}
+          <div className="w-full md:w-80 space-y-1.5">
+            <div className="flex items-center justify-between text-xs font-bold gap-2">
+              <span className={myTransition.currentTier.textClass}>{myTransition.currentTier.shortName} (Aktif)</span>
+              <span className="text-slate-500 dark:text-slate-400 tabular-nums text-right">
+                {myTransition.status === 'promote'
+                  ? `Hafta sonu: ${myTransition.targetTier.shortName} ✓`
+                  : myTransition.nextPromotionTier
+                  ? `${myTransition.nextPromotionTier.shortName} için ${myTransition.pointsToPromote} P`
+                  : myTransition.status === 'demote'
+                  ? `Koruma için ${myTransition.pointsToStay} P`
+                  : 'Zirve korunuyor'}
               </span>
             </div>
             <div className="h-3 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden border border-slate-300 dark:border-[#2D4060]">
               <div
-                className={`h-full rounded-full transition-all duration-500 ${myLeagueProgress.current.progressBarClass}`}
-                style={{ width: `${myLeagueProgress.percent}%` }}
+                className={`h-full rounded-full transition-all duration-500 ${
+                  myTransition.status === 'promote'
+                    ? 'bg-emerald-500'
+                    : myTransition.status === 'demote'
+                    ? 'bg-amber-500'
+                    : myTransition.currentTier.progressBarClass
+                }`}
+                style={{ width: `${myTransition.progressPercent}%` }}
               />
             </div>
+            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+              Lig geçişi ve puan sıfırlama: {countdownLabel} sonra
+            </p>
           </div>
         </div>
       )}
@@ -528,7 +637,8 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {topThree.map((entry, idx) => {
             const isFirst = entry.rank === 1 || (selectedLeague !== 'all' && idx === 0);
-            const entryLeague = getLeagueForScore(entry.totalScore);
+            const entryLeague = getLeagueById(entry.activeLeague);
+            const entryTargetLeague = getLeagueById(entry.targetLeague);
             const { canReveal, displayName, displayUsername } = getEntryDisplay(entry);
             const canOpenEntryProfile = Boolean(onOpenProfile && canReveal);
             return (
@@ -594,12 +704,19 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-[#26354E]">
-                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${entryLeague.badgeBgClass}`}>
-                    {entryLeague.name}
-                  </span>
-                  <span className="text-lg font-bold tabular-nums">
-                    {entry.totalScore} Puan
+                <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-[#26354E] gap-2">
+                  <div className="min-w-0">
+                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold inline-block ${entryLeague.badgeBgClass}`}>
+                      {entryLeague.name}
+                    </span>
+                    {entry.transitionStatus === 'promote' && (
+                      <span className="block text-[10px] font-bold text-emerald-600 dark:text-emerald-400 mt-1">
+                        ↑ Hafta sonu {entryTargetLeague.shortName}
+                      </span>
+                    )}
+                  </div>
+                  <span className="text-lg font-bold tabular-nums shrink-0">
+                    {entry.totalScore} P
                   </span>
                 </div>
               </div>
@@ -613,13 +730,13 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-[#26354E] pb-3.5">
           <div className="flex items-center gap-2.5">
             <LeagueShieldIcon
-              tier={selectedLeague === 'all' ? myLeagueProgress.current.id : selectedLeague}
+              tier={selectedLeague === 'all' ? myActiveLeagueId : selectedLeague}
               className="w-6 h-6"
             />
             <h2 className="text-lg font-bold text-slate-900 dark:text-white">
               {selectedLeague === 'all'
-                ? `Tüm Liglerdeki Öğrenciler (${filteredEntries.length})`
-                : `${LEAGUE_TIERS.find((l) => l.id === selectedLeague)?.name} Sıralaması (${filteredEntries.length})`}
+                ? `Haftalık Sıralama (${filteredEntries.length})`
+                : `${LEAGUE_TIERS.find((l) => l.id === selectedLeague)?.name} (${filteredEntries.length})`}
             </h2>
           </div>
           <div className="flex items-center gap-2.5 w-full sm:w-auto flex-wrap">
@@ -664,7 +781,8 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
         ) : (
           <div className="divide-y divide-slate-200 dark:divide-[#26354E] rounded-3xl soft-glass-sub overflow-hidden">
             {filteredEntries.map((entry, idx) => {
-              const entryLeague = getLeagueForScore(entry.totalScore);
+              const entryLeague = getLeagueById(entry.activeLeague);
+              const entryTargetLeague = getLeagueById(entry.targetLeague);
               const { isMe, canReveal, displayName, displayUsername } = getEntryDisplay(entry);
               const canOpenEntryProfile = Boolean(onOpenProfile && canReveal);
               return (
@@ -716,10 +834,20 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                         <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${entryLeague.badgeBgClass}`}>
                           {entryLeague.shortName}
                         </span>
+                        {entry.transitionStatus === 'promote' && (
+                          <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
+                            ↑ Hafta sonu {entryTargetLeague.shortName}
+                          </span>
+                        )}
+                        {entry.transitionStatus === 'demote' && (
+                          <span className="text-[11px] font-bold text-amber-600 dark:text-amber-300">
+                            ↓ Düşüş riski
+                          </span>
+                        )}
                         {renderTierBadge(entry)}
                         {entry.isMonthlyProWinner && (
                           <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold">
-                            1. Sıra Ödülü: 1 Aylık Pro
+                            Haftalık 1.
                           </span>
                         )}
                       </div>

@@ -36,6 +36,7 @@ import type {
 } from '../types';
 import { computeAchievementBadges, computeUserStudyMinutes } from '../utils/streakStorage';
 import { isValidUsername, normalizeUsername, sanitizeRobiAvatarConfig } from '../utils/robiAvatar';
+import { getCurrentLeagueWeekKey, resolveEffectiveLeagueState } from '../utils/weeklyLeague';
 
 function getCurrentUid(user?: User | null): string | null {
   return auth.currentUser?.uid || user?.firebaseUid || user?.id || null;
@@ -265,6 +266,7 @@ export async function searchDmContactsInFirestore(
 export async function fetchLeaderboardFromFirestore(): Promise<LeaderboardEntry[]> {
   if (!auth.currentUser) return [];
   try {
+    const currentWeekKey = getCurrentLeagueWeekKey();
     const snap = await getDocs(
       query(collection(db, 'public_profiles'), orderBy('totalScore', 'desc'), limit(100))
     );
@@ -272,7 +274,28 @@ export async function fetchLeaderboardFromFirestore(): Promise<LeaderboardEntry[
     snap.forEach((docSnap) => {
       const data = docSnap.data();
       if (!data || typeof data.name !== 'string') return;
-      const totalScore = typeof data.totalScore === 'number' ? data.totalScore : 0;
+      const pomodoroCount = typeof data.pomodoroCount === 'number' ? data.pomodoroCount : 0;
+      const gamesPlayedCount = typeof data.gamesPlayedCount === 'number' ? data.gamesPlayedCount : 0;
+      const testsCompletedCount = typeof data.testsCompletedCount === 'number' ? data.testsCompletedCount : 0;
+      const lifetimeScore = computeUserTotalScore({
+        pomodoroCount,
+        gamesPlayedCount,
+        testsCompletedCount,
+      });
+      const leagueState = resolveEffectiveLeagueState(
+        {
+          leagueWeekKey: typeof data.leagueWeekKey === 'string' ? data.leagueWeekKey : undefined,
+          activeLeague: typeof data.activeLeague === 'string' ? data.activeLeague : undefined,
+          weeklyLeagueScore:
+            typeof data.weeklyLeagueScore === 'number' ? data.weeklyLeagueScore : undefined,
+          lastWeekLeagueScore:
+            typeof data.lastWeekLeagueScore === 'number' ? data.lastWeekLeagueScore : undefined,
+          lastWeekLeagueFrom:
+            typeof data.lastWeekLeagueFrom === 'string' ? data.lastWeekLeagueFrom : undefined,
+          lifetimeScore,
+        },
+        currentWeekKey
+      );
       list.push({
         rank: 0,
         id: typeof data.id === 'string' && data.id ? data.id : docSnap.id,
@@ -290,14 +313,21 @@ export async function fetchLeaderboardFromFirestore(): Promise<LeaderboardEntry[
             ? data.subscriptionTier
             : 'free',
         avatarConfig: data.avatarConfig ? sanitizeRobiAvatarConfig(data.avatarConfig) : undefined,
-        pomodoroCount: typeof data.pomodoroCount === 'number' ? data.pomodoroCount : 0,
-        gamesPlayedCount: typeof data.gamesPlayedCount === 'number' ? data.gamesPlayedCount : 0,
-        testsCompletedCount: typeof data.testsCompletedCount === 'number' ? data.testsCompletedCount : 0,
-        totalScore,
+        pomodoroCount,
+        gamesPlayedCount,
+        testsCompletedCount,
+        totalScore: leagueState.weeklyScore,
+        activeLeague: leagueState.activeLeague,
+        targetLeague: leagueState.transition.targetLeague,
+        transitionStatus: leagueState.transition.status,
+        lifetimeScore,
         isMonthlyProWinner: false,
       });
     });
-    list.sort((a, b) => b.totalScore - a.totalScore);
+    list.sort((a, b) => {
+      if (b.totalScore !== a.totalScore) return b.totalScore - a.totalScore;
+      return (b.lifetimeScore || 0) - (a.lifetimeScore || 0);
+    });
     return list.map((entry, idx) => ({
       ...entry,
       rank: idx + 1,

@@ -2,19 +2,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: 'MiSans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'MiSans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'MiSans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'MiSans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-weight-thin: 700;
-  --font-weight-extralight: 700;
-  --font-weight-light: 700;
-  --font-weight-normal: 700;
-  --font-weight-medium: 700;
-  --font-weight-semibold: 700;
-  --font-weight-bold: 700;
-  --font-weight-extrabold: 700;
-  --font-weight-black: 700;
+  --font-display: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
   /* Material 3 Expressive Shape Scale */
   --radius-xs: 0.25rem;
@@ -163,8 +154,10 @@ html.dark {
 
 @layer base {
   html {
-    font-family: 'MiSans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 700;
+    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    font-optical-sizing: auto;
+    font-variation-settings: 'ROND' 0;
     font-synthesis: none;
     background-color: var(--md-sys-color-background);
     color: var(--md-sys-color-on-surface);
@@ -172,28 +165,46 @@ html.dark {
   }
 
   *, *::before, *::after {
-    font-family: 'MiSans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   body {
-    font-family: 'MiSans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 700;
+    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    font-optical-sizing: auto;
+    font-variation-settings: 'ROND' 0;
     font-synthesis: none;
     background-color: var(--md-sys-color-background);
     color: var(--md-sys-color-on-surface);
     overflow-x: clip;
   }
 
-  h1, h2, h3, h4, h5, h6, strong, b, th, .hyper-display, .m3-display {
-    font-family: 'MiSans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  h1, h2, h3, h4, h5, h6, .hyper-display, .m3-display {
+    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 700;
+    font-optical-sizing: auto;
+    font-variation-settings: 'ROND' 100;
     letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
-  button, input, select, textarea, code, pre, kbd, samp, .font-mono {
-    font-family: 'MiSans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  strong, b, th {
+    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 700;
+    font-variation-settings: 'ROND' 40;
+  }
+
+  button {
+    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 600;
+    font-variation-settings: 'ROND' 65;
+    font-variant-numeric: tabular-nums;
+  }
+
+  input, select, textarea, code, pre, kbd, samp, .font-mono {
+    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 500;
+    font-variation-settings: 'ROND' 0;
     font-variant-numeric: tabular-nums;
   }
 
@@ -252,6 +263,7 @@ html.dark {
 .m3-headline {
   font-family: var(--font-display);
   font-weight: 800;
+  font-variation-settings: 'ROND' 100;
   letter-spacing: -0.03em;
   line-height: 1.08;
 }
@@ -259,6 +271,7 @@ html.dark {
 .hyper-num {
   font-family: var(--font-display);
   font-weight: 800;
+  font-variation-settings: 'ROND' 100;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.025em;
 }
@@ -267,6 +280,7 @@ html.dark {
 .okulgo-logo-font * {
   font-family: var(--font-display) !important;
   font-weight: 800 !important;
+  font-variation-settings: 'ROND' 100 !important;
 }
 
 /* ============================================================================

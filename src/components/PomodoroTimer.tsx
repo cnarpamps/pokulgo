@@ -33,6 +33,7 @@ import { refreshStoredAuth } from '../utils/authStorage';
 import { syncUserProfileToFirestore } from '../firebase';
 import { exportPomodoroReportToPDF } from '../utils/pdfExport';
 import { publishFriendStudyActivityInFirestore } from '../services/firestoreSocial';
+import { addWeeklyLeaguePointsToUser } from '../utils/weeklyLeague';
 import {
   LOFI_TRACKS,
   NATURAL_TRACKS,
@@ -263,11 +264,14 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
         recordDailyPomodoroCompleted(user?.id, 30);
 
         if (user) {
-          const updatedUser: User = {
-            ...user,
-            pomodoroCount: (user.pomodoroCount || 0) + 1,
-            totalStudyMinutes: (user.totalStudyMinutes || 0) + workDuration,
-          };
+          const updatedUser: User = addWeeklyLeaguePointsToUser(
+            {
+              ...user,
+              pomodoroCount: (user.pomodoroCount || 0) + 1,
+              totalStudyMinutes: (user.totalStudyMinutes || 0) + workDuration,
+            },
+            30
+          );
           refreshStoredAuth(undefined, updatedUser);
           onUserUpdated?.(updatedUser);
           void syncUserProfileToFirestore(updatedUser);

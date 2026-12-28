@@ -66,7 +66,12 @@ import { HyperIconTile } from './HyperWidgets';
 import { exportOpticalFormToPDF, exportDenemeOpticalForm20ToPDF } from '../utils/pdfExport';
 import { AppTab } from './HomePage';
 import { RobiMascotIcon } from './RobiMascotIcon';
-import { LeagueShieldIcon, getNextLeagueProgress } from '../data/leagues';
+import { LeagueShieldIcon } from '../data/leagues';
+import {
+  addWeeklyLeaguePointsToUser,
+  formatLeagueCountdown,
+  getUserEffectiveLeagueState,
+} from '../utils/weeklyLeague';
 import {
   DAILY_QUESTS_UPDATED_EVENT,
   DailyQuestProgressState,
@@ -286,10 +291,13 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
 
   const handleSaveProgress = async (gameId: string, stars: number, score: number) => {
     if (!user) return;
-    const updatedUser: User = {
-      ...user,
-      gamesPlayedCount: (user.gamesPlayedCount || 0) + 1,
-    };
+    const updatedUser: User = addWeeklyLeaguePointsToUser(
+      {
+        ...user,
+        gamesPlayedCount: (user.gamesPlayedCount || 0) + 1,
+      },
+      20
+    );
     refreshStoredAuth(undefined, updatedUser);
     onUserUpdated?.(updatedUser);
     void syncUserProfileToFirestore(updatedUser);
@@ -323,10 +331,13 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
     totalCount: number
   ) => {
     if (!user) return;
-    const updatedUser: User = {
-      ...user,
-      testsCompletedCount: (user.testsCompletedCount || 0) + 1,
-    };
+    const updatedUser: User = addWeeklyLeaguePointsToUser(
+      {
+        ...user,
+        testsCompletedCount: (user.testsCompletedCount || 0) + 1,
+      },
+      25
+    );
     refreshStoredAuth(undefined, updatedUser);
     onUserUpdated?.(updatedUser);
     void syncUserProfileToFirestore(updatedUser);
@@ -928,11 +939,10 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
 
       {/* MODE 1: TOPIC LEARNING PATH (SOFT GLASS) */}
       {hubMode === 'games' && (() => {
-        const leagueScore =
-          (user.pomodoroCount || 0) * 30 +
-          (user.testsCompletedCount || 0) * 25 +
-          Math.max(user.gamesPlayedCount || 0, completedGamesCount) * 20;
-        const leagueProgress = getNextLeagueProgress(leagueScore);
+        const leagueState = getUserEffectiveLeagueState(user);
+        const leagueScore = leagueState.weeklyScore;
+        const leagueTransition = leagueState.transition;
+        const leagueCountdown = formatLeagueCountdown();
 
         const todayQuests = getDailyQuestsForToday(dailyQuestProgress);
         const completedTodayQuestCount = todayQuests.filter((q) => q.completed).length;
@@ -1179,35 +1189,44 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
               <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
                 {/* LİGLER Card */}
                 <div className="soft-glass-card rounded-[28px] p-5 space-y-4">
-                  <div className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                    LİGLER
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <span>HAFTALIK LİG</span>
+                    <span className="text-[10.5px] font-bold normal-case tracking-normal text-[#0D84FF] dark:text-sky-300 tabular-nums">
+                      {leagueCountdown} kaldı
+                    </span>
                   </div>
 
                   <div className="flex items-center justify-between gap-4">
                     <div className="space-y-1 min-w-0">
                       <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                        {leagueProgress.current.name}
+                        {leagueTransition.currentTier.name}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium leading-snug">
-                        {leagueProgress.next
-                          ? `${leagueProgress.next.name} için ${leagueProgress.pointsToNext} Lig Puanı kaldı.`
-                          : 'Zirvedeki Obsidyen Ligi seviyesindesin!'}
+                        {leagueTransition.status === 'promote'
+                          ? `Hafta sonu ${leagueTransition.targetTier.name}'ne geçeceksin!`
+                          : leagueTransition.status === 'demote'
+                          ? `${leagueTransition.currentTier.shortName} korumak için ${leagueTransition.pointsToStay} P daha topla.`
+                          : leagueTransition.nextPromotionTier
+                          ? `Hafta sonu ${leagueTransition.nextPromotionTier.shortName} için ${leagueTransition.pointsToPromote} P kaldı.`
+                          : 'Obsidyen Ligi korunuyor!'}
                       </p>
                     </div>
-                    <LeagueShieldIcon tier={leagueProgress.current.id} className="w-16 h-16 shrink-0" />
+                    <LeagueShieldIcon tier={leagueTransition.currentTier.id} className="w-16 h-16 shrink-0" />
                   </div>
 
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">
-                      <span>{leagueScore} Puan</span>
+                      <span>Bu hafta: {leagueScore} P</span>
                       <span>
-                        {leagueProgress.next ? `Hedef: ${leagueProgress.next.minScore}` : 'Maksimum Lig'}
+                        {leagueTransition.nextPromotionTier
+                          ? `Hedef: ${leagueTransition.nextPromotionTier.minScore}`
+                          : `Koruma: ${leagueTransition.currentTier.minScore}`}
                       </span>
                     </div>
                     <div className="h-3 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden">
                       <div
-                        className={`h-full rounded-full transition-all duration-500 ${leagueProgress.current.progressBarClass}`}
-                        style={{ width: `${leagueProgress.percent}%` }}
+                        className={`h-full rounded-full transition-all duration-500 ${leagueTransition.currentTier.progressBarClass}`}
+                        style={{ width: `${leagueTransition.progressPercent}%` }}
                       />
                     </div>
                   </div>
