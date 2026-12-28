@@ -36,63 +36,68 @@
 }
 
 /* ============================================================================
-   GOOGLE MATERIAL 3 EXPRESSIVE — OKULGO BLUE (#0D84FF) TOKEN SYSTEM
+   OFFICIAL MATERIAL DESIGN 3 (M3) TONAL COLOR SYSTEM — SEED BLUE (#0B57D0)
+   Derived from Google Material Theme Builder HCT tonal levels (40/90/10 & 80/30/90/20)
    ============================================================================ */
 
 :root {
   color-scheme: light;
 
-  /* Material You Seed Blue (#0D84FF) Tonal Surfaces */
-  --md-sys-color-background: #E4EFFC;
-  --md-sys-color-surface: #F7FAFF;
+  /* M3 Neutral-Tinted Surface Ladder (Light) */
+  --md-sys-color-background: #F4F6FB;
+  --md-sys-color-surface: #F8F9FD;
   --md-sys-color-surface-container-lowest: #FFFFFF;
-  --md-sys-color-surface-container-low: #F1F6FE;
-  --md-sys-color-surface-container: #DFEBFC;
-  --md-sys-color-surface-container-high: #CFE1FA;
-  --md-sys-color-surface-container-highest: #BDD6F7;
+  --md-sys-color-surface-container-low: #F1F4FA;
+  --md-sys-color-surface-container: #EBF0F7;
+  --md-sys-color-surface-container-high: #E4EAF3;
+  --md-sys-color-surface-container-highest: #DDE3EE;
 
-  /* Primary: okulGO Signature Blue (#0D84FF) */
-  --md-sys-color-primary: #0D84FF;
-  --md-sys-color-primary-hover: #006CE6;
+  /* Primary: M3 Blue (T40 / T100 / T90 / T10) */
+  --md-sys-color-primary: #0B57D0;
+  --md-sys-color-primary-hover: #0842A0;
   --md-sys-color-on-primary: #FFFFFF;
-  --md-sys-color-primary-container: #CBE3FF;
-  --md-sys-color-on-primary-container: #00316E;
+  --md-sys-color-primary-container: #D3E3FD;
+  --md-sys-color-on-primary-container: #041E49;
 
-  /* Secondary & Expressive Tertiary (Harmonious Blue / Periwinkle) */
-  --md-sys-color-secondary: #2F578A;
-  --md-sys-color-secondary-container: #D5E6FA;
-  --md-sys-color-on-secondary-container: #0C2B54;
-  --md-sys-color-tertiary: #3A56C4;
-  --md-sys-color-tertiary-container: #DDE4FF;
-  --md-sys-color-on-tertiary-container: #14266E;
+  /* Secondary: M3 Slate Blue (T40 / T100 / T90 / T10) */
+  --md-sys-color-secondary: #435E91;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #D8E2FF;
+  --md-sys-color-on-secondary-container: #001A41;
 
-  /* Expressive Contrast Accent: Warm Sun Yellow */
-  --md-sys-color-accent-yellow: #FFD43B;
-  --md-sys-color-accent-yellow-strong: #B86E00;
-  --md-sys-color-accent-yellow-container: #FFF2B8;
-  --md-sys-color-on-accent-yellow-container: #4F3800;
+  /* Tertiary: M3 Soft Iris (T40 / T100 / T90 / T10 — Analogous M3 Expressive Hue) */
+  --md-sys-color-tertiary: #5E5699;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #E5DEFF;
+  --md-sys-color-on-tertiary-container: #1A124F;
 
-  /* Ink & Outline */
-  --md-sys-color-on-surface: #0D1B30;
-  --md-sys-color-on-surface-variant: #3D5270;
-  --md-sys-color-outline: #6880A3;
-  --md-sys-color-outline-variant: #C2D5EE;
+  /* Warm Highlight Role: M3 Amber (Streak / Stars / Trophies) */
+  --md-sys-color-accent-yellow: #E5A93B;
+  --md-sys-color-accent-yellow-strong: #7D5700;
+  --md-sys-color-accent-yellow-container: #FFDEAA;
+  --md-sys-color-on-accent-yellow-container: #281800;
 
-  /* Legacy CSS variable aliases for components referencing --hyper-* */
+  /* Ink & Outline (T10 / T30 / T50 / T80) */
+  --md-sys-color-on-surface: #191C22;
+  --md-sys-color-on-surface-variant: #44474F;
+  --md-sys-color-outline: #747780;
+  --md-sys-color-outline-variant: #C4C6D0;
+
+  /* Legacy CSS variable aliases */
   --hyper-bg: var(--md-sys-color-background);
   --hyper-surface: var(--md-sys-color-surface-container-lowest);
   --hyper-surface-sub: var(--md-sys-color-surface-container-low);
   --hyper-surface-tile: var(--md-sys-color-surface-container);
   --hyper-ink: var(--md-sys-color-on-surface);
-  --hyper-ink-secondary: #192E4A;
+  --hyper-ink-secondary: #2B303A;
   --hyper-ink-muted: var(--md-sys-color-on-surface-variant);
   --hyper-border: var(--md-sys-color-outline-variant);
   --hyper-blue: var(--md-sys-color-primary);
   --hyper-blue-hover: var(--md-sys-color-primary-hover);
   --hyper-blue-soft: var(--md-sys-color-primary-container);
-  --hyper-emerald: #0273B2;
-  --hyper-orange: #1D4ED8;
-  --hyper-amber: #0B4FA8;
+  --hyper-emerald: #0B57D0;
+  --hyper-orange: #435E91;
+  --hyper-amber: #7D5700;
 
   /* Material 3 Expressive Motion Physics */
   --md-spring-spatial: cubic-bezier(0.34, 1.48, 0.56, 1);
@@ -103,45 +108,52 @@
 html.dark {
   color-scheme: dark;
 
-  /* Rich Royal Deep Dark-Blue Material You Tonal Scale */
-  --md-sys-color-background: #061838;
-  --md-sys-color-surface: #0B224A;
-  --md-sys-color-surface-container-lowest: #081B3D;
-  --md-sys-color-surface-container-low: #0B224A;
-  --md-sys-color-surface-container: #102D5E;
-  --md-sys-color-surface-container-high: #163B78;
-  --md-sys-color-surface-container-highest: #1F4C96;
+  /* M3 Neutral-Tinted Surface Ladder (Dark T6 / T4 / T10 / T12 / T17 / T22) */
+  --md-sys-color-background: #10131A;
+  --md-sys-color-surface: #10131A;
+  --md-sys-color-surface-container-lowest: #0B0E14;
+  --md-sys-color-surface-container-low: #181C23;
+  --md-sys-color-surface-container: #1C2028;
+  --md-sys-color-surface-container-high: #272A33;
+  --md-sys-color-surface-container-highest: #32353E;
 
-  --md-sys-color-primary: #4DA8FF;
-  --md-sys-color-primary-hover: #75BEFF;
-  --md-sys-color-on-primary: #00234D;
-  --md-sys-color-primary-container: #0F4796;
-  --md-sys-color-on-primary-container: #DCEEFF;
+  /* Primary: M3 Blue Dark (T80 / T20 / T30 / T90) */
+  --md-sys-color-primary: #A8C7FA;
+  --md-sys-color-primary-hover: #C2D9FF;
+  --md-sys-color-on-primary: #062E6F;
+  --md-sys-color-primary-container: #0842A0;
+  --md-sys-color-on-primary-container: #D3E3FD;
 
-  --md-sys-color-secondary: #A6CCFA;
-  --md-sys-color-secondary-container: #173B75;
-  --md-sys-color-on-secondary-container: #DFEEFF;
-  --md-sys-color-tertiary: #B5C7FF;
-  --md-sys-color-tertiary-container: #1D3780;
-  --md-sys-color-on-tertiary-container: #E4EBFF;
+  /* Secondary: M3 Slate Blue Dark (T80 / T20 / T30 / T90) */
+  --md-sys-color-secondary: #ADC6FF;
+  --md-sys-color-on-secondary: #112F60;
+  --md-sys-color-secondary-container: #2B4678;
+  --md-sys-color-on-secondary-container: #D8E2FF;
 
-  /* Expressive Contrast Accent: Warm Sun Yellow (Dark) */
-  --md-sys-color-accent-yellow: #FFE066;
-  --md-sys-color-accent-yellow-strong: #FFD43B;
-  --md-sys-color-accent-yellow-container: #423308;
-  --md-sys-color-on-accent-yellow-container: #FFE991;
+  /* Tertiary: M3 Soft Iris Dark (T80 / T20 / T30 / T90) */
+  --md-sys-color-tertiary: #C9BFFF;
+  --md-sys-color-on-tertiary: #2F2767;
+  --md-sys-color-tertiary-container: #463E7F;
+  --md-sys-color-on-tertiary-container: #E5DEFF;
 
-  --md-sys-color-on-surface: #EEF5FF;
-  --md-sys-color-on-surface-variant: #B5CEF2;
-  --md-sys-color-outline: #4B78BD;
-  --md-sys-color-outline-variant: #234E91;
+  /* Warm Highlight Role: M3 Amber Dark (T80 / T30 / T90) */
+  --md-sys-color-accent-yellow: #F4BF50;
+  --md-sys-color-accent-yellow-strong: #F4BF50;
+  --md-sys-color-accent-yellow-container: #5E4200;
+  --md-sys-color-on-accent-yellow-container: #FFDEAA;
+
+  /* Ink & Outline (T90 / T80 / T60 / T30) */
+  --md-sys-color-on-surface: #E1E2EA;
+  --md-sys-color-on-surface-variant: #C4C6D0;
+  --md-sys-color-outline: #8E909A;
+  --md-sys-color-outline-variant: #44474F;
 
   --hyper-bg: var(--md-sys-color-background);
   --hyper-surface: var(--md-sys-color-surface-container-low);
   --hyper-surface-sub: var(--md-sys-color-surface-container);
   --hyper-surface-tile: var(--md-sys-color-surface-container-high);
   --hyper-ink: var(--md-sys-color-on-surface);
-  --hyper-ink-secondary: #DAE9FC;
+  --hyper-ink-secondary: #D4D7E0;
   --hyper-ink-muted: var(--md-sys-color-on-surface-variant);
   --hyper-border: var(--md-sys-color-outline-variant);
   --hyper-blue: var(--md-sys-color-primary);
@@ -287,28 +299,26 @@ html.dark {
    MATERIAL 3 EXPRESSIVE — SOLID TONAL SURFACES (Replaces Frosted Glass)
    ============================================================================ */
 
-/* Material You Blue-Seed Atmospheric Background (zero blur, 60fps on cheap phones) */
+/* Material 3 Expressive Tonal Atmosphere (whisper-soft Blue + Iris haze, zero blur) */
 .soft-glass-viewport,
 .soft-glass-app {
   background-color: var(--md-sys-color-background) !important;
   background-image:
-    radial-gradient(ellipse 68% 42% at 12% 0%, rgba(13, 132, 255, 0.14), transparent 68%),
-    radial-gradient(ellipse 46% 32% at 92% 8%, rgba(255, 212, 59, 0.14), transparent 66%),
-    radial-gradient(ellipse 56% 40% at 96% 34%, rgba(58, 86, 196, 0.09), transparent 66%),
-    radial-gradient(ellipse 60% 42% at 50% 100%, rgba(2, 132, 199, 0.09), transparent 70%) !important;
+    radial-gradient(ellipse 66% 42% at 10% 0%, rgba(11, 87, 208, 0.09), transparent 68%),
+    radial-gradient(ellipse 54% 38% at 92% 4%, rgba(94, 86, 153, 0.08), transparent 66%),
+    radial-gradient(ellipse 52% 36% at 50% 100%, rgba(67, 94, 145, 0.07), transparent 68%) !important;
 }
 
 html.dark .soft-glass-viewport,
 html.dark .soft-glass-app {
-  background-color: #061838 !important;
+  background-color: #10131A !important;
   background-image:
-    radial-gradient(ellipse 72% 48% at 10% 0%, rgba(13, 132, 255, 0.34), transparent 68%),
-    radial-gradient(ellipse 46% 32% at 92% 6%, rgba(255, 212, 59, 0.13), transparent 64%),
-    radial-gradient(ellipse 62% 46% at 95% 42%, rgba(30, 86, 200, 0.28), transparent 68%),
-    radial-gradient(ellipse 68% 48% at 45% 100%, rgba(2, 132, 199, 0.24), transparent 72%) !important;
+    radial-gradient(ellipse 68% 44% at 10% 0%, rgba(168, 199, 250, 0.11), transparent 68%),
+    radial-gradient(ellipse 54% 40% at 92% 6%, rgba(201, 191, 255, 0.09), transparent 66%),
+    radial-gradient(ellipse 56% 38% at 50% 100%, rgba(43, 70, 120, 0.14), transparent 70%) !important;
 }
 
-/* Main Content Region: Heavy Material 3 Expressive Tonal Sheet */
+/* Main Content Region: Official M3 Surface Container Low */
 .hyper-canvas {
   background-color: var(--md-sys-color-surface-container-low) !important;
   border-color: var(--md-sys-color-outline-variant) !important;
@@ -318,7 +328,7 @@ html.dark .soft-glass-app {
 html.dark .hyper-canvas {
   background-color: var(--md-sys-color-surface-container-low) !important;
   border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: inset 0 1px 0 rgba(125, 190, 255, 0.12) !important;
+  box-shadow: none !important;
 }
 
 /* Chrome: Top Navigation Pill, Left Rail, Right Sidebar, Bottom Dock */
@@ -326,69 +336,63 @@ html.dark .hyper-canvas {
   background-color: var(--md-sys-color-surface-container-lowest) !important;
   color: var(--md-sys-color-on-surface) !important;
   border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 2px 10px -2px rgba(13, 38, 76, 0.08) !important;
+  box-shadow: 0 2px 10px -2px rgba(25, 28, 34, 0.06) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
 html.dark .hyper-glass {
-  background-color: #0E2959 !important;
+  background-color: var(--md-sys-color-surface-container) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: #2A5BA8 !important;
-  box-shadow:
-    inset 0 1px 0 rgba(135, 198, 255, 0.18),
-    0 10px 26px -8px rgba(2, 10, 28, 0.55) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
-/* Primary Cards: Surface Container Lowest in Light / Rich Tonal Deep Blue in Dark */
+/* Primary Cards: Surface Container Lowest in Light / Surface Container in Dark */
 .soft-glass-card,
 .notebook-paper-bg {
   background-color: var(--md-sys-color-surface-container-lowest) !important;
   color: var(--md-sys-color-on-surface) !important;
   border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 1px 3px rgba(13, 38, 76, 0.05) !important;
+  box-shadow: 0 1px 2px rgba(25, 28, 34, 0.04) !important;
 }
 
 html.dark .soft-glass-card,
 html.dark .notebook-paper-bg {
   background-color: var(--md-sys-color-surface-container) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: #255299 !important;
-  box-shadow:
-    inset 0 1px 0 rgba(130, 194, 255, 0.14),
-    0 6px 18px -10px rgba(2, 10, 28, 0.45) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
 }
 
-/* Material 3 Expressive Vivid Hero Banner Surface (Clean solid vibrancy, no glass sheen) */
+/* Material 3 Expressive Hero Surface */
 .hyper-vivid-glass {
   position: relative;
   border-color: transparent !important;
-  box-shadow: 0 8px 24px -10px rgba(13, 132, 255, 0.28) !important;
+  box-shadow: 0 6px 20px -10px rgba(11, 87, 208, 0.18) !important;
 }
 
 .hyper-vivid-glass::after {
   content: none !important;
 }
 
-/* Modals, Drawers & Menus: Solid Elevated Container High */
+/* Modals, Drawers & Menus: Solid M3 Surface Container High */
 .ultra-solid-panel {
   background-color: #FFFFFF !important;
   color: var(--md-sys-color-on-surface) !important;
   border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 20px 48px -12px rgba(13, 38, 76, 0.20) !important;
+  box-shadow: 0 20px 48px -12px rgba(25, 28, 34, 0.18) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
 html.dark .ultra-solid-panel {
-  background-color: #102D5E !important;
+  background-color: var(--md-sys-color-surface-container-high) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: #2E63B8 !important;
-  box-shadow:
-    inset 0 1px 0 rgba(145, 204, 255, 0.20),
-    0 24px 56px -12px rgba(2, 10, 28, 0.68) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.58) !important;
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
@@ -474,109 +478,132 @@ html.dark .rounded-3xl.bg-white:not(button):not(:disabled) {
 }
 
 /* ============================================================================
-   MATERIAL YOU GLOBAL OKULGO BLUE (#0D84FF) HARMONIZATION
-   Unifies scattered pastel/rainbow surfaces & borders across all 60+ components
-   into a cohesive okulGO Blue / Azure / Sky / Periwinkle tonal family while
-   keeping solid quiz feedback colors (bg-emerald-600 / bg-rose-600) readable.
+   OFFICIAL MATERIAL DESIGN 3 — TONAL CONTAINER & INK MAPPING
+   Strictly maps utility tints into Primary (#0B57D0), Secondary (#435E91),
+   Tertiary (#5E5699), and M3 Amber (#7D5700) tonal levels.
    ============================================================================ */
 
-/* Soft tinted surfaces -> cohesive Material You blue tonal containers */
+/* Primary Container: M3 Blue T90 / T30 */
 .bg-sky-50, .bg-sky-100, .bg-blue-50, .bg-blue-100,
 .bg-sky-50\/80, .bg-blue-50\/80, .bg-sky-50\/70, .bg-blue-50\/70,
 .bg-emerald-50, .bg-emerald-100, .bg-teal-50, .bg-teal-100, .bg-cyan-50, .bg-cyan-100,
 .bg-emerald-50\/80, .bg-emerald-50\/70, .bg-teal-50\/80, .bg-cyan-50\/80 {
-  background-color: #D6E9FF !important;
+  background-color: #D3E3FD !important;
   box-shadow: none !important;
 }
 html.dark .bg-sky-50, html.dark .bg-sky-100, html.dark .bg-blue-50, html.dark .bg-blue-100,
 html.dark .bg-sky-50\/80, html.dark .bg-blue-50\/80, html.dark .bg-sky-50\/70, html.dark .bg-blue-50\/70,
 html.dark .bg-emerald-50, html.dark .bg-emerald-100, html.dark .bg-teal-50, html.dark .bg-teal-100, html.dark .bg-cyan-50, html.dark .bg-cyan-100,
 html.dark .bg-emerald-50\/80, html.dark .bg-emerald-50\/70, html.dark .bg-teal-50\/80, html.dark .bg-cyan-50\/80 {
-  background-color: #0E3568 !important;
+  background-color: #0842A0 !important;
   box-shadow: none !important;
 }
 
-.bg-indigo-50, .bg-indigo-100, .bg-violet-50, .bg-violet-100, .bg-purple-50, .bg-purple-100, .bg-fuchsia-50, .bg-fuchsia-100 {
-  background-color: #DCE4FF !important;
-  box-shadow: none !important;
-}
-html.dark .bg-indigo-50, html.dark .bg-indigo-100, html.dark .bg-violet-50, html.dark .bg-violet-100, html.dark .bg-purple-50, html.dark .bg-purple-100, html.dark .bg-fuchsia-50, html.dark .bg-fuchsia-100 {
-  background-color: #1F2F6B !important;
-  box-shadow: none !important;
-}
-
-.bg-amber-50, .bg-amber-100, .bg-orange-50, .bg-orange-100, .bg-yellow-50, .bg-yellow-100,
+/* Tertiary Container: M3 Soft Iris T90 / T30 */
+.bg-indigo-50, .bg-indigo-100, .bg-violet-50, .bg-violet-100, .bg-purple-50, .bg-purple-100, .bg-fuchsia-50, .bg-fuchsia-100,
 .bg-rose-50, .bg-rose-100, .bg-pink-50, .bg-pink-100 {
-  background-color: #DFEBF9 !important;
+  background-color: #E5DEFF !important;
   box-shadow: none !important;
 }
-html.dark .bg-amber-50, html.dark .bg-amber-100, html.dark .bg-orange-50, html.dark .bg-orange-100, html.dark .bg-yellow-50, html.dark .bg-yellow-100,
+html.dark .bg-indigo-50, html.dark .bg-indigo-100, html.dark .bg-violet-50, html.dark .bg-violet-100, html.dark .bg-purple-50, html.dark .bg-purple-100, html.dark .bg-fuchsia-50, html.dark .bg-fuchsia-100,
 html.dark .bg-rose-50, html.dark .bg-rose-100, html.dark .bg-pink-50, html.dark .bg-pink-100 {
-  background-color: #193156 !important;
+  background-color: #463E7F !important;
   box-shadow: none !important;
 }
 
-/* Harmonize low-opacity icon badge tints (e.g. bg-emerald-500/15, bg-orange-500/15, bg-violet-500/15) */
+/* Warm Highlight Container: M3 Amber T90 / T30 */
+.bg-amber-50, .bg-amber-100, .bg-orange-50, .bg-orange-100, .bg-yellow-50, .bg-yellow-100 {
+  background-color: #FFDEAA !important;
+  box-shadow: none !important;
+}
+html.dark .bg-amber-50, html.dark .bg-amber-100, html.dark .bg-orange-50, html.dark .bg-orange-100, html.dark .bg-yellow-50, html.dark .bg-yellow-100 {
+  background-color: #5E4200 !important;
+  box-shadow: none !important;
+}
+
+/* Harmonized icon badge tints */
 .bg-emerald-500\/10, .bg-emerald-500\/15, .bg-emerald-500\/20,
-.bg-teal-500\/10, .bg-teal-500\/15, .bg-cyan-500\/15,
-.bg-amber-500\/10, .bg-amber-500\/15, .bg-amber-500\/20,
-.bg-orange-500\/10, .bg-orange-500\/15, .bg-orange-500\/20,
-.bg-violet-500\/10, .bg-violet-500\/15, .bg-purple-500\/15,
-.bg-indigo-500\/10, .bg-indigo-500\/15, .bg-rose-500\/10, .bg-rose-500\/15 {
-  background-color: rgba(13, 132, 255, 0.13) !important;
+.bg-teal-500\/10, .bg-teal-500\/15, .bg-cyan-500\/15 {
+  background-color: rgba(11, 87, 208, 0.12) !important;
 }
 html.dark .bg-emerald-500\/10, html.dark .bg-emerald-500\/15, html.dark .bg-emerald-500\/20,
-html.dark .bg-teal-500\/10, html.dark .bg-teal-500\/15, html.dark .bg-cyan-500\/15,
+html.dark .bg-teal-500\/10, html.dark .bg-teal-500\/15, html.dark .bg-cyan-500\/15 {
+  background-color: rgba(168, 199, 250, 0.18) !important;
+}
+
+.bg-amber-500\/10, .bg-amber-500\/15, .bg-amber-500\/20,
+.bg-orange-500\/10, .bg-orange-500\/15, .bg-orange-500\/20 {
+  background-color: rgba(125, 87, 0, 0.14) !important;
+}
 html.dark .bg-amber-500\/10, html.dark .bg-amber-500\/15, html.dark .bg-amber-500\/20,
-html.dark .bg-orange-500\/10, html.dark .bg-orange-500\/15, html.dark .bg-orange-500\/20,
+html.dark .bg-orange-500\/10, html.dark .bg-orange-500\/15, html.dark .bg-orange-500\/20 {
+  background-color: rgba(244, 191, 80, 0.18) !important;
+}
+
+.bg-violet-500\/10, .bg-violet-500\/15, .bg-purple-500\/15,
+.bg-indigo-500\/10, .bg-indigo-500\/15,
+.bg-rose-500\/10, .bg-rose-500\/15 {
+  background-color: rgba(94, 86, 153, 0.14) !important;
+}
 html.dark .bg-violet-500\/10, html.dark .bg-violet-500\/15, html.dark .bg-purple-500\/15,
-html.dark .bg-indigo-500\/10, html.dark .bg-indigo-500\/15, html.dark .bg-rose-500\/10, html.dark .bg-rose-500\/15 {
-  background-color: rgba(96, 181, 255, 0.18) !important;
+html.dark .bg-indigo-500\/10, html.dark .bg-indigo-500\/15,
+html.dark .bg-rose-500\/10, html.dark .bg-rose-500\/15 {
+  background-color: rgba(201, 191, 255, 0.18) !important;
 }
 
-/* Harmonize tinted borders into Material You blue-tinted outlines */
-.border-emerald-200, .border-emerald-300, .border-teal-200, .border-cyan-200,
-.border-amber-200, .border-amber-300, .border-orange-200, .border-orange-300,
-.border-violet-200, .border-purple-200, .border-indigo-200, .border-rose-200, .border-pink-200 {
-  border-color: #BDD5F2 !important;
+/* M3 Outline Variant Tonal Borders */
+.border-emerald-200, .border-emerald-300, .border-teal-200, .border-cyan-200 {
+  border-color: #A8C7FA !important;
 }
-html.dark .border-emerald-200, html.dark .border-emerald-300, html.dark .border-teal-200, html.dark .border-cyan-200,
-html.dark .border-amber-200, html.dark .border-amber-300, html.dark .border-orange-200, html.dark .border-orange-300,
-html.dark .border-violet-200, html.dark .border-purple-200, html.dark .border-indigo-200, html.dark .border-rose-200, html.dark .border-pink-200 {
-  border-color: #25406B !important;
+.border-amber-200, .border-amber-300, .border-orange-200, .border-orange-300 {
+  border-color: #E5C17A !important;
+}
+.border-violet-200, .border-purple-200, .border-indigo-200,
+.border-rose-200, .border-pink-200 {
+  border-color: #C4BCE8 !important;
+}
+html.dark .border-emerald-200, html.dark .border-emerald-300, html.dark .border-teal-200, html.dark .border-cyan-200 {
+  border-color: #2B5CA8 !important;
+}
+html.dark .border-amber-200, html.dark .border-amber-300, html.dark .border-orange-200, html.dark .border-orange-300 {
+  border-color: #846016 !important;
+}
+html.dark .border-violet-200, html.dark .border-purple-200, html.dark .border-indigo-200,
+html.dark .border-rose-200, html.dark .border-pink-200 {
+  border-color: #5C5499 !important;
 }
 
-/* Harmonize non-white tonal accent text classes to legible okulGO blue spectrum */
+/* M3 Accessible On-Container Typography (WCAG AAA >= 7:1) */
 .text-emerald-700, .text-emerald-600, .text-teal-700, .text-teal-600, .text-cyan-700, .text-cyan-600 {
-  color: #026AA2 !important;
+  color: #0842A0 !important;
 }
 .text-indigo-700, .text-indigo-600, .text-violet-700, .text-violet-600, .text-purple-700, .text-purple-600 {
-  color: #2446B8 !important;
+  color: #463E7F !important;
 }
 .text-amber-700, .text-amber-600, .text-orange-700, .text-orange-600 {
-  color: #0B4FA8 !important;
+  color: #6B4A00 !important;
 }
 html.dark .text-emerald-700, html.dark .text-emerald-600, html.dark .text-emerald-400, html.dark .text-emerald-300,
 html.dark .text-teal-700, html.dark .text-teal-600, html.dark .text-teal-300,
 html.dark .text-cyan-700, html.dark .text-cyan-600, html.dark .text-cyan-300 {
-  color: #7CC8FF !important;
+  color: #A8C7FA !important;
 }
 html.dark .text-indigo-700, html.dark .text-indigo-600, html.dark .text-indigo-400, html.dark .text-indigo-300,
 html.dark .text-violet-700, html.dark .text-violet-600, html.dark .text-violet-400, html.dark .text-violet-300,
 html.dark .text-purple-700, html.dark .text-purple-600, html.dark .text-purple-300 {
-  color: #A6C0FF !important;
+  color: #C9BFFF !important;
 }
 html.dark .text-amber-700, html.dark .text-amber-600, html.dark .text-amber-400, html.dark .text-amber-300,
 html.dark .text-orange-700, html.dark .text-orange-600, html.dark .text-orange-400, html.dark .text-orange-300 {
-  color: #8AC8FF !important;
+  color: #FFDEAA !important;
 }
 
-/* Harmonize slate/gray surface pills into crisp Material You blue-tinted neutrals */
+/* Harmonize slate/gray surface pills into M3 Surface Container */
 .bg-slate-50:not([class*="dark:bg-"]),
 .bg-slate-100:not([class*="dark:bg-"]),
 .bg-gray-50:not([class*="dark:bg-"]),
 .bg-gray-100:not([class*="dark:bg-"]) {
-  background-color: #E7F0FC !important;
+  background-color: var(--md-sys-color-surface-container) !important;
 }
 html.dark .bg-slate-900\/80,
 html.dark .bg-slate-900\/90,
@@ -587,7 +614,7 @@ html.dark .dark\:bg-\[\#0B1220\],
 html.dark .dark\:bg-\[\#121D31\],
 html.dark .dark\:bg-\[\#151F32\],
 html.dark .dark\:bg-\[\#13233E\] {
-  background-color: #0E2957 !important;
+  background-color: #181C23 !important;
 }
 html.dark .dark\:bg-\[\#17243B\],
 html.dark .dark\:bg-\[\#1D2A42\],
@@ -595,24 +622,38 @@ html.dark .dark\:bg-\[\#1E2E4A\],
 html.dark .dark\:bg-\[\#1A2F52\],
 html.dark .dark\:bg-\[\#223149\],
 html.dark .dark\:bg-\[\#26354E\] {
-  background-color: #14366E !important;
+  background-color: #272A33 !important;
 }
 html.dark .dark\:border-\[\#26354E\],
 html.dark .dark\:border-\[\#293A57\],
 html.dark .dark\:border-\[\#2D4060\],
 html.dark .dark\:border-\[\#253D66\] {
-  border-color: #2756A1 !important;
+  border-color: #44474F !important;
 }
 
-/* Heavy Material 3 Expressive Pill & Container Accent Polish */
+/* Remap leftover legacy #0D84FF button/text instances smoothly to M3 Primary */
+.bg-\[\#0D84FF\] {
+  background-color: #0B57D0 !important;
+}
+.hover\:bg-\[\#006EE6\]:hover,
+.hover\:bg-\[\#006FE6\]:hover,
+.hover\:bg-\[\#0071EB\]:hover {
+  background-color: #0842A0 !important;
+}
+.text-\[\#0D84FF\]:not(.dark\:text-\[\#0D84FF\]) {
+  color: #0B57D0;
+}
+html.dark .text-\[\#0D84FF\] {
+  color: #A8C7FA !important;
+}
 html.dark .rounded-full.bg-\[\#0D84FF\] {
-  box-shadow: 0 6px 18px -6px rgba(13, 132, 255, 0.55);
+  box-shadow: 0 4px 14px -4px rgba(11, 87, 208, 0.45);
 }
 html.dark ::-webkit-scrollbar-thumb {
-  background: #2B5DAD;
+  background: #44474F;
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #4DA8FF;
+  background: #A8C7FA;
 }
 
 /* ============================================================================
@@ -707,6 +748,101 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 .group:hover .m3-shape-soft-burst,
 .m3-shape-soft-burst:hover {
   transform: rotate(15deg) scale(1.06);
+}
+
+/* ============================================================================
+   MATERIAL 3 EXPRESSIVE — CONNECTED GROUPS, FLOATING TOOLBARS & FABs
+   ============================================================================ */
+
+/* Connected Button Group (active morphs to full pill, inactive share tight inner radius) */
+.m3e-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.m3e-group-btn {
+  border-radius: 10px;
+  transition:
+    border-radius 240ms var(--md-spring-spatial),
+    transform 200ms var(--md-spring-spatial),
+    background-color 160ms var(--md-spring-effects),
+    color 160ms var(--md-spring-effects);
+}
+.m3e-group-btn:first-child {
+  border-top-left-radius: 9999px;
+  border-bottom-left-radius: 9999px;
+}
+.m3e-group-btn:last-child {
+  border-top-right-radius: 9999px;
+  border-bottom-right-radius: 9999px;
+}
+.m3e-group-btn:active {
+  border-radius: 14px;
+}
+
+.m3e-group-btn[data-active="true"],
+.m3e-group-btn-active {
+  border-radius: 9999px !important;
+}
+
+/* Expressive Rounded-Square Action FAB (morphs toward full pill on hover/press) */
+.m3e-fab-square {
+  border-radius: 22px;
+  transition:
+    border-radius 260ms var(--md-spring-spatial),
+    transform 220ms var(--md-spring-spatial),
+    background-color 160ms var(--md-spring-effects),
+    box-shadow 180ms var(--md-spring-effects);
+}
+.m3e-fab-square:hover {
+  border-radius: 28px;
+}
+.m3e-fab-square:active {
+  border-radius: 16px;
+  transform: scale(0.94);
+}
+
+/* Expressive Squircle Action Tile (as in M3 Expressive Quick Settings & Dashboard) */
+.m3e-squircle-tile {
+  border-radius: 28px;
+  border-width: 0;
+  transition:
+    border-radius 260ms var(--md-spring-spatial),
+    transform 240ms var(--md-spring-spatial),
+    background-color 180ms var(--md-spring-effects);
+}
+.m3e-squircle-tile:hover {
+  transform: translateY(-2px);
+}
+.m3e-squircle-tile:active {
+  border-radius: 18px;
+  transform: scale(0.97);
+}
+
+/* Expressive Floating Toolbar Capsule */
+.m3e-floating-toolbar {
+  border-radius: 9999px;
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: 0 10px 30px -10px rgba(13, 38, 76, 0.22);
+}
+html.dark .m3e-floating-toolbar {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-outline-variant);
+  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+}
+
+/* Expressive Tonal Pill Action (e.g. FAB menu & drawer items) */
+.m3e-pill-action {
+  border-radius: 9999px;
+  transition:
+    border-radius 240ms var(--md-spring-spatial),
+    transform 220ms var(--md-spring-spatial),
+    background-color 160ms var(--md-spring-effects);
+}
+.m3e-pill-action:active {
+  border-radius: 14px;
 }
 
 /* Expressive M3 Scrim Modal Overlay (blur only on desktop GPUs) */

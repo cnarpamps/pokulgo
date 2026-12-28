@@ -25,6 +25,7 @@ import {
   fetchLeaderboardFromFirestore,
 } from '../services/firestoreSocial';
 import { AppTab } from './HomePage';
+import { M3WavyLinearProgress } from './M3Expressive';
 import {
   LEAGUE_TIERS,
   LeagueId,
@@ -538,18 +539,18 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                   : 'Zirve korunuyor'}
               </span>
             </div>
-            <div className="h-3 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden border border-slate-300 dark:border-[#2D4060]">
-              <div
-                className={`h-full rounded-full transition-all duration-500 ${
-                  myTransition.status === 'promote'
-                    ? 'bg-emerald-500'
-                    : myTransition.status === 'demote'
-                    ? 'bg-amber-500'
-                    : myTransition.currentTier.progressBarClass
-                }`}
-                style={{ width: `${myTransition.progressPercent}%` }}
-              />
-            </div>
+            <M3WavyLinearProgress
+              percent={myTransition.progressPercent}
+              completed={myTransition.status === 'promote'}
+              activeColor={
+                myTransition.status === 'promote'
+                  ? '#10B981'
+                  : myTransition.status === 'demote'
+                  ? '#E59A00'
+                  : 'var(--md-sys-color-primary)'
+              }
+              amplitude={3.5}
+            />
             <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
               Lig geçişi ve puan sıfırlama: {countdownLabel} sonra
             </p>

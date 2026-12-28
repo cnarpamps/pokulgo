@@ -1,4 +1,5 @@
 import React from 'react';
+import { M3WavyCircularProgress } from './M3Expressive';
 
 export type HyperTileShape = 'squircle' | 'circle' | 'cookie' | 'arch' | 'leaf';
 
@@ -42,6 +43,7 @@ export const HyperIconTile: React.FC<HyperIconTileProps> = ({
   );
 };
 
+
 interface HyperClockRingProps {
   progressPercent?: number;
   sizeClass?: string;
@@ -52,50 +54,27 @@ interface HyperClockRingProps {
 }
 
 /**
- * Material 3 Expressive Progress Ring (thick rounded track with spring easing).
+ * Material 3 Expressive Wavy Circular Progress Ring (matches Google's M3 Expressive timer/breathing ring).
  */
 export const HyperClockRing: React.FC<HyperClockRingProps> = ({
   progressPercent = 72,
   sizeClass = 'w-52 h-52',
   trackColor,
   activeColor = '#0D84FF',
-  strokeWidth = 12,
+  strokeWidth = 10,
   children,
 }) => {
-  const clamped = Math.max(2, Math.min(100, progressPercent));
-  const radius = 82;
-  const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - clamped / 100);
-
   return (
-    <div className={`relative inline-flex items-center justify-center ${sizeClass}`}>
-      <svg viewBox="0 0 200 200" aria-hidden="true" className="w-full h-full -rotate-90">
-        <circle
-          cx="100"
-          cy="100"
-          r={radius}
-          fill="none"
-          stroke={trackColor}
-          className={trackColor ? undefined : 'stroke-[#D3E7FF] dark:stroke-[#1E2E4A]'}
-          strokeWidth={strokeWidth}
-          strokeOpacity={trackColor ? 0.35 : 1}
-        />
-        <circle
-          cx="100"
-          cy="100"
-          r={radius}
-          fill="none"
-          stroke={activeColor}
-          strokeWidth={strokeWidth}
-          strokeLinecap="round"
-          strokeDasharray={circumference}
-          strokeDashoffset={dashOffset}
-          className="transition-[stroke-dashoffset] duration-700 ease-out"
-        />
-      </svg>
-      <div className="absolute inset-0 flex items-center justify-center">
-        {children}
-      </div>
-    </div>
+    <M3WavyCircularProgress
+      percent={Math.max(0, Math.min(100, progressPercent))}
+      sizeClass={sizeClass}
+      trackColor={trackColor}
+      activeColor={activeColor}
+      strokeWidth={strokeWidth}
+      waves={12}
+      amplitude={4.2}
+    >
+      {children}
+    </M3WavyCircularProgress>
   );
 };

@@ -110,6 +110,11 @@ const SocialTunnelPanel = lazy(() => import('./components/SocialTunnelPanel').th
 const StandaloneMistakeBoxPage = lazy(() => import('./components/MistakeBoxPanel').then((m) => ({ default: m.StandaloneMistakeBoxPage })));
 const FullScreenProfileModal = lazy(() => import('./components/FullScreenProfileModal').then((m) => ({ default: m.FullScreenProfileModal })));
 const CategoryHubScreen = lazy(() => import('./components/CategoryHubScreen').then((m) => ({ default: m.CategoryHubScreen })));
+const MaintenanceNotice = lazy(() => import('./components/MaintenanceNotice').then((m) => ({ default: m.MaintenanceNotice })));
+
+// Temporarily close Games & Leagues behind an under-maintenance screen
+const GAMES_UNDER_MAINTENANCE = true;
+const LEAGUES_UNDER_MAINTENANCE = true;
 
 const TabLoadingFallback: React.FC = () => (
   <div className="w-full min-h-[260px] flex flex-col items-center justify-center gap-3 p-8 text-center">
@@ -694,14 +699,14 @@ export default function App() {
                 onClick={() => navigateToTab('home')}
                 className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
                   activeTab === 'home' && !openCategoryId
-                    ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
-                    : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
+                    ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] font-extrabold'
+                    : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
                 }`}
               >
                 <span className={`w-8 h-8 m3-poly-12 flex items-center justify-center shrink-0 ${
                   activeTab === 'home' && !openCategoryId
-                    ? 'bg-[#0D84FF] text-white'
-                    : 'bg-[#E5EDF8] dark:bg-[#1E2E4A] text-[#0D84FF] dark:text-[#82C4FF]'
+                    ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+                    : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
                 }`}>
                   <Home className="w-4 h-4" />
                 </span>
@@ -715,14 +720,14 @@ export default function App() {
                 onClick={() => navigateToTab('robi')}
                 className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
                   activeTab === 'robi' && !openCategoryId
-                    ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
-                    : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
+                    ? 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF] font-extrabold'
+                    : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
                 }`}
               >
                 <span className={`w-8 h-8 m3-poly-12 flex items-center justify-center shrink-0 ${
                   activeTab === 'robi' && !openCategoryId
-                    ? 'bg-[#0D84FF] text-white'
-                    : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF]'
+                    ? 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]'
+                    : 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]'
                 }`}>
                   <Bot className="w-4 h-4" />
                 </span>
@@ -736,14 +741,14 @@ export default function App() {
                 onClick={() => navigateToTab('robiFiles')}
                 className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
                   activeTab === 'robiFiles' && !openCategoryId
-                    ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
-                    : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
+                    ? 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF] font-extrabold'
+                    : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
                 }`}
               >
                 <span className={`w-8 h-8 m3-poly flex items-center justify-center shrink-0 ${
                   activeTab === 'robiFiles' && !openCategoryId
-                    ? 'bg-[#0D84FF] text-white'
-                    : 'bg-[#DCEBFF] dark:bg-[#163461] text-[#1565C0] dark:text-[#82C4FF]'
+                    ? 'bg-[#435E91] dark:bg-[#ADC6FF] text-white dark:text-[#112F60]'
+                    : 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]'
                 }`}>
                   <FolderOpen className="w-4 h-4" />
                 </span>
@@ -757,14 +762,14 @@ export default function App() {
                 onClick={() => navigateToTab('social')}
                 className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
                   activeTab === 'social' && !openCategoryId
-                    ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
-                    : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
+                    ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] font-extrabold'
+                    : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
                 }`}
               >
                 <span className={`w-8 h-8 m3-poly-7 flex items-center justify-center shrink-0 ${
                   activeTab === 'social' && !openCategoryId
-                    ? 'bg-[#0D84FF] text-white'
-                    : 'bg-[#E1E9FF] dark:bg-[#1F2F57] text-[#3B5BDB] dark:text-[#9CB8FF]'
+                    ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+                    : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
                 }`}>
                   <Users className="w-4 h-4" />
                 </span>
@@ -821,10 +826,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateToTab('creator')}
-              className={`mt-1.5 w-full py-2.5 px-3.5 rounded-[20px] hover:rounded-full flex items-center justify-center gap-2 text-xs font-extrabold cursor-pointer shadow-[0_6px_18px_-6px_rgba(13,132,255,0.45)] ${
+              className={`mt-2 w-full h-11 px-4 m3e-fab-square flex items-center justify-center gap-2 text-[13px] font-extrabold cursor-pointer ${
                 activeTab === 'creator' && !openCategoryId
-                  ? 'bg-[#005ECA] text-white rounded-full'
-                  : 'bg-[#0D84FF] hover:bg-[#006FE6] text-white'
+                  ? 'bg-[#0842A0] dark:bg-[#C2D9FF] text-white dark:text-[#062E6F] !rounded-full'
+                  : 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
               }`}
             >
               <Plus className="w-4 h-4 stroke-[2.75]" />
@@ -963,21 +968,24 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'games' && (
-                <Grade7GamesHub
-                  user={user}
-                  onOpenAuth={() => setIsAuthModalOpen(true)}
-                  onChangeGrade={handleChangeGrade}
-                  changingGrade={changingGrade}
-                  initialGameId={pendingGameId}
-                  onClearInitialGameId={() => setPendingGameId(null)}
-                  initialMode={pendingHubMode}
-                  onClearInitialMode={() => setPendingHubMode(null)}
-                  onUserUpdated={handleUserUpdated}
-                  onStreakTouch={handleTouchStreak}
-                  onNavigate={navigateToTab}
-                />
-              )}
+              {activeTab === 'games' &&
+                (GAMES_UNDER_MAINTENANCE ? (
+                  <MaintenanceNotice section="games" onNavigate={navigateToTab} />
+                ) : (
+                  <Grade7GamesHub
+                    user={user}
+                    onOpenAuth={() => setIsAuthModalOpen(true)}
+                    onChangeGrade={handleChangeGrade}
+                    changingGrade={changingGrade}
+                    initialGameId={pendingGameId}
+                    onClearInitialGameId={() => setPendingGameId(null)}
+                    initialMode={pendingHubMode}
+                    onClearInitialMode={() => setPendingHubMode(null)}
+                    onUserUpdated={handleUserUpdated}
+                    onStreakTouch={handleTouchStreak}
+                    onNavigate={navigateToTab}
+                  />
+                ))}
 
               {activeTab === 'tracker' && (
                 <QuestionTrackerPanel
@@ -1003,16 +1011,19 @@ export default function App() {
                 />
               )}
 
-              {activeTab === 'leaderboard' && (
-                <LeaderboardPanel
-                  user={user}
-                  onNavigate={navigateToTab}
-                  onOpenAuth={() => setIsAuthModalOpen(true)}
-                  onOpenSubscription={() => setIsSubscriptionModalOpen(true)}
-                  onStartDm={handleStartDm}
-                  onOpenProfile={(uid) => setActiveProfileUserId(uid)}
-                />
-              )}
+              {activeTab === 'leaderboard' &&
+                (LEAGUES_UNDER_MAINTENANCE ? (
+                  <MaintenanceNotice section="leagues" onNavigate={navigateToTab} />
+                ) : (
+                  <LeaderboardPanel
+                    user={user}
+                    onNavigate={navigateToTab}
+                    onOpenAuth={() => setIsAuthModalOpen(true)}
+                    onOpenSubscription={() => setIsSubscriptionModalOpen(true)}
+                    onStartDm={handleStartDm}
+                    onOpenProfile={(uid) => setActiveProfileUserId(uid)}
+                  />
+                ))}
 
               {activeTab === 'plans' && (
                 <PlansBlogPage
@@ -1252,29 +1263,28 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile Floating Rounded Solid Bottom Dock (< lg) — All items rendered with selected pill & rounded polygon */}
+      {/* Mobile M3 Expressive Floating Toolbar + Detached Rounded-Square Robi FAB (< lg) */}
       <nav
         aria-label="Mobil Alt Gezinme Çubuğu"
-        className="lg:hidden fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] left-3 right-3 max-w-lg mx-auto z-50 print:hidden hyper-glass border rounded-full px-2.5 py-2 shadow-2xl"
+        className="lg:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3 right-3 max-w-md mx-auto z-50 print:hidden flex items-center justify-center gap-2.5 pointer-events-none"
       >
-        <div className="grid grid-cols-5 items-center h-[58px] gap-1">
+        <div className="pointer-events-auto m3e-floating-toolbar flex-1 max-w-[332px] h-[64px] px-2 flex items-center justify-around gap-1">
           {[
-            { id: 'home' as const, label: 'Ana Sayfa', icon: Home, poly: 'm3-poly-12' },
-            { id: 'social' as const, label: 'Sosyal', icon: Users, poly: 'm3-poly-7' },
-            { id: 'robi' as const, label: 'Robi', icon: Bot, featured: true, poly: 'm3-poly-12' },
+            { id: 'home' as const, label: 'Ana Sayfa', icon: Home, activeBg: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]' },
+            { id: 'social' as const, label: 'Sosyal', icon: Users, activeBg: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]' },
             {
               id: 'dm' as const,
               label: 'DM',
               icon: MessageSquareHeart,
+              activeBg: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
               badge: dmUnreadCount > 0 ? dmUnreadCount : 0,
-              poly: 'm3-poly',
             },
             {
               id: 'more' as const,
               label: 'Diğer',
               icon: LayoutGrid,
+              activeBg: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
               badge: mistakeSummary.totalDue > 0 ? mistakeSummary.totalDue : 0,
-              poly: 'm3-poly-12',
             },
           ].map((item) => {
             const Icon = item.icon;
@@ -1293,53 +1303,45 @@ export default function App() {
                     navigateToTab(item.id);
                   }
                 }}
-                className="relative flex flex-col items-center justify-center min-h-[52px] py-1 px-0.5 rounded-full bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] transition-all cursor-pointer group"
+                className={`relative flex flex-col items-center justify-center h-[48px] flex-1 min-w-0 px-1 rounded-full m3e-pill-action cursor-pointer transition-all ${
+                  isActive
+                    ? item.activeBg
+                    : 'text-[#44474F] dark:text-[#C4C6D0] hover:bg-[#EBF0F7] dark:hover:bg-[#32353E]'
+                }`}
               >
-                <span className="relative w-8 h-8 flex items-center justify-center">
-                  <span
-                    aria-hidden="true"
-                    className={`absolute inset-0 ${item.poly} transition-colors ${
-                      isActive
-                        ? 'bg-[#0D84FF] scale-105 m3-spin-poly'
-                        : 'bg-white dark:bg-[#163461] group-hover:bg-[#0D84FF]'
-                    }`}
-                  />
-                  <span
-                    className={`relative z-10 inline-flex items-center justify-center transition-colors ${
-                      isActive
-                        ? 'text-white'
-                        : 'text-[#0D84FF] dark:text-[#82C4FF] group-hover:text-white'
-                    }`}
-                  >
-                    {item.featured ? (
-                      <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-5 h-5" />
-                    ) : (
-                      <Icon className="w-4 h-4" />
-                    )}
-                  </span>
+                <Icon className={`w-[19px] h-[19px] ${isActive ? 'stroke-[2.4]' : 'stroke-[2]'}`} />
+                <span className="text-[10px] leading-tight mt-0.5 truncate max-w-full font-bold">
+                  {item.label}
                 </span>
                 {item.badge && item.badge > 0 ? (
                   <span
-                    className={`absolute top-0.5 right-1.5 px-1 min-w-[15px] h-[15px] rounded-full text-white text-[9px] font-extrabold flex items-center justify-center tabular-nums border border-white dark:border-[#0C4388] ${
-                      item.id === 'dm' ? 'bg-rose-500' : 'bg-amber-500'
+                    className={`absolute top-0.5 right-2 px-1 min-w-[16px] h-[16px] rounded-full text-[9px] font-extrabold flex items-center justify-center tabular-nums border-2 border-white dark:border-[#272A33] ${
+                      item.id === 'dm' ? 'bg-[#BA1A1A] text-white' : 'bg-[#7D5700] text-white dark:bg-[#F4BF50] dark:text-[#281800]'
                     }`}
                   >
                     {item.badge > 9 ? '9+' : item.badge}
                   </span>
                 ) : null}
-                <span
-                  className={`text-[9.5px] leading-tight mt-0.5 truncate max-w-full font-extrabold ${
-                    isActive
-                      ? 'text-[#003575] dark:text-white'
-                      : 'text-[#003575] dark:text-[#D3E7FF]'
-                  }`}
-                >
-                  {item.label}
-                </span>
               </button>
             );
           })}
         </div>
+
+        {/* Detached M3 Expressive Rounded-Square Robi AI FAB */}
+        <button
+          type="button"
+          onClick={() => navigateToTab('robi')}
+          aria-label="Robi AI"
+          title="Robi AI"
+          className={`pointer-events-auto w-[64px] h-[64px] m3e-fab-square shrink-0 flex flex-col items-center justify-center gap-0.5 cursor-pointer shadow-[0_8px_22px_-6px_rgba(11,87,208,0.35)] ${
+            !openCategoryId && activeTab === 'robi'
+              ? 'bg-[#E5DEFF] text-[#1A124F] dark:bg-[#C9BFFF] dark:text-[#2F2767] !rounded-full'
+              : 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
+          }`}
+        >
+          <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-7 h-7" />
+          <span className="text-[9px] font-extrabold leading-none tracking-tight">Robi</span>
+        </button>
       </nav>
 
       {/* "Diğer" All Tools Panel — Material 3 Expressive Directory */}

@@ -29,6 +29,7 @@ import {
 import { getAuthToken, refreshStoredAuth } from '../utils/authStorage';
 import { syncUserProfileToFirestore } from '../firebase';
 import { triggerOkulGoStreakShareModal } from './OkulGoStreakShareModal';
+import { M3ScallopedIcon } from './M3Expressive';
 
 interface DailyStreakCardProps {
   user: User | null;
@@ -152,15 +153,14 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
       {/* Header Row */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3.5 sm:gap-4">
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-          <div
-            className={`w-12 h-12 sm:w-14 sm:h-14 rounded-3xl flex items-center justify-center shrink-0 border ${
-              isCompletedToday
-                ? 'bg-[#0D84FF] border-[#0A6CE0] text-white shadow-md'
-                : 'soft-glass-sub text-slate-400'
-            }`}
+          <M3ScallopedIcon
+            sizeClass="w-14 h-14 sm:w-16 sm:h-16"
+            polyClass="m3-poly-12"
+            outerClass={isCompletedToday ? 'bg-[#FFE78F] dark:bg-[#4A3806]' : 'bg-[#DFEBFC] dark:bg-[#173B75]'}
+            innerClass={isCompletedToday ? 'bg-[#B86E00] text-[#FFF4C2]' : 'bg-[#0D84FF] text-white'}
           >
-            <Flame className={`w-6 h-6 sm:w-7 sm:h-7 ${isCompletedToday ? 'fill-current' : ''}`} />
-          </div>
+            <Flame className={`w-6 h-6 sm:w-7 sm:h-7 ${isCompletedToday ? 'fill-[#FFE066]' : ''}`} />
+          </M3ScallopedIcon>
 
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
@@ -287,18 +287,18 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
             >
               <span className="text-[11px] font-bold">{day.shortDay}</span>
               <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold tabular-nums ${
+                className={`w-9 h-9 m3-poly flex items-center justify-center text-xs font-extrabold tabular-nums ${
                   day.completed
-                    ? 'bg-[#0D84FF] text-white shadow-sm'
+                    ? 'bg-[#FFD43B] text-[#3B2A00]'
                     : day.frozen
-                    ? 'bg-[#0D84FF] text-white shadow-sm'
+                    ? 'bg-[#0D84FF] text-white'
                     : day.isToday
-                    ? 'bg-[#0D84FF] text-white shadow-sm'
+                    ? 'bg-[#0D84FF] text-white'
                     : 'soft-glass-card text-slate-700 dark:text-slate-200'
                 }`}
               >
                 {day.completed ? (
-                  <Check className="w-4 h-4 stroke-[2.5]" />
+                  <Check className="w-4 h-4 stroke-[3]" />
                 ) : day.frozen ? (
                   <Snowflake className="w-4 h-4" />
                 ) : (

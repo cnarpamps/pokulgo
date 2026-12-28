@@ -20,6 +20,7 @@ import {
   loadLocalStreak,
 } from '../utils/streakStorage';
 import { publishFriendStudyActivityInFirestore } from '../services/firestoreSocial';
+import { M3ScallopedIcon } from './M3Expressive';
 
 export const OKULGO_STREAK_SHARE_EVENT = 'okulgo:open-streak-share';
 
@@ -540,32 +541,39 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
           <X className="w-4 h-4" />
         </button>
 
-        {/* Material 3 Expressive Blue + Yellow Hero Card */}
-        <div className="bg-[#0D84FF] text-white px-6 pt-7 pb-6 text-center space-y-3.5 relative overflow-hidden">
+        {/* Official Material Design 3 Expressive Hero Card */}
+        <div className="bg-[#0B57D0] dark:bg-[#0842A0] text-white px-6 pt-7 pb-6 text-center space-y-3.5 relative overflow-hidden">
           {/* Decorative rounded polygon silhouettes */}
           <svg
             viewBox="0 0 240 240"
             aria-hidden="true"
-            className="pointer-events-none absolute -right-14 -top-14 w-48 h-48 text-white/[0.12]"
+            className="pointer-events-none absolute -right-14 -top-14 w-48 h-48 text-[#5E5699]/[0.45]"
             fill="currentColor"
           >
             <path d="M120 12C139 12 146 31 163 39C180 47 200 39 211 55C222 71 209 88 214 107C219 126 234 139 228 158C222 177 201 178 189 192C177 206 177 226 158 231C139 236 125 220 107 220C89 220 75 236 56 230C37 224 41 203 29 189C17 175 -2 172 -4 152C-6 132 13 121 15 102C17 83 3 66 15 50C27 34 48 42 66 34C84 26 92 12 120 12Z" />
           </svg>
-          <div className="pointer-events-none absolute -left-8 -bottom-10 w-28 h-28 m3-poly bg-[#FFD43B]/[0.20]" />
+          <div className="pointer-events-none absolute -left-8 -bottom-10 w-28 h-28 m3-poly bg-[#A8C7FA]/[0.26]" />
 
-          <div className="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFD43B] text-[#3B2A00] text-[11px] font-extrabold uppercase tracking-wider">
+          <div className="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFDEAA] text-[#281800] text-[11px] font-extrabold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{isNewCheckIn ? 'Seri Uzadı · okulGO Streak' : 'okulGO Streak'}</span>
           </div>
 
           <div className="relative z-10 flex flex-col items-center">
-            <div className="w-20 h-20 m3-poly-12 bg-[#FFD43B] flex items-center justify-center shadow-md mb-2">
-              <Flame className="w-10 h-10 text-[#3B2A00] fill-[#FFF2B8]" />
+            <div className="mb-2">
+              <M3ScallopedIcon
+                sizeClass="w-24 h-24"
+                polyClass="m3-poly-12"
+                outerClass="bg-white/20"
+                innerClass="bg-[#FFDEAA] text-[#281800]"
+              >
+                <Flame className="w-11 h-11 text-[#7D5700] fill-[#F4BF50]" />
+              </M3ScallopedIcon>
             </div>
             <div className="text-6xl font-extrabold leading-none tracking-tight tabular-nums">
               {streakCount}
             </div>
-            <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#DCEEFF] mt-1">
+            <div className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#D3E3FD] mt-1">
               Günlük okulGO Streak
             </div>
           </div>
@@ -574,7 +582,7 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             <h3 className="text-lg font-extrabold text-white">
               {milestone.headline}
             </h3>
-            <p className="text-xs font-semibold text-[#E3F1FF] max-w-xs mx-auto leading-snug">
+            <p className="text-xs font-semibold text-[#E8F0FE] max-w-xs mx-auto leading-snug">
               {milestone.subline}
             </p>
           </div>
@@ -586,14 +594,14 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
                 key={day.dateKey}
                 className="flex flex-col items-center gap-1"
               >
-                <span className="text-[10px] font-bold text-[#E3F1FF]">{day.shortDay}</span>
+                <span className="text-[10px] font-bold text-[#D3E3FD]">{day.shortDay}</span>
                 <div
                   className={`w-8 h-8 m3-poly flex items-center justify-center text-[11px] font-extrabold ${
                     day.completed
-                      ? 'bg-[#FFD43B] text-[#3B2A00]'
+                      ? 'bg-[#FFDEAA] text-[#281800]'
                       : day.frozen
-                      ? 'bg-[#CBE3FF] text-[#003575]'
-                      : 'bg-white/18 text-white/80'
+                      ? 'bg-[#D3E3FD] text-[#041E49]'
+                      : 'bg-white/18 text-white/85'
                   }`}
                 >
                   {day.completed ? (
@@ -610,9 +618,9 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
         </div>
 
         {/* Share actions body */}
-        <div className="p-5 space-y-3 bg-white dark:bg-[#13233E]">
+        <div className="p-5 space-y-3 bg-white dark:bg-[#1C2028]">
           {feedback && (
-            <div className="px-3.5 py-2 rounded-2xl bg-[#FFF2B8] dark:bg-[#3A2E07] text-[11.5px] font-bold text-[#5C4300] dark:text-[#FFE88A] text-center">
+            <div className="px-3.5 py-2 rounded-2xl bg-[#FFDEAA] dark:bg-[#5E4200] text-[11.5px] font-bold text-[#281800] dark:text-[#FFDEAA] text-center">
               {feedback}
             </div>
           )}
@@ -621,12 +629,12 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             type="button"
             onClick={handleNativeShare}
             disabled={sharingImage}
-            className="w-full py-3 rounded-full bg-[#0D84FF] hover:bg-[#006FE6] text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
+            className="w-full py-3 m3e-fab-square bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
           >
             {sharingImage ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              <Share2 className="w-4 h-4 text-[#FFE066]" />
+              <Share2 className="w-4 h-4" />
             )}
             <span>Streak Kartını Paylaş</span>
           </button>
@@ -635,9 +643,9 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             <button
               type="button"
               onClick={handleWhatsAppShare}
-              className="py-2.5 px-2 rounded-[20px] bg-[#EDF4FF] dark:bg-[#1A2F52] hover:bg-[#DCEBFF] dark:hover:bg-[#223B66] text-[#0D1B30] dark:text-[#E6F0FD] text-[11px] font-bold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-[22px] bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD] text-[11px] font-extrabold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <span className="w-8 h-8 m3-poly-12 bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center">
+              <span className="w-8 h-8 m3-poly-12 bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center">
                 <MessageCircle className="w-4 h-4" />
               </span>
               <span>WhatsApp</span>
@@ -647,9 +655,9 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
               type="button"
               onClick={handleDownloadPng}
               disabled={sharingImage}
-              className="py-2.5 px-2 rounded-[20px] bg-[#EDF4FF] dark:bg-[#1A2F52] hover:bg-[#DCEBFF] dark:hover:bg-[#223B66] text-[#0D1B30] dark:text-[#E6F0FD] text-[11px] font-bold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-[22px] bg-[#E5DEFF] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF] text-[11px] font-extrabold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
             >
-              <span className="w-8 h-8 m3-poly bg-[#D3E7FF] dark:bg-[#0D4288] text-[#0D84FF] dark:text-[#7CC8FF] flex items-center justify-center">
+              <span className="w-8 h-8 m3-poly bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767] flex items-center justify-center">
                 <Download className="w-4 h-4" />
               </span>
               <span>PNG İndir</span>
@@ -658,13 +666,13 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             <button
               type="button"
               onClick={handleCopyText}
-              className="py-2.5 px-2 rounded-[20px] bg-[#EDF4FF] dark:bg-[#1A2F52] hover:bg-[#DCEBFF] dark:hover:bg-[#223B66] text-[#0D1B30] dark:text-[#E6F0FD] text-[11px] font-bold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-[22px] bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA] text-[11px] font-extrabold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
             >
               <span
                 className={`w-8 h-8 m3-poly-7 flex items-center justify-center ${
                   copied
-                    ? 'bg-[#FFD43B] text-[#3B2A00]'
-                    : 'bg-[#D3E7FF] dark:bg-[#0D4288] text-[#0D84FF] dark:text-[#7CC8FF]'
+                    ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+                    : 'bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800]'
                 }`}
               >
                 {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}

@@ -17,6 +17,7 @@ import { AppTab } from './HomePage';
 import type { AccountSecurityTab } from './AccountSecurityModal';
 import { MaarifGradeKey, normalizeGradeKey, getGamesForGrade } from '../data/maarifGamesRegistry';
 import { RobiMascotIcon, RobiUserAvatar } from './RobiMascotIcon';
+import { triggerOkulGoStreakShareModal } from './OkulGoStreakShareModal';
 
 interface NavbarProps {
   activeTab: AppTab;
@@ -234,11 +235,11 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div
               className={`flex items-center gap-2.5 px-4 h-11 rounded-full border transition-colors ${
                 searchFocused
-                  ? 'bg-white dark:bg-[#1E2E4A] border-[#0D84FF] ring-2 ring-[#0D84FF]/25'
-                  : 'bg-[#E5EDF8] dark:bg-[#1E2E4A] border-transparent hover:bg-[#DAE5F5] dark:hover:bg-[#263A5C]'
+                  ? 'bg-white dark:bg-[#272A33] border-[#0B57D0] dark:border-[#A8C7FA] ring-2 ring-[#0B57D0]/20'
+                  : 'bg-[#EBF0F7] dark:bg-[#272A33] border-transparent hover:bg-[#E4EAF3] dark:hover:bg-[#32353E]'
               }`}
             >
-              <Search className="w-4 h-4 shrink-0 text-[#0D84FF] dark:text-sky-400" />
+              <Search className="w-4 h-4 shrink-0 text-[#0B57D0] dark:text-[#A8C7FA]" />
               <input
                 type="text"
                 value={searchQuery}
@@ -266,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={onOpenRobiChat}
                   title="Robi AI'a Sor"
-                  className="px-3 py-1 rounded-full bg-[#0D84FF] text-white hover:bg-[#006EE6] text-[11px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
+                  className="px-3 py-1 rounded-full bg-[#5E5699] hover:bg-[#4A4280] dark:bg-[#C9BFFF] dark:hover:bg-[#D8D1FF] text-white dark:text-[#2F2767] text-[11px] font-extrabold inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
                 >
                   <Sparkles className="w-3 h-3" />
                   <span>Robi</span>
@@ -345,19 +346,26 @@ export const Navbar: React.FC<NavbarProps> = ({
               {mobileSearchOpen ? <X className="w-3.5 h-3.5" /> : <Search className="w-3.5 h-3.5" />}
             </button>
 
-            {/* Günlük Seri Compact Indicator */}
+            {/* Günlük Seri Compact Indicator — opens Streak Modal in place */}
             <button
               type="button"
-              onClick={() => handleMobileNavigate('home')}
-              title={streakActiveToday ? `Bugün tamamlandı · ${streakCount} günlük okulGO Streak` : `okulGO Streak: ${streakCount} Gün`}
+              onClick={() => {
+                setMobileSearchOpen(false);
+                setSearchFocused(false);
+                triggerOkulGoStreakShareModal({
+                  streakCount: Math.max(0, streakCount),
+                  isNewCheckIn: false,
+                });
+              }}
+              title={streakActiveToday ? `Bugün tamamlandı · ${streakCount} günlük okulGO Streak kartını aç` : `okulGO Streak: ${streakCount} Gün — kartı aç`}
               aria-label={`okulGO Streak ${streakCount} gün`}
-              className={`h-8 sm:h-9 px-2 sm:px-3.5 rounded-full inline-flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-bold cursor-pointer transition-colors tabular-nums shrink-0 ${
+              className={`h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full inline-flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-extrabold cursor-pointer transition-all tabular-nums shrink-0 m3e-pill-action ${
                 streakActiveToday
-                  ? 'bg-orange-100 dark:bg-[#2E1E12] hover:bg-orange-200 dark:hover:bg-[#3A2616] text-orange-600 dark:text-orange-400 border border-orange-300 dark:border-orange-500'
-                  : 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                  ? 'bg-[#FFDEAA] hover:bg-[#F7CE8C] dark:bg-[#5E4200] dark:hover:bg-[#725104] text-[#281800] dark:text-[#FFDEAA]'
+                  : 'bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#DDE3EE] dark:hover:bg-[#32353E] text-[#191C22] dark:text-[#E1E2EA]'
               }`}
             >
-              <Flame className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${streakActiveToday ? 'fill-current text-orange-500' : ''}`} />
+              <Flame className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${streakActiveToday ? 'fill-[#7D5700] text-[#7D5700] dark:fill-[#F4BF50] dark:text-[#F4BF50]' : 'text-[#7D5700] dark:text-[#F4BF50]'}`} />
               <span>{streakCount}</span>
               <span className="hidden sm:inline">Gün</span>
             </button>
@@ -372,14 +380,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   title="Direkt Mesajlar (DM)"
                   className={`inline-flex items-center justify-center w-9 h-9 m3-poly cursor-pointer transition-colors shrink-0 ${
                     activeTab === 'dm'
-                      ? 'bg-[#0D84FF] text-white'
-                      : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] hover:bg-[#0D84FF] hover:text-white'
+                      ? 'bg-[#5E5699] text-white dark:bg-[#C9BFFF] dark:text-[#2F2767]'
+                      : 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF] hover:bg-[#D5CBFF] dark:hover:bg-[#554C96]'
                   }`}
                 >
                   <MessageSquareHeart className="w-4 h-4" />
                 </button>
                 {dmUnreadCount > 0 && (
-                  <span className="pointer-events-none absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-rose-500 text-white text-[9px] font-extrabold flex items-center justify-center border-2 border-white dark:border-[#151F32] tabular-nums">
+                  <span className="pointer-events-none absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#BA1A1A] text-white text-[9px] font-extrabold flex items-center justify-center border-2 border-white dark:border-[#1C2028] tabular-nums">
                     {dmUnreadCount > 99 ? '99+' : dmUnreadCount}
                   </span>
                 )}
@@ -394,7 +402,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={onOpenOtherPanel}
                   aria-label="Diğer Araçlar Panelini Aç"
                   title="Diğer (Tüm Araçlar & Özellikler)"
-                  className="sm:hidden inline-flex items-center justify-center w-9 h-9 m3-poly-12 cursor-pointer transition-colors shrink-0 bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF]"
+                  className="sm:hidden inline-flex items-center justify-center w-9 h-9 m3-poly-12 cursor-pointer transition-colors shrink-0 bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]"
                 >
                   <LayoutGrid className="w-4 h-4" />
                 </button>
@@ -403,9 +411,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   onClick={onOpenOtherPanel}
                   aria-label="Diğer Araçlar Panelini Aç"
                   title="Diğer (Tüm Araçlar & Özellikler)"
-                  className="hidden sm:inline-flex items-center justify-center gap-1.5 pl-1.5 pr-3.5 h-9 rounded-full text-xs font-extrabold cursor-pointer transition-colors shrink-0 bg-[#E5EDF8] dark:bg-[#1E2E4A] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] text-[#101B2D] dark:text-white group"
+                  className="hidden sm:inline-flex items-center justify-center gap-1.5 pl-1.5 pr-3.5 h-9 rounded-full text-xs font-extrabold cursor-pointer transition-colors shrink-0 bg-[#E5DEFF] dark:bg-[#463E7F] hover:bg-[#D5CBFF] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF] group"
                 >
-                  <span className="w-7 h-7 m3-poly-12 bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF] flex items-center justify-center shrink-0">
+                  <span className="w-7 h-7 m3-poly-12 bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767] flex items-center justify-center shrink-0">
                     <LayoutGrid className="w-3.5 h-3.5" />
                   </span>
                   <span>Diğer</span>
@@ -428,14 +436,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               )}
             </button>
 
-            {/* Program Kur Primary CTA */}
+            {/* Program Kur Primary M3 Button */}
             <button
               type="button"
               onClick={() => setActiveTab('creator')}
-              className={`hidden sm:inline-flex px-4 h-9 text-xs font-bold items-center gap-1.5 cursor-pointer rounded-full transition-colors whitespace-nowrap shrink-0 shadow-md ${
+              className={`hidden sm:inline-flex px-4 h-10 text-xs font-extrabold items-center gap-1.5 cursor-pointer m3e-fab-square whitespace-nowrap shrink-0 ${
                 activeTab === 'creator'
-                  ? 'bg-[#005ECA] text-white'
-                  : 'bg-[#0D84FF] hover:bg-[#006EE6] text-white'
+                  ? 'bg-[#0842A0] dark:bg-[#C2D9FF] text-white dark:text-[#062E6F] !rounded-full'
+                  : 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
               }`}
             >
               <Sparkles className="w-3.5 h-3.5" />

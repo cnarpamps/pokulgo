@@ -22,6 +22,7 @@ import { triggerOkulGoStreakShareModal } from './OkulGoStreakShareModal';
 import { fetchLeaderboardFromFirestore } from '../services/firestoreSocial';
 import { getUserEffectiveLeagueState } from '../utils/weeklyLeague';
 import { RobiUserAvatar } from './RobiMascotIcon';
+import { M3WavyCircularProgress, M3WavyLinearProgress, M3ScallopedIcon } from './M3Expressive';
 import {
   canViewUncensoredLeagueNames,
   maskPersonName,
@@ -204,11 +205,6 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
     }
   };
 
-  // SVG Radial Gauge calculations
-  const radius = 56;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference - (Math.max(0, Math.min(100, goalPercent)) / 100) * circumference;
-
   const previewRows = useMemo(() => {
     const canSeeRealNames = canViewUncensoredLeagueNames(user);
     if (leaders.length > 0) {
@@ -278,18 +274,25 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
         {/* Streak Header */}
         <div className="space-y-2.5">
           <div className="flex items-center gap-3">
-            <div
-              className={`w-11 h-11 m3-poly-12 flex items-center justify-center shrink-0 transition-colors ${
+            <M3ScallopedIcon
+              sizeClass="w-12 h-12"
+              polyClass="m3-poly-12"
+              outerClass={
                 isCompletedToday
-                  ? 'bg-[#FFD43B] text-[#3B2A00]'
-                  : 'bg-[#FFF2B8] dark:bg-[#3A2E07] text-[#B86E00] dark:text-[#FFE066]'
-              }`}
+                  ? 'bg-[#FFDEAA] dark:bg-[#5E4200]'
+                  : 'bg-[#D3E3FD] dark:bg-[#0842A0]'
+              }
+              innerClass={
+                isCompletedToday
+                  ? 'bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800]'
+                  : 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+              }
             >
-              <Flame className={`w-5 h-5 ${isCompletedToday ? 'fill-[#FFF2B8]' : ''}`} />
-            </div>
+              <Flame className={`w-5 h-5 ${isCompletedToday ? 'fill-current' : ''}`} />
+            </M3ScallopedIcon>
 
             <div className="min-w-0 leading-tight">
-              <div className="text-[11px] font-bold text-[#B86E00] dark:text-[#FFE066] truncate">
+              <div className="text-[11px] font-bold text-[#6B4A00] dark:text-[#F4BF50] truncate">
                 okulGO Streak
               </div>
               <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
@@ -328,9 +331,9 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                 type="button"
                 onClick={handleCheckInToday}
                 disabled={checkingIn}
-                className="mt-1 w-full py-1.5 px-3 rounded-full bg-[#FFD43B] hover:bg-[#F5C518] text-[#3B2A00] text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+                className="mt-1 w-full py-1.5 px-3 rounded-full bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA] text-[11.5px] font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
               >
-                <Flame className="w-3.5 h-3.5 fill-current" />
+                <Flame className="w-3.5 h-3.5 fill-current text-[#7D5700] dark:text-[#F4BF50]" />
                 <span>{checkingIn ? 'Kaydediliyor...' : 'Bugünü İşaretle'}</span>
               </button>
             )}
@@ -340,53 +343,33 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
         {/* Hairline Divider */}
         <div className="border-t border-slate-200 dark:border-[#26354E]" />
 
-        {/* Circular Daily Goal Ring */}
+        {/* M3 Expressive Wavy Circular Daily Goal Ring */}
         <button
           type="button"
           onClick={() => onNavigate('tracker')}
           title="Soru & Net Takibi ile günlük hedefini artır"
-          className="w-full flex flex-col items-center justify-center py-1 group cursor-pointer focus:outline-none rounded-2xl hover:bg-sky-50/70 dark:hover:bg-white/10 transition-colors"
+          className="w-full flex flex-col items-center justify-center py-2 group cursor-pointer focus:outline-none rounded-[24px] hover:bg-white/60 dark:hover:bg-white/5 transition-colors"
         >
-          <div className="relative w-[138px] h-[138px] flex items-center justify-center">
-            <svg
-              viewBox="0 0 136 136"
-              className="w-full h-full -rotate-90"
-              aria-hidden="true"
-            >
-              <circle
-                cx="68"
-                cy="68"
-                r={radius}
-                fill="none"
-                strokeWidth="10"
-                className="stroke-sky-100 dark:stroke-slate-800"
-              />
-              <circle
-                cx="68"
-                cy="68"
-                r={radius}
-                fill="none"
-                strokeWidth="10"
-                strokeDasharray={circumference}
-                strokeDashoffset={strokeDashoffset}
-                strokeLinecap="round"
-                style={{ stroke: 'var(--hyper-blue)' }}
-                className="transition-[stroke-dashoffset] duration-500 ease-out"
-              />
-            </svg>
-
-            <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-2">
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          <M3WavyCircularProgress
+            percent={goalPercent}
+            sizeClass="w-[144px] h-[144px]"
+            activeColor={goalPercent >= 75 ? '#5E5699' : '#0B57D0'}
+            strokeWidth={10}
+            waves={12}
+            amplitude={4.2}
+          >
+            <div className="flex flex-col items-center justify-center text-center px-2">
+              <span className="text-[10.5px] font-bold text-[#44474F] dark:text-[#C4C6D0]">
                 Günün Hedefi
               </span>
-              <span className="text-[30px] font-extrabold text-slate-900 dark:text-white leading-none my-0.5 tabular-nums tracking-tight">
+              <span className="hyper-num text-[32px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-none my-0.5 tabular-nums tracking-tight">
                 {goalPercent}%
               </span>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <span className={`text-[10.5px] font-extrabold ${goalPercent >= 75 ? 'text-[#463E7F] dark:text-[#C9BFFF]' : 'text-[#0842A0] dark:text-[#A8C7FA]'}`}>
                 Tamamlandı
               </span>
             </div>
-          </div>
+          </M3WavyCircularProgress>
         </button>
       </div>
 
@@ -505,24 +488,29 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                   <span
                     className={`truncate transition-colors ${
                       q.completed
-                        ? 'text-emerald-600 dark:text-emerald-400 line-through'
-                        : 'text-slate-800 dark:text-slate-100 group-hover:text-[#0D84FF]'
+                        ? 'text-[#0842A0] dark:text-[#A8C7FA] line-through'
+                        : 'text-[#191C22] dark:text-[#E1E2EA] group-hover:text-[#0B57D0] dark:group-hover:text-[#A8C7FA]'
                     }`}
                   >
                     {q.title}
                   </span>
-                  <span className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
+                  <span className="text-[10px] text-[#44474F] dark:text-[#C4C6D0] tabular-nums shrink-0">
                     {q.current}/{q.target}
                   </span>
                 </div>
-                <div className="h-2 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden">
-                  <div
-                    className={`h-full rounded-full transition-all duration-500 ${
-                      q.completed ? 'bg-emerald-500' : 'bg-[#0D84FF]'
-                    }`}
-                    style={{ width: `${pct}%` }}
-                  />
-                </div>
+                <M3WavyLinearProgress
+                  percent={pct}
+                  completed={q.completed}
+                  activeColor={
+                    q.completed
+                      ? '#435E91'
+                      : q.metric === 'pomodoros'
+                      ? '#0B57D0'
+                      : q.metric === 'stars'
+                      ? '#7D5700'
+                      : '#5E5699'
+                  }
+                />
               </button>
             );
           })}

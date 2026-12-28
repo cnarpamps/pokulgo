@@ -27,6 +27,7 @@ import {
 import { addStudyMinutesToDay, getTodayTurkishDayName } from '../utils/studyProgress';
 import { recordDailyPomodoroCompleted } from '../utils/dailyQuests';
 import { HyperClockRing } from './HyperWidgets';
+import { M3WavyLinearProgress } from './M3Expressive';
 import { SharedPomodoroRoom } from './SharedPomodoroRoom';
 import { User } from '../types';
 import { refreshStoredAuth } from '../utils/authStorage';
@@ -559,16 +560,17 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           Kişisel zamanlayıcınla çalış ya da arkadaşlarınla aynı saniyede senkronize Ortak Pomodoro Odası&apos;na katıl.
         </p>
 
-        {/* Solo vs Ortak Pomodoro Odası Switcher */}
+        {/* Solo vs Ortak Pomodoro Odası — M3 Expressive Connected Button Group */}
         <div className="pt-2 flex justify-center">
-          <div className="inline-flex items-center gap-1.5 p-1.5 rounded-full soft-glass-card">
+          <div className="m3e-group">
             <button
               type="button"
+              data-active={pomodoroMode === 'solo'}
               onClick={() => setPomodoroMode('solo')}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`m3e-group-btn px-5 py-2.5 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
                 pomodoroMode === 'solo'
-                  ? 'bg-[#0D84FF] hover:bg-[#006EE6] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+                  : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] hover:bg-[#C2D7FA] dark:hover:bg-[#0E51BD]'
               }`}
             >
               <Clock className="w-4 h-4" />
@@ -576,11 +578,12 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             </button>
             <button
               type="button"
+              data-active={pomodoroMode === 'shared'}
               onClick={() => setPomodoroMode('shared')}
-              className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`m3e-group-btn px-5 py-2.5 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
                 pomodoroMode === 'shared'
-                  ? 'bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  ? 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]'
+                  : 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF] hover:bg-[#D5CBFF] dark:hover:bg-[#554C96]'
               }`}
             >
               <Users className="w-4 h-4" />
@@ -618,62 +621,69 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
         </label>
       </div>
 
-      {/* Controls Row */}
+      {/* Controls Row — M3 Expressive Connected Button Groups */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center justify-center gap-1.5 p-1.5 soft-glass-card rounded-full">
+        <div className="m3e-group flex-wrap justify-center">
           {[
             { w: 25, b: 5, label: '25+5 dk' },
             { w: 40, b: 10, label: '40+10 dk' },
             { w: 50, b: 10, label: '50+10 dk' },
-          ].map((preset) => (
-            <button
-              key={preset.label}
-              type="button"
-              onClick={() => handlePresetSelect(preset.w, preset.b)}
-              className={`px-3.5 sm:px-4 py-1.5 text-xs font-bold rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                workDuration === preset.w && breakDuration === preset.b
-                  ? 'bg-[#0D84FF] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
-              }`}
-            >
-              {preset.label}
-            </button>
-          ))}
+          ].map((preset) => {
+            const active = workDuration === preset.w && breakDuration === preset.b;
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                data-active={active}
+                onClick={() => handlePresetSelect(preset.w, preset.b)}
+                className={`m3e-group-btn px-4 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 ${
+                  active
+                    ? 'bg-[#0D84FF] text-white shadow-sm'
+                    : 'bg-[#DFEBFC] dark:bg-[#163B78] text-[#192E4A] dark:text-[#DAE9FC] hover:bg-[#CFE1FA] dark:hover:bg-[#1F4C96]'
+                }`}
+              >
+                {preset.label}
+              </button>
+            );
+          })}
           <button
             type="button"
+            data-active={showCustomDurations || !isPresetMatch}
             onClick={() => setShowCustomDurations((prev) => !prev)}
-            className={`px-3.5 py-1.5 text-xs font-bold rounded-full transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+            className={`m3e-group-btn px-4 py-2 text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               showCustomDurations || !isPresetMatch
-                ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'text-[#0D84FF] dark:text-sky-400 hover:bg-sky-100 dark:hover:bg-[#1D2A42]'
+                ? 'bg-[#FFD43B] text-[#3B2A00] shadow-sm'
+                : 'bg-[#DFEBFC] dark:bg-[#163B78] text-[#0D84FF] dark:text-[#7CC8FF] hover:bg-[#CFE1FA] dark:hover:bg-[#1F4C96]'
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span>
-              {!isPresetMatch ? `Özel (${workDuration}+${breakDuration} dk)` : 'Özel Süre Seç'}
+              {!isPresetMatch ? `Özel (${workDuration}+${breakDuration} dk)` : 'Özel Süre'}
             </span>
           </button>
         </div>
 
-        <div className="flex items-center gap-1.5 p-1.5 soft-glass-card rounded-full">
+        <div className="m3e-group">
           <button
             type="button"
+            data-active={visualStyle === 'ring'}
             onClick={() => setVisualStyle('ring')}
-            className={`px-3.5 py-1.5 text-xs font-bold rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`m3e-group-btn px-4 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 ${
               visualStyle === 'ring'
                 ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                : 'bg-[#DFEBFC] dark:bg-[#163B78] text-[#192E4A] dark:text-[#DAE9FC] hover:bg-[#CFE1FA] dark:hover:bg-[#1F4C96]'
             }`}
           >
             Odak Halkası
           </button>
           <button
             type="button"
+            data-active={visualStyle === 'giant'}
             onClick={() => setVisualStyle('giant')}
-            className={`px-3.5 py-1.5 text-xs font-bold rounded-full transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`m3e-group-btn px-4 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 ${
               visualStyle === 'giant'
                 ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                : 'bg-[#DFEBFC] dark:bg-[#163B78] text-[#192E4A] dark:text-[#DAE9FC] hover:bg-[#CFE1FA] dark:hover:bg-[#1F4C96]'
             }`}
           >
             Dijital Saat
@@ -864,8 +874,8 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             <span
               className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border ${
                 mode === 'work'
-                  ? 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400 border-sky-200 dark:border-[#2D4060]'
-                  : 'bg-emerald-50 dark:bg-[#133227] text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-700'
+                  ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] border-[#A8C7FA] dark:border-[#2B5CA8]'
+                  : 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF] border-[#C4BCE8] dark:border-[#5C5499]'
               }`}
             >
               {mode === 'work'
@@ -878,19 +888,19 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             <HyperClockRing
               progressPercent={Math.max(4, progressPercent)}
               sizeClass="w-56 h-56 sm:w-64 sm:h-64"
-              activeColor={mode === 'work' ? '#0D84FF' : '#10B981'}
+              activeColor={mode === 'work' ? '#0B57D0' : '#5E5699'}
               strokeWidth={10}
             >
               <button
                 type="button"
                 onClick={handleStartPause}
                 aria-label={isRunning ? 'Duraklat' : 'Başlat'}
-                className={`w-24 h-24 rounded-full flex items-center justify-center shadow-lg transition-all cursor-pointer ${
+                className={`w-24 h-24 m3e-fab-square flex items-center justify-center transition-all cursor-pointer ${
                   isRunning
-                    ? 'bg-amber-500 hover:bg-amber-600 text-white'
+                    ? 'bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#ADC6FF] dark:hover:bg-[#C2D5FF] text-[#001A41] dark:text-[#112F60] !rounded-full'
                     : mode === 'work'
-                    ? 'bg-[#0D84FF] hover:bg-[#006EE6] text-white'
-                    : 'bg-emerald-500 hover:bg-emerald-600 text-white'
+                    ? 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] !rounded-[28px]'
+                    : 'bg-[#5E5699] hover:bg-[#4A4280] dark:bg-[#C9BFFF] dark:hover:bg-[#D8D1FF] text-white dark:text-[#2F2767] !rounded-[28px]'
                 }`}
               >
                 {isRunning ? (
@@ -919,12 +929,12 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             <button
               type="button"
               onClick={handleStartPause}
-              className={`rounded-full px-7 sm:px-9 py-3.5 font-bold uppercase tracking-wider text-sm shadow-md flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0 text-white ${
+              className={`rounded-full px-7 sm:px-9 py-3.5 font-bold uppercase tracking-wider text-sm flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                 isRunning
-                  ? 'bg-amber-500 hover:bg-amber-600'
+                  ? 'bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#ADC6FF] dark:hover:bg-[#C2D5FF] text-[#001A41] dark:text-[#112F60]'
                   : mode === 'work'
-                  ? 'bg-[#0D84FF] hover:bg-[#006EE6]'
-                  : 'bg-emerald-500 hover:bg-emerald-600'
+                  ? 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
+                  : 'bg-[#5E5699] hover:bg-[#4A4280] dark:bg-[#C9BFFF] dark:hover:bg-[#D8D1FF] text-white dark:text-[#2F2767]'
               }`}
             >
               {isRunning ? (
@@ -958,8 +968,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           <div className="p-5 sm:p-10 space-y-5 sm:space-y-6">
           <div className="inline-flex items-center gap-2">
             <span
-              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider text-white ${
-                mode === 'work' ? 'bg-[#0D84FF]' : 'bg-emerald-500'
+              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider ${
+                mode === 'work'
+                  ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+                  : 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]'
               }`}
             >
               {mode === 'work'
@@ -968,23 +980,22 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             </span>
           </div>
 
-          <div className="space-y-0 leading-[0.9] text-slate-900 dark:text-white tabular-nums select-none py-2">
-            <div className="text-6xl sm:text-8xl font-extrabold tracking-tight flex items-center justify-center gap-3 text-[#0D84FF] dark:text-sky-400">
+          <div className="space-y-0 leading-[0.9] text-[#191C22] dark:text-[#E1E2EA] tabular-nums select-none py-2">
+            <div className="text-6xl sm:text-8xl font-extrabold tracking-tight flex items-center justify-center gap-3 text-[#0B57D0] dark:text-[#A8C7FA]">
               <Sparkles className="w-7 h-7 sm:w-9 sm:h-9" />
               <span>{hoursStr}</span>
             </div>
             <div className="text-6xl sm:text-8xl font-extrabold tracking-tight">:{minutesStr}</div>
-            <div className="text-6xl sm:text-8xl font-extrabold tracking-tight text-sky-500 dark:text-sky-300">
+            <div className="text-6xl sm:text-8xl font-extrabold tracking-tight text-[#5E5699] dark:text-[#C9BFFF]">
               :{secondsStr}
             </div>
           </div>
 
-          <div className="w-full max-w-md mx-auto bg-slate-200 dark:bg-[#1D2A42] h-3 rounded-full overflow-hidden">
-            <div
-              className={`h-full rounded-full transition-all duration-500 ${
-                mode === 'work' ? 'bg-[#0D84FF]' : 'bg-emerald-500'
-              }`}
-              style={{ width: `${Math.max(4, progressPercent)}%` }}
+          <div className="w-full max-w-md mx-auto py-1">
+            <M3WavyLinearProgress
+              percent={Math.max(4, progressPercent)}
+              activeColor={mode === 'work' ? '#0B57D0' : '#5E5699'}
+              amplitude={4}
             />
           </div>
 
@@ -992,12 +1003,12 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             <button
               type="button"
               onClick={handleStartPause}
-              className={`rounded-full px-8 sm:px-10 py-3.5 sm:py-4 font-bold uppercase tracking-wider text-sm shadow-md flex items-center gap-2.5 cursor-pointer text-white transition-colors whitespace-nowrap shrink-0 ${
+              className={`rounded-full px-8 sm:px-10 py-3.5 sm:py-4 font-bold uppercase tracking-wider text-sm flex items-center gap-2.5 cursor-pointer transition-colors whitespace-nowrap shrink-0 ${
                 isRunning
-                  ? 'bg-amber-500 hover:bg-amber-600'
+                  ? 'bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#ADC6FF] dark:hover:bg-[#C2D5FF] text-[#001A41] dark:text-[#112F60]'
                   : mode === 'work'
-                  ? 'bg-[#0D84FF] hover:bg-[#006EE6]'
-                  : 'bg-emerald-500 hover:bg-emerald-600'
+                  ? 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
+                  : 'bg-[#5E5699] hover:bg-[#4A4280] dark:bg-[#C9BFFF] dark:hover:bg-[#D8D1FF] text-white dark:text-[#2F2767]'
               }`}
             >
               {isRunning ? (
