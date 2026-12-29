@@ -1089,22 +1089,22 @@ export const HomePage: React.FC<HomePageProps> = ({
       <button
         type="button"
         onClick={() => onNavigate('recap')}
-        className="w-full rounded-[26px] soft-glass-card border hover:border-[#0D84FF] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 text-left cursor-pointer group"
+        className="w-full m3e-squircle-tile bg-[#FFFFFF] dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] hover:border-[#0B57D0] dark:hover:border-[#A8C7FA] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 text-left cursor-pointer group"
       >
         <div className="flex items-center gap-3.5 min-w-0">
-          <div className="w-13 h-13 m3-poly-12 bg-[#0D84FF] text-white flex items-center justify-center shrink-0">
+          <div className="w-13 h-13 m3-poly-12 bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center shrink-0">
             <Sparkles className="w-6 h-6" />
           </div>
           <div className="min-w-0">
-            <div className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+            <div className="text-sm sm:text-base font-extrabold text-[#191C22] dark:text-[#E1E2EA] truncate">
               okulGO 2026 Recap · 26 Aktif Özellik &amp; Canlı Üye Sayacı
             </div>
-            <p className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
+            <p className="text-xs font-medium text-[#44474F] dark:text-[#C4C6D0] mt-0.5">
               Hâlâ sitede yayında olan tüm özellikleri, 2026 yeni üye sayılarını ve yıl içi istatistikleri görüntüle.
             </p>
           </div>
         </div>
-        <span className="px-4 py-2 rounded-full bg-[#0D84FF] group-hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center shadow-sm whitespace-nowrap">
+        <span className="px-4 py-2.5 m3e-fab-square bg-[#0B57D0] group-hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:group-hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-xs font-bold inline-flex items-center gap-1.5 shrink-0 self-start sm:self-center whitespace-nowrap">
           <span>Recap&apos;i Aç</span>
           <ArrowRight className="w-4 h-4" />
         </span>
@@ -1117,22 +1117,22 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => handleOpenSubjectCard('Matematik')}
-            className="md:col-span-6 rounded-[32px] bg-white dark:bg-[#17243B] border border-[#CFD9E8] dark:border-[#293A57] hover:border-[#0D84FF] p-5 sm:p-6 flex flex-col justify-between min-h-[190px] sm:min-h-[214px] text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+            className="md:col-span-6 m3e-squircle-tile bg-[#D3E3FD]/55 dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] hover:border-[#0B57D0] dark:hover:border-[#A8C7FA] p-5 sm:p-6 flex flex-col justify-between min-h-[190px] sm:min-h-[214px] text-left cursor-pointer group"
           >
             <div className="flex items-start justify-between gap-3">
-              <div className="w-16 h-16 sm:w-[76px] sm:h-[76px] m3-shape-cookie bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF] flex items-center justify-center text-3xl sm:text-[38px] font-extrabold select-none">
+              <div className="w-16 h-16 sm:w-[76px] sm:h-[76px] m3-shape-cookie bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center text-3xl sm:text-[38px] font-extrabold select-none">
                 π
               </div>
-              <span className="w-10 h-10 m3-shape-squircle bg-[#EDF2FA] dark:bg-[#1E2E4A] text-[#445268] dark:text-[#B4C4DB] group-hover:bg-[#0D84FF] group-hover:text-white flex items-center justify-center transition-colors">
+              <span className="w-10 h-10 m3e-fab-square bg-[#FFFFFF] dark:bg-[#272A33] text-[#0B57D0] dark:text-[#A8C7FA] group-hover:bg-[#0B57D0] group-hover:text-white dark:group-hover:bg-[#A8C7FA] dark:group-hover:text-[#062E6F] flex items-center justify-center transition-colors">
                 <ArrowRight className="w-4 h-4" />
               </span>
             </div>
 
             <div className="space-y-1 pt-4">
-              <h2 className="text-xl sm:text-2xl font-extrabold text-[#101B2D] dark:text-[#E8EFFA] tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#191C22] dark:text-[#E1E2EA] tracking-tight">
                 Matematik
               </h2>
-              <p className="text-xs sm:text-[13px] font-medium text-[#445268] dark:text-[#B4C4DB] truncate">
+              <p className="text-xs sm:text-[13px] font-medium text-[#44474F] dark:text-[#C4C6D0] truncate">
                 Konu: {mathTopic}
               </p>
             </div>
@@ -1143,43 +1143,47 @@ export const HomePage: React.FC<HomePageProps> = ({
             <button
               type="button"
               onClick={() => handleOpenSubjectCard('Fen')}
-              className="flex-1 rounded-[28px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#0284C7] p-5 flex items-center justify-between gap-4 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+              className="flex-1 m3e-squircle-tile bg-[#FFFFFF] dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] hover:border-[#435E91] dark:hover:border-[#ADC6FF] p-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-14 h-14 m3-poly bg-[#CBEAFF] dark:bg-[#0D3C66] text-[#026AA2] dark:text-[#7CC8FF] flex items-center justify-center shrink-0">
+                <div className="w-14 h-14 m3-poly bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF] flex items-center justify-center shrink-0">
                   <Atom className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-lg sm:text-[19px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] tracking-tight truncate">
+                  <h2 className="text-lg sm:text-[19px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] tracking-tight truncate">
                     Fen Bilimleri
                   </h2>
-                  <p className="text-xs font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate mt-0.5">
+                  <p className="text-xs font-medium text-[#44474F] dark:text-[#C4C6D0] truncate mt-0.5">
                     Konu: {fenTopic}
                   </p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#6880A3] dark:text-[#ACC2E0] group-hover:text-[#0284C7] group-hover:translate-x-0.5 shrink-0 transition-all" />
+              <span className="w-9 h-9 m3e-fab-square bg-[#EBF0F7] dark:bg-[#272A33] text-[#435E91] dark:text-[#ADC6FF] group-hover:bg-[#435E91] group-hover:text-white dark:group-hover:bg-[#ADC6FF] dark:group-hover:text-[#112F60] flex items-center justify-center shrink-0 transition-colors">
+                <ArrowRight className="w-4 h-4" />
+              </span>
             </button>
 
             <button
               type="button"
               onClick={() => handleOpenSubjectCard('Türkçe')}
-              className="flex-1 rounded-[28px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#0B4FA8] p-5 flex items-center justify-between gap-4 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+              className="flex-1 m3e-squircle-tile bg-[#FFFFFF] dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] hover:border-[#5E5699] dark:hover:border-[#C9BFFF] p-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
             >
               <div className="flex items-center gap-4 min-w-0">
-                <div className="w-14 h-14 m3-poly-12 bg-[#D6E9FF] dark:bg-[#0C4388] text-[#0B4FA8] dark:text-[#8AC8FF] flex items-center justify-center shrink-0">
+                <div className="w-14 h-14 m3-poly-12 bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF] flex items-center justify-center shrink-0">
                   <BookOpen className="w-6 h-6 sm:w-7 sm:h-7" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-lg sm:text-[19px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] tracking-tight truncate">
+                  <h2 className="text-lg sm:text-[19px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] tracking-tight truncate">
                     Türkçe
                   </h2>
-                  <p className="text-xs font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate mt-0.5">
+                  <p className="text-xs font-medium text-[#44474F] dark:text-[#C4C6D0] truncate mt-0.5">
                     Konu: {turkceTopic}
                   </p>
                 </div>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#6880A3] dark:text-[#ACC2E0] group-hover:text-[#0B4FA8] group-hover:translate-x-0.5 shrink-0 transition-all" />
+              <span className="w-9 h-9 m3e-fab-square bg-[#EBF0F7] dark:bg-[#272A33] text-[#5E5699] dark:text-[#C9BFFF] group-hover:bg-[#5E5699] group-hover:text-white dark:group-hover:bg-[#C9BFFF] dark:group-hover:text-[#2F2767] flex items-center justify-center shrink-0 transition-colors">
+                <ArrowRight className="w-4 h-4" />
+              </span>
             </button>
           </div>
         </div>
@@ -1189,16 +1193,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => handleOpenSubjectCard(activeGrade.includes('8.') ? 'İnkılap' : 'Sosyal')}
-            className="rounded-[24px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#0D84FF] px-4 py-3.5 flex items-center gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+            className="m3e-squircle-tile bg-[#FFFFFF] dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] hover:border-[#0B57D0] dark:hover:border-[#A8C7FA] px-4 py-3.5 flex items-center gap-3 text-left cursor-pointer group"
           >
-            <div className="w-11 h-11 m3-poly-7 bg-[#DFEBF9] dark:bg-[#193156] text-[#0B4FA8] dark:text-[#8AC8FF] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly-7 bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] flex items-center justify-center shrink-0">
               <Globe className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] truncate">
+              <div className="text-[13px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] truncate">
                 {activeGrade.includes('8.') ? 'T.C. İnkılap Tarihi' : 'Sosyal Bilgiler'}
               </div>
-              <div className="text-[11px] font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate">
+              <div className="text-[11px] font-medium text-[#44474F] dark:text-[#C4C6D0] truncate">
                 {sosyalTopic}
               </div>
             </div>
@@ -1207,16 +1211,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => handleOpenSubjectCard('İngilizce')}
-            className="rounded-[24px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#2E52CC] px-4 py-3.5 flex items-center gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+            className="m3e-squircle-tile bg-[#FFFFFF] dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] hover:border-[#5E5699] dark:hover:border-[#C9BFFF] px-4 py-3.5 flex items-center gap-3 text-left cursor-pointer group"
           >
-            <div className="w-11 h-11 m3-poly bg-[#DCE4FF] dark:bg-[#1F2F6B] text-[#2446B8] dark:text-[#A6C0FF] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF] flex items-center justify-center shrink-0">
               <Languages className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] truncate">
+              <div className="text-[13px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] truncate">
                 İngilizce
               </div>
-              <div className="text-[11px] font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate">
+              <div className="text-[11px] font-medium text-[#44474F] dark:text-[#C4C6D0] truncate">
                 {ingilizceTopic}
               </div>
             </div>
@@ -1225,16 +1229,16 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => handleOpenSubjectCard('Din')}
-            className="rounded-[24px] bg-white dark:bg-[#13233E] border border-[#C2D5EE] dark:border-[#253D66] hover:border-[#0284C7] px-4 py-3.5 flex items-center gap-3 text-left cursor-pointer transition-all hover:-translate-y-0.5 group"
+            className="m3e-squircle-tile bg-[#FFFFFF] dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] hover:border-[#7D5700] dark:hover:border-[#F4BF50] px-4 py-3.5 flex items-center gap-3 text-left cursor-pointer group"
           >
-            <div className="w-11 h-11 m3-poly-12 bg-[#CBEAFF] dark:bg-[#0D3C66] text-[#00558C] dark:text-[#82D0FF] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 m3-poly-12 bg-[#FFDEAA] dark:bg-[#5E4200] text-[#281800] dark:text-[#FFDEAA] flex items-center justify-center shrink-0">
               <BookOpenCheck className="w-5 h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[13px] font-extrabold text-[#0D1B30] dark:text-[#E6F0FD] truncate">
+              <div className="text-[13px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] truncate">
                 Din Kültürü ve A.B.
               </div>
-              <div className="text-[11px] font-medium text-[#3D5270] dark:text-[#ACC2E0] truncate">
+              <div className="text-[11px] font-medium text-[#44474F] dark:text-[#C4C6D0] truncate">
                 {dinTopic}
               </div>
             </div>

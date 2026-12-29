@@ -1354,22 +1354,22 @@ export default function App() {
         >
           <div
             onClick={() => setMobileSheetOpen(false)}
-            className="absolute inset-0 bg-[#070B14]"
+            className="absolute inset-0 bg-[#0B0E14]/70"
           />
-          <div className="relative z-10 w-full lg:max-w-[780px] rounded-t-[36px] lg:rounded-[36px] bg-white dark:bg-[#101A2C] text-[#101B2D] dark:text-[#E8EFFA] shadow-2xl max-h-[86dvh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
+          <div className="relative z-10 w-full lg:max-w-[780px] rounded-t-[32px] lg:rounded-[32px] bg-[#FFFFFF] dark:bg-[#1C2028] text-[#191C22] dark:text-[#E1E2EA] border border-[#C4C6D0] dark:border-[#44474F] shadow-xl max-h-[86dvh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
             {/* Expressive Sheet Header */}
-            <div className="px-5 sm:px-6 pt-3 pb-4 shrink-0 space-y-3 bg-white dark:bg-[#101A2C]">
-              <div className="w-10 h-1.5 rounded-full bg-[#CFD9E8] dark:bg-[#293A57] mx-auto lg:hidden" />
+            <div className="px-5 sm:px-6 pt-3 pb-4 shrink-0 space-y-3 bg-[#FFFFFF] dark:bg-[#1C2028]">
+              <div className="w-10 h-1 rounded-full bg-[#747780]/40 dark:bg-[#8E909A]/50 mx-auto lg:hidden" />
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-11 h-11 m3-poly-12 bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF] flex items-center justify-center shrink-0">
+                  <span className="w-11 h-11 m3-poly-12 bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA] flex items-center justify-center shrink-0">
                     <LayoutGrid className="w-5 h-5" />
                   </span>
                   <div className="min-w-0">
-                    <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-[#101B2D] dark:text-white truncate">
+                    <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-[#191C22] dark:text-[#E1E2EA] truncate">
                       Tüm Araçlar
                     </h2>
-                    <p className="text-[11px] font-semibold text-[#445268] dark:text-[#B4C4DB] truncate">
+                    <p className="text-[11px] font-semibold text-[#44474F] dark:text-[#C4C6D0] truncate">
                       {user?.grade || '7. Sınıf'} · Maarif Çalışma Merkezi
                     </p>
                   </div>
@@ -1378,7 +1378,7 @@ export default function App() {
                   type="button"
                   onClick={() => setMobileSheetOpen(false)}
                   aria-label="Menüyü kapat"
-                  className="w-10 h-10 m3-poly bg-[#EDF2FA] dark:bg-[#1B2B47] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] flex items-center justify-center text-[#1E2C42] dark:text-[#D4E0F0] cursor-pointer shrink-0"
+                  className="w-10 h-10 m3-poly bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] flex items-center justify-center text-[#191C22] dark:text-[#E1E2EA] cursor-pointer shrink-0 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1389,7 +1389,7 @@ export default function App() {
             <div className="flex-1 overflow-y-auto px-4 sm:px-6 pb-6 space-y-4">
               {/* Mobile Account Strip */}
               {user && (
-                <div className="lg:hidden rounded-[26px] bg-[#EDF2FA] dark:bg-[#17243B] p-3 flex items-center justify-between gap-2.5">
+                <div className="lg:hidden rounded-[24px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3 flex items-center justify-between gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -1398,14 +1398,14 @@ export default function App() {
                     }}
                     className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer"
                   >
-                    <div className="w-10 h-10 m3-poly-12 bg-[#0D84FF] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 m3-poly-12 bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] font-extrabold text-sm flex items-center justify-center shrink-0">
                       {(user.name || 'O').slice(0, 1).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-[#101B2D] dark:text-white truncate">
+                      <div className="text-xs font-extrabold text-[#191C22] dark:text-[#E1E2EA] truncate">
                         {user.username ? `@${user.username}` : user.name}
                       </div>
-                      <div className="text-[10.5px] font-semibold text-[#445268] dark:text-[#B4C4DB] truncate">
+                      <div className="text-[10.5px] font-semibold text-[#44474F] dark:text-[#C4C6D0] truncate">
                         {user.role === 'admin'
                           ? 'Super okulGO · Profili Aç'
                           : user.role === 'teacher'
@@ -1425,8 +1425,8 @@ export default function App() {
                       aria-label="Super okulGO"
                       className={`w-9 h-9 m3-poly flex items-center justify-center cursor-pointer ${
                         user.role === 'admin'
-                          ? 'bg-[#0D84FF] text-white'
-                          : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF]'
+                          ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+                          : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
                       }`}
                     >
                       <ShieldCheck className="w-4 h-4" />
@@ -1439,7 +1439,7 @@ export default function App() {
                       }}
                       title="Çıkış Yap"
                       aria-label="Çıkış Yap"
-                      className="w-9 h-9 m3-poly bg-white dark:bg-[#1E2E4A] text-[#445268] dark:text-[#D4E0F0] hover:text-rose-600 flex items-center justify-center cursor-pointer"
+                      className="w-9 h-9 m3-poly bg-[#FFFFFF] dark:bg-[#272A33] text-[#44474F] dark:text-[#C4C6D0] hover:text-[#BA1A1A] dark:hover:text-[#FFB4AB] flex items-center justify-center cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                     </button>
@@ -1456,6 +1456,7 @@ export default function App() {
                     icon: Rocket,
                     poly: 'm3-poly-12',
                     featured: true,
+                    tint: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
                     onClick: () => navigateToTab('creator'),
                   },
                   {
@@ -1463,6 +1464,7 @@ export default function App() {
                     label: 'Robi AI',
                     icon: Bot,
                     poly: 'm3-poly-12',
+                    tint: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
                     onClick: () => navigateToTab('robi'),
                   },
                   {
@@ -1470,6 +1472,7 @@ export default function App() {
                     label: 'Robi Files',
                     icon: FolderOpen,
                     poly: 'm3-poly',
+                    tint: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
                     onClick: () => navigateToTab('robiFiles'),
                   },
                   {
@@ -1477,6 +1480,7 @@ export default function App() {
                     label: 'Robi Avatar',
                     icon: Palette,
                     poly: 'm3-poly-7',
+                    tint: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
                     onClick: () => {
                       setMobileSheetOpen(false);
                       setIsAvatarStudioOpen(true);
@@ -1487,8 +1491,9 @@ export default function App() {
                     label: 'Hata Kutusu',
                     icon: AlertCircle,
                     poly: 'm3-poly-7',
+                    tint: 'bg-[#FFDEAA] dark:bg-[#5E4200] text-[#281800] dark:text-[#FFDEAA]',
                     badge: mistakeSummary.totalDue,
-                    badgeColor: 'bg-[#0D84FF]',
+                    badgeColor: 'bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800]',
                     onClick: () => navigateToTab('mistakes'),
                   },
                   {
@@ -1496,8 +1501,9 @@ export default function App() {
                     label: 'Mesajlar',
                     icon: MessageSquareHeart,
                     poly: 'm3-poly',
+                    tint: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
                     badge: dmUnreadCount,
-                    badgeColor: 'bg-rose-500',
+                    badgeColor: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]',
                     onClick: () => navigateToTab('dm'),
                   },
                   {
@@ -1505,6 +1511,7 @@ export default function App() {
                     label: 'Ligler',
                     icon: Trophy,
                     poly: 'm3-poly-12',
+                    tint: 'bg-[#FFDEAA] dark:bg-[#5E4200] text-[#281800] dark:text-[#FFDEAA]',
                     onClick: () => navigateToTab('leaderboard'),
                   },
                   {
@@ -1512,6 +1519,7 @@ export default function App() {
                     label: 'Öğretmen',
                     icon: GraduationCap,
                     poly: 'm3-poly',
+                    tint: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
                     onClick: () => navigateToTab('teacher'),
                   },
                 ].map((action) => {
@@ -1522,17 +1530,17 @@ export default function App() {
                       key={action.id}
                       type="button"
                       onClick={action.onClick}
-                      className={`relative rounded-[24px] p-3 flex items-center gap-2.5 text-left cursor-pointer group transition-colors ${
+                      className={`relative m3e-squircle-tile p-3 flex items-center gap-2.5 text-left cursor-pointer group ${
                         action.featured || isCurrent
-                          ? 'bg-[#0D84FF] hover:bg-[#006FE6] text-white'
-                          : 'bg-[#EDF2FA] dark:bg-[#17243B] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] text-[#101B2D] dark:text-[#E8EFFA]'
+                          ? 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
+                          : 'bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] text-[#191C22] dark:text-[#E1E2EA]'
                       }`}
                     >
                       <span
                         className={`w-9 h-9 ${action.poly} flex items-center justify-center shrink-0 ${
                           action.featured || isCurrent
-                            ? 'bg-white/20 text-white'
-                            : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF]'
+                            ? 'bg-white/20 dark:bg-[#062E6F]/15 text-white dark:text-[#062E6F]'
+                            : action.tint
                         }`}
                       >
                         <ActionIcon className="w-4 h-4" />
@@ -1542,7 +1550,7 @@ export default function App() {
                       </span>
                       {action.badge && action.badge > 0 ? (
                         <span
-                          className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full ${action.badgeColor} text-white text-[9px] font-extrabold flex items-center justify-center border-2 border-white dark:border-[#101A2C] tabular-nums`}
+                          className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full ${action.badgeColor} text-[9px] font-extrabold flex items-center justify-center border-2 border-[#FFFFFF] dark:border-[#1C2028] tabular-nums`}
                         >
                           {action.badge > 99 ? '99+' : action.badge}
                         </span>
@@ -1552,15 +1560,15 @@ export default function App() {
                 })}
               </div>
 
-              {/* Expressive Settings Strip: Grade Switcher + Theme */}
+              {/* Expressive Settings Strip: Connected Grade Switcher + Theme */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                 {user && (
-                  <div className="sm:col-span-8 rounded-[26px] bg-[#EDF2FA] dark:bg-[#17243B] p-3 flex flex-col gap-2">
-                    <div className="flex items-center gap-1.5 px-1 text-[11px] font-extrabold text-[#445268] dark:text-[#B4C4DB]">
-                      <GraduationCap className="w-3.5 h-3.5 text-[#0D84FF] dark:text-[#82C4FF]" />
+                  <div className="sm:col-span-8 rounded-[24px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3 flex flex-col gap-2">
+                    <div className="flex items-center gap-1.5 px-1 text-[11px] font-extrabold text-[#44474F] dark:text-[#C4C6D0]">
+                      <GraduationCap className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
                       <span>Sınıf Seçimi</span>
                     </div>
-                    <div className="grid grid-cols-4 gap-1.5">
+                    <div className="m3e-group grid grid-cols-4 w-full">
                       {(['5. Sınıf', '6. Sınıf', '7. Sınıf', '8. Sınıf (LGS)'] as MaarifGradeKey[]).map((gr) => {
                         const active = user.grade === gr;
                         return (
@@ -1568,11 +1576,12 @@ export default function App() {
                             key={gr}
                             type="button"
                             disabled={changingGrade}
+                            data-active={active ? 'true' : 'false'}
                             onClick={() => handleChangeGrade(gr)}
-                            className={`h-9 px-2 text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer m3-morph-pill ${
+                            className={`m3e-group-btn h-9 px-2 text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer ${
                               active
-                                ? 'bg-[#0D84FF] text-white'
-                                : 'bg-white dark:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388]'
+                                ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+                                : 'bg-[#FFFFFF] dark:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0]'
                             }`}
                           >
                             <span>{gr.replace(' (LGS)', '')}</span>
@@ -1589,10 +1598,10 @@ export default function App() {
                   onClick={() => setIsDarkMode((prev) => !prev)}
                   className={`${
                     user ? 'sm:col-span-4' : 'sm:col-span-12'
-                  } rounded-[26px] bg-[#EDF2FA] dark:bg-[#17243B] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] p-3 flex sm:flex-col items-center sm:items-start justify-between gap-2 text-left cursor-pointer group`}
+                  } m3e-squircle-tile bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] p-3 flex sm:flex-col items-center sm:items-start justify-between gap-2 text-left cursor-pointer group`}
                 >
                   <div className="flex items-center gap-2.5">
-                    <span className="w-9 h-9 m3-poly-12 bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF] flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 m3-poly-12 bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA] flex items-center justify-center shrink-0">
                       {isDarkMode ? (
                         <Sun className="w-4 h-4" />
                       ) : (
@@ -1600,15 +1609,15 @@ export default function App() {
                       )}
                     </span>
                     <div>
-                      <div className="text-[11.5px] font-extrabold text-[#101B2D] dark:text-white leading-tight">
+                      <div className="text-[11.5px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-tight">
                         Görünüm
                       </div>
-                      <div className="text-[10.5px] font-semibold text-[#0D84FF] dark:text-[#82C4FF]">
+                      <div className="text-[10.5px] font-semibold text-[#0B57D0] dark:text-[#A8C7FA]">
                         {isDarkMode ? 'Koyu Mod' : 'Açık Mod'}
                       </div>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-white dark:bg-[#1E2E4A] text-[10px] font-extrabold text-[#003575] dark:text-[#D3E7FF] shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#272A33] text-[10px] font-extrabold text-[#041E49] dark:text-[#D3E3FD] shrink-0">
                     Değiştir
                   </span>
                 </button>
@@ -1621,7 +1630,7 @@ export default function App() {
                   return (
                     <section
                       key={cat.id}
-                      className="rounded-[28px] bg-[#F3F6FC] dark:bg-[#142036] p-3.5 sm:p-4 space-y-3"
+                      className="rounded-[26px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3.5 sm:p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between gap-2.5 px-0.5">
                         <div className="flex items-center gap-3 min-w-0">
@@ -1631,15 +1640,15 @@ export default function App() {
                             <CatIcon className="w-4 h-4" />
                           </span>
                           <div className="min-w-0">
-                            <h3 className="text-[13px] font-extrabold text-[#101B2D] dark:text-white leading-tight truncate">
+                            <h3 className="text-[13px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-tight truncate">
                               {cat.title}
                             </h3>
-                            <p className="text-[10.5px] font-medium text-[#445268] dark:text-[#B4C4DB] truncate">
+                            <p className="text-[10.5px] font-medium text-[#44474F] dark:text-[#C4C6D0] truncate">
                               {cat.subtitle}
                             </p>
                           </div>
                         </div>
-                        <span className="px-2.5 py-1 rounded-full bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] text-[10px] font-extrabold shrink-0 tabular-nums">
+                        <span className="px-2.5 py-1 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] text-[10px] font-extrabold shrink-0 tabular-nums">
                           {cat.items.length}
                         </span>
                       </div>
@@ -1655,17 +1664,17 @@ export default function App() {
                               key={item.id}
                               type="button"
                               onClick={() => navigateToTab(item.id)}
-                              className={`w-full min-h-[54px] p-2.5 rounded-[22px] text-left flex items-center gap-3 transition-colors cursor-pointer group ${
+                              className={`w-full min-h-[54px] p-2.5 m3e-squircle-tile text-left flex items-center gap-3 cursor-pointer group ${
                                 isCurrent
-                                  ? 'bg-[#0D84FF] text-white'
-                                  : 'bg-white dark:bg-[#1B2B47] hover:bg-[#D3E7FF] dark:hover:bg-[#0C4388] text-[#101B2D] dark:text-white'
+                                  ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+                                  : 'bg-[#FFFFFF] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] text-[#191C22] dark:text-[#E1E2EA]'
                               }`}
                             >
                               <span
                                 className={`w-9 h-9 ${polyClass} flex items-center justify-center shrink-0 ${
                                   isCurrent
-                                    ? 'bg-white/20 text-white'
-                                    : 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#0D84FF] dark:text-[#82C4FF]'
+                                    ? 'bg-white/20 dark:bg-[#062E6F]/15 text-white dark:text-[#062E6F]'
+                                    : item.iconTint
                                 }`}
                               >
                                 <ItemIcon className="w-4 h-4" />
@@ -1673,14 +1682,14 @@ export default function App() {
                               <div className="min-w-0 flex-1">
                                 <div
                                   className={`text-xs font-extrabold truncate ${
-                                    isCurrent ? 'text-white' : 'text-[#101B2D] dark:text-white'
+                                    isCurrent ? 'text-white dark:text-[#062E6F]' : 'text-[#191C22] dark:text-[#E1E2EA]'
                                   }`}
                                 >
                                   {item.label}
                                 </div>
                                 <div
                                   className={`text-[10.5px] font-medium truncate ${
-                                    isCurrent ? 'text-white/85' : 'text-[#445268] dark:text-[#B4C4DB]'
+                                    isCurrent ? 'text-white/85 dark:text-[#062E6F]/80' : 'text-[#44474F] dark:text-[#C4C6D0]'
                                   }`}
                                 >
                                   {item.description}
@@ -1688,7 +1697,7 @@ export default function App() {
                               </div>
                               <ChevronRight
                                 className={`w-4 h-4 shrink-0 ${
-                                  isCurrent ? 'text-white' : 'text-[#73829A] dark:text-[#82C4FF]'
+                                  isCurrent ? 'text-white dark:text-[#062E6F]' : 'text-[#747780] dark:text-[#C4C6D0]'
                                 }`}
                               />
                             </button>

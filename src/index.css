@@ -631,14 +631,21 @@ html.dark .dark\:border-\[\#253D66\] {
   border-color: #44474F !important;
 }
 
-/* Remap leftover legacy #0D84FF button/text instances smoothly to M3 Primary */
+/* Remap leftover legacy #0D84FF button/text/border/ring instances smoothly to M3 Primary */
 .bg-\[\#0D84FF\] {
   background-color: #0B57D0 !important;
 }
 .hover\:bg-\[\#006EE6\]:hover,
 .hover\:bg-\[\#006FE6\]:hover,
-.hover\:bg-\[\#0071EB\]:hover {
+.hover\:bg-\[\#0071EB\]:hover,
+.hover\:bg-blue-600:hover {
   background-color: #0842A0 !important;
+}
+.border-\[\#0D84FF\] {
+  border-color: #0B57D0 !important;
+}
+.hover\:border-\[\#0D84FF\]:hover {
+  border-color: #0B57D0 !important;
 }
 .text-\[\#0D84FF\]:not(.dark\:text-\[\#0D84FF\]) {
   color: #0B57D0;
@@ -646,9 +653,207 @@ html.dark .dark\:border-\[\#253D66\] {
 html.dark .text-\[\#0D84FF\] {
   color: #A8C7FA !important;
 }
-html.dark .rounded-full.bg-\[\#0D84FF\] {
-  box-shadow: 0 4px 14px -4px rgba(11, 87, 208, 0.45);
+html.dark .border-\[\#0D84FF\] {
+  border-color: #A8C7FA !important;
 }
+html.dark .hover\:border-\[\#0D84FF\]:hover {
+  border-color: #A8C7FA !important;
+}
+html.dark .rounded-full.bg-\[\#0D84FF\] {
+  background-color: #A8C7FA !important;
+  color: #062E6F !important;
+  box-shadow: none !important;
+}
+
+/* ============================================================================
+   UNIVERSAL MATERIAL 3 EXPRESSIVE — ALL SCREENS, MODALS, INPUTS & CONTROLS
+   Brings every single subpage and panel onto the official M3 tonal system.
+   ============================================================================ */
+
+/* Global M3 neutral-tinted borders across every sub-component */
+.border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80,
+.border-slate-300, .border-gray-100, .border-gray-200, .border-gray-300,
+.border-zinc-200, .border-zinc-300, .border-\[\#CFD9E8\], .border-\[\#C2D5EE\] {
+  border-color: var(--md-sys-color-outline-variant) !important;
+}
+html.dark .dark\:border-slate-600, html.dark .dark\:border-slate-700,
+html.dark .dark\:border-slate-700\/60, html.dark .dark\:border-slate-700\/70,
+html.dark .dark\:border-slate-700\/80, html.dark .dark\:border-slate-800,
+html.dark .dark\:border-zinc-700, html.dark .dark\:border-zinc-800,
+html.dark .dark\:border-gray-700, html.dark .dark\:border-gray-800,
+html.dark .dark\:border-\[\#1F2A3E\], html.dark .dark\:border-\[\#24324B\],
+html.dark .dark\:border-\[\#294775\], html.dark .dark\:border-\[\#3F3166\] {
+  border-color: #44474F !important;
+}
+
+/* Global M3 surface ladder for legacy slate/gray/zinc backgrounds */
+.bg-slate-200:not([class*="dark:bg-"]),
+.bg-gray-200:not([class*="dark:bg-"]) {
+  background-color: var(--md-sys-color-surface-container-high) !important;
+}
+html.dark .dark\:bg-slate-950,
+html.dark .dark\:bg-zinc-950,
+html.dark .dark\:bg-gray-950 {
+  background-color: #10131A !important;
+}
+html.dark .dark\:bg-slate-900,
+html.dark .dark\:bg-slate-900\/70,
+html.dark .dark\:bg-slate-900\/60,
+html.dark .dark\:bg-zinc-900,
+html.dark .dark\:bg-gray-900,
+html.dark .dark\:bg-\[\#101A2C\],
+html.dark .dark\:bg-\[\#142036\] {
+  background-color: #181C23 !important;
+}
+html.dark .dark\:bg-slate-800,
+html.dark .dark\:bg-slate-800\/70,
+html.dark .dark\:bg-slate-800\/60,
+html.dark .dark\:bg-zinc-800,
+html.dark .dark\:bg-gray-800,
+html.dark .dark\:bg-\[\#1B2B47\],
+html.dark .dark\:bg-\[\#182B49\],
+html.dark .dark\:bg-\[\#231C3A\],
+html.dark .dark\:bg-\[\#2B2010\] {
+  background-color: #1C2028 !important;
+}
+html.dark .dark\:bg-slate-700,
+html.dark .dark\:bg-zinc-700,
+html.dark .dark\:bg-gray-700 {
+  background-color: #272A33 !important;
+}
+
+/* Global solid tonal conversion for legacy decorative card/button gradients */
+[class*="bg-gradient-to-"]:not(svg):not([class*="text-transparent"]):not(.bg-clip-text) {
+  background-image: none !important;
+}
+[class*="bg-gradient-to-"][class*="from-sky-"],
+[class*="bg-gradient-to-"][class*="from-blue-"],
+[class*="bg-gradient-to-"][class*="from-cyan-"],
+[class*="bg-gradient-to-"][class*="from-emerald-"],
+[class*="bg-gradient-to-"][class*="from-teal-"] {
+  background-color: #0B57D0 !important;
+  color: #FFFFFF;
+}
+[class*="bg-gradient-to-"][class*="from-indigo-"],
+[class*="bg-gradient-to-"][class*="from-violet-"],
+[class*="bg-gradient-to-"][class*="from-purple-"],
+[class*="bg-gradient-to-"][class*="from-fuchsia-"] {
+  background-color: #5E5699 !important;
+  color: #FFFFFF;
+}
+[class*="bg-gradient-to-"][class*="from-amber-"],
+[class*="bg-gradient-to-"][class*="from-orange-"],
+[class*="bg-gradient-to-"][class*="from-yellow-"] {
+  background-color: #FFDEAA !important;
+  color: #281800 !important;
+}
+[class*="bg-gradient-to-"][class*="from-rose-"],
+[class*="bg-gradient-to-"][class*="from-pink-"],
+[class*="bg-gradient-to-"][class*="from-red-"] {
+  background-color: #E5DEFF !important;
+  color: #1A124F !important;
+}
+html.dark [class*="bg-gradient-to-"][class*="from-sky-"],
+html.dark [class*="bg-gradient-to-"][class*="from-blue-"],
+html.dark [class*="bg-gradient-to-"][class*="from-cyan-"],
+html.dark [class*="bg-gradient-to-"][class*="from-emerald-"],
+html.dark [class*="bg-gradient-to-"][class*="from-teal-"] {
+  background-color: #0842A0 !important;
+  color: #D3E3FD !important;
+}
+html.dark [class*="bg-gradient-to-"][class*="from-indigo-"],
+html.dark [class*="bg-gradient-to-"][class*="from-violet-"],
+html.dark [class*="bg-gradient-to-"][class*="from-purple-"],
+html.dark [class*="bg-gradient-to-"][class*="from-fuchsia-"] {
+  background-color: #463E7F !important;
+  color: #E5DEFF !important;
+}
+html.dark [class*="bg-gradient-to-"][class*="from-amber-"],
+html.dark [class*="bg-gradient-to-"][class*="from-orange-"],
+html.dark [class*="bg-gradient-to-"][class*="from-yellow-"] {
+  background-color: #5E4200 !important;
+  color: #FFDEAA !important;
+}
+html.dark [class*="bg-gradient-to-"][class*="from-rose-"],
+html.dark [class*="bg-gradient-to-"][class*="from-pink-"],
+html.dark [class*="bg-gradient-to-"][class*="from-red-"] {
+  background-color: #463E7F !important;
+  color: #E5DEFF !important;
+}
+
+/* Global Material 3 Expressive Shape Scale for Cards & Interactive Buttons */
+main section.rounded-xl,
+main article.rounded-xl,
+main div.rounded-xl.border,
+[role="dialog"] div.rounded-xl.border {
+  border-radius: 22px;
+}
+main section.rounded-2xl,
+main article.rounded-2xl,
+main div.rounded-2xl.border:not(input):not(textarea) {
+  border-radius: 26px;
+}
+button.rounded-lg:not([class*="rounded-t-"]):not([class*="rounded-b-"]),
+button.rounded-xl:not([class*="rounded-t-"]):not([class*="rounded-b-"]) {
+  border-radius: 16px;
+}
+button.rounded-lg:not(:disabled):active,
+button.rounded-xl:not(:disabled):active {
+  border-radius: 10px;
+}
+
+/* Clean solid M3 tonal elevation (removes heavy glass blur & excessive drop shadows) */
+main [class*="backdrop-blur"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+main .shadow-xl:not([role="dialog"] *),
+main .shadow-2xl:not([role="dialog"] *) {
+  box-shadow: 0 2px 10px -2px rgba(25, 28, 34, 0.08) !important;
+}
+html.dark main .shadow-xl:not([role="dialog"] *),
+html.dark main .shadow-2xl:not([role="dialog"] *) {
+  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.35) !important;
+}
+
+/* Material 3 Expressive Form Controls (Checkboxes, Radios & Thick Sliders) */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--md-sys-color-primary);
+  cursor: pointer;
+}
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--md-sys-color-surface-container-highest);
+  accent-color: var(--md-sys-color-primary);
+  cursor: pointer;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 6px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: var(--md-sys-color-primary);
+  border: 2px solid var(--md-sys-color-surface-container-lowest);
+  box-shadow: 0 2px 6px rgba(11, 87, 208, 0.28);
+  transition: transform 180ms var(--md-spring-spatial);
+}
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 6px;
+  height: 26px;
+  border-radius: 9999px;
+  background-color: var(--md-sys-color-primary);
+  border: 2px solid var(--md-sys-color-surface-container-lowest);
+}
+
+/* Crisp M3 Scrollbar */
 html.dark ::-webkit-scrollbar-thumb {
   background: #44474F;
 }
