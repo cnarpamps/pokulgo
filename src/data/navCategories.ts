@@ -21,7 +21,6 @@ import {
   FileUp,
   ClipboardList,
   Sparkles,
-  MessageSquareHeart,
   Users,
   AlertCircle,
   Bot,
@@ -240,13 +239,6 @@ export const NAV_CATEGORIES: NavCategory[] = [
         description: 'Başarılarını gönderi olarak paylaş, arkadaşlarını takip et',
         icon: Users,
         iconTint: M3_TERTIARY_TINT,
-      },
-      {
-        id: 'dm',
-        label: 'Direkt Mesajlar (DM)',
-        description: 'Arkadaşlarınla küfürsüz canlı sohbet ve fotoğraf paylaşımı',
-        icon: MessageSquareHeart,
-        iconTint: M3_SECONDARY_TINT,
       },
       {
         id: 'leaderboard',

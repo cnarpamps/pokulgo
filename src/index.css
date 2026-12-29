@@ -174,10 +174,9 @@ html.dark {
     background-color: var(--md-sys-color-background);
     color: var(--md-sys-color-on-surface);
     overflow-x: clip;
-  }
-
-  *, *::before, *::after {
-    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: contain;
   }
 
   body {
@@ -189,6 +188,14 @@ html.dark {
     background-color: var(--md-sys-color-background);
     color: var(--md-sys-color-on-surface);
     overflow-x: clip;
+  }
+
+  button,
+  a,
+  summary,
+  [role="button"] {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   h1, h2, h3, h4, h5, h6, .hyper-display, .m3-display {
@@ -237,11 +244,9 @@ html.dark {
   /* Material 3 Expressive Spring Tactile Feedback (GPU-friendly) */
   button:not(:disabled) {
     transition:
-      transform 220ms var(--md-spring-spatial),
-      background-color 160ms var(--md-spring-effects),
-      border-color 160ms var(--md-spring-effects),
-      color 160ms var(--md-spring-effects),
-      opacity 140ms ease;
+      transform 180ms var(--md-spring-spatial),
+      background-color 140ms var(--md-spring-effects),
+      opacity 120ms ease;
   }
 
   button:not(:disabled):active {
@@ -1065,15 +1070,97 @@ html.dark .absolute.inset-0[class*="bg-[#070B14]"] {
   background-color: rgba(4, 9, 18, 0.78) !important;
 }
 
-/* Disable expensive backdrop-filter blur on phones/tablets for buttery scroll on cheap devices */
-@media (max-width: 1024px) {
+/* Global kill of heaviest Gaussian blurs (backdrop-blur-xl/2xl/3xl drop budget Android to <15fps) */
+[class*="backdrop-blur-xl"],
+[class*="backdrop-blur-2xl"],
+[class*="backdrop-blur-3xl"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Low-end Android / Mobile / Touch 60fps Fluidity Engine */
+@media (max-width: 1024px), (hover: none) and (pointer: coarse) {
   [class*="backdrop-blur"] {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
+
+  /* Avoid expensive software SVG clip-path masks on budget Mali/Adreno GPUs while keeping playful M3 rounded silhouettes */
+  .m3-poly,
+  .m3-shape-squircle,
+  .m3-shape-soft-burst {
+    clip-path: none !important;
+    border-radius: 34%;
+    transition: transform 160ms var(--md-spring-effects);
+  }
+  .m3-poly-12,
+  .m3-shape-arch,
+  .m3-shape-cookie {
+    clip-path: none !important;
+    border-radius: 40%;
+    transition: transform 160ms var(--md-spring-effects);
+  }
+  .m3-poly-7,
+  .m3-shape-leaf {
+    clip-path: none !important;
+    border-radius: 30% 42% 30% 42%;
+    transition: transform 160ms var(--md-spring-effects);
+  }
+
+  /* Disable sticky hover transforms & expensive border-radius repaint animations on touch */
+  .group:hover .m3-poly,
+  .m3-poly:hover,
+  .group:hover .m3-poly-12,
+  .m3-poly-12:hover,
+  .group:hover .m3-poly-7,
+  .m3-poly-7:hover,
+  .group:hover .m3-shape-squircle,
+  .m3-shape-squircle:hover,
+  .group:hover .m3-shape-arch,
+  .m3-shape-arch:hover,
+  .group:hover .m3-shape-leaf,
+  .m3-shape-leaf:hover,
+  .group:hover .m3-shape-cookie,
+  .m3-shape-cookie:hover,
+  .group:hover .m3-shape-soft-burst,
+  .m3-shape-soft-burst:hover,
+  .m3e-squircle-tile:hover,
+  .hyper-card:hover {
+    transform: none !important;
+  }
+
+  .m3-morph-pill,
+  .m3e-group-btn,
+  .m3e-fab-square,
+  .m3e-squircle-tile,
+  .m3e-pill-action {
+    transition:
+      transform 140ms var(--md-spring-effects),
+      background-color 120ms ease,
+      opacity 120ms ease !important;
+  }
+
+  /* Remove heavy layered shadows on mobile lists so scrolling stays flat & silky 60fps */
+  .soft-glass-card,
+  .notebook-paper-bg,
+  .hyper-vivid-glass,
+  .shadow-lg,
+  .shadow-xl,
+  .shadow-2xl {
+    box-shadow: 0 1px 2px rgba(25, 28, 34, 0.05) !important;
+  }
+
+  /* Pause purely decorative idle infinite animations to keep CPU cool & scrolling instant */
+  .robi-float,
+  .m3-spin-slow {
+    animation: none !important;
+  }
+
+  /* Skip layout & paint for offscreen sections/footer until user scrolls near them */
+  main > section:not(:first-of-type),
   footer {
     content-visibility: auto;
-    contain-intrinsic-size: 0 220px;
+    contain-intrinsic-size: auto 260px;
   }
 }
 
@@ -1100,25 +1187,25 @@ html.dark .dark\:text-gray-500:not(:disabled) {
   color: #9FB1CB;
 }
 
-html.dark .text-slate-900:not([class*="dark:text-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-100):not(.bg-slate-50):not(:where(.bg-white:not([class*="dark:bg-"]), .bg-sky-100:not([class*="dark:bg-"]), .bg-sky-50:not([class*="dark:bg-"]), .bg-slate-100:not([class*="dark:bg-"]), .bg-slate-50:not([class*="dark:bg-"]), .bg-amber-400, .bg-amber-300, .bg-yellow-400, .bg-yellow-300) *),
-html.dark .text-slate-800:not([class*="dark:text-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-100):not(.bg-slate-50):not(:where(.bg-white:not([class*="dark:bg-"]), .bg-sky-100:not([class*="dark:bg-"]), .bg-sky-50:not([class*="dark:bg-"]), .bg-slate-100:not([class*="dark:bg-"]), .bg-slate-50:not([class*="dark:bg-"]), .bg-amber-400, .bg-amber-300, .bg-yellow-400, .bg-yellow-300) *) {
-  color: #E8EFFA;
+html.dark .text-slate-900:not([class*="dark:text-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-100):not(.bg-slate-50),
+html.dark .text-slate-800:not([class*="dark:text-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-100):not(.bg-slate-50) {
+  color: #E1E2EA;
 }
 
-html.dark .text-slate-700:not([class*="dark:text-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-50):not(:where(.bg-white:not([class*="dark:bg-"]), .bg-sky-100:not([class*="dark:bg-"]), .bg-sky-50:not([class*="dark:bg-"]), .bg-slate-50:not([class*="dark:bg-"]), .bg-amber-400, .bg-amber-300, .bg-yellow-400, .bg-yellow-300) *) {
-  color: #D4E0F0;
+html.dark .text-slate-700:not([class*="dark:text-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-50) {
+  color: #D4D7E0;
 }
 
-html.dark .text-slate-600:not([class*="dark:text-"]):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-50):not(:where(.bg-white:not([class*="dark:bg-"]), .bg-sky-100:not([class*="dark:bg-"]), .bg-sky-50:not([class*="dark:bg-"]), .bg-slate-50:not([class*="dark:bg-"]), .bg-amber-400, .bg-amber-300, .bg-yellow-400, .bg-yellow-300) *) {
-  color: #C4D2E4;
+html.dark .text-slate-600:not([class*="dark:text-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-50) {
+  color: #C4C6D0;
 }
 
-html.dark .text-slate-500:not([class*="dark:text-"]):not(:disabled):not([class*="bg-amber-"]):not([class*="bg-yellow-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-50):not(:where(.bg-white:not([class*="dark:bg-"]), .bg-sky-100:not([class*="dark:bg-"]), .bg-sky-50:not([class*="dark:bg-"]), .bg-slate-50:not([class*="dark:bg-"]), .bg-amber-400, .bg-amber-300, .bg-yellow-400, .bg-yellow-300) *) {
-  color: #B4C4DB;
+html.dark .text-slate-500:not([class*="dark:text-"]):not(:disabled):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(.bg-slate-50) {
+  color: #B4B8C4;
 }
 
-html.dark .text-\[\#0D84FF\]:not([class*="dark:text-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50):not(:where(.bg-white:not([class*="dark:bg-"]), .bg-sky-100:not([class*="dark:bg-"]), .bg-sky-50:not([class*="dark:bg-"])) *) {
-  color: #5EB2FF;
+html.dark .text-\[\#0D84FF\]:not([class*="dark:text-"]):not(.bg-white):not(.bg-sky-100):not(.bg-sky-50) {
+  color: #A8C7FA;
 }
 
 /* Expressive Hover & Card Lift */

@@ -61,12 +61,6 @@ import {
   TeacherResourceItem,
   User,
 } from '../types';
-import {
-  exportScheduleToPDF,
-  exportTemplateToPDF,
-  exportOpticalFormToPDF,
-  exportDenemeOpticalForm20ToPDF,
-} from '../utils/pdfExport';
 import { getGamesForGrade, normalizeGradeKey } from '../data/maarifGamesRegistry';
 import { RobiMascotIcon, RobiUserAvatar } from './RobiMascotIcon';
 import { getUserEffectiveLeagueState } from '../utils/weeklyLeague';
@@ -117,7 +111,6 @@ export type AppTab =
   | 'solver'
   | 'recap'
   | 'faq'
-  | 'dm'
   | 'social'
   | 'mistakes';
 
@@ -139,7 +132,6 @@ interface HomePageProps {
   onUserUpdated?: (user: User) => void;
   onStreakTouch?: () => void;
   onShareAchievement?: (badge: AchievementBadge) => void;
-  onStartDm?: (userId: string) => void;
   onOpenProfile?: (userId: string) => void;
   onOpenSubscription?: () => void;
   streakRefreshTick?: number;
@@ -192,7 +184,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   onStreakTouch,
   streakRefreshTick = 0,
   onShareAchievement,
-  onStartDm,
   onOpenProfile,
   onOpenSubscription,
 }) => {
@@ -219,6 +210,8 @@ export const HomePage: React.FC<HomePageProps> = ({
     return ALL_MINI_CARD_IDS;
   });
   const [editingMiniCards, setEditingMiniCards] = useState(false);
+  const [miniBannerIdx, setMiniBannerIdx] = useState(0);
+  const [miniBannerPaused, setMiniBannerPaused] = useState(false);
   const [teacherResources, setTeacherResources] = useState<TeacherResourceItem[]>(() =>
     loadCachedTeacherResources()
   );
@@ -259,6 +252,98 @@ export const HomePage: React.FC<HomePageProps> = ({
       window.clearInterval(intervalId);
     };
   }, [user?.id, streakRefreshTick]);
+
+  const MINI_BANNER_SLIDES = React.useMemo(
+    () => [
+      {
+        id: 'creator',
+        eyebrow: 'Öne Çıkan',
+        title: 'Program Kur',
+        subtitle: 'Haftalık Maarif planı',
+        tab: 'creator' as AppTab,
+        Icon: Rocket,
+        poly: 'm3-poly-12',
+        cardCls: 'bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD]',
+        eyebrowCls: 'text-[#0842A0] dark:text-[#A8C7FA]',
+        subCls: 'text-[#0842A0] dark:text-[#D3E3FD]',
+        iconCls: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]',
+        dotActiveCls: 'bg-[#0B57D0] dark:bg-[#A8C7FA]',
+        dotIdleCls: 'bg-[#0B57D0]/25 dark:bg-[#A8C7FA]/30',
+      },
+      {
+        id: 'robi',
+        eyebrow: 'Öne Çıkan',
+        title: 'Robi AI',
+        subtitle: 'Soru sor, özet çıkar',
+        tab: 'robi' as AppTab,
+        Icon: Sparkles,
+        poly: 'm3-poly',
+        cardCls: 'bg-[#E5DEFF] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF]',
+        eyebrowCls: 'text-[#463E7F] dark:text-[#C9BFFF]',
+        subCls: 'text-[#463E7F] dark:text-[#E5DEFF]',
+        iconCls: 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]',
+        dotActiveCls: 'bg-[#5E5699] dark:bg-[#C9BFFF]',
+        dotIdleCls: 'bg-[#5E5699]/25 dark:bg-[#C9BFFF]/30',
+      },
+      {
+        id: 'optical',
+        eyebrow: 'Öne Çıkan',
+        title: 'Optik AI',
+        subtitle: 'Anında net analizi',
+        tab: 'optical' as AppTab,
+        Icon: ScanLine,
+        poly: 'm3-poly-7',
+        cardCls: 'bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#2B4678] dark:hover:bg-[#385791] text-[#001A41] dark:text-[#D8E2FF]',
+        eyebrowCls: 'text-[#2B4678] dark:text-[#ADC6FF]',
+        subCls: 'text-[#2B4678] dark:text-[#D8E2FF]',
+        iconCls: 'bg-[#435E91] dark:bg-[#ADC6FF] text-white dark:text-[#112F60]',
+        dotActiveCls: 'bg-[#435E91] dark:bg-[#ADC6FF]',
+        dotIdleCls: 'bg-[#435E91]/25 dark:bg-[#ADC6FF]/30',
+      },
+      {
+        id: 'mistakes',
+        eyebrow: 'Öne Çıkan',
+        title: 'Hata Kutusu',
+        subtitle: 'Eksiklerini tekrar et',
+        tab: 'mistakes' as AppTab,
+        Icon: AlertCircle,
+        poly: 'm3-poly-12',
+        cardCls: 'bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA]',
+        eyebrowCls: 'text-[#6B4A00] dark:text-[#F4BF50]',
+        subCls: 'text-[#6B4A00] dark:text-[#FFDEAA]',
+        iconCls: 'bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800]',
+        dotActiveCls: 'bg-[#7D5700] dark:bg-[#F4BF50]',
+        dotIdleCls: 'bg-[#7D5700]/25 dark:bg-[#F4BF50]/30',
+      },
+      {
+        id: 'flashcards',
+        eyebrow: 'Öne Çıkan',
+        title: 'Bilgi Kartları',
+        subtitle: 'Hızlı konu tekrarı',
+        tab: 'flashcards' as AppTab,
+        Icon: Layers,
+        poly: 'm3-poly',
+        cardCls: 'bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD]',
+        eyebrowCls: 'text-[#0842A0] dark:text-[#A8C7FA]',
+        subCls: 'text-[#0842A0] dark:text-[#D3E3FD]',
+        iconCls: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]',
+        dotActiveCls: 'bg-[#0B57D0] dark:bg-[#A8C7FA]',
+        dotIdleCls: 'bg-[#0B57D0]/25 dark:bg-[#A8C7FA]/30',
+      },
+    ],
+    []
+  );
+
+  React.useEffect(() => {
+    if (miniBannerPaused) return;
+    if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      setMiniBannerIdx((prev) => (prev + 1) % MINI_BANNER_SLIDES.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [miniBannerPaused, MINI_BANNER_SLIDES.length]);
 
   React.useEffect(() => {
     const unsubscribe = subscribeTeacherResourcesFromFirestore(
@@ -475,13 +560,14 @@ export const HomePage: React.FC<HomePageProps> = ({
     if (exportingPdfIdx !== null) return;
     setExportingPdfIdx(idx);
     try {
+      const pdfMod = await import('../utils/pdfExport');
       if (currentSchedule) {
-        await exportScheduleToPDF(
+        await pdfMod.exportScheduleToPDF(
           currentSchedule,
           user || { id: 'guest', name: 'Öğrenci', email: '', grade: activeGrade }
         );
       } else {
-        await exportTemplateToPDF(activeGrade);
+        await pdfMod.exportTemplateToPDF(activeGrade);
       }
     } finally {
       setExportingPdfIdx(null);
@@ -492,6 +578,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     if (exportingOptik) return;
     setExportingOptik(true);
     try {
+      const { exportOpticalFormToPDF } = await import('../utils/pdfExport');
       await exportOpticalFormToPDF({
         studentName: user?.name,
         grade: activeGrade,
@@ -505,6 +592,7 @@ export const HomePage: React.FC<HomePageProps> = ({
     if (exportingDeneme20) return;
     setExportingDeneme20(true);
     try {
+      const { exportDenemeOpticalForm20ToPDF } = await import('../utils/pdfExport');
       await exportDenemeOpticalForm20ToPDF({
         studentName: user?.name,
         grade: activeGrade,
@@ -592,7 +680,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   pomodoro: 'Pomodoro',
                   streak: 'okulGO Streak',
                   homework: 'Ödevler',
-                  league: 'Lig Durumum',
+                  league: 'Öne Çıkan Banner',
                 };
                 return (
                   <div
@@ -736,35 +824,70 @@ export const HomePage: React.FC<HomePageProps> = ({
               );
             }
 
+            const activeSlide = MINI_BANNER_SLIDES[miniBannerIdx % MINI_BANNER_SLIDES.length];
+            const SlideIcon = activeSlide.Icon;
             return (
-              <button
+              <div
                 key="league"
-                type="button"
-                onClick={() => onNavigate('leaderboard')}
-                className="min-h-[112px] m3e-squircle-tile bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#2B4678] dark:hover:bg-[#385791] text-[#001A41] dark:text-[#D8E2FF] p-4 flex flex-col justify-between text-left cursor-pointer"
+                onMouseEnter={() => setMiniBannerPaused(true)}
+                onMouseLeave={() => setMiniBannerPaused(false)}
+                onFocus={() => setMiniBannerPaused(true)}
+                onBlur={() => setMiniBannerPaused(false)}
+                className={`relative min-h-[112px] m3e-squircle-tile p-4 flex flex-col justify-between text-left transition-colors duration-300 ${activeSlide.cardCls}`}
               >
                 <div className="flex items-center justify-between gap-2 w-full">
-                  <span className="text-[11px] font-bold text-[#2B4678] dark:text-[#ADC6FF]">
-                    Ligim
-                  </span>
-                  <div className="w-9 h-9 m3-poly bg-[#435E91] dark:bg-[#ADC6FF] text-white dark:text-[#112F60] flex items-center justify-center shrink-0">
-                    <Trophy className="w-4 h-4" />
+                  <div className="flex items-center gap-1.5 min-w-0">
+                    <span className={`hidden sm:inline text-[11px] font-bold truncate ${activeSlide.eyebrowCls}`}>
+                      {activeSlide.eyebrow}
+                    </span>
+                    <div className="flex items-center gap-1 shrink-0" role="tablist" aria-label="Mini banner slaytları">
+                      {MINI_BANNER_SLIDES.map((s, sIdx) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={sIdx === miniBannerIdx}
+                          aria-label={s.title}
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setMiniBannerIdx(sIdx);
+                          }}
+                          className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                            sIdx === miniBannerIdx ? `w-3.5 ${activeSlide.dotActiveCls}` : `w-1.5 ${activeSlide.dotIdleCls}`
+                          }`}
+                        />
+                      ))}
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(activeSlide.tab)}
+                    aria-label={activeSlide.title}
+                    className={`w-9 h-9 ${activeSlide.poly} flex items-center justify-center shrink-0 cursor-pointer transition-colors duration-300 ${activeSlide.iconCls}`}
+                  >
+                    <SlideIcon className="w-4 h-4" />
+                  </button>
                 </div>
-                <div>
-                  <div className="hyper-num text-xl sm:text-2xl font-extrabold text-[#001A41] dark:text-white truncate leading-tight">
-                    {myLeague.shortName} Ligi
+                <button
+                  type="button"
+                  onClick={() => onNavigate(activeSlide.tab)}
+                  className="text-left w-full cursor-pointer"
+                >
+                  <div
+                    key={`t-${activeSlide.id}`}
+                    className="hyper-num text-xl sm:text-2xl font-extrabold text-current dark:text-white truncate leading-tight flex items-center justify-between gap-1.5"
+                  >
+                    <span className="truncate">{activeSlide.title}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0 opacity-80" />
                   </div>
-                  <div className="text-[11px] font-bold text-[#2B4678] dark:text-[#D8E2FF] tabular-nums truncate mt-0.5">
-                    {myScore} P ·{' '}
-                    {myTransition.status === 'promote'
-                      ? `↑ ${myTransition.targetTier.shortName}`
-                      : myTransition.nextPromotionTier
-                      ? `+${myTransition.pointsToPromote} P`
-                      : 'Zirve'}
+                  <div
+                    key={`s-${activeSlide.id}`}
+                    className={`text-[11px] font-bold truncate mt-0.5 ${activeSlide.subCls}`}
+                  >
+                    {activeSlide.subtitle}
                   </div>
-                </div>
-              </button>
+                </button>
+              </div>
             );
           })}
         </div>
@@ -994,7 +1117,6 @@ export const HomePage: React.FC<HomePageProps> = ({
         onOpenAuth={onOpenAuth}
         onOpenSubscription={onOpenSubscription}
         onOpenLeaderboard={() => onNavigate('leaderboard')}
-        onStartDm={onStartDm}
         onOpenProfile={onOpenProfile}
       />
 

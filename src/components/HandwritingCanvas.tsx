@@ -514,6 +514,18 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
     const liveTimerRef = useRef<number | null>(null);
     const pendingIdsRef = useRef<Set<string>>(new Set());
 
+    // Lazy-load handwriting fonts only when this canvas is actually opened
+    useEffect(() => {
+      const id = 'okulgo-handwriting-fonts';
+      if (typeof document === 'undefined' || document.getElementById(id)) return;
+      const link = document.createElement('link');
+      link.id = id;
+      link.rel = 'stylesheet';
+      link.href =
+        'https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Itim&family=Pangolin&family=Patrick+Hand&family=Shantell+Sans:ital,wght@0,400;0,600;1,400&display=swap';
+      document.head.appendChild(link);
+    }, []);
+
     // Always-fresh refs for timers/async callbacks
     const strokesRef = useRef<HandwritingStroke[]>(strokes);
     const textsRef = useRef<HandwritingTextElement[]>(textElements);

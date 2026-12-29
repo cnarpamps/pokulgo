@@ -9,7 +9,6 @@ import {
   Flame,
   ShieldCheck,
   LayoutGrid,
-  MessageSquareHeart,
   LogOut,
 } from 'lucide-react';
 import { User, MEB_GRADES_DATA } from '../types';
@@ -41,7 +40,6 @@ interface NavbarProps {
   onOpenProfile?: (userId: string) => void;
   streakCount?: number;
   streakActiveToday?: boolean;
-  dmUnreadCount?: number;
 }
 
 interface QuickSearchResult {
@@ -69,7 +67,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenProfile,
   streakCount = 0,
   streakActiveToday = false,
-  dmUnreadCount = 0,
 }) => {
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -106,7 +103,6 @@ export const Navbar: React.FC<NavbarProps> = ({
       { id: 'act-robi-live', label: 'Robi Live (Canlı Sesli Sohbet)', sublabel: 'Gemini Live tarzı sesli konuşma ve Robi sesi seçimi', tab: 'robi' },
       { id: 'act-robi', label: 'Robi Yapay Zekâ Asistanı', sublabel: '7/24 soru sor, konu özeti ve sınav taktiği al', tab: 'robi' },
       { id: 'act-social', label: 'Sosyal Tünel & Başarımlar', sublabel: 'Başarılarını paylaş, arkadaşlarını takip et', tab: 'social' },
-      { id: 'act-dm', label: 'Direkt Mesajlar (DM)', sublabel: 'Küfürsüz canlı mesajlaşma & fotoğraf gönderimi', tab: 'dm' },
       { id: 'act-recap-2026', label: 'okulGO 2026 Recap (Özellikler & Yeni Üyeler)', sublabel: 'Yayındaki tüm özellikler ve canlı yeni üye sayacı', tab: 'recap' },
       { id: 'act-resource-lesson', label: 'Kaynaktan Ders Öğren (PDF & Not Analizi)', sublabel: 'PDF, fotoğraf veya not yükle; AI normal ders arayüzünde anlatsın', tab: 'resourceLesson' },
       { id: 'act-solver', label: 'Fotoğraflı Soru Çözücü (Sınıf Seviyesine Göre)', sublabel: 'Sorunun fotoğrafını yükle, sınıfına uygun adım adım çözüm al', tab: 'solver' },
@@ -369,30 +365,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>{streakCount}</span>
               <span className="hidden sm:inline">Gün</span>
             </button>
-
-            {/* Top-Bar DM Button with Live Unread Badge */}
-            {user && (
-              <div className="relative hidden sm:inline-flex shrink-0">
-                <button
-                  type="button"
-                  onClick={() => handleMobileNavigate('dm')}
-                  aria-label="Direkt Mesajlar (DM)"
-                  title="Direkt Mesajlar (DM)"
-                  className={`inline-flex items-center justify-center w-9 h-9 m3-poly cursor-pointer transition-colors shrink-0 ${
-                    activeTab === 'dm'
-                      ? 'bg-[#5E5699] text-white dark:bg-[#C9BFFF] dark:text-[#2F2767]'
-                      : 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF] hover:bg-[#D5CBFF] dark:hover:bg-[#554C96]'
-                  }`}
-                >
-                  <MessageSquareHeart className="w-4 h-4" />
-                </button>
-                {dmUnreadCount > 0 && (
-                  <span className="pointer-events-none absolute -top-1 -right-1 min-w-[17px] h-[17px] px-1 rounded-full bg-[#BA1A1A] text-white text-[9px] font-extrabold flex items-center justify-center border-2 border-white dark:border-[#1C2028] tabular-nums">
-                    {dmUnreadCount > 99 ? '99+' : dmUnreadCount}
-                  </span>
-                )}
-              </div>
-            )}
 
             {/* Top-Bar "Diğer" Panel Button */}
             {onOpenOtherPanel && (

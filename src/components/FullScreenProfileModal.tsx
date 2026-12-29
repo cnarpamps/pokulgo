@@ -50,7 +50,6 @@ import { subscribeToLiveUsersUpdates } from '../utils/liveUsersSync';
 import { checkProfanity } from '../utils/profanityFilter';
 import { maskEmail } from '../utils/maskSensitive';
 import { RobiUserAvatar } from './RobiMascotIcon';
-import { SoftGlassColorOrbs } from './SoftGlassColorOrbs';
 import { getUserProfileFromFirestore, updateUserBioInFirestore } from '../firebase';
 import {
   addCommentSocialPostInFirestore,
@@ -725,12 +724,11 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto w-full min-h-[100dvh] bg-[#EEF4FC]/85 dark:bg-[#070B14]/88 backdrop-blur-3xl text-slate-900 dark:text-slate-100 transition-colors duration-200"
+      className="fixed inset-0 z-50 overflow-y-auto w-full min-h-[100dvh] bg-[#F4F6FB] dark:bg-[#10131A] text-[#191C22] dark:text-[#E1E2EA]"
       role="dialog"
       aria-modal="true"
       aria-label="Tam Ekran Profil"
     >
-      <SoftGlassColorOrbs />
 
       {/* Sticky HyperOS 4 Glass Top Bar */}
       <header className="sticky top-0 z-30 hyper-glass border-b border-white/70 dark:border-white/10">

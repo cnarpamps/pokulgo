@@ -15,7 +15,7 @@ import {
   Rocket,
   MailCheck,
   Palette,
-  MessageSquareHeart,
+  ScanLine,
   Users,
   AlertCircle,
   Gamepad2,
@@ -71,7 +71,6 @@ import {
   syncUserProfileToFirestore,
   signOutFirebase,
 } from './firebase';
-import { subscribeDmConversationsFromFirestore } from './services/firestoreSocial';
 import { joinClassLeagueByCodeInFirestore } from './services/firestoreClassLeague';
 
 // Lazy-loaded pages & modals (cuts initial JS parse & memory dramatically on budget phones)
@@ -105,7 +104,6 @@ const TrialReportPanel = lazy(() => import('./components/TrialReportPanel').then
 const PhotoSolverPanel = lazy(() => import('./components/PhotoSolverPanel').then((m) => ({ default: m.PhotoSolverPanel })));
 const Recap2026Panel = lazy(() => import('./components/Recap2026Panel').then((m) => ({ default: m.Recap2026Panel })));
 const FaqPage = lazy(() => import('./components/FaqPage').then((m) => ({ default: m.FaqPage })));
-const DirectMessagesPanel = lazy(() => import('./components/DirectMessagesPanel').then((m) => ({ default: m.DirectMessagesPanel })));
 const SocialTunnelPanel = lazy(() => import('./components/SocialTunnelPanel').then((m) => ({ default: m.SocialTunnelPanel })));
 const StandaloneMistakeBoxPage = lazy(() => import('./components/MistakeBoxPanel').then((m) => ({ default: m.StandaloneMistakeBoxPage })));
 const FullScreenProfileModal = lazy(() => import('./components/FullScreenProfileModal').then((m) => ({ default: m.FullScreenProfileModal })));
@@ -148,7 +146,6 @@ const VALID_URL_TABS: ReadonlySet<AppTab> = new Set<AppTab>([
   'solver',
   'recap',
   'faq',
-  'dm',
   'social',
   'mistakes',
 ]);
@@ -193,8 +190,6 @@ export default function App() {
   const [accountSecurityTab, setAccountSecurityTab] = useState<AccountSecurityTab | null>(null);
   const [isAvatarStudioOpen, setIsAvatarStudioOpen] = useState(false);
   const [dismissedVerifyNotice, setDismissedVerifyNotice] = useState(false);
-  const [pendingDmTargetUserId, setPendingDmTargetUserId] = useState<string | null>(null);
-  const [dmUnreadCount, setDmUnreadCount] = useState(0);
   const [firebaseAuthUid, setFirebaseAuthUid] = useState<string | null>(() => auth.currentUser?.uid || null);
   const [activeProfileUserId, setActiveProfileUserId] = useState<string | null>(null);
   const [pendingShareBadgeId, setPendingShareBadgeId] = useState<string | null>(null);
@@ -440,20 +435,6 @@ export default function App() {
     };
   }, [pendingClassInviteCode, firebaseAuthUid]);
 
-  // Real-time Firestore DM unread badge counter (re-attaches automatically once Firebase Auth resolves)
-  useEffect(() => {
-    if (!user || !firebaseAuthUid) {
-      setDmUnreadCount(0);
-      return;
-    }
-    const unsubscribe = subscribeDmConversationsFromFirestore(firebaseAuthUid, (_convs, unread) => {
-      setDmUnreadCount(unread);
-    });
-    return () => {
-      unsubscribe();
-    };
-  }, [user?.id, firebaseAuthUid]);
-
   // Live Hata Kutusu review/count badge updates
   useEffect(() => {
     const gradeKey = user ? normalizeGradeKey(user.grade) : '7. Sınıf';
@@ -501,8 +482,6 @@ export default function App() {
     setActiveScheduleId(null);
     setScheduleNotice(null);
     setPendingGameId(null);
-    setPendingDmTargetUserId(null);
-    setDmUnreadCount(0);
   };
 
   const handleChangeGrade = async (newGrade: MaarifGradeKey | 'Tüm Sınıflar'): Promise<boolean> => {
@@ -576,11 +555,6 @@ export default function App() {
     navigateToTab('games');
   };
 
-  const handleStartDm = (targetUserId: string) => {
-    setPendingDmTargetUserId(targetUserId);
-    navigateToTab('dm');
-  };
-
   const railCategories = NAV_CATEGORIES;
   const activeCategory = railCategories.find((cat) => cat.id === openCategoryId) || null;
 
@@ -645,7 +619,6 @@ export default function App() {
         onOpenProfile={(uid) => setActiveProfileUserId(uid)}
         streakCount={effectiveStreak.currentStreak}
         streakActiveToday={streakActiveToday}
-        dmUnreadCount={dmUnreadCount}
       />
 
       {/* Class League Invite Link Banner */}
@@ -910,7 +883,6 @@ export default function App() {
                   }}
                   onOpenDuel={handleOpenDuel}
                   onOpenAvatarStudio={() => setIsAvatarStudioOpen(true)}
-                  onStartDm={handleStartDm}
                   onOpenProfile={(uid) => setActiveProfileUserId(uid)}
                   onOpenSubscription={() => setIsSubscriptionModalOpen(true)}
                   streakRefreshTick={streakRefreshTick}
@@ -1020,7 +992,6 @@ export default function App() {
                     onNavigate={navigateToTab}
                     onOpenAuth={() => setIsAuthModalOpen(true)}
                     onOpenSubscription={() => setIsSubscriptionModalOpen(true)}
-                    onStartDm={handleStartDm}
                     onOpenProfile={(uid) => setActiveProfileUserId(uid)}
                   />
                 ))}
@@ -1184,20 +1155,6 @@ export default function App() {
                   />
                 </div>
               )}
-
-              {activeTab === 'dm' && (
-                <DirectMessagesPanel
-                  user={user}
-                  initialTargetUserId={pendingDmTargetUserId}
-                  onClearInitialTargetUser={() => setPendingDmTargetUserId(null)}
-                  onUnreadCountChange={setDmUnreadCount}
-                  onOpenProfile={(uid) => setActiveProfileUserId(uid)}
-                  onOpenAuth={() => {
-                    setAuthInitialRole('student');
-                    setIsAuthModalOpen(true);
-                  }}
-                />
-              )}
             </>
           )}
           </Suspense>
@@ -1273,11 +1230,10 @@ export default function App() {
             { id: 'home' as const, label: 'Ana Sayfa', icon: Home, activeBg: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]' },
             { id: 'social' as const, label: 'Sosyal', icon: Users, activeBg: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]' },
             {
-              id: 'dm' as const,
-              label: 'DM',
-              icon: MessageSquareHeart,
+              id: 'pomodoro' as const,
+              label: 'Odak',
+              icon: Clock,
               activeBg: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
-              badge: dmUnreadCount > 0 ? dmUnreadCount : 0,
             },
             {
               id: 'more' as const,
@@ -1314,11 +1270,7 @@ export default function App() {
                   {item.label}
                 </span>
                 {item.badge && item.badge > 0 ? (
-                  <span
-                    className={`absolute top-0.5 right-2 px-1 min-w-[16px] h-[16px] rounded-full text-[9px] font-extrabold flex items-center justify-center tabular-nums border-2 border-white dark:border-[#272A33] ${
-                      item.id === 'dm' ? 'bg-[#BA1A1A] text-white' : 'bg-[#7D5700] text-white dark:bg-[#F4BF50] dark:text-[#281800]'
-                    }`}
-                  >
+                  <span className="absolute top-0.5 right-2 px-1 min-w-[16px] h-[16px] rounded-full text-[9px] font-extrabold flex items-center justify-center tabular-nums border-2 border-white dark:border-[#272A33] bg-[#7D5700] text-white dark:bg-[#F4BF50] dark:text-[#281800]">
                     {item.badge > 9 ? '9+' : item.badge}
                   </span>
                 ) : null}
@@ -1497,14 +1449,12 @@ export default function App() {
                     onClick: () => navigateToTab('mistakes'),
                   },
                   {
-                    id: 'dm',
-                    label: 'Mesajlar',
-                    icon: MessageSquareHeart,
+                    id: 'optical',
+                    label: 'Optik AI',
+                    icon: ScanLine,
                     poly: 'm3-poly',
                     tint: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
-                    badge: dmUnreadCount,
-                    badgeColor: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]',
-                    onClick: () => navigateToTab('dm'),
+                    onClick: () => navigateToTab('optical'),
                   },
                   {
                     id: 'leaderboard',
@@ -1813,10 +1763,6 @@ export default function App() {
             onOpenAuth={() => {
               setAuthInitialRole('student');
               setIsAuthModalOpen(true);
-            }}
-            onOpenDmWithUser={(target) => {
-              setPendingDmTargetUserId(target.id);
-              navigateToTab('dm');
             }}
             onOpenSocialTunnel={() => navigateToTab('social')}
             onChangeGrade={handleChangeGrade}
