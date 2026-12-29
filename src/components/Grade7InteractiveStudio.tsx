@@ -108,6 +108,14 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = 'en-US';
       utterance.rate = 0.92;
+      utterance.pitch = 0.88;
+      const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith('en'));
+      const maleVoice = voices.find((v) =>
+        /david|daniel|alex|mark|guy|arthur|thomas|oliver|male|wavenet-b|wavenet-d|neural2-d|iom|tpd/i.test(
+          `${v.name} ${v.voiceURI}`
+        )
+      );
+      if (maleVoice) utterance.voice = maleVoice;
       window.speechSynthesis.speak(utterance);
     } catch {
       // Ignore if browser blocks synthesis

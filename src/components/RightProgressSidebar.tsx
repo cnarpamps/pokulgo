@@ -47,10 +47,10 @@ interface RightProgressSidebarProps {
 }
 
 const AVATAR_GRADIENTS = [
-  'bg-[#0D84FF]',
-  'bg-[#0284C7]',
-  'bg-[#2563EB]',
-  'bg-[#1D4ED8]',
+  'bg-[#0B57D0]',
+  'bg-[#435E91]',
+  'bg-[#5E5699]',
+  'bg-[#0842A0]',
 ];
 
 function formatShortDisplayName(fullName: string): string {
@@ -259,12 +259,12 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
       : 'w-full p-4 sm:p-5 rounded-[32px] soft-glass-card border space-y-3.5';
 
   const cardClass =
-    'rounded-[24px] bg-[#EDF2FA] dark:bg-[#1E2E4A] p-4';
+    'rounded-[24px] bg-[#F1F4FA] dark:bg-[#1C2028] p-4';
 
   return (
     <aside aria-label="İlerleme Paneli" className={containerClass}>
       <div className="flex items-center justify-between px-1.5">
-        <h2 className="text-[18px] font-extrabold text-[#101B2D] dark:text-[#E8EFFA] tracking-tight">
+        <h2 className="text-[18px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] tracking-tight">
           İlerleme Paneli
         </h2>
       </div>
@@ -308,8 +308,8 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
 
             {isCompletedToday ? (
               <div className="space-y-2 pt-0.5">
-                <div className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-slate-500 dark:text-slate-400">
-                  <Check className="w-3.5 h-3.5 text-[#0D84FF] stroke-[2.5] shrink-0" />
+                <div className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-[#44474F] dark:text-[#C4C6D0]">
+                  <Check className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA] stroke-[2.5] shrink-0" />
                   <span>Bugünkü hedefin güvende</span>
                 </div>
                 <button
@@ -320,9 +320,9 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                       isNewCheckIn: false,
                     })
                   }
-                  className="w-full py-1.5 px-3 rounded-full bg-[#0D84FF] hover:bg-[#006FE6] text-white text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  className="w-full py-1.5 px-3 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-[11.5px] font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                 >
-                  <Share2 className="w-3.5 h-3.5 text-[#FFE066]" />
+                  <Share2 className="w-3.5 h-3.5 text-[#FFDEAA] dark:text-[#062E6F]" />
                   <span>Streak’i Paylaş</span>
                 </button>
               </div>
@@ -376,13 +376,13 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
       {/* Card 2: Ligler Önizlemesi */}
       <div className={`${cardClass} space-y-3`}>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10.5px] font-extrabold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
+          <span className="text-[10.5px] font-extrabold tracking-wider text-[#44474F] dark:text-[#C4C6D0] uppercase">
             HAFTALIK LİG:
           </span>
           <button
             type="button"
             onClick={() => onNavigate('leaderboard')}
-            className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-400 hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+            className="text-[11px] font-bold text-[#0B57D0] dark:text-[#A8C7FA] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
           >
             <span>Tümü</span>
             <ArrowRight className="w-3 h-3" />
@@ -394,7 +394,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
             {[1, 2, 3].map((row) => (
               <div
                 key={row}
-                className="h-9 rounded-2xl bg-slate-100 dark:bg-[#1D2A42] animate-pulse"
+                className="h-9 rounded-2xl bg-[#E4EAF3] dark:bg-[#272A33]"
               />
             ))}
           </div>
@@ -403,10 +403,10 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
             {previewRows.map((entry) => {
               const rankColor =
                 entry.rank === 1
-                  ? 'text-amber-500'
+                  ? 'text-[#7D5700] dark:text-[#F4BF50]'
                   : entry.rank === 2
-                  ? 'text-slate-500 dark:text-slate-200'
-                  : 'text-orange-500 dark:text-orange-400';
+                  ? 'text-[#44474F] dark:text-[#E1E2EA]'
+                  : 'text-[#5E5699] dark:text-[#C9BFFF]';
 
               return (
                 <button
@@ -415,8 +415,8 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                   onClick={() => onNavigate('leaderboard')}
                   className={`w-full flex items-center justify-between gap-2.5 px-2 py-1.5 rounded-2xl text-left transition-colors cursor-pointer ${
                     entry.isMe
-                      ? 'bg-sky-100/75 dark:bg-sky-500/20 border border-sky-300/80 dark:border-sky-400/30'
-                      : 'hover:bg-white/60 dark:hover:bg-white/10 border border-transparent'
+                      ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
+                      : 'hover:bg-[#E4EAF3] dark:hover:bg-[#272A33]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -425,17 +425,17 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                     </span>
                     <RobiUserAvatar avatarConfig={entry.avatarConfig} sizeClass="w-8 h-8" />
                     <div className="min-w-0">
-                      <span className="text-[13px] font-bold text-slate-800 dark:text-slate-100 truncate block leading-tight">
+                      <span className="text-[13px] font-bold text-[#191C22] dark:text-[#E1E2EA] truncate block leading-tight">
                         {entry.displayName}
                       </span>
                       {entry.username && (
-                        <span className="text-[10px] font-bold text-[#0D84FF] dark:text-sky-400 truncate block leading-tight">
+                        <span className="text-[10px] font-bold text-[#0B57D0] dark:text-[#A8C7FA] truncate block leading-tight">
                           @{entry.username}
                         </span>
                       )}
                     </div>
                   </div>
-                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-300 tabular-nums shrink-0">
+                  <span className="text-[11px] font-bold text-[#44474F] dark:text-[#C4C6D0] tabular-nums shrink-0">
                     {entry.score}p
                   </span>
                 </button>
@@ -446,16 +446,16 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('leaderboard')}
-            className="w-full p-3 rounded-2xl soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] flex items-center gap-2.5 text-left cursor-pointer transition-colors"
+            className="w-full p-3 rounded-[20px] bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] flex items-center gap-2.5 text-left cursor-pointer transition-colors"
           >
-            <div className="w-9 h-9 m3-poly-12 bg-amber-100 dark:bg-[#2B2010] text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 m3-shape-clover bg-[#FFDEAA] dark:bg-[#5E4200] text-[#7D5700] dark:text-[#F4BF50] flex items-center justify-center shrink-0">
               <Trophy className="w-4 h-4" />
             </div>
             <div className="min-w-0">
-              <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+              <div className="text-xs font-bold text-[#191C22] dark:text-[#E1E2EA] truncate">
                 okulGO Liglerine Katıl
               </div>
-              <div className="text-[10.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
+              <div className="text-[10.5px] font-medium text-[#44474F] dark:text-[#C4C6D0] truncate">
                 Pomodoro &amp; oyunlarla 1. ol!
               </div>
             </div>
@@ -466,10 +466,10 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
       {/* Card 3: Günlük Görevler (Her gün 00:00'da yenilenir) */}
       <div className={`${cardClass} space-y-3`}>
         <div className="flex items-center justify-between gap-2">
-          <span className="text-[10.5px] font-extrabold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
+          <span className="text-[10.5px] font-extrabold tracking-wider text-[#44474F] dark:text-[#C4C6D0] uppercase">
             GÜNLÜK GÖREVLER ({todayQuests.filter((q) => q.completed).length}/{todayQuests.length})
           </span>
-          <span className="text-[10px] font-bold text-[#0D84FF] dark:text-sky-400">
+          <span className="text-[10px] font-bold text-[#0B57D0] dark:text-[#A8C7FA]">
             00:00 Yenileme
           </span>
         </div>

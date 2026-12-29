@@ -164,6 +164,82 @@ html.dark {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* ============================================================================
+   MATERIAL DESIGN 3 EXPRESSIVE — YILBAŞI MODU (CRANBERRY, PINE & GOLD HCT)
+   ============================================================================ */
+
+html.newyear {
+  --md-sys-color-background: #FFF8F6;
+  --md-sys-color-surface: #FFFBFB;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #FDF2F0;
+  --md-sys-color-surface-container: #F7EAE8;
+  --md-sys-color-surface-container-high: #F1E1DF;
+  --md-sys-color-surface-container-highest: #EAD8D5;
+
+  /* Primary: Cranberry Crimson (T40 / T100 / T90 / T10) */
+  --md-sys-color-primary: #B3261E;
+  --md-sys-color-primary-hover: #8C1D18;
+  --md-sys-color-on-primary: #FFFFFF;
+  --md-sys-color-primary-container: #FFDAD6;
+  --md-sys-color-on-primary-container: #410002;
+
+  /* Secondary: Pine Evergreen (T40 / T100 / T90 / T10) */
+  --md-sys-color-secondary: #146C2E;
+  --md-sys-color-on-secondary: #FFFFFF;
+  --md-sys-color-secondary-container: #C4EED0;
+  --md-sys-color-on-secondary-container: #072711;
+
+  /* Tertiary: Festive Holiday Gold (T40 / T100 / T90 / T10) */
+  --md-sys-color-tertiary: #7D5700;
+  --md-sys-color-on-tertiary: #FFFFFF;
+  --md-sys-color-tertiary-container: #FFDEAA;
+  --md-sys-color-on-tertiary-container: #281800;
+
+  --md-sys-color-on-surface: #221918;
+  --md-sys-color-on-surface-variant: #534341;
+  --md-sys-color-outline: #857371;
+  --md-sys-color-outline-variant: #D8C2BF;
+
+  --hyper-emerald: #146C2E;
+  --hyper-orange: #B3261E;
+  --hyper-amber: #7D5700;
+}
+
+html.dark.newyear {
+  --md-sys-color-background: #140F10;
+  --md-sys-color-surface: #140F10;
+  --md-sys-color-surface-container-lowest: #0E0A0B;
+  --md-sys-color-surface-container-low: #1D1617;
+  --md-sys-color-surface-container: #231B1C;
+  --md-sys-color-surface-container-high: #2E2426;
+  --md-sys-color-surface-container-highest: #3A2E30;
+
+  /* Primary: Soft Cranberry Dark (T80 / T20 / T30 / T90) */
+  --md-sys-color-primary: #FFB4AB;
+  --md-sys-color-primary-hover: #FFDAD6;
+  --md-sys-color-on-primary: #690005;
+  --md-sys-color-primary-container: #93000A;
+  --md-sys-color-on-primary-container: #FFDAD6;
+
+  /* Secondary: Soft Pine Dark */
+  --md-sys-color-secondary: #88D99B;
+  --md-sys-color-on-secondary: #003917;
+  --md-sys-color-secondary-container: #0F5223;
+  --md-sys-color-on-secondary-container: #C4EED0;
+
+  /* Tertiary: Warm Holiday Gold Dark */
+  --md-sys-color-tertiary: #F4BF50;
+  --md-sys-color-on-tertiary: #422C00;
+  --md-sys-color-tertiary-container: #5E4200;
+  --md-sys-color-on-tertiary-container: #FFDEAA;
+
+  --md-sys-color-on-surface: #EFE0DE;
+  --md-sys-color-on-surface-variant: #D8C2BF;
+  --md-sys-color-outline: #A08C89;
+  --md-sys-color-outline-variant: #534341;
+}
+
 @layer base {
   html {
     font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
@@ -960,9 +1036,57 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   transform: rotate(15deg) scale(1.06);
 }
 
+/* Official M3 Expressive 4-lobe Clover & 6-petal Flower shapes */
+.m3-shape-clover {
+  clip-path: url(#m3-rounded-clover-4);
+  transition: transform 360ms var(--md-spring-spatial);
+}
+.group:hover .m3-shape-clover,
+.m3-shape-clover:hover {
+  transform: rotate(18deg) scale(1.06);
+}
+
+.m3-shape-flower {
+  clip-path: url(#m3-rounded-flower-6);
+  transition: transform 360ms var(--md-spring-spatial);
+}
+.group:hover .m3-shape-flower,
+.m3-shape-flower:hover {
+  transform: rotate(-16deg) scale(1.06);
+}
+
 /* ============================================================================
-   MATERIAL 3 EXPRESSIVE — CONNECTED GROUPS, FLOATING TOOLBARS & FABs
+   MATERIAL 3 EXPRESSIVE — CONNECTED GROUPS, SPLIT BUTTONS, TOOLBARS & FABs
    ============================================================================ */
+
+/* M3 Expressive Split Button (Primary Action + Morphing Dropdown Trigger) */
+.m3e-split-group {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 3px;
+}
+
+.m3e-split-leading {
+  border-radius: 9999px 10px 10px 9999px;
+  transition:
+    border-radius 240ms var(--md-spring-spatial),
+    transform 180ms var(--md-spring-spatial),
+    background-color 150ms var(--md-spring-effects);
+}
+.m3e-split-leading:active {
+  border-radius: 16px 8px 8px 16px;
+}
+
+.m3e-split-trailing {
+  border-radius: 10px 9999px 9999px 10px;
+  transition:
+    border-radius 260ms var(--md-spring-spatial),
+    transform 180ms var(--md-spring-spatial),
+    background-color 150ms var(--md-spring-effects);
+}
+.m3e-split-trailing[data-open="true"] {
+  border-radius: 9999px;
+}
 
 /* Connected Button Group (active morphs to full pill, inactive share tight inner radius) */
 .m3e-group {
@@ -1055,6 +1179,23 @@ html.dark .m3e-floating-toolbar {
   border-radius: 14px;
 }
 
+/* M3 Expressive Loading Emblem Animation (GPU-only transform) */
+@keyframes m3e-emblem-spin {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(180deg) scale(1.08);
+  }
+  100% {
+    transform: rotate(360deg) scale(1);
+  }
+}
+.m3e-emblem-spin {
+  animation: m3e-emblem-spin 2.4s var(--md-spring-spatial) infinite;
+  will-change: transform;
+}
+
 /* Expressive M3 Scrim Modal Overlay (blur only on desktop GPUs) */
 .fixed.inset-0[class*="bg-[#070B14]"],
 .fixed.inset-0[class*="bg-slate-950"],
@@ -1101,9 +1242,15 @@ html.dark .absolute.inset-0[class*="bg-[#070B14]"] {
     transition: transform 160ms var(--md-spring-effects);
   }
   .m3-poly-7,
-  .m3-shape-leaf {
+  .m3-shape-leaf,
+  .m3-shape-clover {
     clip-path: none !important;
     border-radius: 30% 42% 30% 42%;
+    transition: transform 160ms var(--md-spring-effects);
+  }
+  .m3-shape-flower {
+    clip-path: none !important;
+    border-radius: 38%;
     transition: transform 160ms var(--md-spring-effects);
   }
 
@@ -1124,6 +1271,10 @@ html.dark .absolute.inset-0[class*="bg-[#070B14]"] {
   .m3-shape-cookie:hover,
   .group:hover .m3-shape-soft-burst,
   .m3-shape-soft-burst:hover,
+  .group:hover .m3-shape-clover,
+  .m3-shape-clover:hover,
+  .group:hover .m3-shape-flower,
+  .m3-shape-flower:hover,
   .m3e-squircle-tile:hover,
   .hyper-card:hover {
     transform: none !important;
@@ -1295,6 +1446,7 @@ html.dark .text-\[\#0D84FF\]:not([class*="dark:text-"]):not(.bg-white):not(.bg-s
   .robi-float,
   .m3-spin-slow,
   .m3-spin-poly,
+  .m3e-emblem-spin,
   .wrapped-card-enter,
   .wrapped-stat-pop {
     animation: none;
@@ -1413,4 +1565,229 @@ a[href*='netlify.com'][class*='badge'] {
     opacity: 1 !important;
   }
 }
+
+/* ============================================================================
+   MATERIAL 3 EXPRESSIVE — YILBAŞI MODU ATMOSPHERE & HARMONIZED ACCENTS
+   ============================================================================ */
+
+.ny-garland-ribbon {
+  background: linear-gradient(
+    90deg,
+    #B3261E 0%,
+    #E5A93B 25%,
+    #146C2E 50%,
+    #E5A93B 75%,
+    #B3261E 100%
+  );
+}
+
+@keyframes ny-snow-fall {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(var(--ny-drift, 12px), 52vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 106vh, 0);
+  }
+}
+
+.ny-snowflake {
+  position: absolute;
+  top: -16px;
+  border-radius: 9999px;
+  background-color: rgba(179, 38, 30, 0.24);
+  box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+  animation-name: ny-snow-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform;
+}
+
+html.dark .ny-snowflake {
+  background-color: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 4px rgba(255, 218, 214, 0.35);
+}
+
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .ny-snowflake {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+/* Festive Radial Atmosphere (Zero Blur) */
+html.newyear:not(.dark) .soft-glass-viewport,
+html.newyear:not(.dark) .soft-glass-app {
+  background-color: var(--md-sys-color-background) !important;
+  background-image:
+    radial-gradient(ellipse 68% 44% at 10% 0%, rgba(179, 38, 30, 0.09), transparent 68%),
+    radial-gradient(ellipse 56% 40% at 92% 4%, rgba(20, 108, 46, 0.09), transparent 66%),
+    radial-gradient(ellipse 54% 36% at 50% 100%, rgba(125, 87, 0, 0.08), transparent 68%) !important;
+}
+
+html.dark.newyear .soft-glass-viewport,
+html.dark.newyear .soft-glass-app {
+  background-color: #140F10 !important;
+  background-image:
+    radial-gradient(ellipse 68% 44% at 10% 0%, rgba(255, 180, 171, 0.11), transparent 68%),
+    radial-gradient(ellipse 54% 40% at 92% 6%, rgba(136, 217, 155, 0.10), transparent 66%),
+    radial-gradient(ellipse 56% 38% at 50% 100%, rgba(244, 191, 80, 0.09), transparent 70%) !important;
+}
+
+/* Warm Festive Surface Ladder Overrides (Light) */
+html.newyear:not(.dark) .bg-\[\#F4F6FB\] {
+  background-color: #FFF8F6 !important;
+}
+html.newyear:not(.dark) .bg-\[\#F1F4FA\] {
+  background-color: #FDF2F0 !important;
+}
+html.newyear:not(.dark) .bg-\[\#EBF0F7\],
+html.newyear:not(.dark) .bg-\[\#E5EDF8\] {
+  background-color: #F7EAE8 !important;
+}
+html.newyear:not(.dark) .bg-\[\#E4EAF3\] {
+  background-color: #F1E1DF !important;
+}
+html.newyear:not(.dark) .bg-\[\#DDE3EE\] {
+  background-color: #EAD8D5 !important;
+}
+html.newyear:not(.dark) .border-\[\#C4C6D0\] {
+  border-color: #D8C2BF !important;
+}
+
+/* Winter Burgundy Surface Ladder Overrides (Dark) */
+html.dark.newyear .dark\:bg-\[\#10131A\] {
+  background-color: #140F10 !important;
+}
+html.dark.newyear .dark\:bg-\[\#181C23\] {
+  background-color: #1D1617 !important;
+}
+html.dark.newyear .dark\:bg-\[\#1C2028\] {
+  background-color: #231B1C !important;
+}
+html.dark.newyear .dark\:bg-\[\#272A33\] {
+  background-color: #2E2426 !important;
+}
+html.dark.newyear .dark\:bg-\[\#32353E\] {
+  background-color: #3A2E30 !important;
+}
+html.dark.newyear .dark\:border-\[\#44474F\] {
+  border-color: #534341 !important;
+}
+
+/* Festive Primary & Tonal Container Mapping (Light New Year) */
+html.newyear:not(.dark) .bg-\[\#0B57D0\],
+html.newyear:not(.dark) .bg-\[\#0D84FF\] {
+  background-color: #B3261E !important;
+}
+html.newyear:not(.dark) .hover\:bg-\[\#0842A0\]:hover,
+html.newyear:not(.dark) .hover\:bg-\[\#006EE6\]:hover {
+  background-color: #8C1D18 !important;
+}
+html.newyear:not(.dark) .text-\[\#0B57D0\],
+html.newyear:not(.dark) .text-\[\#0D84FF\]:not(.dark\:text-\[\#0D84FF\]) {
+  color: #B3261E !important;
+}
+html.newyear:not(.dark) .bg-\[\#D3E3FD\],
+html.newyear:not(.dark) .bg-sky-50,
+html.newyear:not(.dark) .bg-sky-100,
+html.newyear:not(.dark) .bg-blue-50,
+html.newyear:not(.dark) .bg-blue-100 {
+  background-color: #C4EED0 !important;
+}
+html.newyear:not(.dark) .hover\:bg-\[\#D3E3FD\]:hover,
+html.newyear:not(.dark) .hover\:bg-\[\#C2D7FA\]:hover {
+  background-color: #B0E4BF !important;
+}
+html.newyear:not(.dark) .text-\[\#041E49\] {
+  color: #072711 !important;
+}
+html.newyear:not(.dark) .bg-\[\#E5DEFF\] {
+  background-color: #FFDAD6 !important;
+}
+html.newyear:not(.dark) .text-\[\#1A124F\],
+html.newyear:not(.dark) .text-\[\#463E7F\] {
+  color: #410002 !important;
+}
+html.newyear:not(.dark) .bg-\[\#5E5699\] {
+  background-color: #146C2E !important;
+}
+html.newyear:not(.dark) .hover\:bg-\[\#4A4280\]:hover {
+  background-color: #0F5223 !important;
+}
+html.newyear:not(.dark) .border-\[\#0B57D0\],
+html.newyear:not(.dark) .hover\:border-\[\#0B57D0\]:hover {
+  border-color: #B3261E !important;
+}
+
+/* Festive Primary & Tonal Container Mapping (Dark New Year) */
+html.dark.newyear .dark\:bg-\[\#A8C7FA\] {
+  background-color: #FFB4AB !important;
+}
+html.dark.newyear .dark\:hover\:bg-\[\#C2D9FF\]:hover {
+  background-color: #FFDAD6 !important;
+}
+html.dark.newyear .dark\:text-\[\#062E6F\] {
+  color: #690005 !important;
+}
+html.dark.newyear .dark\:text-\[\#A8C7FA\],
+html.dark.newyear .dark\:text-\[\#5EB2FF\] {
+  color: #FFB4AB !important;
+}
+html.dark.newyear .dark\:bg-\[\#0842A0\],
+html.dark.newyear .dark\:bg-\[\#0C4388\] {
+  background-color: #0F5223 !important;
+}
+html.dark.newyear .dark\:hover\:bg-\[\#0842A0\]:hover,
+html.dark.newyear .dark\:hover\:bg-\[\#0E51BD\]:hover {
+  background-color: #146C2E !important;
+}
+html.dark.newyear .dark\:text-\[\#D3E3FD\] {
+  color: #C4EED0 !important;
+}
+html.dark.newyear .dark\:bg-\[\#2F2A56\],
+html.dark.newyear .dark\:bg-\[\#463E7F\] {
+  background-color: #5C1418 !important;
+}
+html.dark.newyear .dark\:text-\[\#E5DEFF\],
+html.dark.newyear .dark\:text-\[\#C9BFFF\] {
+  color: #FFDAD6 !important;
+}
+html.dark.newyear .dark\:bg-\[\#C9BFFF\] {
+  background-color: #88D99B !important;
+  color: #003917 !important;
+}
+html.dark.newyear .dark\:text-\[\#2F2767\] {
+  color: #003917 !important;
+}
+html.dark.newyear .dark\:border-\[\#A8C7FA\],
+html.dark.newyear .dark\:hover\:border-\[\#A8C7FA\]:hover {
+  border-color: #FFB4AB !important;
+}
+
+@keyframes diExpand {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.di-panel-enter {
+  animation: diExpand 220ms var(--md-spring-spatial) both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .di-panel-enter {
+    animation: none !important;
+  }
+}
+
+
 

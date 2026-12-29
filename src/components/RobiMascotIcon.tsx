@@ -16,6 +16,23 @@ interface RobiMascotIconProps {
   polyBackdrop?: boolean;
 }
 
+function useIsNewYearClassActive(): boolean {
+  const [active, setActive] = useState<boolean>(() =>
+    typeof document !== 'undefined' && document.documentElement.classList.contains('newyear')
+  );
+
+  useEffect(() => {
+    const sync = () => {
+      setActive(document.documentElement.classList.contains('newyear'));
+    };
+    sync();
+    window.addEventListener('okulgo:newyear-changed', sync);
+    return () => window.removeEventListener('okulgo:newyear-changed', sync);
+  }, []);
+
+  return active;
+}
+
 function useActiveRobiConfig(explicit?: RobiAvatarConfig, useUserAvatar = true): RobiAvatarConfig {
   const [stored, setStored] = useState<RobiAvatarConfig>(() =>
     explicit ? sanitizeRobiAvatarConfig(explicit) : useUserAvatar ? loadSavedRobiAvatarConfig() : DEFAULT_ROBI_AVATAR_CONFIG
@@ -274,10 +291,15 @@ export const RobiMascotIcon: React.FC<RobiMascotIconProps> = ({
   polyBackdrop = false,
 }) => {
   const cfg = useActiveRobiConfig(avatarConfig, useUserAvatar);
+  const isNewYearActive = useIsNewYearClassActive();
+  const effectiveAccessory: RobiAvatarAccessoryId =
+    cfg.accessory === 'none' && isNewYearActive ? 'newyear_beanie' : cfg.accessory;
   const colorPreset = getRobiColorPreset(cfg.colorPreset);
   const polyBg =
     cfg.colorPreset === 'azure'
-      ? 'bg-[#D3E7FF] dark:bg-[#0C4388]'
+      ? isNewYearActive
+        ? 'bg-[#C4EED0] dark:bg-[#0F5223]'
+        : 'bg-[#D3E7FF] dark:bg-[#0C4388]'
       : colorPreset.badgeBgClass;
 
   return (
@@ -301,7 +323,7 @@ export const RobiMascotIcon: React.FC<RobiMascotIconProps> = ({
           style={colorPreset.cssFilter !== 'none' ? { filter: colorPreset.cssFilter } : undefined}
           className="w-full h-full object-contain transition-all duration-200"
         />
-        {renderAccessoryOverlay(cfg.accessory)}
+        {renderAccessoryOverlay(effectiveAccessory)}
       </span>
     </span>
   );

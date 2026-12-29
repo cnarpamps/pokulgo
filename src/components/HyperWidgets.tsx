@@ -1,7 +1,7 @@
 import React from 'react';
 import { M3WavyCircularProgress } from './M3Expressive';
 
-export type HyperTileShape = 'squircle' | 'circle' | 'cookie' | 'arch' | 'leaf';
+export type HyperTileShape = 'squircle' | 'circle' | 'cookie' | 'arch' | 'leaf' | 'clover' | 'flower';
 
 interface HyperIconTileProps {
   shape?: HyperTileShape;
@@ -16,7 +16,7 @@ interface HyperIconTileProps {
  */
 export const HyperIconTile: React.FC<HyperIconTileProps> = ({
   shape = 'squircle',
-  bgClass = 'bg-[#0D84FF] text-white',
+  bgClass = 'bg-[#0B57D0] text-white',
   sizeClass = 'w-12 h-12',
   className = '',
   children,
@@ -30,6 +30,10 @@ export const HyperIconTile: React.FC<HyperIconTileProps> = ({
       ? 'm3-shape-arch'
       : shape === 'leaf'
       ? 'm3-shape-leaf'
+      : shape === 'clover'
+      ? 'm3-shape-clover'
+      : shape === 'flower'
+      ? 'm3-shape-flower'
       : 'm3-shape-squircle';
 
   return (
@@ -60,7 +64,7 @@ export const HyperClockRing: React.FC<HyperClockRingProps> = ({
   progressPercent = 72,
   sizeClass = 'w-52 h-52',
   trackColor,
-  activeColor = '#0D84FF',
+  activeColor = '#0B57D0',
   strokeWidth = 10,
   children,
 }) => {

@@ -30,6 +30,8 @@ function buildRoundedPolygonPath(
 const POLY_8_PATH = buildRoundedPolygonPath(8, 0.464, 0.028);
 const POLY_12_PATH = buildRoundedPolygonPath(12, 0.471, 0.021);
 const POLY_7_PATH = buildRoundedPolygonPath(7, 0.459, 0.033, 0.12);
+const POLY_CLOVER_PATH = buildRoundedPolygonPath(4, 0.442, 0.048, Math.PI / 4);
+const POLY_FLOWER_PATH = buildRoundedPolygonPath(6, 0.452, 0.040, 0);
 
 /**
  * Shared hidden SVG clipPath definitions for Google Material 3 Expressive
@@ -53,6 +55,12 @@ export const M3ShapeDefs: React.FC = () => {
         </clipPath>
         <clipPath id="m3-rounded-poly-7" clipPathUnits="objectBoundingBox">
           <path d={POLY_7_PATH} />
+        </clipPath>
+        <clipPath id="m3-rounded-clover-4" clipPathUnits="objectBoundingBox">
+          <path d={POLY_CLOVER_PATH} />
+        </clipPath>
+        <clipPath id="m3-rounded-flower-6" clipPathUnits="objectBoundingBox">
+          <path d={POLY_FLOWER_PATH} />
         </clipPath>
       </defs>
     </svg>

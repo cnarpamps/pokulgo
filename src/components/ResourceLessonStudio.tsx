@@ -42,6 +42,7 @@ import { safeJsonFetch } from '../utils/safeFetch';
 import { getAuthToken } from '../utils/authStorage';
 import { exportResourceLessonToPDF } from '../utils/pdfExport';
 import { analyzeResourceLessonWithGemini } from '../services/geminiClient';
+import { createRobiSpeechUtterance, loadSavedRobiVoiceConfig } from '../utils/robiVoice';
 import type { AppTab } from './HomePage';
 
 interface ResourceLessonStudioProps {
@@ -478,9 +479,11 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
       .filter(Boolean)
       .join(' ');
 
-    const utterance = new SpeechSynthesisUtterance(textToRead);
-    utterance.lang = 'tr-TR';
-    utterance.rate = speechRate;
+    const utterance = createRobiSpeechUtterance(
+      textToRead,
+      loadSavedRobiVoiceConfig(),
+      speechRate
+    );
     utterance.onend = () => setIsSpeaking(false);
     utterance.onerror = () => setIsSpeaking(false);
     setIsSpeaking(true);

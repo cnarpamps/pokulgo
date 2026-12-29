@@ -42,6 +42,13 @@ import {
   LofiTrackId,
   lofiAudioEngine,
 } from '../utils/lofiAudioEngine';
+import {
+  POMODORO_LIVE_EVENT,
+  PomodoroLiveState,
+  computeRemainingSeconds,
+  loadPomodoroLiveState,
+  publishPomodoroLiveState,
+} from '../utils/pomodoroLiveState';
 
 interface PomodoroTimerProps {
   user?: User | null;
@@ -60,21 +67,36 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
   user,
   onUserUpdated,
 }) => {
-  const [workDuration, setWorkDuration] = useState<number>(25);
-  const [breakDuration, setBreakDuration] = useState<number>(5);
-  const [workInput, setWorkInput] = useState<string>('25');
-  const [breakInput, setBreakInput] = useState<string>('5');
+  const initialLiveRef = useRef<PomodoroLiveState | null>(null);
+  if (initialLiveRef.current === null) {
+    initialLiveRef.current = loadPomodoroLiveState();
+  }
+  const initialLive = initialLiveRef.current;
+  const hydratedRemaining =
+    initialLive.updatedAt > 0 ? computeRemainingSeconds(initialLive) : 25 * 60;
+
+  const [workDuration, setWorkDuration] = useState<number>(initialLive.workDuration || 25);
+  const [breakDuration, setBreakDuration] = useState<number>(initialLive.breakDuration ?? 5);
+  const [workInput, setWorkInput] = useState<string>(String(initialLive.workDuration || 25));
+  const [breakInput, setBreakInput] = useState<string>(String(initialLive.breakDuration ?? 5));
   const [showCustomDurations, setShowCustomDurations] = useState<boolean>(false);
 
-  const [mode, setMode] = useState<'work' | 'break'>('work');
-  const [timeLeft, setTimeLeft] = useState<number>(25 * 60);
-  const [isRunning, setIsRunning] = useState<boolean>(false);
+  const [mode, setMode] = useState<'work' | 'break'>(initialLive.mode || 'work');
+  const [timeLeft, setTimeLeft] = useState<number>(
+    initialLive.updatedAt > 0 && hydratedRemaining > 0
+      ? hydratedRemaining
+      : (initialLive.mode === 'break' ? initialLive.breakDuration : initialLive.workDuration || 25) * 60
+  );
+  const [isRunning, setIsRunning] = useState<boolean>(
+    Boolean(initialLive.isRunning && hydratedRemaining > 0)
+  );
   const [completedSessions, setCompletedSessions] = useState<number>(user?.pomodoroCount || 0);
   const [visualStyle, setVisualStyle] = useState<'ring' | 'giant'>('ring');
-  const [focusLabel, setFocusLabel] = useState<string>('');
+  const [focusLabel, setFocusLabel] = useState<string>(initialLive.focusLabel || '');
   const [autoPdfOnFinish, setAutoPdfOnFinish] = useState<boolean>(true);
   const [exportingPdf, setExportingPdf] = useState<boolean>(false);
   const [pomodoroMode, setPomodoroMode] = useState<'solo' | 'shared'>('solo');
+  const lastSelfPublishRef = useRef<number>(0);
 
   // Audio source & Lo-Fi Music state
   const [musicTab, setMusicTab] = useState<'lofi' | 'spotify'>('lofi');
@@ -197,6 +219,40 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
   useEffect(() => {
     lofiAudioEngine.setVolume(lofiMuted ? 0 : lofiVolume / 100);
   }, [lofiVolume, lofiMuted]);
+
+  useEffect(() => {
+    const now = Date.now();
+    lastSelfPublishRef.current = now;
+    const isSessionActive =
+      isRunning ||
+      mode === 'break' ||
+      (timeLeft < workDuration * 60 && timeLeft > 0);
+    publishPomodoroLiveState({
+      active: isSessionActive,
+      isRunning,
+      mode,
+      workDuration,
+      breakDuration,
+      pausedTimeLeft: timeLeft,
+      endAtMs: isRunning ? now + timeLeft * 1000 : null,
+      focusLabel,
+      updatedAt: now,
+    });
+  }, [isRunning, timeLeft, mode, workDuration, breakDuration, focusLabel]);
+
+  useEffect(() => {
+    const handleRemoteControl = (e: Event) => {
+      const detail = (e as CustomEvent<PomodoroLiveState>).detail;
+      if (!detail || detail.updatedAt === lastSelfPublishRef.current) return;
+      setWorkDuration(detail.workDuration);
+      setBreakDuration(detail.breakDuration);
+      setMode(detail.mode);
+      setTimeLeft(computeRemainingSeconds(detail));
+      setIsRunning(detail.isRunning);
+    };
+    window.addEventListener(POMODORO_LIVE_EVENT, handleRemoteControl);
+    return () => window.removeEventListener(POMODORO_LIVE_EVENT, handleRemoteControl);
+  }, []);
 
   const playChime = () => {
     try {

@@ -18,6 +18,7 @@ import {
   Sun,
   Trophy,
   UserPlus,
+  Snowflake,
 } from 'lucide-react';
 import { User } from '../types';
 import { GoogleGLogo } from './GoogleGLogo';
@@ -32,6 +33,8 @@ interface WelcomeLandingGateProps {
   onGoogleLoginSuccess?: (user: User, token: string) => void;
   isDarkMode: boolean;
   onToggleDarkMode: () => void;
+  isNewYearMode?: boolean;
+  onToggleNewYearMode?: () => void;
 }
 
 const INTRO_VIDEO_SRC = '/assets/aistudio/okulgo-tum-ozellikler-60sn_f477c1ff.mp4';
@@ -66,6 +69,8 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
   onGoogleLoginSuccess,
   isDarkMode,
   onToggleDarkMode,
+  isNewYearMode = false,
+  onToggleNewYearMode,
 }) => {
 
   const [googleLoading, setGoogleLoading] = useState(false);
@@ -95,15 +100,15 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
       <SoftGlassColorOrbs />
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-50 bg-[#FFFFFF]/95 dark:bg-[#181C23]/95 border-b border-[#C4C6D0] dark:border-[#44474F]">
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
+        <div className="max-w-[1320px] mx-auto px-3.5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-6">
           {/* Brand Logo */}
           <a
             href="#ust"
-            className="flex items-center gap-2.5 text-2xl font-black tracking-tight text-[#191C22] dark:text-[#E1E2EA] group cursor-pointer"
+            className="flex items-center gap-2 text-xl sm:text-2xl font-black tracking-tight text-[#191C22] dark:text-[#E1E2EA] group cursor-pointer shrink-0"
           >
             <RobiMascotIcon
               polyBackdrop
-              className="w-11 h-11 shrink-0 group-hover:scale-105 transition-transform"
+              className="w-9 h-9 sm:w-11 sm:h-11 shrink-0 group-hover:scale-105 transition-transform"
             />
             <span className="okulgo-logo-font tracking-[-0.03em]">
               okul<span className="text-[#0B57D0] dark:text-[#A8C7FA]">GO</span>
@@ -143,13 +148,29 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
           </nav>
 
           {/* Right Action Buttons */}
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+            {onToggleNewYearMode && (
+              <button
+                type="button"
+                onClick={onToggleNewYearMode}
+                aria-label={isNewYearMode ? 'Yılbaşı modunu kapat' : 'Yılbaşı modunu aç'}
+                title={isNewYearMode ? 'Yılbaşı Modu Açık' : 'Yılbaşı Modunu Aç'}
+                aria-pressed={isNewYearMode}
+                className={`w-9 h-9 sm:w-10 sm:h-10 m3-poly-12 flex items-center justify-center cursor-pointer transition-colors ${
+                  isNewYearMode
+                    ? 'bg-[#C4EED0] hover:bg-[#B0E4BF] dark:bg-[#0F5223] dark:hover:bg-[#146C2E] text-[#B3261E] dark:text-[#FFB4AB]'
+                    : 'bg-[#D3E3FD] dark:bg-[#0842A0] hover:bg-[#C2D7FA] dark:hover:bg-[#0E51BD] text-[#0B57D0] dark:text-[#A8C7FA]'
+                }`}
+              >
+                <Snowflake className="w-4 h-4" />
+              </button>
+            )}
             <button
               type="button"
               onClick={onToggleDarkMode}
               aria-label={isDarkMode ? 'Açık moda geç' : 'Koyu moda geç'}
               title={isDarkMode ? 'Açık moda geç' : 'Koyu moda geç'}
-              className="w-10 h-10 m3-poly-12 bg-[#D3E3FD] dark:bg-[#0842A0] hover:bg-[#C2D7FA] dark:hover:bg-[#0E51BD] flex items-center justify-center text-[#041E49] dark:text-[#D3E3FD] cursor-pointer transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 m3-poly-12 bg-[#D3E3FD] dark:bg-[#0842A0] hover:bg-[#C2D7FA] dark:hover:bg-[#0E51BD] flex items-center justify-center text-[#041E49] dark:text-[#D3E3FD] cursor-pointer transition-colors"
             >
               {isDarkMode ? (
                 <Sun className="w-4 h-4 text-[#FFDEAA]" />
@@ -160,7 +181,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
             <button
               type="button"
               onClick={() => onOpenAuth('login', 'student')}
-              className="px-6 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer m3-morph-pill"
+              className="px-4 sm:px-6 py-2 sm:py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer m3-morph-pill whitespace-nowrap"
             >
               <span>Giriş Yap</span>
               <ArrowRight className="w-4 h-4" />
@@ -171,13 +192,20 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
 
       <main id="ust" className="flex-1 relative z-10">
         {/* HERO SECTION */}
-        <section className="relative overflow-hidden pt-12 sm:pt-20 pb-16 sm:pb-24">
-          <div className="max-w-[1100px] mx-auto px-5 sm:px-8 text-center space-y-8 relative z-10">
+        <section className="relative overflow-hidden pt-10 sm:pt-20 pb-16 sm:pb-24">
+          <div className="max-w-[1100px] mx-auto px-4 sm:px-8 text-center space-y-7 sm:space-y-8 relative z-10">
             {/* Pill Tag */}
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] text-xs font-bold uppercase tracking-widest text-[#041E49] dark:text-[#D3E3FD]">
-              <BookOpen className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
-              <span>MEB MÜFREDATIYLA AYNI YOLDA</span>
-            </div>
+            {isNewYearMode ? (
+              <div className="inline-flex max-w-full items-center justify-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#C4EED0] dark:bg-[#0F5223] text-[10.5px] sm:text-xs font-extrabold uppercase tracking-wide sm:tracking-widest text-[#072711] dark:text-[#C4EED0]">
+                <Snowflake className="w-3.5 h-3.5 shrink-0 text-[#B3261E] dark:text-[#FFB4AB]" />
+                <span>MUTLU YILLAR · 2027&apos;YE MEB İLE HAZIR OL</span>
+              </div>
+            ) : (
+              <div className="inline-flex max-w-full items-center justify-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-[#041E49] dark:text-[#D3E3FD]">
+                <BookOpen className="w-3.5 h-3.5 shrink-0 text-[#0B57D0] dark:text-[#A8C7FA]" />
+                <span>MEB MÜFREDATIYLA AYNI YOLDA</span>
+              </div>
+            )}
 
             {/* Massive Double-Line Typography */}
             <div className="space-y-2">

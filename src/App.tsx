@@ -22,6 +22,11 @@ import {
   LogOut,
   ShieldCheck,
   FolderOpen,
+  PanelLeftClose,
+  PanelLeftOpen,
+  Sparkles,
+  Camera,
+  Snowflake,
 } from 'lucide-react';
 import { NAV_CATEGORIES } from './data/navCategories';
 import { Navbar } from './components/Navbar';
@@ -35,6 +40,8 @@ import { OfflineIndicator } from './components/OfflineIndicator';
 import { OkulGoStreakShareModal, triggerOkulGoStreakShareModal } from './components/OkulGoStreakShareModal';
 import { SoftGlassColorOrbs } from './components/SoftGlassColorOrbs';
 import { M3ShapeDefs } from './components/M3ShapeDefs';
+import { NewYearAtmosphere } from './components/NewYearAtmosphere';
+import { M3ExpressiveLoader } from './components/M3Expressive';
 import { AndroidSplashScreen, isAndroidDevice } from './components/AndroidSplashScreen';
 import { WelcomeLandingGate } from './components/WelcomeLandingGate';
 import { AdminFileItem, AISchedule, SavedScheduleItem, User } from './types';
@@ -115,9 +122,8 @@ const GAMES_UNDER_MAINTENANCE = true;
 const LEAGUES_UNDER_MAINTENANCE = true;
 
 const TabLoadingFallback: React.FC = () => (
-  <div className="w-full min-h-[260px] flex flex-col items-center justify-center gap-3 p-8 text-center">
-    <span className="w-12 h-12 m3-poly-12 bg-[#D3E7FF] dark:bg-[#0C4388] m3-spin-poly" aria-hidden="true" />
-    <span className="text-xs font-extrabold text-[#445268] dark:text-[#B4C4DB]">Yükleniyor...</span>
+  <div className="w-full min-h-[260px] flex flex-col items-center justify-center p-8 text-center">
+    <M3ExpressiveLoader size="md" label="Yükleniyor..." />
   </div>
 );
 
@@ -187,6 +193,14 @@ export default function App() {
   const [streakRefreshTick, setStreakRefreshTick] = useState(0);
   const [openCategoryId, setOpenCategoryId] = useState<string | null>(null);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const [navRailCollapsed, setNavRailCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem('okulgo_nav_rail_collapsed') === '1';
+    } catch {
+      return false;
+    }
+  });
+  const [fabMenuOpen, setFabMenuOpen] = useState(false);
   const [accountSecurityTab, setAccountSecurityTab] = useState<AccountSecurityTab | null>(null);
   const [isAvatarStudioOpen, setIsAvatarStudioOpen] = useState(false);
   const [dismissedVerifyNotice, setDismissedVerifyNotice] = useState(false);
@@ -222,9 +236,20 @@ export default function App() {
       return false;
     }
   });
+  const [isNewYearMode, setIsNewYearMode] = useState<boolean>(() => {
+    try {
+      const stored = localStorage.getItem('okulgo_newyear_mode_v2');
+      if (stored === '0' || stored === 'false') return false;
+      if (stored === '1' || stored === 'true') return true;
+      return true;
+    } catch {
+      return true;
+    }
+  });
 
   const userRef = useRef<User | null>(user);
   userRef.current = user;
+  const fabMenuRef = useRef<HTMLDivElement>(null);
 
   const handleAndroidSplashComplete = useCallback(() => {
     setShowAndroidSplash(false);
@@ -235,18 +260,31 @@ export default function App() {
     }
   }, []);
 
+  const handleToggleNewYearMode = useCallback(() => {
+    setIsNewYearMode((prev) => !prev);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
-    root.classList.remove('winter', 'newyear');
+    root.classList.remove('winter');
     root.classList.toggle('dark', isDarkMode);
+    root.classList.toggle('newyear', isNewYearMode);
     root.style.colorScheme = isDarkMode ? 'dark' : 'light';
+    window.dispatchEvent(new CustomEvent('okulgo:newyear-changed', { detail: isNewYearMode }));
     const themeColorMeta = document.querySelector('meta[name="theme-color"]');
     if (themeColorMeta) {
-      themeColorMeta.setAttribute('content', isDarkMode ? '#06193A' : '#E4EFFC');
+      const nextColor = isNewYearMode
+        ? isDarkMode
+          ? '#140F10'
+          : '#FFF8F6'
+        : isDarkMode
+        ? '#10131A'
+        : '#F4F6FB';
+      themeColorMeta.setAttribute('content', nextColor);
     }
     try {
       localStorage.setItem('okulgo_theme_v6', isDarkMode ? 'dark' : 'light');
+      localStorage.setItem('okulgo_newyear_mode_v2', isNewYearMode ? '1' : '0');
       localStorage.removeItem('okulgo_theme_v5');
       localStorage.removeItem('okulgo_theme_v4');
       localStorage.removeItem('okulgo_theme_v3');
@@ -258,13 +296,14 @@ export default function App() {
     } catch {
       // ignore storage errors
     }
-  }, [isDarkMode]);
+  }, [isDarkMode, isNewYearMode]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setOpenCategoryId(null);
         setMobileSheetOpen(false);
+        setFabMenuOpen(false);
       }
     };
     document.addEventListener('keydown', handleKeyDown);
@@ -272,6 +311,27 @@ export default function App() {
       document.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('okulgo_nav_rail_collapsed', navRailCollapsed ? '1' : '0');
+    } catch {
+      // ignore storage errors
+    }
+  }, [navRailCollapsed]);
+
+  useEffect(() => {
+    if (!fabMenuOpen) return;
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (fabMenuRef.current && !fabMenuRef.current.contains(e.target as Node)) {
+        setFabMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
+    };
+  }, [fabMenuOpen]);
 
   useEffect(() => {
     if (user?.avatarConfig) {
@@ -575,6 +635,7 @@ export default function App() {
   return (
     <>
       <M3ShapeDefs />
+      <NewYearAtmosphere enabled={isNewYearMode} />
       {showAndroidSplash && (
         <AndroidSplashScreen durationMs={2200} onComplete={handleAndroidSplashComplete} />
       )}
@@ -585,6 +646,8 @@ export default function App() {
           onGoogleLoginSuccess={handleLoginSuccess}
           isDarkMode={isDarkMode}
           onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
+          isNewYearMode={isNewYearMode}
+          onToggleNewYearMode={handleToggleNewYearMode}
         />
       ) : (
         <div className="soft-glass-app min-h-screen relative text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-200">
@@ -605,6 +668,8 @@ export default function App() {
         hasSchedule={!!currentSchedule}
         isDarkMode={isDarkMode}
         onToggleDarkMode={() => setIsDarkMode((prev) => !prev)}
+        isNewYearMode={isNewYearMode}
+        onToggleNewYearMode={handleToggleNewYearMode}
         onOpenRobiChat={() => navigateToTab('robi')}
         onSelectGame={(gameId) => {
           setPendingGameId(gameId);
@@ -659,99 +724,124 @@ export default function App() {
         </div>
       )}
 
-      {/* Desktop Shell: Soft Glass Left Rail + Center Canvas + Right Progress Sidebar */}
+      {/* Desktop Shell: Official M3 Expressive Collapsible/Expandable Navigation Rail + Center Canvas */}
       <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto flex items-start gap-4 lg:px-5 lg:pt-5">
-        <div className="hidden lg:flex flex-col sticky top-[88px] z-30 shrink-0 print:hidden w-[188px] xl:w-[198px]">
+        <div
+          className={`hidden lg:flex flex-col sticky top-[88px] z-30 shrink-0 print:hidden transition-[width] duration-200 ${
+            navRailCollapsed ? 'w-[82px]' : 'w-[206px]'
+          }`}
+        >
           <aside
             aria-label="Ana Gezinme Çubuğu"
             className="flex flex-col w-full p-2.5 rounded-[28px] hyper-glass gap-1.5"
           >
+            {/* M3 Expressive Rail Collapse/Expand Toggle Header */}
+            <div className={`flex items-center ${navRailCollapsed ? 'justify-center' : 'justify-between px-1.5'} pb-1`}>
+              {!navRailCollapsed && (
+                <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#44474F] dark:text-[#C4C6D0]">
+                  Menü
+                </span>
+              )}
+              <button
+                type="button"
+                onClick={() => setNavRailCollapsed((prev) => !prev)}
+                aria-expanded={!navRailCollapsed}
+                aria-label={navRailCollapsed ? 'Gezinme çubuğunu genişlet' : 'Gezinme çubuğunu daralt'}
+                title={navRailCollapsed ? 'Menüyü Genişlet' : 'Menüyü Daralt'}
+                className="w-9 h-9 rounded-full hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#44474F] dark:text-[#C4C6D0] flex items-center justify-center cursor-pointer transition-colors"
+              >
+                {navRailCollapsed ? (
+                  <PanelLeftOpen className="w-4 h-4" />
+                ) : (
+                  <PanelLeftClose className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+
             <nav className="flex flex-col gap-1 w-full">
-              <button
-                type="button"
-                onClick={() => navigateToTab('home')}
-                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
-                  activeTab === 'home' && !openCategoryId
-                    ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] font-extrabold'
-                    : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
-                }`}
-              >
-                <span className={`w-8 h-8 m3-poly-12 flex items-center justify-center shrink-0 ${
-                  activeTab === 'home' && !openCategoryId
-                    ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
-                    : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
-                }`}>
-                  <Home className="w-4 h-4" />
-                </span>
-                <span className="text-[13px] whitespace-nowrap">
-                  Ana Sayfa
-                </span>
-              </button>
+              {[
+                {
+                  id: 'home' as const,
+                  label: 'Ana Sayfa',
+                  shortLabel: 'Ana Sayfa',
+                  icon: Home,
+                  poly: 'm3-poly-12',
+                  activeWrap: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
+                  activeIcon: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]',
+                  idleIcon: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
+                },
+                {
+                  id: 'robi' as const,
+                  label: 'Robi AI',
+                  shortLabel: 'Robi AI',
+                  icon: Bot,
+                  poly: 'm3-shape-clover',
+                  activeWrap: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
+                  activeIcon: 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]',
+                  idleIcon: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
+                },
+                {
+                  id: 'robiFiles' as const,
+                  label: 'Robi Files',
+                  shortLabel: 'Dosyalar',
+                  icon: FolderOpen,
+                  poly: 'm3-poly',
+                  activeWrap: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
+                  activeIcon: 'bg-[#435E91] dark:bg-[#ADC6FF] text-white dark:text-[#112F60]',
+                  idleIcon: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
+                },
+                {
+                  id: 'social' as const,
+                  label: 'Sosyal Tünel',
+                  shortLabel: 'Sosyal',
+                  icon: Users,
+                  poly: 'm3-shape-flower',
+                  activeWrap: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
+                  activeIcon: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]',
+                  idleIcon: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
+                },
+              ].map((navItem) => {
+                const Icon = navItem.icon;
+                const isActive = activeTab === navItem.id && !openCategoryId;
+                return (
+                  <button
+                    key={navItem.id}
+                    type="button"
+                    title={navItem.label}
+                    onClick={() => navigateToTab(navItem.id)}
+                    className={`w-full cursor-pointer m3-morph-pill transition-colors ${
+                      navRailCollapsed
+                        ? 'flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-[20px]'
+                        : 'flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left'
+                    } ${
+                      isActive
+                        ? `${navRailCollapsed ? 'text-[#041E49] dark:text-[#D3E3FD]' : navItem.activeWrap} font-extrabold`
+                        : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
+                    }`}
+                  >
+                    <span
+                      className={`flex items-center justify-center shrink-0 transition-colors ${
+                        navRailCollapsed
+                          ? `w-14 h-8 rounded-full ${isActive ? navItem.activeWrap : 'text-[#44474F] dark:text-[#C4C6D0]'}`
+                          : `w-8 h-8 ${navItem.poly} ${isActive ? navItem.activeIcon : navItem.idleIcon}`
+                      }`}
+                    >
+                      <Icon className="w-4 h-4" />
+                    </span>
+                    <span
+                      className={
+                        navRailCollapsed
+                          ? 'text-[10px] leading-tight text-center truncate max-w-full'
+                          : 'text-[13px] whitespace-nowrap'
+                      }
+                    >
+                      {navRailCollapsed ? navItem.shortLabel : navItem.label}
+                    </span>
+                  </button>
+                );
+              })}
 
-              <button
-                type="button"
-                onClick={() => navigateToTab('robi')}
-                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
-                  activeTab === 'robi' && !openCategoryId
-                    ? 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF] font-extrabold'
-                    : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
-                }`}
-              >
-                <span className={`w-8 h-8 m3-poly-12 flex items-center justify-center shrink-0 ${
-                  activeTab === 'robi' && !openCategoryId
-                    ? 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]'
-                    : 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]'
-                }`}>
-                  <Bot className="w-4 h-4" />
-                </span>
-                <span className="text-[13px] whitespace-nowrap">
-                  Robi AI
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateToTab('robiFiles')}
-                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
-                  activeTab === 'robiFiles' && !openCategoryId
-                    ? 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF] font-extrabold'
-                    : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
-                }`}
-              >
-                <span className={`w-8 h-8 m3-poly flex items-center justify-center shrink-0 ${
-                  activeTab === 'robiFiles' && !openCategoryId
-                    ? 'bg-[#435E91] dark:bg-[#ADC6FF] text-white dark:text-[#112F60]'
-                    : 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]'
-                }`}>
-                  <FolderOpen className="w-4 h-4" />
-                </span>
-                <span className="text-[13px] whitespace-nowrap">
-                  Robi Files
-                </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => navigateToTab('social')}
-                className={`w-full flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
-                  activeTab === 'social' && !openCategoryId
-                    ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] font-extrabold'
-                    : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
-                }`}
-              >
-                <span className={`w-8 h-8 m3-poly-7 flex items-center justify-center shrink-0 ${
-                  activeTab === 'social' && !openCategoryId
-                    ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
-                    : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
-                }`}>
-                  <Users className="w-4 h-4" />
-                </span>
-                <span className="text-[13px] whitespace-nowrap">
-                  Sosyal Tünel
-                </span>
-              </button>
-
-              <div className="h-px bg-[#CFD9E8] dark:bg-[#293A57] my-1 mx-2" />
+              <div className="h-px bg-[#C4C6D0]/70 dark:bg-[#44474F] my-1 mx-2" />
 
               {railCategories
                 .filter((cat) => ['study', 'exams', 'maarif'].includes(cat.id))
@@ -765,32 +855,53 @@ export default function App() {
                     <button
                       key={cat.id}
                       type="button"
+                      title={cat.label}
                       aria-expanded={isExpanded}
                       onClick={() => {
                         setOpenCategoryId((prev) => (prev === cat.id ? null : cat.id));
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-full text-left cursor-pointer m3-morph-pill ${
+                      className={`w-full cursor-pointer m3-morph-pill transition-colors ${
+                        navRailCollapsed
+                          ? 'flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-[20px]'
+                          : 'flex items-center justify-between gap-2 px-2.5 py-2 rounded-full text-left'
+                      } ${
                         highlighted
-                          ? 'bg-[#D3E7FF] dark:bg-[#0C4388] text-[#003575] dark:text-[#D3E7FF] font-extrabold'
-                          : 'hover:bg-[#E5EDF8] dark:hover:bg-[#1E2E4A] text-[#1E2C42] dark:text-[#D4E0F0] font-semibold'
+                          ? `${navRailCollapsed ? 'text-[#041E49] dark:text-[#D3E3FD]' : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'} font-extrabold`
+                          : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5 min-w-0">
+                      <span className={navRailCollapsed ? 'flex flex-col items-center gap-1 min-w-0 w-full' : 'flex items-center gap-2.5 min-w-0'}>
                         <span
-                          className={`w-8 h-8 m3-shape-squircle ${cat.accentGradient} text-white flex items-center justify-center shrink-0`}
+                          className={
+                            navRailCollapsed
+                              ? `w-14 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                                  highlighted
+                                    ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA]'
+                                    : 'text-[#44474F] dark:text-[#C4C6D0]'
+                                }`
+                              : `w-8 h-8 m3-shape-squircle ${cat.accentGradient} text-white flex items-center justify-center shrink-0`
+                          }
                         >
                           <CatIcon className="w-4 h-4" />
                         </span>
-                        <span className="text-[13px] truncate">
+                        <span
+                          className={
+                            navRailCollapsed
+                              ? 'text-[10px] leading-tight text-center truncate max-w-full'
+                              : 'text-[13px] truncate'
+                          }
+                        >
                           {cat.label}
                         </span>
                       </span>
-                      <ChevronRight
-                        className={`w-4 h-4 shrink-0 transition-transform ${
-                          highlighted ? 'translate-x-0.5 text-[#003575] dark:text-[#D3E7FF]' : 'text-[#73829A]'
-                        }`}
-                      />
+                      {!navRailCollapsed && (
+                        <ChevronRight
+                          className={`w-4 h-4 shrink-0 transition-transform ${
+                            highlighted ? 'translate-x-0.5 text-[#041E49] dark:text-[#D3E3FD]' : 'text-[#747780] dark:text-[#C4C6D0]'
+                          }`}
+                        />
+                      )}
                     </button>
                   );
                 })}
@@ -799,14 +910,18 @@ export default function App() {
             <button
               type="button"
               onClick={() => navigateToTab('creator')}
-              className={`mt-2 w-full h-11 px-4 m3e-fab-square flex items-center justify-center gap-2 text-[13px] font-extrabold cursor-pointer ${
+              title="Program Kur"
+              aria-label="Program Kur"
+              className={`mt-2 m3e-fab-square flex items-center justify-center gap-2 text-[13px] font-extrabold cursor-pointer ${
+                navRailCollapsed ? 'w-12 h-12 mx-auto p-0' : 'w-full h-11 px-4'
+              } ${
                 activeTab === 'creator' && !openCategoryId
                   ? 'bg-[#0842A0] dark:bg-[#C2D9FF] text-white dark:text-[#062E6F] !rounded-full'
                   : 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
               }`}
             >
               <Plus className="w-4 h-4 stroke-[2.75]" />
-              <span>Program Kur</span>
+              {!navRailCollapsed && <span>Program Kur</span>}
             </button>
           </aside>
         </div>
@@ -814,10 +929,10 @@ export default function App() {
         {/* Main Content Canvas */}
         <main className="flex-1 min-w-0 lg:rounded-[34px] lg:border lg:mb-6 pb-24 lg:pb-16 min-h-[calc(100vh-140px)] overflow-x-clip hyper-canvas">
           {user && user.emailVerified === false && !dismissedVerifyNotice && (
-            <div className="mx-3 sm:mx-6 mt-4 p-3 sm:px-4 rounded-2xl bg-amber-50/70 dark:bg-[#2B2010]/70 backdrop-blur-md border border-amber-300/80 dark:border-amber-700/70 flex flex-wrap items-center justify-between gap-2.5 text-xs shadow-sm">
+            <div className="mx-3 sm:mx-6 mt-4 p-3 sm:px-4 rounded-[24px] bg-[#FFDEAA] dark:bg-[#5E4200] border border-[#E5C17A] dark:border-[#846016] flex flex-wrap items-center justify-between gap-2.5 text-xs">
               <div className="flex items-center gap-2 min-w-0">
-                <MailCheck className="w-4 h-4 text-amber-500 shrink-0" />
-                <span className="font-semibold text-amber-900 dark:text-amber-100">
+                <MailCheck className="w-4 h-4 text-[#7D5700] dark:text-[#F4BF50] shrink-0" />
+                <span className="font-semibold text-[#281800] dark:text-[#FFDEAA]">
                   <strong>{maskEmail(user.email)}</strong> adresin henüz doğrulanmadı. Hesap güvenliği için e-postanı doğrula.
                 </span>
               </div>
@@ -825,7 +940,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setAccountSecurityTab('verify')}
-                  className="px-3.5 py-1.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-[11px] font-bold cursor-pointer transition-colors"
+                  className="px-3.5 py-1.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-[11px] font-bold cursor-pointer transition-colors"
                 >
                   E-postamı Doğrula
                 </button>
@@ -833,7 +948,7 @@ export default function App() {
                   type="button"
                   onClick={() => setDismissedVerifyNotice(true)}
                   aria-label="Uyarıyı gizle"
-                  className="p-1 rounded-full text-amber-700 dark:text-amber-300 hover:bg-amber-200/60 dark:hover:bg-amber-800/40 cursor-pointer"
+                  className="p-1 rounded-full text-[#6B4A00] dark:text-[#FFDEAA] hover:bg-black/10 dark:hover:bg-white/10 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>
@@ -859,6 +974,8 @@ export default function App() {
                   currentSchedule={currentSchedule}
                   savedCount={savedSchedules.length}
                   isDarkMode={isDarkMode}
+                  isNewYearMode={isNewYearMode}
+                  onToggleNewYearMode={handleToggleNewYearMode}
                   onNavigate={navigateToTab}
                   onApplyBannerPreset={handleApplyBannerPresetFromHome}
                   onOpenTemplateFromBanner={handleOpenTemplateFromHome}
@@ -1510,10 +1627,10 @@ export default function App() {
                 })}
               </div>
 
-              {/* Expressive Settings Strip: Connected Grade Switcher + Theme */}
+              {/* Expressive Settings Strip: Connected Grade Switcher + Theme + Yılbaşı Modu */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                 {user && (
-                  <div className="sm:col-span-8 rounded-[24px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3 flex flex-col gap-2">
+                  <div className="sm:col-span-6 rounded-[24px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3 flex flex-col gap-2">
                     <div className="flex items-center gap-1.5 px-1 text-[11px] font-extrabold text-[#44474F] dark:text-[#C4C6D0]">
                       <GraduationCap className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
                       <span>Sınıf Seçimi</span>
@@ -1547,7 +1664,7 @@ export default function App() {
                   type="button"
                   onClick={() => setIsDarkMode((prev) => !prev)}
                   className={`${
-                    user ? 'sm:col-span-4' : 'sm:col-span-12'
+                    user ? 'sm:col-span-3' : 'sm:col-span-6'
                   } m3e-squircle-tile bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] p-3 flex sm:flex-col items-center sm:items-start justify-between gap-2 text-left cursor-pointer group`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -1569,6 +1686,47 @@ export default function App() {
                   </div>
                   <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#272A33] text-[10px] font-extrabold text-[#041E49] dark:text-[#D3E3FD] shrink-0">
                     Değiştir
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleToggleNewYearMode}
+                  className={`${
+                    user ? 'sm:col-span-3' : 'sm:col-span-6'
+                  } m3e-squircle-tile border p-3 flex sm:flex-col items-center sm:items-start justify-between gap-2 text-left cursor-pointer group ${
+                    isNewYearMode
+                      ? 'bg-[#FFDAD6] dark:bg-[#5C1418] border-[#B3261E]/30 dark:border-[#FFB4AB]/30 text-[#410002] dark:text-[#FFDAD6]'
+                      : 'bg-[#F1F4FA] dark:bg-[#181C23] border-[#C4C6D0] dark:border-[#44474F] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] text-[#191C22] dark:text-[#E1E2EA]'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <span
+                      className={`w-9 h-9 m3-poly-12 flex items-center justify-center shrink-0 ${
+                        isNewYearMode
+                          ? 'bg-[#B3261E] dark:bg-[#FFB4AB] text-white dark:text-[#690005]'
+                          : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA]'
+                      }`}
+                    >
+                      <Snowflake className="w-4 h-4" />
+                    </span>
+                    <div>
+                      <div className="text-[11.5px] font-extrabold leading-tight">
+                        Yılbaşı Modu
+                      </div>
+                      <div className="text-[10.5px] font-semibold opacity-90">
+                        {isNewYearMode ? 'Açık (2027)' : 'Kapalı'}
+                      </div>
+                    </div>
+                  </div>
+                  <span
+                    className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${
+                      isNewYearMode
+                        ? 'bg-[#146C2E] text-white dark:bg-[#88D99B] dark:text-[#003917]'
+                        : 'bg-[#FFFFFF] dark:bg-[#272A33] text-[#041E49] dark:text-[#D3E3FD]'
+                    }`}
+                  >
+                    {isNewYearMode ? 'Açık' : 'Aç'}
                   </span>
                 </button>
               </div>
@@ -1660,6 +1818,86 @@ export default function App() {
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Desktop M3 Expressive FAB Speed-Dial Menu (lg+) */}
+      {!showIntro && !mobileSheetOpen && (
+        <div
+          ref={fabMenuRef}
+          className="hidden lg:flex fixed bottom-6 right-6 z-40 print:hidden flex-col items-end gap-2.5"
+        >
+          {fabMenuOpen && (
+            <div
+              className="flex flex-col items-end gap-2"
+              role="menu"
+              aria-label="Hızlı İşlemler Menüsü"
+            >
+              {[
+                {
+                  id: 'creator' as const,
+                  label: 'Program Kur',
+                  icon: Plus,
+                  cls: 'bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD]',
+                },
+                {
+                  id: 'robi' as const,
+                  label: "Robi AI'ya Sor",
+                  icon: Sparkles,
+                  cls: 'bg-[#E5DEFF] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF]',
+                },
+                {
+                  id: 'solver' as const,
+                  label: 'Fotoğraflı Soru Çöz',
+                  icon: Camera,
+                  cls: 'bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#2B4678] dark:hover:bg-[#385791] text-[#001A41] dark:text-[#D8E2FF]',
+                },
+                {
+                  id: 'pomodoro' as const,
+                  label: 'Odak Pomodoro',
+                  icon: Clock,
+                  cls: 'bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA]',
+                },
+              ].map((action) => {
+                const ActionIcon = action.icon;
+                return (
+                  <button
+                    key={action.id}
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setFabMenuOpen(false);
+                      navigateToTab(action.id);
+                    }}
+                    className={`m3e-pill-action h-11 px-4 flex items-center gap-2.5 text-xs font-extrabold cursor-pointer shadow-lg border border-black/5 dark:border-white/10 ${action.cls}`}
+                  >
+                    <ActionIcon className="w-4 h-4 shrink-0" />
+                    <span>{action.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <button
+            type="button"
+            onClick={() => setFabMenuOpen((prev) => !prev)}
+            aria-expanded={fabMenuOpen}
+            aria-haspopup="menu"
+            aria-label={fabMenuOpen ? 'Hızlı işlemler menüsünü kapat' : 'Hızlı işlemler menüsünü aç'}
+            title="Hızlı İşlemler"
+            className={`w-14 h-14 flex items-center justify-center cursor-pointer shadow-xl transition-all duration-200 ${
+              fabMenuOpen
+                ? 'rounded-full bg-[#435E91] hover:bg-[#354C78] dark:bg-[#ADC6FF] dark:hover:bg-[#C4D6FF] text-white dark:text-[#112F60]'
+                : 'm3e-fab-square bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
+            }`}
+          >
+            {fabMenuOpen ? (
+              <X className="w-6 h-6 stroke-[2.5]" />
+            ) : (
+              <Plus className="w-6 h-6 stroke-[2.5]" />
+            )}
+          </button>
         </div>
       )}
 

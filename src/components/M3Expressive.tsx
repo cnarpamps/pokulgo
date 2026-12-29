@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { ChevronDown } from 'lucide-react';
 
 interface M3WavyLinearProgressProps {
   /** Progress value between 0 and 100 */
@@ -226,7 +227,7 @@ interface M3ScallopedIconProps {
   /** Size class for outer container */
   sizeClass?: string;
   /** Polygon clip shape class */
-  polyClass?: 'm3-poly-12' | 'm3-poly' | 'm3-poly-7';
+  polyClass?: 'm3-poly-12' | 'm3-poly' | 'm3-poly-7' | 'm3-shape-clover' | 'm3-shape-flower';
   children: React.ReactNode;
 }
 
@@ -251,3 +252,171 @@ export const M3ScallopedIcon: React.FC<M3ScallopedIconProps> = ({
     </span>
   </span>
 );
+
+export interface M3SplitButtonMenuItem {
+  id: string;
+  label: string;
+  description?: string;
+  icon?: React.ReactNode;
+  onSelect: () => void;
+}
+
+interface M3SplitButtonProps {
+  label: string;
+  icon?: React.ReactNode;
+  onPrimaryClick: () => void;
+  menuItems: M3SplitButtonMenuItem[];
+  variant?: 'primary' | 'tertiary' | 'tonal';
+  align?: 'left' | 'right';
+  className?: string;
+  menuLabel?: string;
+}
+
+/**
+ * Official Material 3 Expressive Split Button
+ * Pairs a primary pill action with an attached trailing menu button whose
+ * corner shape morphs cleanly into a full pill when expanded.
+ */
+export const M3SplitButton: React.FC<M3SplitButtonProps> = ({
+  label,
+  icon,
+  onPrimaryClick,
+  menuItems,
+  variant = 'tertiary',
+  align = 'right',
+  className = '',
+  menuLabel = 'Diğer seçenekler',
+}) => {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const handleOutside = (e: MouseEvent) => {
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    };
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', handleOutside);
+    document.addEventListener('keydown', handleEsc);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      document.removeEventListener('keydown', handleEsc);
+    };
+  }, [open]);
+
+  const colorClass =
+    variant === 'primary'
+      ? 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
+      : variant === 'tonal'
+      ? 'bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD]'
+      : 'bg-[#5E5699] hover:bg-[#4A4280] dark:bg-[#C9BFFF] dark:hover:bg-[#D8D1FF] text-white dark:text-[#2F2767]';
+
+  return (
+    <div ref={wrapRef} className={`relative inline-flex ${className}`}>
+      <div className="m3e-split-group">
+        <button
+          type="button"
+          onClick={onPrimaryClick}
+          className={`m3e-split-leading h-10 px-4 inline-flex items-center gap-1.5 text-xs font-extrabold cursor-pointer ${colorClass}`}
+        >
+          {icon}
+          <span>{label}</span>
+        </button>
+        <button
+          type="button"
+          data-open={open ? 'true' : 'false'}
+          aria-haspopup="menu"
+          aria-expanded={open}
+          aria-label={menuLabel}
+          onClick={() => setOpen((prev) => !prev)}
+          className={`m3e-split-trailing w-10 h-10 inline-flex items-center justify-center cursor-pointer ${colorClass}`}
+        >
+          <ChevronDown
+            className={`w-4 h-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
+          />
+        </button>
+      </div>
+
+      {open && (
+        <div
+          role="menu"
+          className={`absolute top-full mt-2 z-50 w-64 rounded-[24px] bg-[#FFFFFF] dark:bg-[#272A33] border border-[#C4C6D0] dark:border-[#44474F] shadow-xl p-1.5 space-y-1 ${
+            align === 'right' ? 'right-0' : 'left-0'
+          }`}
+        >
+          {menuItems.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              role="menuitem"
+              onClick={() => {
+                setOpen(false);
+                item.onSelect();
+              }}
+              className="w-full px-3 py-2.5 rounded-[18px] text-left flex items-center gap-2.5 hover:bg-[#EBF0F7] dark:hover:bg-[#32353E] text-[#191C22] dark:text-[#E1E2EA] cursor-pointer transition-colors"
+            >
+              {item.icon && (
+                <span className="w-8 h-8 m3-shape-clover bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA] flex items-center justify-center shrink-0">
+                  {item.icon}
+                </span>
+              )}
+              <span className="min-w-0 flex-1">
+                <span className="block text-xs font-extrabold truncate">{item.label}</span>
+                {item.description && (
+                  <span className="block text-[10.5px] font-medium text-[#44474F] dark:text-[#C4C6D0] truncate">
+                    {item.description}
+                  </span>
+                )}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+interface M3ExpressiveLoaderProps {
+  label?: string;
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+}
+
+/**
+ * Official Material 3 Expressive Loading Indicator
+ * Features a morphing/rotating polygon emblem nested inside a soft tonal circle.
+ */
+export const M3ExpressiveLoader: React.FC<M3ExpressiveLoaderProps> = ({
+  label,
+  size = 'md',
+  className = '',
+}) => {
+  const outerSize =
+    size === 'sm' ? 'w-9 h-9 p-1' : size === 'lg' ? 'w-16 h-16 p-2' : 'w-12 h-12 p-1.5';
+  const dotSize = size === 'sm' ? 'w-2 h-2' : size === 'lg' ? 'w-3 h-3' : 'w-2.5 h-2.5';
+
+  return (
+    <div
+      className={`inline-flex flex-col items-center justify-center gap-2.5 ${className}`}
+      role="status"
+      aria-live="polite"
+    >
+      <span
+        className={`relative inline-flex items-center justify-center rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] ${outerSize}`}
+      >
+        <span className="w-full h-full m3-shape-flower m3e-emblem-spin bg-[#0B57D0] dark:bg-[#A8C7FA] flex items-center justify-center">
+          <span className={`${dotSize} rounded-full bg-[#D3E3FD] dark:bg-[#062E6F]`} />
+        </span>
+      </span>
+      {label && (
+        <span className="text-xs font-extrabold text-[#44474F] dark:text-[#C4C6D0]">
+          {label}
+        </span>
+      )}
+    </div>
+  );
+};

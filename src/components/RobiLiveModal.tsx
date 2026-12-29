@@ -23,7 +23,7 @@ import {
   loadSavedRobiVoiceConfig,
   ROBI_VOICE_TONES,
   ROBI_VOICE_CHANGED_EVENT,
-  getAvailableTurkishVoices,
+  createRobiSpeechUtterance,
 } from '../utils/robiVoice';
 import { RobiMascotIcon } from './RobiMascotIcon';
 import { RobiVoiceSelectorModal } from './RobiVoiceSelectorModal';
@@ -304,18 +304,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
       setLiveTurns((prev) => [...prev, modelTurn]);
     }
 
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = 'tr-TR';
-    utterance.pitch = voiceConfig.pitch;
-    utterance.rate = voiceConfig.rate;
-
-    const voices = getAvailableTurkishVoices();
-    if (voiceConfig.preferredVoiceURI) {
-      const matched = voices.find((v) => v.voiceURI === voiceConfig.preferredVoiceURI);
-      if (matched) utterance.voice = matched;
-    } else if (voices.length > 0) {
-      utterance.voice = voices[0];
-    }
+    const utterance = createRobiSpeechUtterance(text, voiceConfig);
 
     utterance.onend = () => {
       isSpeakingRef.current = false;
