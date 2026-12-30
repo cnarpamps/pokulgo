@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import {
-  Rocket,
   Calendar,
   BookOpen,
   FolderOpen,
@@ -31,7 +30,6 @@ import {
   CheckCircle2,
   Star,
   Info,
-  Palette,
   ChevronDown,
   ChevronUp,
   BarChart3,
@@ -41,7 +39,7 @@ import { HomeBanners, type BannerPresetPayload } from './HomeBanners';
 import { DailyStreakCard } from './DailyStreakCard';
 import { ProgressDashboard } from './ProgressDashboard';
 import { ClassLeagueCard } from './ClassLeagueCard';
-import { M3WavyLinearProgress, M3ScallopedIcon, M3SplitButton } from './M3Expressive';
+import { M3WavyLinearProgress } from './M3Expressive';
 import { triggerOkulGoStreakShareModal } from './OkulGoStreakShareModal';
 import {
   AISchedule,
@@ -210,6 +208,17 @@ export const HomePage: React.FC<HomePageProps> = ({
     [dailyQuestProgress]
   );
   const completedQuestsCount = todayQuests.filter((q) => q.completed).length;
+  const pendingQuests = todayQuests.filter((q) => !q.completed);
+  const pendingTotalCount = pendingHomeworksCount + pendingQuests.length;
+  const todayFormattedLabel = React.useMemo(
+    () =>
+      new Intl.DateTimeFormat('tr-TR', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }).format(new Date()),
+    []
+  );
   const totalStudyMinutes =
     user?.totalStudyMinutes || (user?.pomodoroCount || 0) * 25;
 
@@ -466,107 +475,95 @@ export const HomePage: React.FC<HomePageProps> = ({
   ];
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-5 sm:py-7 space-y-7 sm:space-y-8">
-      {/* 1. Calm Welcome Hero */}
-      <section
-        aria-label="Robi Karşılama"
-        className={`lg-enter lg-enter-1 liquid-hero-sheen relative z-20 rounded-[28px] px-5 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition-colors ${
-          isNewYearMode
-            ? 'bg-[#E5DEFF] dark:bg-[#2F2A56]'
-            : 'soft-glass-gradient bg-gradient-to-br from-white/64 via-[#E6F2FF]/46 to-[#C2DFFF]/44 dark:from-[#163160]/58 dark:via-[#10244A]/46 dark:to-[#0A1935]/50 border border-white/85 dark:border-[#82BFFF]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.94),0_8px_22px_-10px_rgba(11,105,227,0.14)]'
-        }`}
-      >
-        <div className="flex items-center gap-4 min-w-0">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
+      {/* 1. Calm Overview Header */}
+      <header className="lg-enter lg-enter-1 flex items-center justify-between gap-3 px-0.5">
+        <div className="min-w-0">
+          <h1 className="text-[26px] sm:text-[30px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight tracking-tight">
+            Genel Bakış
+          </h1>
+          <p className="text-[12.5px] sm:text-[13px] font-medium text-[#415572] dark:text-[#B4C8E6] mt-0.5 truncate">
+            {isNewYearMode
+              ? `Mutlu Yıllar${greetingName ? ` ${greetingName}` : ''} · ${activeGrade}`
+              : `Merhaba${greetingName ? ` ${greetingName}` : ''} · ${activeGrade}`}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={() => onNavigate(hasSchedule ? 'view' : 'creator')}
+            className="hidden sm:inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-full hyper-capsule-glass text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] hover:border-[#0B69E3]/45 cursor-pointer whitespace-nowrap"
+          >
+            <Calendar className="w-3.5 h-3.5 text-[#0B69E3] dark:text-[#82BFFF]" />
+            <span>
+              {hasSchedule && savedCount > 0
+                ? `Program (${savedCount})`
+                : hasSchedule
+                ? 'Programım'
+                : 'Plan Kur'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => (onOpenRobiChat ? onOpenRobiChat() : onNavigate('robi'))}
+            className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-full bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A] text-xs font-extrabold cursor-pointer shadow-[0_6px_16px_-6px_rgba(11,105,227,0.45)] transition-colors whitespace-nowrap"
+          >
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Robi&apos;ye Sor</span>
+          </button>
+
           <button
             type="button"
             onClick={() => (onOpenAvatarStudio ? onOpenAvatarStudio() : onNavigate('robi'))}
             title="Robi Avatarını Özelleştir"
-            className="shrink-0 cursor-pointer transition-transform hover:scale-105 rounded-full"
+            className="w-10 h-10 rounded-full bg-[#D8EAFF] dark:bg-[#0B69E3]/30 border border-white/80 dark:border-[#82BFFF]/30 flex items-center justify-center shrink-0 cursor-pointer transition-transform hover:scale-105"
           >
-            <M3ScallopedIcon
-              sizeClass="w-13 h-13 sm:w-15 sm:h-15"
-              polyClass="rounded-full"
-              outerClass="bg-[#D3E3FD] dark:bg-[#0842A0]"
-              innerClass="bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]"
-            >
-              <RobiMascotIcon useUserAvatar={false} className="w-8 h-9 sm:w-9 sm:h-9 mt-1" />
-            </M3ScallopedIcon>
+            <RobiMascotIcon useUserAvatar={false} className="w-6.5 h-6.5 mt-0.5" />
           </button>
+        </div>
+      </header>
 
-          <div className="min-w-0 space-y-0.5">
-            <div className="text-xs font-bold text-[#0B69E3] dark:text-[#82BFFF]">
-              {activeGrade}
-            </div>
-            <h1 className="text-lg sm:text-[22px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight tracking-tight text-balance">
-              {isNewYearMode
-                ? `Mutlu Yıllar${greetingName ? ` ${greetingName}` : ''}, hazır mıyız?`
-                : `Merhaba${greetingName ? ` ${greetingName}` : ''}, bugün ne çalışıyoruz?`}
-            </h1>
+      {/* 2. Calm Haftalık Rapor Card (School Planner inspired, Liquid Glass blue) */}
+      <button
+        type="button"
+        onClick={() => {
+          setDetailTab('progress');
+          onNavigate(hasSchedule ? 'view' : 'tracker');
+        }}
+        className="lg-enter lg-enter-2 w-full text-left liquid-hero-sheen rounded-[26px] soft-glass-gradient bg-gradient-to-br from-white/78 via-[#EDF5FF]/64 to-[#D8EAFF]/54 dark:from-[#16386F]/64 dark:via-[#0F2752]/50 dark:to-[#091836]/56 border border-white/88 dark:border-[#82BFFF]/24 px-5 py-4.5 sm:px-6 sm:py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(11,105,227,0.2)] flex items-center justify-between gap-4 cursor-pointer group transition-transform active:scale-[0.995]"
+      >
+        <div className="min-w-0 space-y-2.5">
+          <div className="inline-flex items-center gap-2.5">
+            <span className="w-8 h-8 rounded-full bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] flex items-center justify-center shrink-0 shadow-[0_4px_12px_-4px_rgba(11,105,227,0.45)]">
+              <BarChart3 className="w-4 h-4" />
+            </span>
+            <span className="text-[14px] font-extrabold text-[#0B69E3] dark:text-[#82BFFF] tracking-tight">
+              Haftalık Rapor
+            </span>
+          </div>
+
+          <div>
+            <h2 className="text-[18px] sm:text-[21px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight tracking-tight">
+              {pendingTotalCount === 0
+                ? 'Yaklaşan etkinlik yok'
+                : `${pendingTotalCount} bekleyen etkinlik`}
+            </h2>
+            <p className="text-[12.5px] sm:text-[13px] font-medium text-[#415572] dark:text-[#B4C8E6] mt-0.5">
+              {pendingTotalCount === 0
+                ? 'Haftanın tadını çıkarın'
+                : `${effectiveStreak.currentStreak} gün seri · ${formatStudyDuration(totalStudyMinutes)} çalışma · ${completedQuestsCount}/${todayQuests.length} görev`}
+            </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5 shrink-0 flex-wrap sm:flex-nowrap">
-          <button
-            type="button"
-            onClick={() => onNavigate(hasSchedule ? 'view' : 'creator')}
-            className="liquid-sheen h-10 px-4 rounded-full hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF] hover:border-[#0B69E3]/45 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
-          >
-            {hasSchedule ? (
-              <Calendar className="w-3.5 h-3.5 text-[#0B69E3] dark:text-[#82BFFF]" />
-            ) : (
-              <Rocket className="w-3.5 h-3.5 text-[#0B69E3] dark:text-[#82BFFF]" />
-            )}
-            <span>
-              {hasSchedule && savedCount > 0
-                ? `Programım (${savedCount})`
-                : hasSchedule
-                ? 'Programım'
-                : 'Program Kur'}
-            </span>
-          </button>
-
-          <M3SplitButton
-            className="shrink-0"
-            variant={isNewYearMode ? 'tertiary' : 'primary'}
-            label="Robi'ye Sor"
-            icon={<Sparkles className="w-3.5 h-3.5" />}
-            onPrimaryClick={() => (onOpenRobiChat ? onOpenRobiChat() : onNavigate('robi'))}
-            menuLabel="Robi AI araçları menüsü"
-            menuItems={[
-              {
-                id: 'split-solver',
-                label: 'Fotoğraflı Soru Çözücü',
-                description: `${activeGrade} düzeyinde adım adım çözüm`,
-                icon: <Camera className="w-4 h-4" />,
-                onSelect: () => onNavigate('solver'),
-              },
-              {
-                id: 'split-resource',
-                label: 'Robi STL (Source to Lesson)',
-                description: 'Konu PDF + Çalışma PDF oluştur',
-                icon: <FileUp className="w-4 h-4" />,
-                onSelect: () => onNavigate('resourceLesson'),
-              },
-              {
-                id: 'split-trial',
-                label: 'Deneme Raporu',
-                description: 'AI net & gelişim analizi',
-                icon: <ClipboardList className="w-4 h-4" />,
-                onSelect: () => onNavigate('trialReport'),
-              },
-              {
-                id: 'split-avatar',
-                label: 'Avatar Stüdyosu',
-                description: 'Robi görünümünü özelleştir',
-                icon: <Palette className="w-4 h-4" />,
-                onSelect: () => (onOpenAvatarStudio ? onOpenAvatarStudio() : onNavigate('robi')),
-              },
-            ]}
-          />
+        <div className="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-[22px] bg-white/55 dark:bg-white/8 border border-white/80 dark:border-[#82BFFF]/20 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+          <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-[#0B69E3] dark:text-[#82BFFF] stroke-[1.8]" />
         </div>
-      </section>
+      </button>
 
-      {/* 2. Liquid Glass Showcase Banner Carousel */}
+      {/* 3. Liquid Glass Feature Carousel */}
       <div className="lg-enter lg-enter-2">
         <HomeBanners
           onApplyPreset={onApplyBannerPreset}
@@ -575,6 +572,99 @@ export const HomePage: React.FC<HomePageProps> = ({
           onNavigate={onNavigate}
         />
       </div>
+
+      {/* 4. Bugün / Bekleyen Etkinlikler */}
+      <section aria-label="Bugün" className="lg-enter lg-enter-3 space-y-3">
+        <div className="flex items-baseline justify-between gap-2 px-0.5">
+          <h2 className="text-[20px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] tracking-tight">
+            Bugün
+          </h2>
+          <span className="text-[12.5px] font-semibold text-[#64748B] dark:text-[#9CB2D4]">
+            {todayFormattedLabel}
+          </span>
+        </div>
+
+        <div className="rounded-[26px] soft-glass-card border border-white/85 dark:border-[#82BFFF]/22 p-4 sm:p-5 space-y-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_10px_24px_-16px_rgba(11,105,227,0.16)]">
+          <div className="flex items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2.5 min-w-0">
+              <span className="w-8 h-8 rounded-full bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] flex items-center justify-center shrink-0">
+                <ListTodo className="w-4 h-4" />
+              </span>
+              <span className="text-[14px] font-extrabold text-[#0B69E3] dark:text-[#82BFFF] truncate">
+                Bekleyen Etkinlikler
+              </span>
+            </div>
+            <span className="text-[11px] font-semibold text-[#64748B] dark:text-[#9CB2D4] shrink-0">
+              {dailyResetLabel}
+            </span>
+          </div>
+
+          <div className="space-y-2">
+            {pendingHomeworksCount > 0 && (
+              <button
+                type="button"
+                onClick={() => onNavigate('teacher')}
+                className="w-full rounded-[18px] bg-white/55 dark:bg-white/6 hover:bg-white/80 dark:hover:bg-white/10 border border-white/75 dark:border-white/12 px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <BookOpenCheck className="w-4 h-4 text-[#0B69E3] dark:text-[#82BFFF] shrink-0" />
+                  <span className="text-[13px] font-bold text-[#0F1E36] dark:text-[#EAF2FF] truncate">
+                    {pendingHomeworksCount} bekleyen öğretmen ödevi
+                  </span>
+                </div>
+                <ArrowRight className="w-3.5 h-3.5 text-[#0B69E3] dark:text-[#82BFFF] shrink-0" />
+              </button>
+            )}
+
+            {todayQuests.map((quest) => {
+              const pct = Math.min(100, Math.round((quest.current / Math.max(1, quest.target)) * 100));
+              return (
+                <button
+                  key={quest.id}
+                  type="button"
+                  onClick={() => onNavigate(quest.actionTab)}
+                  className="w-full rounded-[18px] bg-white/52 dark:bg-white/6 hover:bg-white/80 dark:hover:bg-white/10 border border-white/75 dark:border-white/12 px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer transition-colors"
+                >
+                  <span
+                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
+                      quest.completed
+                        ? 'bg-[#D8EAFF] dark:bg-[#0B69E3]/35 text-[#0B69E3] dark:text-[#82BFFF]'
+                        : 'bg-[#EEF5FF] dark:bg-white/10 text-[#415572] dark:text-[#B4C8E6]'
+                    }`}
+                  >
+                    {quest.completed ? (
+                      <CheckCircle2 className="w-3.5 h-3.5" />
+                    ) : (
+                      <Target className="w-3.5 h-3.5" />
+                    )}
+                  </span>
+                  <span className="min-w-0 flex-1 space-y-1">
+                    <span className="flex items-center justify-between gap-2">
+                      <span
+                        className={`text-[12.5px] font-bold truncate ${
+                          quest.completed
+                            ? 'text-[#64748B] dark:text-[#8CA4C9] line-through'
+                            : 'text-[#0F1E36] dark:text-[#EAF2FF]'
+                        }`}
+                      >
+                        {quest.title}
+                      </span>
+                      <span className="text-[11px] font-bold text-[#64748B] dark:text-[#9CB2D4] tabular-nums shrink-0">
+                        {quest.current}/{quest.target}
+                      </span>
+                    </span>
+                    <M3WavyLinearProgress
+                      percent={pct}
+                      completed={quest.completed}
+                      activeColor={quest.completed ? '#435E91' : '#0B69E3'}
+                    />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
 
       {/* 3. Clean 2×3 Subjects Grid */}
       <section aria-label="Derslerim" className="lg-enter lg-enter-3 space-y-3">

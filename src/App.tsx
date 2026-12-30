@@ -27,6 +27,15 @@ import {
   Sparkles,
   Camera,
   Snowflake,
+  Calendar,
+  BookOpen,
+  CalendarClock,
+  Target,
+  NotebookPen,
+  FileUp,
+  BookOpenCheck,
+  HelpCircle,
+  Info,
 } from 'lucide-react';
 import { NAV_CATEGORIES } from './data/navCategories';
 import { Navbar } from './components/Navbar';
@@ -34,14 +43,12 @@ import type { AccountSecurityTab } from './components/AccountSecurityModal';
 import { RobiMascotIcon } from './components/RobiMascotIcon';
 import { publishFriendStudyActivityInFirestore } from './services/firestoreSocial';
 import { HomePage, AppTab } from './components/HomePage';
-import { RightProgressSidebar } from './components/RightProgressSidebar';
+import { DayTimelineSidebar } from './components/DayTimelineSidebar';
 import type { BannerPresetPayload } from './components/HomeBanners';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { OkulGoStreakShareModal, triggerOkulGoStreakShareModal } from './components/OkulGoStreakShareModal';
 import { SoftGlassColorOrbs } from './components/SoftGlassColorOrbs';
 import { NewYearAtmosphere } from './components/NewYearAtmosphere';
-import { M3ExpressiveLoader } from './components/M3Expressive';
-import { AndroidSplashScreen, isAndroidDevice } from './components/AndroidSplashScreen';
 import { WelcomeLandingGate } from './components/WelcomeLandingGate';
 import { AdminFileItem, AISchedule, SavedScheduleItem, User } from './types';
 import { maskEmail } from './utils/maskSensitive';
@@ -121,9 +128,7 @@ const GAMES_UNDER_MAINTENANCE = true;
 const LEAGUES_UNDER_MAINTENANCE = true;
 
 const TabLoadingFallback: React.FC = () => (
-  <div className="w-full min-h-[260px] flex flex-col items-center justify-center p-8 text-center">
-    <M3ExpressiveLoader size="md" label="Yükleniyor..." />
-  </div>
+  <div className="w-full min-h-[200px]" aria-busy="true" />
 );
 
 const VALID_URL_TABS: ReadonlySet<AppTab> = new Set<AppTab>([
@@ -177,7 +182,6 @@ export default function App() {
   const [isSubscriptionModalOpen, setIsSubscriptionModalOpen] = useState(false);
   const [isUltraModalOpen, setIsUltraModalOpen] = useState(false);
   const [showIntro, setShowIntro] = useState(false);
-  const [showAndroidSplash, setShowAndroidSplash] = useState<boolean>(() => isAndroidDevice());
   const [isRobiChatOpen, setIsRobiChatOpen] = useState(false);
   const [currentSchedule, setCurrentSchedule] = useState<AISchedule | null>(null);
   const [activeScheduleId, setActiveScheduleId] = useState<string | null>(null);
@@ -248,15 +252,6 @@ export default function App() {
   const userRef = useRef<User | null>(user);
   userRef.current = user;
   const fabMenuRef = useRef<HTMLDivElement>(null);
-
-  const handleAndroidSplashComplete = useCallback(() => {
-    setShowAndroidSplash(false);
-    if (!userRef.current) {
-      setAuthInitialMode('login');
-      setAuthInitialRole('student');
-      setIsAuthModalOpen(true);
-    }
-  }, []);
 
   const handleToggleNewYearMode = useCallback(() => {
     setIsNewYearMode((prev) => !prev);
@@ -634,9 +629,6 @@ export default function App() {
   return (
     <>
       <NewYearAtmosphere enabled={isNewYearMode} />
-      {showAndroidSplash && (
-        <AndroidSplashScreen durationMs={2200} onComplete={handleAndroidSplashComplete} />
-      )}
       {!user ? (
         <WelcomeLandingGate
           onOpenAuth={openAuthModalWith}
@@ -722,23 +714,27 @@ export default function App() {
         </div>
       )}
 
-      {/* Desktop Shell: Soft Glass Navigation Rail + Center Canvas */}
-      <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto flex items-start gap-3 lg:px-4 lg:pt-3.5">
+      {/* Desktop Shell: Calm 3-Column Liquid Glass Layout */}
+      <div className="relative z-10 flex-1 w-full max-w-[1480px] mx-auto flex items-start gap-3.5 lg:px-4 lg:pt-3.5">
         <div
           className={`hidden lg:flex flex-col sticky top-[76px] z-30 shrink-0 print:hidden transition-[width] duration-200 ${
-            navRailCollapsed ? 'w-[78px]' : 'w-[198px]'
+            navRailCollapsed ? 'w-[68px]' : 'w-[222px]'
           }`}
         >
           <aside
             aria-label="Ana Gezinme Çubuğu"
-            className="flex flex-col w-full p-2 rounded-[26px] hyper-glass border gap-1"
+            className="flex flex-col w-full p-2.5 rounded-[28px] soft-glass-card border border-white/85 dark:border-[#82BFFF]/22 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_30px_-16px_rgba(11,105,227,0.16)] gap-1 max-h-[calc(100vh-92px)] overflow-y-auto no-scrollbar"
           >
-            {/* Soft Glass Rail Collapse/Expand Toggle Header */}
-            <div className={`flex items-center ${navRailCollapsed ? 'justify-center' : 'justify-between px-1.5'} pb-1`}>
+            {/* Calm Sidebar Brand / Collapse Header */}
+            <div className={`flex items-center ${navRailCollapsed ? 'justify-center' : 'justify-between px-2'} pb-1.5`}>
               {!navRailCollapsed && (
-                <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#415572] dark:text-[#B4C8E6]">
-                  Menü
-                </span>
+                <button
+                  type="button"
+                  onClick={() => navigateToTab('home')}
+                  className="text-[17px] font-extrabold tracking-tight text-[#0B69E3] dark:text-[#82BFFF] cursor-pointer"
+                >
+                  okulGO
+                </button>
               )}
               <button
                 type="button"
@@ -746,7 +742,7 @@ export default function App() {
                 aria-expanded={!navRailCollapsed}
                 aria-label={navRailCollapsed ? 'Gezinme çubuğunu genişlet' : 'Gezinme çubuğunu daralt'}
                 title={navRailCollapsed ? 'Menüyü Genişlet' : 'Menüyü Daralt'}
-                className="w-9 h-9 rounded-full hover:bg-white/60 dark:hover:bg-white/10 text-[#415572] dark:text-[#B4C8E6] flex items-center justify-center cursor-pointer transition-colors"
+                className="w-8 h-8 rounded-full hover:bg-white/60 dark:hover:bg-white/10 text-[#415572] dark:text-[#B4C8E6] flex items-center justify-center cursor-pointer transition-colors"
               >
                 {navRailCollapsed ? (
                   <PanelLeftOpen className="w-4 h-4" />
@@ -756,45 +752,16 @@ export default function App() {
               </button>
             </div>
 
-            <nav className="flex flex-col gap-1 w-full">
-              {[
-                {
-                  id: 'home' as const,
-                  label: 'Ana Sayfa',
-                  shortLabel: 'Ana Sayfa',
-                  icon: Home,
-                  activeWrap: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
-                  activeIcon: 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]',
-                  idleIcon: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
-                },
-                {
-                  id: 'robi' as const,
-                  label: 'Robi AI',
-                  shortLabel: 'Robi AI',
-                  icon: Bot,
-                  activeWrap: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
-                  activeIcon: 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]',
-                  idleIcon: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
-                },
-                {
-                  id: 'robiFiles' as const,
-                  label: 'Robi Files',
-                  shortLabel: 'Dosyalar',
-                  icon: FolderOpen,
-                  activeWrap: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
-                  activeIcon: 'bg-[#435E91] dark:bg-[#ADC6FF] text-white dark:text-[#112F60]',
-                  idleIcon: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
-                },
-                {
-                  id: 'social' as const,
-                  label: 'Sosyal Tünel',
-                  shortLabel: 'Sosyal',
-                  icon: Users,
-                  activeWrap: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
-                  activeIcon: 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]',
-                  idleIcon: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
-                },
-              ].map((navItem) => {
+            <nav className="flex flex-col gap-0.5 w-full">
+              {(
+                [
+                  { id: 'home', label: 'Genel Bakış', icon: Home },
+                  { id: 'view', label: 'Ders Programı', icon: Calendar },
+                  { id: 'creator', label: 'Program Oluştur', icon: Plus },
+                  { id: 'robi', label: 'Robi AI', icon: Bot },
+                  { id: 'robiFiles', label: 'Robi Files', icon: FolderOpen },
+                ] as const
+              ).map((navItem) => {
                 const Icon = navItem.icon;
                 const isActive = activeTab === navItem.id && !openCategoryId;
                 return (
@@ -803,120 +770,107 @@ export default function App() {
                     type="button"
                     title={navItem.label}
                     onClick={() => navigateToTab(navItem.id)}
-                    className={`w-full cursor-pointer transition-colors ${
+                    className={`w-full cursor-pointer transition-all rounded-full ${
                       navRailCollapsed
-                        ? 'flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-[24px]'
-                        : 'flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left'
+                        ? 'h-10 flex items-center justify-center'
+                        : 'flex items-center gap-3 px-3 py-2 text-left'
                     } ${
                       isActive
-                        ? `${navRailCollapsed ? 'text-[#041E49] dark:text-[#D3E3FD]' : navItem.activeWrap} font-extrabold`
-                        : 'hover:bg-white/60 dark:hover:bg-white/10 text-[#0F1E36] dark:text-[#EAF2FF] font-semibold'
+                        ? 'bg-[#D8EAFF]/90 dark:bg-[#0B69E3]/30 text-[#0B69E3] dark:text-[#82BFFF] font-extrabold shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]'
+                        : 'hover:bg-white/55 dark:hover:bg-white/8 text-[#1E2E47] dark:text-[#D9E6FA] font-semibold'
                     }`}
                   >
-                    <span
-                      className={`flex items-center justify-center shrink-0 rounded-full transition-colors border border-white/55 dark:border-[#82BFFF]/25 ${
-                        navRailCollapsed
-                          ? `w-14 h-8 ${isActive ? navItem.activeWrap : 'text-[#415572] dark:text-[#B4C8E6]'}`
-                          : `w-8 h-8 ${isActive ? navItem.activeIcon : navItem.idleIcon}`
-                      }`}
-                    >
-                      <Icon className="w-4 h-4" />
-                    </span>
-                    <span
-                      className={
-                        navRailCollapsed
-                          ? 'text-[10px] leading-tight text-center truncate max-w-full'
-                          : 'text-[13px] whitespace-nowrap'
-                      }
-                    >
-                      {navRailCollapsed ? navItem.shortLabel : navItem.label}
-                    </span>
+                    <Icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'stroke-[2.3]' : 'stroke-[1.9]'}`} />
+                    {!navRailCollapsed && (
+                      <span className="text-[13px] whitespace-nowrap truncate">
+                        {navItem.label}
+                      </span>
+                    )}
                   </button>
                 );
               })}
 
-              <div className="h-px bg-white/55 dark:bg-[#82BFFF]/18 my-1 mx-2" />
+              <div className="h-px bg-[#0B69E3]/10 dark:bg-white/10 my-2 mx-2" />
 
-              {railCategories
-                .filter((cat) => ['study', 'exams', 'maarif'].includes(cat.id))
-                .map((cat) => {
-                  const CatIcon = cat.icon;
-                  const hasActiveChild = cat.items.some((i) => i.id === activeTab);
-                  const isExpanded = openCategoryId === cat.id;
-                  const highlighted = openCategoryId ? isExpanded : hasActiveChild;
-
-                  return (
-                    <button
-                      key={cat.id}
-                      type="button"
-                      title={cat.label}
-                      aria-expanded={isExpanded}
-                      onClick={() => {
-                        setOpenCategoryId((prev) => (prev === cat.id ? null : cat.id));
-                        window.scrollTo({ top: 0, behavior: 'smooth' });
-                      }}
-                      className={`w-full cursor-pointer transition-colors ${
-                        navRailCollapsed
-                          ? 'flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-[24px]'
-                          : 'flex items-center justify-between gap-2 px-2.5 py-2 rounded-full text-left'
-                      } ${
-                        highlighted
-                          ? `${navRailCollapsed ? 'text-[#041E49] dark:text-[#D3E3FD]' : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'} font-extrabold`
-                          : 'hover:bg-white/60 dark:hover:bg-white/10 text-[#0F1E36] dark:text-[#EAF2FF] font-semibold'
-                      }`}
-                    >
-                      <span className={navRailCollapsed ? 'flex flex-col items-center gap-1 min-w-0 w-full' : 'flex items-center gap-2.5 min-w-0'}>
-                        <span
-                          className={
-                            navRailCollapsed
-                              ? `w-14 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                                  highlighted
-                                    ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B69E3] dark:text-[#82BFFF]'
-                                    : 'text-[#415572] dark:text-[#B4C8E6]'
-                                }`
-                              : `w-8 h-8 rounded-full border border-white/45 ${cat.accentGradient} text-white flex items-center justify-center shrink-0`
-                          }
-                        >
-                          <CatIcon className="w-4 h-4" />
-                        </span>
-                        <span
-                          className={
-                            navRailCollapsed
-                              ? 'text-[10px] leading-tight text-center truncate max-w-full'
-                              : 'text-[13px] truncate'
-                          }
-                        >
-                          {cat.label}
-                        </span>
+              {(
+                [
+                  { id: 'exams', label: 'Sınav Notları', icon: CalendarClock },
+                  { id: 'curriculum', label: 'Müfredat', icon: BookOpen },
+                  { id: 'tracker', label: 'Soru & Net', icon: Target },
+                  { id: 'teacher', label: 'Ödevler', icon: BookOpenCheck },
+                  { id: 'pomodoro', label: 'Pomodoro', icon: Clock },
+                  { id: 'notes', label: 'Robi Notes', icon: NotebookPen },
+                  { id: 'mistakes', label: 'Hata Kutusu', icon: AlertCircle },
+                  { id: 'resourceLesson', label: 'Robi STL', icon: FileUp },
+                ] as const
+              ).map((navItem) => {
+                const Icon = navItem.icon;
+                const isActive = activeTab === navItem.id && !openCategoryId;
+                return (
+                  <button
+                    key={navItem.id}
+                    type="button"
+                    title={navItem.label}
+                    onClick={() => navigateToTab(navItem.id)}
+                    className={`w-full cursor-pointer transition-all rounded-full ${
+                      navRailCollapsed
+                        ? 'h-9.5 flex items-center justify-center'
+                        : 'flex items-center gap-3 px-3 py-1.5 text-left'
+                    } ${
+                      isActive
+                        ? 'bg-[#D8EAFF]/90 dark:bg-[#0B69E3]/30 text-[#0B69E3] dark:text-[#82BFFF] font-extrabold'
+                        : 'hover:bg-white/55 dark:hover:bg-white/8 text-[#293A54] dark:text-[#C7D8F2] font-medium'
+                    }`}
+                  >
+                    <Icon className={`w-[17px] h-[17px] shrink-0 ${isActive ? 'stroke-[2.3]' : 'stroke-[1.85]'}`} />
+                    {!navRailCollapsed && (
+                      <span className="text-[12.5px] whitespace-nowrap truncate">
+                        {navItem.label}
                       </span>
-                      {!navRailCollapsed && (
-                        <ChevronRight
-                          className={`w-4 h-4 shrink-0 transition-transform ${
-                            highlighted ? 'translate-x-0.5 text-[#041E49] dark:text-[#D3E3FD]' : 'text-[#415572] dark:text-[#B4C8E6]'
-                          }`}
-                        />
-                      )}
-                    </button>
-                  );
-                })}
-            </nav>
+                    )}
+                  </button>
+                );
+              })}
 
-            <button
-              type="button"
-              onClick={() => navigateToTab('creator')}
-              title="Program Kur"
-              aria-label="Program Kur"
-              className={`mt-2 rounded-full border border-white/45 flex items-center justify-center gap-2 text-[13px] font-extrabold cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.48),0_8px_20px_-6px_rgba(11,105,227,0.32)] transition-transform active:scale-95 ${
-                navRailCollapsed ? 'w-12 h-12 mx-auto p-0' : 'w-full h-11 px-4'
-              } ${
-                activeTab === 'creator' && !openCategoryId
-                  ? 'bg-[#0854BA] dark:bg-[#A8D2FF] text-white dark:text-[#06285A]'
-                  : 'bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A]'
-              }`}
-            >
-              <Plus className="w-4 h-4 stroke-[2.75]" />
-              {!navRailCollapsed && <span>Program Kur</span>}
-            </button>
+              <div className="h-px bg-[#0B69E3]/10 dark:bg-white/10 my-2 mx-2" />
+
+              {(
+                [
+                  { id: 'games', label: 'Oyun Merkezi', icon: Gamepad2 },
+                  { id: 'leaderboard', label: 'Ligler', icon: Trophy },
+                  { id: 'social', label: 'Sosyal', icon: Users },
+                  { id: 'faq', label: 'Yardım & SSS', icon: HelpCircle },
+                  { id: 'about', label: 'Hakkımızda', icon: Info },
+                ] as const
+              ).map((navItem) => {
+                const Icon = navItem.icon;
+                const isActive = activeTab === navItem.id && !openCategoryId;
+                return (
+                  <button
+                    key={navItem.id}
+                    type="button"
+                    title={navItem.label}
+                    onClick={() => navigateToTab(navItem.id)}
+                    className={`w-full cursor-pointer transition-all rounded-full ${
+                      navRailCollapsed
+                        ? 'h-9.5 flex items-center justify-center'
+                        : 'flex items-center gap-3 px-3 py-1.5 text-left'
+                    } ${
+                      isActive
+                        ? 'bg-[#D8EAFF]/90 dark:bg-[#0B69E3]/30 text-[#0B69E3] dark:text-[#82BFFF] font-extrabold'
+                        : 'hover:bg-white/55 dark:hover:bg-white/8 text-[#415572] dark:text-[#AFC4E3] font-medium'
+                    }`}
+                  >
+                    <Icon className={`w-[16.5px] h-[16.5px] shrink-0 ${isActive ? 'stroke-[2.3]' : 'stroke-[1.8]'}`} />
+                    {!navRailCollapsed && (
+                      <span className="text-[12.5px] whitespace-nowrap truncate">
+                        {navItem.label}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </nav>
           </aside>
         </div>
 
@@ -1271,17 +1225,12 @@ export default function App() {
           </Suspense>
         </main>
 
-        {/* Right Progress Sidebar ("İlerleme Paneli") on Desktop Home */}
+        {/* Right Day Timeline Calendar Sidebar on Desktop Home */}
         {activeTab === 'home' && !activeCategory && (
-          <div className="hidden xl:flex flex-col sticky top-[76px] z-20 shrink-0 print:hidden w-[254px]">
-            <RightProgressSidebar
-              user={user}
+          <div className="hidden xl:flex flex-col sticky top-[76px] z-20 shrink-0 print:hidden w-[292px] 2xl:w-[318px]">
+            <DayTimelineSidebar
               currentSchedule={currentSchedule}
               onNavigate={navigateToTab}
-              onUserUpdated={handleUserUpdated}
-              streakRefreshTick={streakRefreshTick}
-              onStreakTouch={handleTouchStreak}
-              variant="sidebar"
             />
           </div>
         )}
