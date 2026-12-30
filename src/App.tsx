@@ -39,7 +39,6 @@ import type { BannerPresetPayload } from './components/HomeBanners';
 import { OfflineIndicator } from './components/OfflineIndicator';
 import { OkulGoStreakShareModal, triggerOkulGoStreakShareModal } from './components/OkulGoStreakShareModal';
 import { SoftGlassColorOrbs } from './components/SoftGlassColorOrbs';
-import { M3ShapeDefs } from './components/M3ShapeDefs';
 import { NewYearAtmosphere } from './components/NewYearAtmosphere';
 import { M3ExpressiveLoader } from './components/M3Expressive';
 import { AndroidSplashScreen, isAndroidDevice } from './components/AndroidSplashScreen';
@@ -634,7 +633,6 @@ export default function App() {
 
   return (
     <>
-      <M3ShapeDefs />
       <NewYearAtmosphere enabled={isNewYearMode} />
       {showAndroidSplash && (
         <AndroidSplashScreen durationMs={2200} onComplete={handleAndroidSplashComplete} />
@@ -724,7 +722,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Desktop Shell: Xiaomi HyperOS Soft Glass Navigation Rail + Center Canvas */}
+      {/* Desktop Shell: Soft Glass Navigation Rail + Center Canvas */}
       <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto flex items-start gap-3 lg:px-4 lg:pt-3.5">
         <div
           className={`hidden lg:flex flex-col sticky top-[76px] z-30 shrink-0 print:hidden transition-[width] duration-200 ${
@@ -735,10 +733,10 @@ export default function App() {
             aria-label="Ana Gezinme Çubuğu"
             className="flex flex-col w-full p-2 rounded-[26px] hyper-glass border gap-1"
           >
-            {/* M3 Expressive Rail Collapse/Expand Toggle Header */}
+            {/* Soft Glass Rail Collapse/Expand Toggle Header */}
             <div className={`flex items-center ${navRailCollapsed ? 'justify-center' : 'justify-between px-1.5'} pb-1`}>
               {!navRailCollapsed && (
-                <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#44474F] dark:text-[#C4C6D0]">
+                <span className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#415572] dark:text-[#B4C8E6]">
                   Menü
                 </span>
               )}
@@ -748,7 +746,7 @@ export default function App() {
                 aria-expanded={!navRailCollapsed}
                 aria-label={navRailCollapsed ? 'Gezinme çubuğunu genişlet' : 'Gezinme çubuğunu daralt'}
                 title={navRailCollapsed ? 'Menüyü Genişlet' : 'Menüyü Daralt'}
-                className="w-9 h-9 rounded-full hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#44474F] dark:text-[#C4C6D0] flex items-center justify-center cursor-pointer transition-colors"
+                className="w-9 h-9 rounded-full hover:bg-white/60 dark:hover:bg-white/10 text-[#415572] dark:text-[#B4C8E6] flex items-center justify-center cursor-pointer transition-colors"
               >
                 {navRailCollapsed ? (
                   <PanelLeftOpen className="w-4 h-4" />
@@ -765,9 +763,8 @@ export default function App() {
                   label: 'Ana Sayfa',
                   shortLabel: 'Ana Sayfa',
                   icon: Home,
-                  poly: 'm3-poly-12',
                   activeWrap: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
-                  activeIcon: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]',
+                  activeIcon: 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]',
                   idleIcon: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
                 },
                 {
@@ -775,7 +772,6 @@ export default function App() {
                   label: 'Robi AI',
                   shortLabel: 'Robi AI',
                   icon: Bot,
-                  poly: 'm3-shape-clover',
                   activeWrap: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
                   activeIcon: 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]',
                   idleIcon: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
@@ -785,7 +781,6 @@ export default function App() {
                   label: 'Robi Files',
                   shortLabel: 'Dosyalar',
                   icon: FolderOpen,
-                  poly: 'm3-poly',
                   activeWrap: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
                   activeIcon: 'bg-[#435E91] dark:bg-[#ADC6FF] text-white dark:text-[#112F60]',
                   idleIcon: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
@@ -795,9 +790,8 @@ export default function App() {
                   label: 'Sosyal Tünel',
                   shortLabel: 'Sosyal',
                   icon: Users,
-                  poly: 'm3-shape-flower',
                   activeWrap: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
-                  activeIcon: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]',
+                  activeIcon: 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]',
                   idleIcon: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
                 },
               ].map((navItem) => {
@@ -809,21 +803,21 @@ export default function App() {
                     type="button"
                     title={navItem.label}
                     onClick={() => navigateToTab(navItem.id)}
-                    className={`w-full cursor-pointer m3-morph-pill transition-colors ${
+                    className={`w-full cursor-pointer transition-colors ${
                       navRailCollapsed
-                        ? 'flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-[20px]'
+                        ? 'flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-[24px]'
                         : 'flex items-center gap-2.5 px-2.5 py-2 rounded-full text-left'
                     } ${
                       isActive
                         ? `${navRailCollapsed ? 'text-[#041E49] dark:text-[#D3E3FD]' : navItem.activeWrap} font-extrabold`
-                        : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
+                        : 'hover:bg-white/60 dark:hover:bg-white/10 text-[#0F1E36] dark:text-[#EAF2FF] font-semibold'
                     }`}
                   >
                     <span
-                      className={`flex items-center justify-center shrink-0 transition-colors ${
+                      className={`flex items-center justify-center shrink-0 rounded-full transition-colors border border-white/55 dark:border-[#82BFFF]/25 ${
                         navRailCollapsed
-                          ? `w-14 h-8 rounded-full ${isActive ? navItem.activeWrap : 'text-[#44474F] dark:text-[#C4C6D0]'}`
-                          : `w-8 h-8 ${navItem.poly} ${isActive ? navItem.activeIcon : navItem.idleIcon}`
+                          ? `w-14 h-8 ${isActive ? navItem.activeWrap : 'text-[#415572] dark:text-[#B4C8E6]'}`
+                          : `w-8 h-8 ${isActive ? navItem.activeIcon : navItem.idleIcon}`
                       }`}
                     >
                       <Icon className="w-4 h-4" />
@@ -841,7 +835,7 @@ export default function App() {
                 );
               })}
 
-              <div className="h-px bg-[#C4C6D0]/70 dark:bg-[#44474F] my-1 mx-2" />
+              <div className="h-px bg-white/55 dark:bg-[#82BFFF]/18 my-1 mx-2" />
 
               {railCategories
                 .filter((cat) => ['study', 'exams', 'maarif'].includes(cat.id))
@@ -861,14 +855,14 @@ export default function App() {
                         setOpenCategoryId((prev) => (prev === cat.id ? null : cat.id));
                         window.scrollTo({ top: 0, behavior: 'smooth' });
                       }}
-                      className={`w-full cursor-pointer m3-morph-pill transition-colors ${
+                      className={`w-full cursor-pointer transition-colors ${
                         navRailCollapsed
-                          ? 'flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-[20px]'
+                          ? 'flex flex-col items-center justify-center gap-1 py-1.5 px-1 rounded-[24px]'
                           : 'flex items-center justify-between gap-2 px-2.5 py-2 rounded-full text-left'
                       } ${
                         highlighted
                           ? `${navRailCollapsed ? 'text-[#041E49] dark:text-[#D3E3FD]' : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'} font-extrabold`
-                          : 'hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] font-semibold'
+                          : 'hover:bg-white/60 dark:hover:bg-white/10 text-[#0F1E36] dark:text-[#EAF2FF] font-semibold'
                       }`}
                     >
                       <span className={navRailCollapsed ? 'flex flex-col items-center gap-1 min-w-0 w-full' : 'flex items-center gap-2.5 min-w-0'}>
@@ -877,10 +871,10 @@ export default function App() {
                             navRailCollapsed
                               ? `w-14 h-8 rounded-full flex items-center justify-center shrink-0 ${
                                   highlighted
-                                    ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA]'
-                                    : 'text-[#44474F] dark:text-[#C4C6D0]'
+                                    ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B69E3] dark:text-[#82BFFF]'
+                                    : 'text-[#415572] dark:text-[#B4C8E6]'
                                 }`
-                              : `w-8 h-8 m3-shape-squircle ${cat.accentGradient} text-white flex items-center justify-center shrink-0`
+                              : `w-8 h-8 rounded-full border border-white/45 ${cat.accentGradient} text-white flex items-center justify-center shrink-0`
                           }
                         >
                           <CatIcon className="w-4 h-4" />
@@ -898,7 +892,7 @@ export default function App() {
                       {!navRailCollapsed && (
                         <ChevronRight
                           className={`w-4 h-4 shrink-0 transition-transform ${
-                            highlighted ? 'translate-x-0.5 text-[#041E49] dark:text-[#D3E3FD]' : 'text-[#747780] dark:text-[#C4C6D0]'
+                            highlighted ? 'translate-x-0.5 text-[#041E49] dark:text-[#D3E3FD]' : 'text-[#415572] dark:text-[#B4C8E6]'
                           }`}
                         />
                       )}
@@ -912,12 +906,12 @@ export default function App() {
               onClick={() => navigateToTab('creator')}
               title="Program Kur"
               aria-label="Program Kur"
-              className={`mt-2 m3e-fab-square flex items-center justify-center gap-2 text-[13px] font-extrabold cursor-pointer ${
+              className={`mt-2 rounded-full border border-white/45 flex items-center justify-center gap-2 text-[13px] font-extrabold cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.48),0_8px_20px_-6px_rgba(11,105,227,0.32)] transition-transform active:scale-95 ${
                 navRailCollapsed ? 'w-12 h-12 mx-auto p-0' : 'w-full h-11 px-4'
               } ${
                 activeTab === 'creator' && !openCategoryId
-                  ? 'bg-[#0842A0] dark:bg-[#C2D9FF] text-white dark:text-[#062E6F] !rounded-full'
-                  : 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
+                  ? 'bg-[#0854BA] dark:bg-[#A8D2FF] text-white dark:text-[#06285A]'
+                  : 'bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A]'
               }`}
             >
               <Plus className="w-4 h-4 stroke-[2.75]" />
@@ -1293,43 +1287,41 @@ export default function App() {
         )}
       </div>
 
-      <footer className="relative z-10 print:hidden border-t hyper-glass pt-5 pb-36 lg:pb-14 text-center text-xs text-slate-600 dark:text-slate-300">
+      <footer className="relative z-10 print:hidden border-t hyper-glass pt-5 pb-36 lg:pb-14 text-center text-xs text-[#415572] dark:text-[#B4C8E6]">
         <div className="max-w-[1440px] mx-auto px-5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <span className="font-bold text-slate-800 dark:text-slate-100">
+          <span className="font-bold text-[#0F1E36] dark:text-[#EAF2FF]">
             © 2026 okulGO AI · Türkiye Yüzyılı Maarif Modeli Uyumlu Ortaokul Çalışma Platformu
           </span>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-medium">
-            <span>Bcrypt Güvenli Hesap</span>
-            <span aria-hidden="true">·</span>
+          <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-bold">
+            <span className="px-3 py-1 rounded-full hyper-capsule-glass text-[#415572] dark:text-[#B4C8E6]">
+              Bcrypt Güvenli Hesap
+            </span>
             <button
               type="button"
               onClick={() => navigateToTab('faq')}
-              className="font-bold text-[#0D84FF] dark:text-sky-400 hover:underline cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full hyper-capsule-glass text-[#0B69E3] dark:text-[#82BFFF] cursor-pointer"
             >
-              Sıkça Sorulan Sorular (SSS)
+              SSS
             </button>
-            <span aria-hidden="true">·</span>
             <button
               type="button"
               onClick={() => navigateToTab('about')}
-              className="font-bold text-[#0D84FF] dark:text-sky-400 hover:underline cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full hyper-capsule-glass text-[#0B69E3] dark:text-[#82BFFF] cursor-pointer"
             >
-              Hakkımızda, Kurucular &amp; Tasarımcılarımız
+              Hakkımızda &amp; Kurucular
             </button>
-            <span aria-hidden="true">·</span>
             <a
               href="/gizlilik.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="font-bold text-[#0D84FF] dark:text-sky-400 hover:underline cursor-pointer"
+              className="px-3.5 py-1.5 rounded-full hyper-capsule-glass text-[#0B69E3] dark:text-[#82BFFF] cursor-pointer"
             >
               Gizlilik Politikası
             </a>
-            <span aria-hidden="true">·</span>
             <button
               type="button"
               onClick={() => setShowIntro(true)}
-              className="px-4 py-1.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white font-bold cursor-pointer transition-colors shadow-sm"
+              className="px-4 py-1.5 rounded-full bg-[#0B69E3]/90 hover:bg-[#0854BA] border border-white/45 text-white font-bold cursor-pointer transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_12px_-4px_rgba(11,105,227,0.34)]"
             >
               okulGO Tanıtımını İzle
             </button>
@@ -1337,26 +1329,47 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Mobile M3 Expressive Floating Toolbar + Detached Rounded-Square Robi FAB (< lg) */}
+      {/* Unified Mobile Soft Glass Bottom Navigation Bar (< lg) */}
       <nav
         aria-label="Mobil Alt Gezinme Çubuğu"
-        className="lg:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3 right-3 max-w-md mx-auto z-50 print:hidden flex items-center justify-center gap-2.5 pointer-events-none"
+        className="lg:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 z-50 print:hidden flex justify-center pointer-events-none"
       >
-        <div className="pointer-events-auto m3e-floating-toolbar flex-1 max-w-[360px] h-[64px] px-1.5 sm:px-2 flex items-center justify-around gap-0.5 sm:gap-1">
+        <div className="pointer-events-auto hyper-dock w-full max-w-[440px] h-[64px] px-1.5 sm:px-2 grid grid-cols-5 items-center gap-0.5 sm:gap-1">
           {[
-            { id: 'home' as const, label: 'Ana Sayfa', icon: Home, activeBg: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]' },
-            { id: 'social' as const, label: 'Sosyal', icon: Users, activeBg: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]' },
+            {
+              id: 'home' as const,
+              label: 'Ana Sayfa',
+              icon: Home,
+              activeBg:
+                'bg-gradient-to-b from-[#D8EAFF]/90 to-[#B7D7FF]/75 dark:from-[#1658BF]/80 dark:to-[#0C3B8B]/72 border border-white/90 dark:border-[#82BFFF]/45 text-[#041E49] dark:text-[#EAF2FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_12px_-3px_rgba(11,105,227,0.28)]',
+            },
+            {
+              id: 'social' as const,
+              label: 'Sosyal',
+              icon: Users,
+              activeBg:
+                'bg-gradient-to-b from-[#EAE4FF]/90 to-[#D4C9FF]/75 dark:from-[#574DA6]/80 dark:to-[#3E3580]/72 border border-white/90 dark:border-[#C9BFFF]/40 text-[#1A124F] dark:text-[#F0ECFF] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_12px_-3px_rgba(94,86,153,0.28)]',
+            },
+            {
+              id: 'robi' as const,
+              label: 'Robi',
+              isRobi: true,
+              activeBg:
+                'bg-gradient-to-b from-[#1A84FF]/92 to-[#095AD1]/86 dark:from-[#96CBFF]/90 dark:to-[#6FAFF8]/82 border border-white/75 text-white dark:text-[#06285A] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_6px_16px_-4px_rgba(11,105,227,0.38)]',
+            },
             {
               id: 'pomodoro' as const,
               label: 'Odak',
               icon: Clock,
-              activeBg: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
+              activeBg:
+                'bg-gradient-to-b from-[#D8EAFF]/90 to-[#B7D7FF]/75 dark:from-[#1658BF]/80 dark:to-[#0C3B8B]/72 border border-white/90 dark:border-[#82BFFF]/45 text-[#041E49] dark:text-[#EAF2FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_12px_-3px_rgba(11,105,227,0.28)]',
             },
             {
               id: 'more' as const,
               label: 'Diğer',
               icon: LayoutGrid,
-              activeBg: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
+              activeBg:
+                'bg-gradient-to-b from-[#D8EAFF]/90 to-[#B7D7FF]/75 dark:from-[#1658BF]/80 dark:to-[#0C3B8B]/72 border border-white/90 dark:border-[#82BFFF]/45 text-[#041E49] dark:text-[#EAF2FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_12px_-3px_rgba(11,105,227,0.28)]',
               badge: mistakeSummary.totalDue > 0 ? mistakeSummary.totalDue : 0,
             },
           ].map((item) => {
@@ -1376,13 +1389,20 @@ export default function App() {
                     navigateToTab(item.id);
                   }
                 }}
-                className={`relative flex flex-col items-center justify-center h-[48px] flex-1 min-w-0 px-1 rounded-full m3e-pill-action cursor-pointer transition-all ${
+                aria-label={item.isRobi ? 'Robi AI' : item.label}
+                className={`relative flex flex-col items-center justify-center h-[50px] min-h-[44px] w-full min-w-0 px-0.5 rounded-full hyper-pill-btn cursor-pointer transition-[transform,background-color,box-shadow] ${
                   isActive
                     ? item.activeBg
-                    : 'text-[#44474F] dark:text-[#C4C6D0] hover:bg-[#EBF0F7] dark:hover:bg-[#32353E]'
+                    : item.isRobi
+                    ? 'border border-transparent hover:border-white/75 dark:hover:border-[#82BFFF]/25 text-[#0B69E3] dark:text-[#82BFFF] hover:bg-white/55 dark:hover:bg-white/10'
+                    : 'border border-transparent hover:border-white/75 dark:hover:border-[#82BFFF]/25 text-[#223654] dark:text-[#C4D6F2] hover:bg-white/55 dark:hover:bg-white/10'
                 }`}
               >
-                <Icon className={`w-[19px] h-[19px] ${isActive ? 'stroke-[2.4]' : 'stroke-[2]'}`} />
+                {item.isRobi ? (
+                  <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-[22px] h-[22px] shrink-0" />
+                ) : (
+                  Icon && <Icon className={`w-[19px] h-[19px] shrink-0 ${isActive ? 'stroke-[2.4]' : 'stroke-[2]'}`} />
+                )}
                 <span className="text-[9.5px] sm:text-[10px] leading-tight mt-0.5 whitespace-nowrap font-bold">
                   {item.label}
                 </span>
@@ -1395,25 +1415,9 @@ export default function App() {
             );
           })}
         </div>
-
-        {/* Detached M3 Expressive Rounded-Square Robi AI FAB */}
-        <button
-          type="button"
-          onClick={() => navigateToTab('robi')}
-          aria-label="Robi AI"
-          title="Robi AI"
-          className={`pointer-events-auto w-[64px] h-[64px] m3e-fab-square shrink-0 flex flex-col items-center justify-center gap-0.5 cursor-pointer shadow-[0_8px_22px_-6px_rgba(11,87,208,0.35)] ${
-            !openCategoryId && activeTab === 'robi'
-              ? 'bg-[#E5DEFF] text-[#1A124F] dark:bg-[#C9BFFF] dark:text-[#2F2767] !rounded-full'
-              : 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
-          }`}
-        >
-          <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-7 h-7" />
-          <span className="text-[9px] font-extrabold leading-none tracking-tight">Robi</span>
-        </button>
       </nav>
 
-      {/* "Diğer" All Tools Panel — Material 3 Expressive Directory */}
+      {/* "Diğer" All Tools Panel — Soft & Capsule Glass Directory */}
       {mobileSheetOpen && (
         <div
           className="fixed inset-0 z-50 print:hidden flex flex-col justify-end lg:items-center lg:justify-center lg:p-6"
@@ -1426,19 +1430,19 @@ export default function App() {
             className="absolute inset-0 bg-[#0B0E14]/70"
           />
           <div className="relative z-10 w-full lg:max-w-[780px] rounded-t-[30px] lg:rounded-[30px] ultra-solid-panel border text-[#0F1E36] dark:text-[#EAF2FF] shadow-xl max-h-[86dvh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
-            {/* Expressive Sheet Header */}
+            {/* Sheet Header */}
             <div className="px-4 sm:px-5 pt-2.5 pb-3 shrink-0 space-y-2.5 border-b border-white/60 dark:border-white/10">
-              <div className="w-10 h-1 rounded-full bg-[#747780]/40 dark:bg-[#8E909A]/50 mx-auto lg:hidden" />
+              <div className="w-10 h-1 rounded-full bg-[#415572]/35 dark:bg-[#B4C8E6]/40 mx-auto lg:hidden" />
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <span className="w-11 h-11 m3-poly-12 bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA] flex items-center justify-center shrink-0">
+                  <span className="w-11 h-11 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B69E3] dark:text-[#82BFFF] border border-white/80 dark:border-[#82BFFF]/25 flex items-center justify-center shrink-0">
                     <LayoutGrid className="w-5 h-5" />
                   </span>
                   <div className="min-w-0">
-                    <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-[#191C22] dark:text-[#E1E2EA] truncate">
+                    <h2 className="text-base sm:text-lg font-extrabold tracking-tight text-[#0F1E36] dark:text-[#EAF2FF] truncate">
                       Tüm Araçlar
                     </h2>
-                    <p className="text-[11px] font-semibold text-[#44474F] dark:text-[#C4C6D0] truncate">
+                    <p className="text-[11px] font-semibold text-[#415572] dark:text-[#B4C8E6] truncate">
                       {user?.grade || '7. Sınıf'} · Maarif Çalışma Merkezi
                     </p>
                   </div>
@@ -1447,7 +1451,7 @@ export default function App() {
                   type="button"
                   onClick={() => setMobileSheetOpen(false)}
                   aria-label="Menüyü kapat"
-                  className="w-10 h-10 m3-poly bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] flex items-center justify-center text-[#191C22] dark:text-[#E1E2EA] cursor-pointer shrink-0 transition-colors"
+                  className="w-10 h-10 rounded-full hyper-capsule-glass flex items-center justify-center text-[#0F1E36] dark:text-[#EAF2FF] cursor-pointer shrink-0 transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1456,9 +1460,9 @@ export default function App() {
 
             {/* Scrollable Body */}
             <div className="flex-1 overflow-y-auto px-4 sm:px-6 pb-6 space-y-4">
-              {/* Mobile Account Strip */}
+              {/* Mobile Account Strip Capsule */}
               {user && (
-                <div className="lg:hidden rounded-[24px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3 flex items-center justify-between gap-2.5">
+                <div className="lg:hidden rounded-full hyper-capsule-glass p-2.5 pl-3 flex items-center justify-between gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -1467,14 +1471,14 @@ export default function App() {
                     }}
                     className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer"
                   >
-                    <div className="w-10 h-10 m3-poly-12 bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] font-extrabold text-sm flex items-center justify-center shrink-0">
+                    <div className="w-10 h-10 rounded-full bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] font-extrabold text-sm flex items-center justify-center shrink-0 border border-white/50">
                       {(user.name || 'O').slice(0, 1).toUpperCase()}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-xs font-extrabold text-[#191C22] dark:text-[#E1E2EA] truncate">
+                      <div className="text-xs font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] truncate">
                         {user.username ? `@${user.username}` : user.name}
                       </div>
-                      <div className="text-[10.5px] font-semibold text-[#44474F] dark:text-[#C4C6D0] truncate">
+                      <div className="text-[10.5px] font-semibold text-[#415572] dark:text-[#B4C8E6] truncate">
                         {user.role === 'admin'
                           ? 'Super okulGO · Profili Aç'
                           : user.role === 'teacher'
@@ -1492,9 +1496,9 @@ export default function App() {
                       }}
                       title="Super okulGO"
                       aria-label="Super okulGO"
-                      className={`w-9 h-9 m3-poly flex items-center justify-center cursor-pointer ${
+                      className={`w-9 h-9 rounded-full flex items-center justify-center cursor-pointer border border-white/60 dark:border-[#82BFFF]/25 ${
                         user.role === 'admin'
-                          ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
+                          ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]'
                           : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
                       }`}
                     >
@@ -1508,7 +1512,7 @@ export default function App() {
                       }}
                       title="Çıkış Yap"
                       aria-label="Çıkış Yap"
-                      className="w-9 h-9 m3-poly bg-[#FFFFFF] dark:bg-[#272A33] text-[#44474F] dark:text-[#C4C6D0] hover:text-[#BA1A1A] dark:hover:text-[#FFB4AB] flex items-center justify-center cursor-pointer"
+                      className="w-9 h-9 rounded-full hyper-capsule-glass text-[#415572] dark:text-[#B4C8E6] hover:text-[#BA1A1A] dark:hover:text-[#FFB4AB] flex items-center justify-center cursor-pointer"
                     >
                       <LogOut className="w-4 h-4" />
                     </button>
@@ -1516,14 +1520,13 @@ export default function App() {
                 </div>
               )}
 
-              {/* Balanced 4x2 Expressive Quick Actions Grid */}
+              {/* Balanced 4x2 Soft Glass Capsule Quick Actions Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
                 {[
                   {
                     id: 'creator',
                     label: 'Program Kur',
                     icon: Rocket,
-                    poly: 'm3-poly-12',
                     featured: true,
                     tint: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
                     onClick: () => navigateToTab('creator'),
@@ -1532,7 +1535,6 @@ export default function App() {
                     id: 'robi',
                     label: 'Robi AI',
                     icon: Bot,
-                    poly: 'm3-poly-12',
                     tint: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
                     onClick: () => navigateToTab('robi'),
                   },
@@ -1540,7 +1542,6 @@ export default function App() {
                     id: 'robiFiles',
                     label: 'Robi Files',
                     icon: FolderOpen,
-                    poly: 'm3-poly',
                     tint: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
                     onClick: () => navigateToTab('robiFiles'),
                   },
@@ -1548,7 +1549,6 @@ export default function App() {
                     id: 'avatar',
                     label: 'Robi Avatar',
                     icon: Palette,
-                    poly: 'm3-poly-7',
                     tint: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
                     onClick: () => {
                       setMobileSheetOpen(false);
@@ -1559,7 +1559,6 @@ export default function App() {
                     id: 'mistakes',
                     label: 'Hata Kutusu',
                     icon: AlertCircle,
-                    poly: 'm3-poly-7',
                     tint: 'bg-[#FFDEAA] dark:bg-[#5E4200] text-[#281800] dark:text-[#FFDEAA]',
                     badge: mistakeSummary.totalDue,
                     badgeColor: 'bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800]',
@@ -1569,7 +1568,6 @@ export default function App() {
                     id: 'optical',
                     label: 'Optik AI',
                     icon: ScanLine,
-                    poly: 'm3-poly',
                     tint: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
                     onClick: () => navigateToTab('optical'),
                   },
@@ -1577,7 +1575,6 @@ export default function App() {
                     id: 'leaderboard',
                     label: 'Ligler',
                     icon: Trophy,
-                    poly: 'm3-poly-12',
                     tint: 'bg-[#FFDEAA] dark:bg-[#5E4200] text-[#281800] dark:text-[#FFDEAA]',
                     onClick: () => navigateToTab('leaderboard'),
                   },
@@ -1585,7 +1582,6 @@ export default function App() {
                     id: 'teacher',
                     label: 'Öğretmen',
                     icon: GraduationCap,
-                    poly: 'm3-poly',
                     tint: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
                     onClick: () => navigateToTab('teacher'),
                   },
@@ -1597,16 +1593,16 @@ export default function App() {
                       key={action.id}
                       type="button"
                       onClick={action.onClick}
-                      className={`relative m3e-squircle-tile p-3 flex items-center gap-2.5 text-left cursor-pointer group ${
+                      className={`relative rounded-full p-2.5 pr-3.5 flex items-center gap-2.5 text-left cursor-pointer group transition-colors ${
                         action.featured || isCurrent
-                          ? 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
-                          : 'bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] text-[#191C22] dark:text-[#E1E2EA]'
+                          ? 'bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A] border border-white/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]'
+                          : 'hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF]'
                       }`}
                     >
                       <span
-                        className={`w-9 h-9 ${action.poly} flex items-center justify-center shrink-0 ${
+                        className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border border-white/60 dark:border-[#82BFFF]/25 ${
                           action.featured || isCurrent
-                            ? 'bg-white/20 dark:bg-[#062E6F]/15 text-white dark:text-[#062E6F]'
+                            ? 'bg-white/20 dark:bg-[#06285A]/15 text-white dark:text-[#06285A]'
                             : action.tint
                         }`}
                       >
@@ -1617,7 +1613,7 @@ export default function App() {
                       </span>
                       {action.badge && action.badge > 0 ? (
                         <span
-                          className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full ${action.badgeColor} text-[9px] font-extrabold flex items-center justify-center border-2 border-[#FFFFFF] dark:border-[#1C2028] tabular-nums`}
+                          className={`absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full ${action.badgeColor} text-[9px] font-extrabold flex items-center justify-center border-2 border-white dark:border-[#0B1C3A] tabular-nums`}
                         >
                           {action.badge > 99 ? '99+' : action.badge}
                         </span>
@@ -1627,15 +1623,15 @@ export default function App() {
                 })}
               </div>
 
-              {/* Expressive Settings Strip: Connected Grade Switcher + Theme + Yılbaşı Modu */}
+              {/* Soft & Capsule Glass Settings Strip: Frosted Grade Switcher + Theme + Yılbaşı Modu */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                 {user && (
-                  <div className="sm:col-span-12 rounded-[24px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3 flex flex-col gap-2">
-                    <div className="flex items-center gap-1.5 px-1 text-[11px] font-extrabold text-[#44474F] dark:text-[#C4C6D0]">
-                      <GraduationCap className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
+                  <div className="sm:col-span-12 rounded-[26px] soft-glass-card border p-3 flex flex-col gap-2">
+                    <div className="flex items-center gap-1.5 px-1 text-[11px] font-extrabold text-[#415572] dark:text-[#B4C8E6]">
+                      <GraduationCap className="w-3.5 h-3.5 text-[#0B69E3] dark:text-[#82BFFF]" />
                       <span>Sınıf Seçimi</span>
                     </div>
-                    <div className="m3e-group grid grid-cols-2 sm:grid-cols-4 gap-1 sm:gap-0 w-full">
+                    <div className="hyper-capsule-track !rounded-[24px] sm:!rounded-full grid grid-cols-2 sm:grid-cols-4 gap-1 w-full">
                       {(['5. Sınıf', '6. Sınıf', '7. Sınıf', '8. Sınıf (LGS)'] as MaarifGradeKey[]).map((gr) => {
                         const active = user.grade === gr;
                         return (
@@ -1645,10 +1641,10 @@ export default function App() {
                             disabled={changingGrade}
                             data-active={active ? 'true' : 'false'}
                             onClick={() => handleChangeGrade(gr)}
-                            className={`m3e-group-btn h-9 px-2.5 text-[11.5px] font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
+                            className={`hyper-capsule-btn h-9 px-2.5 text-[11.5px] font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
                               active
-                                ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
-                                : 'bg-[#FFFFFF] dark:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0]'
+                                ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]'
+                                : 'bg-transparent text-[#0F1E36] dark:text-[#EAF2FF] hover:bg-white/55 dark:hover:bg-white/10'
                             }`}
                           >
                             <span>{gr.replace(' (LGS)', '')}</span>
@@ -1663,10 +1659,10 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsDarkMode((prev) => !prev)}
-                  className="sm:col-span-6 m3e-squircle-tile bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer group"
+                  className="sm:col-span-6 rounded-full hyper-capsule-glass p-2.5 px-3.5 flex items-center justify-between gap-2.5 text-left cursor-pointer group"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <span className="w-9 h-9 m3-poly-12 bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA] flex items-center justify-center shrink-0">
+                    <span className="w-9 h-9 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B69E3] dark:text-[#82BFFF] border border-white/70 dark:border-[#82BFFF]/25 flex items-center justify-center shrink-0">
                       {isDarkMode ? (
                         <Sun className="w-4 h-4" />
                       ) : (
@@ -1674,15 +1670,15 @@ export default function App() {
                       )}
                     </span>
                     <div className="min-w-0">
-                      <div className="text-[12px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-tight">
+                      <div className="text-[12px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight">
                         Görünüm
                       </div>
-                      <div className="text-[11px] font-semibold text-[#0B57D0] dark:text-[#A8C7FA]">
+                      <div className="text-[11px] font-semibold text-[#0B69E3] dark:text-[#82BFFF]">
                         {isDarkMode ? 'Koyu Mod' : 'Açık Mod'}
                       </div>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#272A33] text-[10.5px] font-extrabold text-[#041E49] dark:text-[#D3E3FD] shrink-0 whitespace-nowrap">
+                  <span className="px-3 py-1 rounded-full soft-glass-sub border text-[10.5px] font-extrabold text-[#041E49] dark:text-[#D3E3FD] shrink-0 whitespace-nowrap">
                     Değiştir
                   </span>
                 </button>
@@ -1690,18 +1686,18 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleToggleNewYearMode}
-                  className={`sm:col-span-6 m3e-squircle-tile border p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer group ${
+                  className={`sm:col-span-6 rounded-full border p-2.5 px-3.5 flex items-center justify-between gap-2.5 text-left cursor-pointer group ${
                     isNewYearMode
                       ? 'bg-[#FFDAD6] dark:bg-[#5C1418] border-[#B3261E]/30 dark:border-[#FFB4AB]/30 text-[#410002] dark:text-[#FFDAD6]'
-                      : 'bg-[#F1F4FA] dark:bg-[#181C23] border-[#C4C6D0] dark:border-[#44474F] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] text-[#191C22] dark:text-[#E1E2EA]'
+                      : 'hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF]'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className={`w-9 h-9 m3-poly-12 flex items-center justify-center shrink-0 ${
+                      className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border border-white/60 dark:border-[#82BFFF]/25 ${
                         isNewYearMode
                           ? 'bg-[#B3261E] dark:bg-[#FFB4AB] text-white dark:text-[#690005]'
-                          : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA]'
+                          : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B69E3] dark:text-[#82BFFF]'
                       }`}
                     >
                       <Snowflake className="w-4 h-4" />
@@ -1716,10 +1712,10 @@ export default function App() {
                     </div>
                   </div>
                   <span
-                    className={`px-2.5 py-1 rounded-full text-[10.5px] font-extrabold shrink-0 whitespace-nowrap ${
+                    className={`px-3 py-1 rounded-full text-[10.5px] font-extrabold shrink-0 whitespace-nowrap ${
                       isNewYearMode
                         ? 'bg-[#146C2E] text-white dark:bg-[#88D99B] dark:text-[#003917]'
-                        : 'bg-[#FFFFFF] dark:bg-[#272A33] text-[#041E49] dark:text-[#D3E3FD]'
+                        : 'soft-glass-sub border text-[#041E49] dark:text-[#D3E3FD]'
                     }`}
                   >
                     {isNewYearMode ? 'Açık' : 'Aç'}
@@ -1727,27 +1723,27 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Clean Expressive Categorized Directory */}
+              {/* Clean Categorized Soft Glass Directory */}
               <div className="space-y-3">
                 {NAV_CATEGORIES.map((cat) => {
                   const CatIcon = cat.icon;
                   return (
                     <section
                       key={cat.id}
-                      className="rounded-[26px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3.5 sm:p-4 space-y-3"
+                      className="rounded-[26px] soft-glass-card border p-3.5 sm:p-4 space-y-3"
                     >
                       <div className="flex items-center justify-between gap-2.5 px-0.5">
                         <div className="flex items-center gap-3 min-w-0">
                           <span
-                            className={`w-9 h-9 m3-poly-12 ${cat.accentGradient} text-white flex items-center justify-center shrink-0`}
+                            className={`w-9 h-9 rounded-full ${cat.accentGradient} text-white border border-white/50 flex items-center justify-center shrink-0`}
                           >
                             <CatIcon className="w-4 h-4" />
                           </span>
                           <div className="min-w-0">
-                            <h3 className="text-[13px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-tight">
+                            <h3 className="text-[13px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight">
                               {cat.title}
                             </h3>
-                            <p className="text-[10.5px] font-medium text-[#44474F] dark:text-[#C4C6D0] leading-snug">
+                            <p className="text-[10.5px] font-medium text-[#415572] dark:text-[#B4C8E6] leading-snug">
                               {cat.subtitle}
                             </p>
                           </div>
@@ -1758,26 +1754,24 @@ export default function App() {
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        {cat.items.map((item, idx) => {
+                        {cat.items.map((item) => {
                           const ItemIcon = item.icon;
                           const isCurrent = activeTab === item.id;
-                          const polyClass =
-                            idx % 3 === 0 ? 'm3-poly-12' : idx % 3 === 1 ? 'm3-poly' : 'm3-poly-7';
                           return (
                             <button
                               key={item.id}
                               type="button"
                               onClick={() => navigateToTab(item.id)}
-                              className={`w-full min-h-[54px] p-2.5 m3e-squircle-tile text-left flex items-center gap-3 cursor-pointer group ${
+                              className={`w-full min-h-[54px] p-2.5 pr-3.5 rounded-full text-left flex items-center gap-3 cursor-pointer group transition-colors ${
                                 isCurrent
-                                  ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
-                                  : 'bg-[#FFFFFF] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] text-[#191C22] dark:text-[#E1E2EA]'
+                                  ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] border border-white/45'
+                                  : 'hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF]'
                               }`}
                             >
                               <span
-                                className={`w-9 h-9 ${polyClass} flex items-center justify-center shrink-0 ${
+                                className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border border-white/55 dark:border-[#82BFFF]/25 ${
                                   isCurrent
-                                    ? 'bg-white/20 dark:bg-[#062E6F]/15 text-white dark:text-[#062E6F]'
+                                    ? 'bg-white/20 dark:bg-[#06285A]/15 text-white dark:text-[#06285A]'
                                     : item.iconTint
                                 }`}
                               >
@@ -1786,14 +1780,14 @@ export default function App() {
                               <div className="min-w-0 flex-1">
                                 <div
                                   className={`text-xs font-extrabold leading-tight ${
-                                    isCurrent ? 'text-white dark:text-[#062E6F]' : 'text-[#191C22] dark:text-[#E1E2EA]'
+                                    isCurrent ? 'text-white dark:text-[#06285A]' : 'text-[#0F1E36] dark:text-[#EAF2FF]'
                                   }`}
                                 >
                                   {item.label}
                                 </div>
                                 <div
-                                  className={`text-[10.5px] font-medium leading-snug mt-0.5 line-clamp-2 ${
-                                    isCurrent ? 'text-white/85 dark:text-[#062E6F]/80' : 'text-[#44474F] dark:text-[#C4C6D0]'
+                                  className={`text-[10.5px] font-medium leading-snug line-clamp-1 ${
+                                    isCurrent ? 'text-white/85 dark:text-[#06285A]/80' : 'text-[#415572] dark:text-[#B4C8E6]'
                                   }`}
                                 >
                                   {item.description}
@@ -1801,7 +1795,7 @@ export default function App() {
                               </div>
                               <ChevronRight
                                 className={`w-4 h-4 shrink-0 ${
-                                  isCurrent ? 'text-white dark:text-[#062E6F]' : 'text-[#747780] dark:text-[#C4C6D0]'
+                                  isCurrent ? 'text-white dark:text-[#06285A]' : 'text-[#415572] dark:text-[#B4C8E6]'
                                 }`}
                               />
                             </button>
@@ -1817,7 +1811,7 @@ export default function App() {
         </div>
       )}
 
-      {/* Desktop M3 Expressive FAB Speed-Dial Menu (lg+) */}
+      {/* Desktop Soft Glass Capsule Speed-Dial Menu (lg+) */}
       {!showIntro && !mobileSheetOpen && (
         <div
           ref={fabMenuRef}
@@ -1865,7 +1859,7 @@ export default function App() {
                       setFabMenuOpen(false);
                       navigateToTab(action.id);
                     }}
-                    className={`m3e-pill-action h-11 px-4 flex items-center gap-2.5 text-xs font-extrabold cursor-pointer shadow-lg border border-black/5 dark:border-white/10 ${action.cls}`}
+                    className={`rounded-full h-11 px-4 flex items-center gap-2.5 text-xs font-extrabold cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_8px_20px_-6px_rgba(11,105,227,0.22)] border border-white/70 dark:border-[#82BFFF]/25 ${action.cls}`}
                   >
                     <ActionIcon className="w-4 h-4 shrink-0" />
                     <span>{action.label}</span>
@@ -1882,10 +1876,10 @@ export default function App() {
             aria-haspopup="menu"
             aria-label={fabMenuOpen ? 'Hızlı işlemler menüsünü kapat' : 'Hızlı işlemler menüsünü aç'}
             title="Hızlı İşlemler"
-            className={`w-14 h-14 flex items-center justify-center cursor-pointer shadow-xl transition-all duration-200 ${
+            className={`w-14 h-14 rounded-full flex items-center justify-center cursor-pointer border border-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.58),0_10px_24px_-6px_rgba(11,105,227,0.34)] transition-all duration-200 ${
               fabMenuOpen
-                ? 'rounded-full bg-[#435E91] hover:bg-[#354C78] dark:bg-[#ADC6FF] dark:hover:bg-[#C4D6FF] text-white dark:text-[#112F60]'
-                : 'm3e-fab-square bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
+                ? 'bg-[#435E91] hover:bg-[#354C78] dark:bg-[#ADC6FF] dark:hover:bg-[#C4D6FF] text-white dark:text-[#112F60]'
+                : 'bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A]'
             }`}
           >
             {fabMenuOpen ? (

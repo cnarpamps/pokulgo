@@ -12,33 +12,20 @@ interface HyperIconTileProps {
 }
 
 /**
- * Material 3 Expressive Icon Container with organic shape morphing.
+ * Soft Glass Squircle / Orb Icon Container
  */
 export const HyperIconTile: React.FC<HyperIconTileProps> = ({
-  shape = 'squircle',
-  bgClass = 'bg-[#0B57D0] text-white',
+  shape = 'circle',
+  bgClass = 'bg-[#0B69E3] text-white',
   sizeClass = 'w-12 h-12',
   className = '',
   children,
 }) => {
-  const shapeClass =
-    shape === 'circle'
-      ? 'rounded-full'
-      : shape === 'cookie'
-      ? 'm3-shape-cookie'
-      : shape === 'arch'
-      ? 'm3-shape-arch'
-      : shape === 'leaf'
-      ? 'm3-shape-leaf'
-      : shape === 'clover'
-      ? 'm3-shape-clover'
-      : shape === 'flower'
-      ? 'm3-shape-flower'
-      : 'm3-shape-squircle';
+  const shapeClass = shape === 'squircle' ? 'rounded-[34%]' : 'rounded-full';
 
   return (
     <div
-      className={`relative inline-flex items-center justify-center shrink-0 overflow-hidden ${shapeClass} ${sizeClass} ${bgClass} ${className}`}
+      className={`relative inline-flex items-center justify-center shrink-0 overflow-hidden border border-white/55 dark:border-[#82BFFF]/25 shadow-[inset_0_1px_0_rgba(255,255,255,0.52),0_6px_16px_-6px_rgba(11,105,227,0.28)] ${shapeClass} ${sizeClass} ${bgClass} ${className}`}
     >
       <span className="relative z-10 inline-flex items-center justify-center">
         {children}
@@ -46,7 +33,6 @@ export const HyperIconTile: React.FC<HyperIconTileProps> = ({
     </div>
   );
 };
-
 
 interface HyperClockRingProps {
   progressPercent?: number;
@@ -58,14 +44,14 @@ interface HyperClockRingProps {
 }
 
 /**
- * Material 3 Expressive Wavy Circular Progress Ring (matches Google's M3 Expressive timer/breathing ring).
+ * Soft Glass Smooth Progress Ring
  */
 export const HyperClockRing: React.FC<HyperClockRingProps> = ({
   progressPercent = 72,
   sizeClass = 'w-52 h-52',
   trackColor,
-  activeColor = '#0B57D0',
-  strokeWidth = 10,
+  activeColor = '#0B69E3',
+  strokeWidth = 9,
   children,
 }) => {
   return (
@@ -75,8 +61,6 @@ export const HyperClockRing: React.FC<HyperClockRingProps> = ({
       trackColor={trackColor}
       activeColor={activeColor}
       strokeWidth={strokeWidth}
-      waves={12}
-      amplitude={4.2}
     >
       {children}
     </M3WavyCircularProgress>

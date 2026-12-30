@@ -24,7 +24,6 @@ import { User } from '../types';
 import { GoogleGLogo } from './GoogleGLogo';
 import { RobiMascotIcon } from './RobiMascotIcon';
 import { SoftGlassColorOrbs } from './SoftGlassColorOrbs';
-import { M3ShapeDefs } from './M3ShapeDefs';
 import { signInWithGoogleAndSync } from '../firebase';
 
 interface WelcomeLandingGateProps {
@@ -96,7 +95,6 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
 
   return (
     <div className="min-h-screen relative overflow-x-clip soft-glass-viewport text-[#0F1E36] dark:text-[#EAF2FF] selection:bg-[#0B69E3] selection:text-white flex flex-col font-sans transition-colors duration-200">
-      <M3ShapeDefs />
       <SoftGlassColorOrbs />
       {/* Top Navigation Bar */}
       <header className="sticky top-0 z-50 hyper-glass border-b">
@@ -122,26 +120,26 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
           >
             <a
               href="#ozellikler"
-              className="px-4 py-2 rounded-full hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] hover:text-[#191C22] dark:hover:text-[#E1E2EA] transition-colors"
+              className="px-4 py-2 rounded-full hover:bg-white/60 dark:hover:bg-white/10 hover:text-[#0F1E36] dark:hover:text-[#EAF2FF] transition-colors"
             >
               Keşfet
             </a>
             <a
               href="#mufredat"
-              className="px-4 py-2 rounded-full hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] hover:text-[#191C22] dark:hover:text-[#E1E2EA] transition-colors"
+              className="px-4 py-2 rounded-full hover:bg-white/60 dark:hover:bg-white/10 hover:text-[#0F1E36] dark:hover:text-[#EAF2FF] transition-colors"
             >
               Sınıflar
             </a>
             <a
               href="#ozellikler"
-              className="px-4 py-2 rounded-full hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] hover:text-[#191C22] dark:hover:text-[#E1E2EA] transition-colors"
+              className="px-4 py-2 rounded-full hover:bg-white/60 dark:hover:bg-white/10 hover:text-[#0F1E36] dark:hover:text-[#EAF2FF] transition-colors"
             >
               Planlar
             </a>
             <button
               type="button"
               onClick={onOpenUltra}
-              className="px-4 py-2 rounded-full hover:bg-[#EBF0F7] dark:hover:bg-[#272A33] hover:text-[#191C22] dark:hover:text-[#E1E2EA] transition-colors cursor-pointer"
+              className="px-4 py-2 rounded-full hover:bg-white/60 dark:hover:bg-white/10 hover:text-[#0F1E36] dark:hover:text-[#EAF2FF] transition-colors cursor-pointer"
             >
               Super okulGO
             </button>
@@ -156,10 +154,10 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
                 aria-label={isNewYearMode ? 'Yılbaşı modunu kapat' : 'Yılbaşı modunu aç'}
                 title={isNewYearMode ? 'Yılbaşı Modu Açık' : 'Yılbaşı Modunu Aç'}
                 aria-pressed={isNewYearMode}
-                className={`w-9 h-9 sm:w-10 sm:h-10 m3-poly-12 flex items-center justify-center cursor-pointer transition-colors ${
+                className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center cursor-pointer transition-colors ${
                   isNewYearMode
                     ? 'bg-[#C4EED0] hover:bg-[#B0E4BF] dark:bg-[#0F5223] dark:hover:bg-[#146C2E] text-[#B3261E] dark:text-[#FFB4AB]'
-                    : 'bg-[#D3E3FD] dark:bg-[#0842A0] hover:bg-[#C2D7FA] dark:hover:bg-[#0E51BD] text-[#0B57D0] dark:text-[#A8C7FA]'
+                    : 'hyper-capsule-glass text-[#0B69E3] dark:text-[#82BFFF]'
                 }`}
               >
                 <Snowflake className="w-4 h-4" />
@@ -170,12 +168,12 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
               onClick={onToggleDarkMode}
               aria-label={isDarkMode ? 'Açık moda geç' : 'Koyu moda geç'}
               title={isDarkMode ? 'Açık moda geç' : 'Koyu moda geç'}
-              className="w-9 h-9 sm:w-10 sm:h-10 m3-poly-12 bg-[#D3E3FD] dark:bg-[#0842A0] hover:bg-[#C2D7FA] dark:hover:bg-[#0E51BD] flex items-center justify-center text-[#041E49] dark:text-[#D3E3FD] cursor-pointer transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full hyper-capsule-glass flex items-center justify-center text-[#0F1E36] dark:text-[#EAF2FF] cursor-pointer transition-colors"
             >
               {isDarkMode ? (
                 <Sun className="w-4 h-4 text-[#FFDEAA]" />
               ) : (
-                <Moon className="w-4 h-4 text-[#0B57D0]" />
+                <Moon className="w-4 h-4 text-[#0B69E3]" />
               )}
             </button>
             <button
@@ -233,7 +231,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
                 type="button"
                 onClick={handleDirectGoogleLogin}
                 disabled={googleLoading}
-                className="px-7 py-4 m3e-fab-square bg-[#FFFFFF] dark:bg-[#272A33] border border-[#C4C6D0] dark:border-[#44474F] hover:border-[#0B57D0] dark:hover:border-[#A8C7FA] text-[#191C22] dark:text-[#E1E2EA] text-sm font-extrabold inline-flex items-center gap-3 cursor-pointer disabled:opacity-50"
+                className="px-7 py-4 rounded-full soft-glass-card border hover:border-[#0B69E3] dark:hover:border-[#82BFFF] text-[#0F1E36] dark:text-[#EAF2FF] text-sm font-extrabold inline-flex items-center gap-3 cursor-pointer disabled:opacity-50"
               >
                 <GoogleGLogo className="w-4 h-4 shrink-0" />
                 <span>{googleLoading ? 'Bağlanıyor...' : 'Google ile Hemen Başla'}</span>
@@ -242,7 +240,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenAuth('register', 'student')}
-                className="px-7 py-4 m3e-fab-square bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
+                className="px-7 py-4 rounded-full bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>okulGO’yu Keşfet</span>
                 <ArrowRight className="w-4 h-4" />
@@ -270,7 +268,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
 
           {/* Gamified Island / Mascot Preview Banner */}
           <div className="max-w-[1200px] mx-auto px-5 sm:px-8 mt-14 sm:mt-20">
-            <div className="relative rounded-[32px] bg-[#FFFFFF] dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] p-6 sm:p-10 overflow-hidden">
+            <div className="relative rounded-[32px] soft-glass-card border p-6 sm:p-10 overflow-hidden">
 
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
                 {/* Left info */}
@@ -289,7 +287,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
                     <button
                       type="button"
                       onClick={() => onOpenAuth('login', 'student')}
-                      className="px-5 py-3 m3e-fab-square bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
+                      className="px-5 py-3 rounded-full bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A] text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Hemen Başla</span>
@@ -299,20 +297,20 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
 
                 {/* Right Interactive Media Preview */}
                 <div className="lg:col-span-7 scroll-mt-24">
-                  <div className="rounded-[28px] bg-[#EBF0F7] dark:bg-[#272A33] border border-[#C4C6D0] dark:border-[#44474F] p-4 sm:p-5 space-y-4">
+                  <div className="rounded-[28px] soft-glass-sub border p-4 sm:p-5 space-y-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] text-xs font-bold">
+                      <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] text-xs font-bold">
                         <Play className="w-3.5 h-3.5" />
                         <span>60 Sn Tanıtım</span>
                       </div>
 
                       <div className="flex items-center gap-2">
-                        <Sparkles className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
-                        <span className="text-[11px] font-bold text-[#191C22] dark:text-[#E1E2EA]">okulGO Tanıtım</span>
+                        <Sparkles className="w-3.5 h-3.5 text-[#0B69E3] dark:text-[#82BFFF]" />
+                        <span className="text-[11px] font-bold text-[#0F1E36] dark:text-[#EAF2FF]">okulGO Tanıtım</span>
                       </div>
                     </div>
 
-                    <div className="relative aspect-video w-full rounded-[20px] overflow-hidden bg-black border border-[#C4C6D0] dark:border-[#44474F]">
+                    <div className="relative aspect-video w-full rounded-[20px] overflow-hidden bg-black border border-white/60 dark:border-white/15">
                       <video
                         src={INTRO_VIDEO_SRC}
                         controls
@@ -356,49 +354,49 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            <div className="m3e-squircle-tile bg-[#D3E3FD]/55 dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] p-7 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="rounded-[28px] soft-glass-card border p-7 sm:p-8 flex flex-col justify-between gap-6">
               <div className="space-y-4">
-                <div className="w-13 h-13 m3-poly-12 bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center font-black">
+                <div className="w-13 h-13 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center font-black">
                   01
                 </div>
-                <h3 className="text-xl font-extrabold text-[#191C22] dark:text-[#E1E2EA]">Robi AI Program Kurucu</h3>
-                <p className="text-sm font-medium text-[#44474F] dark:text-[#C4C6D0] leading-relaxed">
+                <h3 className="text-xl font-extrabold text-[#0F1E36] dark:text-[#EAF2FF]">Robi AI Program Kurucu</h3>
+                <p className="text-sm font-medium text-[#415572] dark:text-[#B4C8E6] leading-relaxed">
                   Sınıfına, yazılı haftalarına ve zorlandığın derslere göre haftalık programını yapay zeka ile saniyeler içinde oluştur ve yazıcı dostu PDF olarak indir.
                 </p>
               </div>
-              <div className="pt-4 border-t border-[#C4C6D0]/70 dark:border-[#44474F] flex items-center justify-between text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA]">
+              <div className="pt-4 border-t border-white/60 dark:border-white/15 flex items-center justify-between text-xs font-bold text-[#0B69E3] dark:text-[#82BFFF]">
                 <span>Otomatik Takvim</span>
                 <Calendar className="w-4 h-4" />
               </div>
             </div>
 
-            <div className="m3e-squircle-tile bg-[#E5DEFF]/55 dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] p-7 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="rounded-[28px] soft-glass-card border p-7 sm:p-8 flex flex-col justify-between gap-6">
               <div className="space-y-4">
-                <div className="w-13 h-13 m3-poly bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767] flex items-center justify-center font-black">
+                <div className="w-13 h-13 rounded-full bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767] flex items-center justify-center font-black">
                   02
                 </div>
-                <h3 className="text-xl font-extrabold text-[#191C22] dark:text-[#E1E2EA]">Kitap &amp; Optik AI Analiz</h3>
-                <p className="text-sm font-medium text-[#44474F] dark:text-[#C4C6D0] leading-relaxed">
+                <h3 className="text-xl font-extrabold text-[#0F1E36] dark:text-[#EAF2FF]">Kitap &amp; Optik AI Analiz</h3>
+                <p className="text-sm font-medium text-[#415572] dark:text-[#B4C8E6] leading-relaxed">
                   Deneme sınavı optik formlarının fotoğrafını yükle; doğru/yanlış analizini, netlerini ve eksik konu raporunu anında çıkar.
                 </p>
               </div>
-              <div className="pt-4 border-t border-[#C4C6D0]/70 dark:border-[#44474F] flex items-center justify-between text-xs font-bold text-[#5E5699] dark:text-[#C9BFFF]">
+              <div className="pt-4 border-t border-white/60 dark:border-white/15 flex items-center justify-between text-xs font-bold text-[#5E5699] dark:text-[#C9BFFF]">
                 <span>Anlık Net Raporu</span>
                 <ScanLine className="w-4 h-4" />
               </div>
             </div>
 
-            <div className="m3e-squircle-tile bg-[#FFDEAA]/55 dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] p-7 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="rounded-[28px] soft-glass-card border p-7 sm:p-8 flex flex-col justify-between gap-6">
               <div className="space-y-4">
-                <div className="w-13 h-13 m3-poly-7 bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800] flex items-center justify-center font-black">
+                <div className="w-13 h-13 rounded-full bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800] flex items-center justify-center font-black">
                   03
                 </div>
-                <h3 className="text-xl font-extrabold text-[#191C22] dark:text-[#E1E2EA]">Ligler &amp; Ödüller</h3>
-                <p className="text-sm font-medium text-[#44474F] dark:text-[#C4C6D0] leading-relaxed">
+                <h3 className="text-xl font-extrabold text-[#0F1E36] dark:text-[#EAF2FF]">Ligler &amp; Ödüller</h3>
+                <p className="text-sm font-medium text-[#415572] dark:text-[#B4C8E6] leading-relaxed">
                   Pomodoro, günlük görevler ve testlerle puan topla. Haftalık yenilenen ligler ve oyun odaları çok yakında yenilenmiş hâliyle tekrar açılıyor.
                 </p>
               </div>
-              <div className="pt-4 border-t border-[#C4C6D0]/70 dark:border-[#44474F] flex items-center justify-between text-xs font-bold text-[#6B4A00] dark:text-[#FFDEAA]">
+              <div className="pt-4 border-t border-white/60 dark:border-white/15 flex items-center justify-between text-xs font-bold text-[#6B4A00] dark:text-[#FFDEAA]">
                 <span>Haftalık Lig Sistemi</span>
                 <Trophy className="w-4 h-4" />
               </div>
@@ -412,7 +410,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
             <span className="inline-flex px-3.5 py-1 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] text-xs font-extrabold uppercase tracking-widest text-[#041E49] dark:text-[#D3E3FD]">
               SINIF SEVİYELERİ
             </span>
-            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#191C22] dark:text-[#E1E2EA]">
+            <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-[#0F1E36] dark:text-[#EAF2FF]">
               5, 6, 7 ve 8. Sınıf Tam Müfredat Kapsamı
             </h2>
           </div>
@@ -425,16 +423,15 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
                 'bg-[#E5DEFF] text-[#1A124F] dark:bg-[#463E7F] dark:text-[#E5DEFF]',
                 'bg-[#FFDEAA] text-[#281800] dark:bg-[#5E4200] dark:text-[#FFDEAA]',
               ];
-              const polyClasses = ['m3-poly-12', 'm3-poly', 'm3-poly-7', 'm3-poly-12'];
               return (
                 <div
                   key={item.grade}
-                  className="m3e-squircle-tile bg-[#FFFFFF] dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] p-6 flex flex-col justify-between gap-5"
+                  className="rounded-[28px] soft-glass-card border p-6 flex flex-col justify-between gap-5"
                 >
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-lg font-black text-[#191C22] dark:text-[#E1E2EA]">{item.grade}</span>
-                      <span className={`w-10 h-10 ${polyClasses[idx % polyClasses.length]} ${badgeTints[idx % badgeTints.length]} flex items-center justify-center shrink-0`}>
+                      <span className="text-lg font-black text-[#0F1E36] dark:text-[#EAF2FF]">{item.grade}</span>
+                      <span className={`w-10 h-10 rounded-full ${badgeTints[idx % badgeTints.length]} flex items-center justify-center shrink-0`}>
                         <GraduationCap className="w-5 h-5" />
                       </span>
                     </div>
@@ -451,7 +448,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 bg-[#FFFFFF] dark:bg-[#181C23] border-t border-[#C4C6D0] dark:border-[#44474F] py-10">
+      <footer className="relative z-10 hyper-glass border-t py-10">
         <div className="max-w-[1280px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-5 text-xs text-[#44474F] dark:text-[#C4C6D0] font-medium">
           <div className="flex items-center gap-3">
             <span className="font-extrabold text-[#191C22] dark:text-[#E1E2EA]">© 2026 okulGO AI</span>

@@ -724,13 +724,13 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 overflow-y-auto w-full min-h-[100dvh] bg-[#F4F6FB] dark:bg-[#10131A] text-[#191C22] dark:text-[#E1E2EA]"
+      className="fixed inset-0 z-50 overflow-y-auto w-full min-h-[100dvh] soft-glass-viewport text-[#0F1E36] dark:text-[#EAF2FF]"
       role="dialog"
       aria-modal="true"
       aria-label="Tam Ekran Profil"
     >
 
-      {/* Sticky HyperOS 4 Glass Top Bar */}
+      {/* Sticky Soft Glass Top Bar */}
       <header className="sticky top-0 z-30 hyper-glass border-b border-white/70 dark:border-white/10">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-[72px] flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5 min-w-0">

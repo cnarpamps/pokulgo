@@ -155,7 +155,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
           <M3ScallopedIcon
             sizeClass="w-14 h-14 sm:w-16 sm:h-16"
-            polyClass="m3-poly-12"
+            polyClass="rounded-full"
             outerClass={isCompletedToday ? 'bg-[#FFE78F] dark:bg-[#4A3806]' : 'bg-[#DFEBFC] dark:bg-[#173B75]'}
             innerClass={isCompletedToday ? 'bg-[#B86E00] text-[#FFF4C2]' : 'bg-[#0D84FF] text-white'}
           >
@@ -287,7 +287,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
             >
               <span className="text-[11px] font-bold">{day.shortDay}</span>
               <div
-                className={`w-9 h-9 m3-poly flex items-center justify-center text-xs font-extrabold tabular-nums ${
+                className={`w-9 h-9 rounded-full flex items-center justify-center text-xs font-extrabold tabular-nums ${
                   day.completed
                     ? 'bg-[#FFD43B] text-[#3B2A00]'
                     : day.frozen
@@ -337,17 +337,17 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
           {visibleBadges.map((badge) => (
             <div
               key={badge.id}
-              className={`rounded-3xl p-3.5 border flex items-start gap-3 transition-colors ${
+              className={`rounded-[26px] p-3.5 border flex items-start gap-3 transition-colors ${
                 badge.unlocked
-                  ? 'bg-amber-50 dark:bg-[#2B2010] border-amber-300 dark:border-amber-700'
-                  : 'soft-glass-sub'
+                  ? 'bg-gradient-to-br from-[#FFF4D6]/85 to-[#FFE7AF]/68 dark:from-[#4E380B]/70 dark:to-[#3A2807]/58 border-white/85 dark:border-[#F4BF50]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  : 'hyper-capsule-glass !rounded-[26px]'
               }`}
             >
               <div
-                className={`w-9 h-9 rounded-2xl flex items-center justify-center shrink-0 ${
+                className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border border-white/60 dark:border-white/15 ${
                   badge.unlocked
-                    ? 'bg-[#0284C7] text-white shadow-sm'
-                    : 'bg-slate-200 dark:bg-[#26354E] text-slate-500 dark:text-slate-400'
+                    ? 'bg-[#0B69E3] text-white shadow-sm'
+                    : 'bg-white/60 dark:bg-[#1B335E]/70 text-[#415572] dark:text-[#B4C8E6]'
                 }`}
               >
                 {badge.unlocked ? <Award className="w-4 h-4" /> : <Lock className="w-3.5 h-3.5" />}

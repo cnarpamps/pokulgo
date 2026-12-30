@@ -360,19 +360,27 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/95 backdrop-blur-2xl animate-fadeIn print:hidden select-none">
-      {/* Background Animated Gradient Aura */}
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#040B18]/92 animate-fadeIn print:hidden select-none">
+      {/* Background Animated Gradient Aura (Zero CSS blur filter for locked 60fps) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div
-          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] sm:w-[750px] h-[550px] sm:h-[750px] rounded-full blur-[140px] transition-all duration-1000 ${
+          className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[560px] sm:w-[780px] h-[560px] sm:h-[780px] rounded-full transition-transform duration-700 ${
             liveStatus === 'speaking'
-              ? 'bg-gradient-to-tr from-sky-500/35 via-blue-600/40 to-indigo-500/30 scale-110'
+              ? 'scale-110'
               : liveStatus === 'thinking'
-              ? 'bg-gradient-to-tr from-violet-600/30 via-indigo-600/35 to-sky-500/25 rotate-90 scale-100'
+              ? 'rotate-90 scale-100'
               : liveStatus === 'listening'
-              ? 'bg-gradient-to-tr from-cyan-500/25 via-sky-600/30 to-blue-700/25 scale-105'
-              : 'bg-gradient-to-tr from-slate-700/20 via-sky-900/20 to-transparent scale-90'
+              ? 'scale-105'
+              : 'scale-90 opacity-65'
           }`}
+          style={{
+            background:
+              liveStatus === 'speaking'
+                ? 'radial-gradient(circle, rgba(56,189,248,0.34) 0%, rgba(37,99,235,0.22) 40%, transparent 70%)'
+                : liveStatus === 'thinking'
+                ? 'radial-gradient(circle, rgba(139,92,246,0.30) 0%, rgba(56,189,248,0.18) 42%, transparent 70%)'
+                : 'radial-gradient(circle, rgba(14,165,233,0.24) 0%, rgba(29,78,216,0.14) 44%, transparent 70%)',
+          }}
         />
       </div>
 
@@ -380,7 +388,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
         {/* Top Floating App Bar */}
         <div className="flex items-center justify-between gap-3 pt-2">
           {/* Robi Live Branding with Live Pulse */}
-          <div className="flex items-center gap-2.5 bg-white/10 dark:bg-slate-900/60 backdrop-blur-xl border border-white/15 px-3.5 py-1.5 rounded-full shadow-lg">
+          <div className="flex items-center gap-2.5 bg-white/14 dark:bg-[#0D1E3E]/72 border border-white/20 px-3.5 py-1.5 rounded-full shadow-lg">
             <span className="flex h-2.5 w-2.5 relative">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-80" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" />
@@ -460,7 +468,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
               }`}
             >
               {/* Robi Mascot in the Core */}
-              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center p-3 shadow-inner">
+              <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-full bg-white/14 border border-white/25 flex items-center justify-center p-3 shadow-inner">
                 <RobiMascotIcon
                   avatarConfig={user?.avatarConfig}
                   className={`w-20 h-20 sm:w-28 sm:h-28 transition-transform duration-300 ${
@@ -475,7 +483,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
 
               {/* Dynamic Sound Wave Bars Overlay */}
               {liveStatus === 'speaking' && (
-                <div className="absolute -bottom-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 shadow-md">
+                <div className="absolute -bottom-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/72 border border-white/25 shadow-md">
                   <span className="w-1 h-3 rounded-full bg-sky-400 animate-bounce" style={{ animationDelay: '0ms' }} />
                   <span className="w-1 h-5 rounded-full bg-sky-300 animate-bounce" style={{ animationDelay: '120ms' }} />
                   <span className="w-1 h-6 rounded-full bg-white animate-bounce" style={{ animationDelay: '240ms' }} />
@@ -489,7 +497,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
           {/* Status Label & Active Subtitles */}
           <div className="max-w-xl mx-auto space-y-2.5 px-4 min-h-[90px]">
             {/* Status Pill */}
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider backdrop-blur-md border border-white/15 bg-white/10 text-white shadow-sm">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider border border-white/20 bg-white/14 text-white shadow-sm">
               {liveStatus === 'listening' && (
                 <>
                   <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />

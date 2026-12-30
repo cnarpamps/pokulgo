@@ -1,50 +1,59 @@
 import React from 'react';
 
 /**
- * Xiaomi HyperOS Soft Glass Atmospheric Sky & Ice-Blue Gradient Orbs
- * Smooth radial gradient light blooms (zero CSS blur filter) so translucent
- * soft-glass surfaces visibly glow while staying locked at 60fps on Android.
+ * Soft Glass Atmospheric Sky & Ice-Blue Gradient Orbs
+ * Smooth radial gradient blooms (zero CSS blur filter) composited on GPU
+ * so translucent soft-glass cards clearly reveal blue-white depth at 60fps.
  */
 export const SoftGlassColorOrbs: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none print:hidden"
+      className="soft-glass-orbs pointer-events-none fixed inset-0 z-0 overflow-hidden select-none print:hidden"
       style={{ contain: 'strict', transform: 'translateZ(0)' }}
     >
-      {/* Top-left HyperOS Sky Blue Ambient Halo */}
+      {/* Top-left Gentle Sky-Blue Halo */}
       <div
-        className="absolute -top-32 -left-24 w-[360px] h-[360px] sm:w-[560px] sm:h-[560px] rounded-full opacity-90 dark:opacity-75"
+        className="absolute -top-32 -left-24 w-[440px] h-[440px] sm:w-[700px] sm:h-[700px] rounded-full opacity-90 dark:opacity-90"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(72, 158, 255, 0.34) 0%, rgba(145, 200, 255, 0.16) 44%, transparent 72%)',
+            'radial-gradient(circle at center, rgba(132, 194, 255, 0.34) 0%, rgba(182, 220, 255, 0.16) 46%, transparent 72%)',
         }}
       />
 
-      {/* Top-right Pure White Specular Sunlight Bloom */}
+      {/* Top-right Soft Ice-Blue Wash (no harsh white spot) */}
       <div
-        className="absolute -top-24 -right-20 w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full opacity-95 dark:opacity-45"
+        className="absolute -top-24 -right-24 w-[400px] h-[400px] sm:w-[640px] sm:h-[640px] rounded-full opacity-85 dark:opacity-45"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(255, 255, 255, 0.92) 0%, rgba(220, 238, 255, 0.45) 45%, transparent 72%)',
+            'radial-gradient(circle at center, rgba(176, 218, 255, 0.32) 0%, rgba(218, 238, 255, 0.18) 48%, transparent 74%)',
         }}
       />
 
-      {/* Mid-right Soft Azure Glass Refraction */}
+      {/* Center-Left Light Blue Mist */}
       <div
-        className="hidden sm:block absolute top-[34%] -right-24 w-[420px] h-[420px] rounded-full opacity-80 dark:opacity-55"
+        className="absolute top-[24%] left-[12%] w-[380px] h-[380px] sm:w-[680px] sm:h-[520px] rounded-full opacity-80 dark:opacity-70"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(13, 132, 255, 0.20) 0%, rgba(130, 192, 255, 0.10) 46%, transparent 72%)',
+            'radial-gradient(circle at center, rgba(148, 204, 255, 0.24) 0%, rgba(196, 228, 255, 0.12) 48%, transparent 74%)',
         }}
       />
 
-      {/* Bottom-left Cool Ice-Blue Horizon Glow */}
+      {/* Mid-right Airy Sky Tint */}
       <div
-        className="absolute -bottom-32 -left-16 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] rounded-full opacity-85 dark:opacity-65"
+        className="absolute top-[46%] -right-20 w-[360px] h-[360px] sm:w-[580px] sm:h-[580px] rounded-full opacity-85 dark:opacity-75"
         style={{
           background:
-            'radial-gradient(circle at center, rgba(96, 175, 255, 0.28) 0%, rgba(190, 224, 255, 0.14) 45%, transparent 72%)',
+            'radial-gradient(circle at center, rgba(136, 198, 255, 0.26) 0%, rgba(188, 224, 255, 0.12) 46%, transparent 72%)',
+        }}
+      />
+
+      {/* Bottom-left Cool Pale-Blue Horizon */}
+      <div
+        className="absolute -bottom-32 -left-12 w-[400px] h-[400px] sm:w-[640px] sm:h-[640px] rounded-full opacity-90 dark:opacity-85"
+        style={{
+          background:
+            'radial-gradient(circle at center, rgba(142, 202, 255, 0.30) 0%, rgba(196, 228, 255, 0.14) 46%, transparent 72%)',
         }}
       />
     </div>

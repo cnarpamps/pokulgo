@@ -616,17 +616,17 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           Kişisel zamanlayıcınla çalış ya da arkadaşlarınla aynı saniyede senkronize Ortak Pomodoro Odası&apos;na katıl.
         </p>
 
-        {/* Solo vs Ortak Pomodoro Odası — M3 Expressive Connected Button Group */}
+        {/* Solo vs Ortak Pomodoro Odası — Soft Glass Frosted Segmented Track */}
         <div className="pt-2 flex justify-center">
-          <div className="m3e-group">
+          <div className="hyper-capsule-track">
             <button
               type="button"
               data-active={pomodoroMode === 'solo'}
               onClick={() => setPomodoroMode('solo')}
-              className={`m3e-group-btn px-5 py-2.5 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`hyper-capsule-btn px-5 py-2.5 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
                 pomodoroMode === 'solo'
-                  ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
-                  : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] hover:bg-[#C2D7FA] dark:hover:bg-[#0E51BD]'
+                  ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]'
+                  : 'bg-transparent text-[#0F1E36] dark:text-[#D3E3FD] hover:bg-white/55 dark:hover:bg-white/10'
               }`}
             >
               <Clock className="w-4 h-4" />
@@ -636,10 +636,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
               type="button"
               data-active={pomodoroMode === 'shared'}
               onClick={() => setPomodoroMode('shared')}
-              className={`m3e-group-btn px-5 py-2.5 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`hyper-capsule-btn px-5 py-2.5 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 ${
                 pomodoroMode === 'shared'
                   ? 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]'
-                  : 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF] hover:bg-[#D5CBFF] dark:hover:bg-[#554C96]'
+                  : 'bg-transparent text-[#1A124F] dark:text-[#E5DEFF] hover:bg-white/55 dark:hover:bg-white/10'
               }`}
             >
               <Users className="w-4 h-4" />
@@ -677,9 +677,9 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
         </label>
       </div>
 
-      {/* Controls Row — M3 Expressive Connected Button Groups */}
+      {/* Controls Row — Soft Glass Frosted Segmented Capsules */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
-        <div className="m3e-group flex-wrap justify-center">
+        <div className="hyper-capsule-track !rounded-[22px] sm:!rounded-full flex-wrap justify-center">
           {[
             { w: 25, b: 5, label: '25+5 dk' },
             { w: 40, b: 10, label: '40+10 dk' },
@@ -692,10 +692,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                 type="button"
                 data-active={active}
                 onClick={() => handlePresetSelect(preset.w, preset.b)}
-                className={`m3e-group-btn px-4 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`hyper-capsule-btn px-4 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 ${
                   active
-                    ? 'bg-[#0D84FF] text-white shadow-sm'
-                    : 'bg-[#DFEBFC] dark:bg-[#163B78] text-[#192E4A] dark:text-[#DAE9FC] hover:bg-[#CFE1FA] dark:hover:bg-[#1F4C96]'
+                    ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] shadow-sm'
+                    : 'bg-transparent text-[#0F1E36] dark:text-[#DAE9FC] hover:bg-white/55 dark:hover:bg-white/10'
                 }`}
               >
                 {preset.label}
@@ -706,10 +706,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             type="button"
             data-active={showCustomDurations || !isPresetMatch}
             onClick={() => setShowCustomDurations((prev) => !prev)}
-            className={`m3e-group-btn px-4 py-2 text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+            className={`hyper-capsule-btn px-4 py-2 text-xs font-extrabold cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
               showCustomDurations || !isPresetMatch
-                ? 'bg-[#FFD43B] text-[#3B2A00] shadow-sm'
-                : 'bg-[#DFEBFC] dark:bg-[#163B78] text-[#0D84FF] dark:text-[#7CC8FF] hover:bg-[#CFE1FA] dark:hover:bg-[#1F4C96]'
+                ? 'bg-[#FFDEAA] text-[#281800] shadow-sm'
+                : 'bg-transparent text-[#0B69E3] dark:text-[#82BFFF] hover:bg-white/55 dark:hover:bg-white/10'
             }`}
           >
             <SlidersHorizontal className="w-3.5 h-3.5" />
@@ -719,15 +719,15 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           </button>
         </div>
 
-        <div className="m3e-group">
+        <div className="hyper-capsule-track">
           <button
             type="button"
             data-active={visualStyle === 'ring'}
             onClick={() => setVisualStyle('ring')}
-            className={`m3e-group-btn px-4 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`hyper-capsule-btn px-4 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 ${
               visualStyle === 'ring'
-                ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'bg-[#DFEBFC] dark:bg-[#163B78] text-[#192E4A] dark:text-[#DAE9FC] hover:bg-[#CFE1FA] dark:hover:bg-[#1F4C96]'
+                ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] shadow-sm'
+                : 'bg-transparent text-[#0F1E36] dark:text-[#DAE9FC] hover:bg-white/55 dark:hover:bg-white/10'
             }`}
           >
             Odak Halkası
@@ -736,10 +736,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             type="button"
             data-active={visualStyle === 'giant'}
             onClick={() => setVisualStyle('giant')}
-            className={`m3e-group-btn px-4 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 ${
+            className={`hyper-capsule-btn px-4 py-2 text-xs font-extrabold cursor-pointer whitespace-nowrap shrink-0 ${
               visualStyle === 'giant'
-                ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'bg-[#DFEBFC] dark:bg-[#163B78] text-[#192E4A] dark:text-[#DAE9FC] hover:bg-[#CFE1FA] dark:hover:bg-[#1F4C96]'
+                ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] shadow-sm'
+                : 'bg-transparent text-[#0F1E36] dark:text-[#DAE9FC] hover:bg-white/55 dark:hover:bg-white/10'
             }`}
           >
             Dijital Saat
@@ -951,12 +951,12 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                 type="button"
                 onClick={handleStartPause}
                 aria-label={isRunning ? 'Duraklat' : 'Başlat'}
-                className={`w-24 h-24 m3e-fab-square flex items-center justify-center transition-all cursor-pointer ${
+                className={`w-24 h-24 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-lg ${
                   isRunning
-                    ? 'bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#ADC6FF] dark:hover:bg-[#C2D5FF] text-[#001A41] dark:text-[#112F60] !rounded-full'
+                    ? 'bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#ADC6FF] dark:hover:bg-[#C2D5FF] text-[#001A41] dark:text-[#112F60]'
                     : mode === 'work'
-                    ? 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] !rounded-[28px]'
-                    : 'bg-[#5E5699] hover:bg-[#4A4280] dark:bg-[#C9BFFF] dark:hover:bg-[#D8D1FF] text-white dark:text-[#2F2767] !rounded-[28px]'
+                    ? 'bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A]'
+                    : 'bg-[#5E5699] hover:bg-[#4A4280] dark:bg-[#C9BFFF] dark:hover:bg-[#D8D1FF] text-white dark:text-[#2F2767]'
                 }`}
               >
                 {isRunning ? (
@@ -1093,10 +1093,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
         </div>
       )}
 
-      {/* Completed Sessions Strip + PDF Download */}
-      <div className="bg-sky-50 dark:bg-[#1D2A42] rounded-[28px] p-4 sm:p-6 border border-sky-200 dark:border-[#2D4060] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      {/* Completed Sessions Capsule Strip + PDF Download */}
+      <div className="soft-glass-card border rounded-[28px] p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
-          <div className="w-12 h-12 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-12 h-12 rounded-full bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-sm">
             <Award className="w-6 h-6" />
           </div>
           <div>
@@ -1258,10 +1258,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                       key={track.id}
                       type="button"
                       onClick={() => handleSelectTrack(track.id)}
-                      className={`p-3 rounded-2xl border text-left transition-colors cursor-pointer ${
+                      className={`px-4 py-2.5 rounded-full text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-emerald-50 dark:bg-[#133227] border-emerald-500 text-slate-900 dark:text-white'
-                          : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:border-emerald-400'
+                          ? 'bg-emerald-500/20 dark:bg-emerald-500/25 border border-emerald-500 text-slate-900 dark:text-white'
+                          : 'hyper-capsule-glass text-slate-600 dark:text-slate-300 hover:border-emerald-400'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
@@ -1270,7 +1270,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                           {track.badge}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-1 font-medium">{track.subtitle}</div>
+                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">{track.subtitle}</div>
                     </button>
                   );
                 })}
@@ -1291,10 +1291,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                       key={track.id}
                       type="button"
                       onClick={() => handleSelectTrack(track.id)}
-                      className={`p-3 rounded-2xl border text-left transition-colors cursor-pointer ${
+                      className={`px-4 py-2.5 rounded-full text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF] text-slate-900 dark:text-white'
-                          : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:border-[#0D84FF]'
+                          ? 'bg-sky-500/20 dark:bg-sky-500/25 border border-[#0D84FF] text-slate-900 dark:text-white'
+                          : 'hyper-capsule-glass text-slate-600 dark:text-slate-300 hover:border-[#0D84FF]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
@@ -1390,10 +1390,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                       key={item.key}
                       type="button"
                       onClick={() => handleSelectSpotifyItem(item)}
-                      className={`p-3 rounded-2xl border text-left transition-colors cursor-pointer ${
+                      className={`px-4 py-2.5 rounded-full text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-emerald-50 dark:bg-[#133227] border-[#1DB954] text-slate-900 dark:text-white'
-                          : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:border-[#1DB954]'
+                          ? 'bg-emerald-500/20 dark:bg-emerald-500/25 border border-[#1DB954] text-slate-900 dark:text-white'
+                          : 'hyper-capsule-glass text-slate-600 dark:text-slate-300 hover:border-[#1DB954]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">

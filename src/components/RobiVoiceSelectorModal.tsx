@@ -99,7 +99,7 @@ export const RobiVoiceSelectorModal: React.FC<RobiVoiceSelectorModalProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-[#C4C6D0]/70 dark:border-[#44474F]">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 m3-shape-clover bg-[#D3E3FD] dark:bg-[#0842A0] flex items-center justify-center text-[#0B57D0] dark:text-[#A8C7FA] shrink-0">
+            <div className="w-11 h-11 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] flex items-center justify-center text-[#0B57D0] dark:text-[#A8C7FA] shrink-0">
               <Volume2 className="w-5 h-5" />
             </div>
             <div>
@@ -118,16 +118,16 @@ export const RobiVoiceSelectorModal: React.FC<RobiVoiceSelectorModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="w-10 h-10 m3-poly bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] text-[#191C22] dark:text-[#E1E2EA] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="w-10 h-10 rounded-full hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF] flex items-center justify-center transition-colors cursor-pointer shrink-0"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Mascot Showcase with current voice preview */}
-        <div className="rounded-[24px] p-4 bg-[#EBF0F7] dark:bg-[#272A33] border border-[#C4C6D0] dark:border-[#44474F] flex items-center justify-between gap-4">
+        <div className="rounded-[24px] p-4 soft-glass-sub border flex items-center justify-between gap-4">
           <div className="flex items-center gap-3.5">
-            <div className="w-14 h-14 m3-poly-12 bg-[#D3E3FD] dark:bg-[#0842A0] flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] flex items-center justify-center shrink-0">
               <RobiMascotIcon avatarConfig={avatarConfig} className="w-10 h-10 robi-float" />
             </div>
             <div>
@@ -250,7 +250,7 @@ export const RobiVoiceSelectorModal: React.FC<RobiVoiceSelectorModalProps> = ({
           </div>
 
           {showAdvanced && (
-            <div className="p-4 rounded-[24px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] space-y-4">
+            <div className="p-4 rounded-[24px] soft-glass-sub border space-y-4">
               {/* Pitch Slider */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs font-bold text-[#191C22] dark:text-[#E1E2EA]">
@@ -323,7 +323,7 @@ export const RobiVoiceSelectorModal: React.FC<RobiVoiceSelectorModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2.5 rounded-full bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#DDE3EE] dark:hover:bg-[#32353E] text-[#191C22] dark:text-[#E1E2EA] text-xs font-bold transition-colors cursor-pointer"
+            className="px-4 py-2.5 rounded-full hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF] text-xs font-bold transition-colors cursor-pointer"
           >
             Vazgeç
           </button>

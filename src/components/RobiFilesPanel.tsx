@@ -330,7 +330,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
       {/* Header Section */}
       <div className="soft-glass-card rounded-[30px] p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="flex items-start sm:items-center gap-4">
-          <div className="w-16 h-16 m3-poly-12 bg-sky-100 dark:bg-[#172844] flex items-center justify-center shrink-0">
+          <div className="w-16 h-16 rounded-full bg-sky-100 dark:bg-[#172844] flex items-center justify-center shrink-0">
             <RobiMascotIcon useUserAvatar={false} className="w-10 h-11" />
           </div>
           <div className="space-y-1">
@@ -548,7 +548,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
             Robi Hazır PDF &amp; Çalışma Şablonları
           </h2>
           <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-            Material 3 Expressive · Yazıcı uyumlu
+            Soft Glass · Yazıcı uyumlu
           </span>
         </div>
 
@@ -563,7 +563,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
               >
                 <div className="flex items-start gap-3">
                   <div
-                    className={`w-11 h-11 m3-poly flex items-center justify-center shrink-0 ${item.accentClass}`}
+                    className={`w-11 h-11 rounded-full flex items-center justify-center shrink-0 ${item.accentClass}`}
                   >
                     <Icon className="w-5 h-5" />
                   </div>
@@ -656,7 +656,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
           </div>
         ) : filteredFiles.length === 0 ? (
           <div className="py-12 px-4 text-center space-y-3 soft-glass-sub rounded-3xl">
-            <div className="w-14 h-14 m3-poly-12 bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 flex items-center justify-center mx-auto">
               <FolderOpen className="w-6 h-6" />
             </div>
             <p className="text-sm font-bold text-slate-900 dark:text-white">
@@ -706,7 +706,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                   className="p-4 sm:p-5 hover:bg-slate-100/80 dark:hover:bg-[#223149] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
-                    <div className="w-12 h-12 m3-poly bg-[#0D84FF] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-12 h-12 rounded-full bg-[#0D84FF] flex items-center justify-center shrink-0 mt-0.5">
                       {getFileIcon(file.mimeType, file.originalName)}
                     </div>
                     <div className="space-y-1 min-w-0">

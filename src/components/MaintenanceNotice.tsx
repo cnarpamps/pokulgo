@@ -23,11 +23,11 @@ export const MaintenanceNotice: React.FC<MaintenanceNoticeProps> = ({
       <section
         role="status"
         aria-live="polite"
-        className="rounded-[32px] bg-[#EBF0F7] dark:bg-[#1C2028] border border-[#C4C6D0] dark:border-[#44474F] px-6 sm:px-10 py-10 sm:py-14 flex flex-col items-center text-center gap-6"
+        className="rounded-[32px] soft-glass-card border px-6 sm:px-10 py-10 sm:py-14 flex flex-col items-center text-center gap-6"
       >
         <M3ScallopedIcon
           sizeClass="w-20 h-20 sm:w-24 sm:h-24"
-          polyClass="m3-poly-12"
+          polyClass="rounded-full"
           outerClass="bg-[#FFDEAA] dark:bg-[#5E4200]"
           innerClass="bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800]"
         >
@@ -38,10 +38,10 @@ export const MaintenanceNotice: React.FC<MaintenanceNoticeProps> = ({
           <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-[#6B4A00] dark:text-[#F4BF50]">
             Bakım Çalışması
           </p>
-          <h1 className="hyper-title text-2xl sm:text-3xl text-[#191C22] dark:text-[#E1E2EA]">
+          <h1 className="hyper-title text-2xl sm:text-3xl text-[#0F1E36] dark:text-[#EAF2FF]">
             {title}
           </h1>
-          <p className="text-sm sm:text-[15px] font-medium text-[#44474F] dark:text-[#C4C6D0] leading-relaxed">
+          <p className="text-sm sm:text-[15px] font-medium text-[#415572] dark:text-[#B4C8E6] leading-relaxed">
             {description}
           </p>
         </div>
@@ -50,7 +50,7 @@ export const MaintenanceNotice: React.FC<MaintenanceNoticeProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="h-11 px-6 rounded-full m3e-pill-action bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
+            className="h-11 px-6 rounded-full bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Ana Sayfa&apos;ya Dön</span>
@@ -59,18 +59,18 @@ export const MaintenanceNotice: React.FC<MaintenanceNoticeProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('pomodoro')}
-            className="h-11 px-5 rounded-full m3e-pill-action bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
+            className="h-11 px-5 rounded-full hyper-capsule-glass hover:border-[#0B69E3]/45 text-[#0F1E36] dark:text-[#EAF2FF] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
           >
-            <Clock className="w-4 h-4" />
+            <Clock className="w-4 h-4 text-[#0B69E3] dark:text-[#82BFFF]" />
             <span>Pomodoro</span>
           </button>
 
           <button
             type="button"
             onClick={() => onNavigate('robi')}
-            className="h-11 px-5 rounded-full m3e-pill-action bg-[#E5DEFF] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
+            className="h-11 px-5 rounded-full hyper-capsule-glass hover:border-[#5E5699]/45 text-[#0F1E36] dark:text-[#EAF2FF] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
           >
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-4 h-4 text-[#5E5699] dark:text-[#C9BFFF]" />
             <span>Robi AI</span>
           </button>
         </div>

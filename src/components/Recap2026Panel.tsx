@@ -335,8 +335,8 @@ export const ACTIVE_RECAP_FEATURES: ActiveRecapFeature[] = [
   {
     id: 'feat-glass-themes',
     number: '24',
-    title: 'HyperOS 4 Soft Glass & Koyu/Açık Mod',
-    summary: 'Varsayılan olarak ferah HyperOS 4 Soft Glass Açık Mod ile açılan, tek tıkla Koyu Moda geçebilen cam arayüz.',
+    title: 'Soft Glass & Koyu/Açık Mod',
+    summary: 'Varsayılan olarak ferah Soft Glass Açık Mod ile açılan, tek tıkla Koyu Moda geçebilen cam arayüz.',
     category: 'community',
     categoryLabel: 'Topluluk & Tasarım',
     targetTab: 'home',
@@ -975,12 +975,12 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
           </div>
 
           <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full backdrop-blur-md border ${activeMeta.badgeColor}`}>
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full border ${activeMeta.badgeColor}`}>
               <Sparkles className="w-3.5 h-3.5 shrink-0" />
               <span>{activeMeta.chapter}</span>
             </span>
 
-            <span className="px-3 py-1 rounded-full bg-black/20 backdrop-blur-md border border-white/20 tabular-nums">
+            <span className="px-3 py-1 rounded-full bg-black/28 border border-white/25 tabular-nums">
               {currentSlide + 1} / {STORY_SLIDES.length}
             </span>
           </div>
@@ -1008,19 +1008,19 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 wrapped-stat-pop">
-                <div className="rounded-3xl bg-white/18 backdrop-blur-xl border border-white/30 p-4 sm:p-5">
+                <div className="rounded-3xl bg-white/20 border border-white/35 p-4 sm:p-5">
                   <div className="text-[11px] font-bold text-white/80">Yayındaki Özellik</div>
                   <div className="hyper-num text-3xl sm:text-4xl mt-1 tabular-nums">
                     {ACTIVE_RECAP_FEATURES.length}
                   </div>
                 </div>
-                <div className="rounded-3xl bg-white/18 backdrop-blur-xl border border-white/30 p-4 sm:p-5">
+                <div className="rounded-3xl bg-white/20 border border-white/35 p-4 sm:p-5">
                   <div className="text-[11px] font-bold text-white/80">Toplam Üye</div>
                   <div className="hyper-num text-3xl sm:text-4xl mt-1 tabular-nums">
                     {loading ? '…' : recap?.members.totalMembers ?? 0}
                   </div>
                 </div>
-                <div className="rounded-3xl bg-white/18 backdrop-blur-xl border border-white/30 p-4 sm:p-5">
+                <div className="rounded-3xl bg-white/20 border border-white/35 p-4 sm:p-5">
                   <div className="text-[11px] font-bold text-white/80">Maarif Oyunu</div>
                   <div className="hyper-num text-3xl sm:text-4xl mt-1 tabular-nums">
                     {TOTAL_MAARIF_GAMES_COUNT}
@@ -1041,7 +1041,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                   <button
                     type="button"
                     onClick={onOpenAuth}
-                    className="px-5 py-3 rounded-full bg-white/18 hover:bg-white/25 backdrop-blur-md border border-white/35 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                    className="px-5 py-3 rounded-full bg-white/20 hover:bg-white/28 border border-white/35 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
                   >
                     <UserPlus className="w-4 h-4" />
                     <span>Giriş Yap &amp; Kişisel Kartını Aç</span>
@@ -1070,25 +1070,25 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
               </div>
 
               <div className="lg:col-span-6 grid grid-cols-2 gap-3 wrapped-stat-pop">
-                <div className="rounded-3xl bg-white/18 backdrop-blur-xl border border-white/30 p-4">
+                <div className="rounded-3xl bg-white/20 border border-white/35 p-4">
                   <div className="text-[11px] font-bold text-white/80">Son 7 Gün Yeni</div>
                   <div className="hyper-num text-3xl mt-1 tabular-nums">
                     {recap?.members.newLast7Days ?? 0}
                   </div>
                 </div>
-                <div className="rounded-3xl bg-white/18 backdrop-blur-xl border border-white/30 p-4">
+                <div className="rounded-3xl bg-white/20 border border-white/35 p-4">
                   <div className="text-[11px] font-bold text-white/80">Son 24 Saat</div>
                   <div className="hyper-num text-3xl mt-1 tabular-nums">
                     {recap?.members.newLast24Hours ?? 0}
                   </div>
                 </div>
-                <div className="rounded-3xl bg-white/18 backdrop-blur-xl border border-white/30 p-4">
+                <div className="rounded-3xl bg-white/20 border border-white/35 p-4">
                   <div className="text-[11px] font-bold text-white/80">Şu An Çevrimiçi</div>
                   <div className="hyper-num text-3xl mt-1 tabular-nums">
                     {recap?.members.onlineNow ?? 0}
                   </div>
                 </div>
-                <div className="rounded-3xl bg-white/18 backdrop-blur-xl border border-white/30 p-4">
+                <div className="rounded-3xl bg-white/20 border border-white/35 p-4">
                   <div className="text-[11px] font-bold text-white/80">Öğrenci / Öğretmen</div>
                   <div className="hyper-num text-2xl sm:text-3xl mt-1 tabular-nums">
                     {recap?.members.byRole.student ?? 0} / {recap?.members.byRole.teacher ?? 0}
@@ -1136,7 +1136,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                     ].map((item) => (
                       <div
                         key={item.label}
-                        className="rounded-3xl bg-white/18 backdrop-blur-xl border border-white/30 p-3.5"
+                        className="rounded-3xl bg-white/20 border border-white/35 p-3.5"
                       >
                         <div className="text-[11px] font-bold text-white/80">{item.label}</div>
                         <div className="hyper-num text-2xl mt-1 tabular-nums">{item.value}</div>
@@ -1182,12 +1182,12 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                     Zirve Ayı: {peakMonth.month} ({peakMonth.count} yeni üye)
                   </h2>
                 </div>
-                <span className="px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-xs font-bold tabular-nums">
+                <span className="px-3.5 py-1.5 rounded-full bg-white/22 border border-white/35 text-xs font-bold tabular-nums">
                   2026 Katılım: {recap?.members.newMembers2026 ?? 0} üye
                 </span>
               </div>
 
-              <div className="grid grid-cols-12 gap-1.5 sm:gap-2 items-end h-40 rounded-3xl bg-white/15 backdrop-blur-xl border border-white/25 p-4 wrapped-stat-pop">
+              <div className="grid grid-cols-12 gap-1.5 sm:gap-2 items-end h-40 rounded-3xl bg-white/18 border border-white/30 p-4 wrapped-stat-pop">
                 {(recap?.members.monthlyJoins2026 || []).map((m) => {
                   const pct = m.count > 0 ? Math.max(18, Math.round((m.count / maxMonthlyJoin) * 100)) : 8;
                   const isPeak = m.month === peakMonth.month && m.count > 0;
@@ -1215,7 +1215,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
 
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                 {(recap?.members.byGrade || []).map((g) => (
-                  <div key={g.grade} className="rounded-2xl bg-white/16 backdrop-blur-md border border-white/25 px-3 py-2.5">
+                  <div key={g.grade} className="rounded-2xl bg-white/18 border border-white/30 px-3 py-2.5">
                     <div className="text-[11px] font-bold text-white/80 truncate">
                       {g.grade.replace(' (LGS)', '')}
                     </div>
@@ -1256,7 +1256,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                 ].map((stat) => (
                   <div
                     key={stat.label}
-                    className="rounded-3xl bg-white/18 backdrop-blur-xl border border-white/30 p-4"
+                    className="rounded-3xl bg-white/20 border border-white/35 p-4"
                   >
                     <div className="text-[11px] font-bold text-white/80 truncate">{stat.label}</div>
                     <div className="hyper-num text-2xl sm:text-3xl mt-1 tabular-nums">
@@ -1330,7 +1330,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                         setCategoryFilter(cluster.id);
                         catalogRef.current?.scrollIntoView({ behavior: 'smooth' });
                       }}
-                      className="rounded-3xl bg-white/18 hover:bg-white/25 backdrop-blur-xl border border-white/30 p-4 text-left space-y-2 cursor-pointer transition-colors"
+                      className="rounded-3xl bg-white/20 hover:bg-white/28 border border-white/35 p-4 text-left space-y-2 cursor-pointer transition-colors"
                     >
                       <div className="flex items-center justify-between">
                         <Icon className="w-5 h-5 text-white" />
@@ -1393,7 +1393,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                   <button
                     type="button"
                     onClick={() => goToSlide(0)}
-                    className="px-4 py-2.5 rounded-full bg-white/18 hover:bg-white/25 backdrop-blur-md border border-white/30 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-4 py-2.5 rounded-full bg-white/20 hover:bg-white/28 border border-white/35 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Başa Sar</span>
@@ -1401,7 +1401,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                 </div>
               </div>
 
-              <div className="lg:col-span-5 rounded-3xl bg-white/14 backdrop-blur-xl border border-white/25 p-5 space-y-3 wrapped-stat-pop">
+              <div className="lg:col-span-5 rounded-3xl bg-white/18 border border-white/30 p-5 space-y-3 wrapped-stat-pop">
                 <div className="flex items-center justify-between text-xs font-bold text-white/80">
                   <span>2026 Zirve Özeti</span>
                   <span>Maarif 2026</span>
@@ -1455,7 +1455,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                 type="button"
                 onClick={prevSlide}
                 aria-label="Önceki kart"
-                className="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 backdrop-blur-md border border-white/30 flex items-center justify-center cursor-pointer"
+                className="w-9 h-9 rounded-full bg-white/22 hover:bg-white/32 border border-white/35 flex items-center justify-center cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>

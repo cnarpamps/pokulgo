@@ -9082,6 +9082,21 @@ async function startServer() {
   });
 
   if (process.env.NODE_ENV !== 'production') {
+    app.get('/sw.js', (_req: Request, res: Response) => {
+      res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+      res.send(
+        `self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+      .then(() => self.registration.unregister())
+  );
+});`
+      );
+    });
+
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'custom',

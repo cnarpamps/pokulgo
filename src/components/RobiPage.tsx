@@ -546,7 +546,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
       <div className="relative overflow-hidden rounded-[30px] p-4 sm:p-5 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 text-white shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-white/20">
         <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
           <div className="relative shrink-0">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 flex items-center justify-center shadow-md">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/18 border border-white/25 flex items-center justify-center shadow-md">
               <Mic className="w-6 h-6 sm:w-7 sm:h-7 text-white animate-pulse" />
             </div>
             <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
@@ -700,7 +700,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
       {/* Main Conversation Canvas */}
       <div className="rounded-[32px] soft-glass-card border border-white/40 dark:border-white/10 shadow-2xl flex flex-col min-h-[580px] overflow-hidden">
         {/* Chat Canvas Sub-header with Suggestion Chips */}
-        <div className="p-3 sm:p-4 border-b border-slate-200/60 dark:border-slate-800/80 bg-white/40 dark:bg-slate-900/40 backdrop-blur-md space-y-3">
+        <div className="p-3 sm:p-4 border-b border-white/65 dark:border-[#82BFFF]/20 bg-white/46 dark:bg-[#0E2042]/56 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full scrollbar-none">
               {PROMPT_CATEGORIES.map((cat) => {
@@ -769,7 +769,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
                       ? 'bg-gradient-to-r from-[#0D84FF] to-[#006EE6] text-white rounded-tr-none'
                       : msg.isError
                       ? 'bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-200 rounded-tl-none'
-                      : 'bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 rounded-tl-none backdrop-blur-sm'
+                      : 'bg-white/75 dark:bg-[#0E2042]/76 border border-white/80 dark:border-[#82BFFF]/22 rounded-tl-none'
                   }`}
                 >
                   {isUser ? (
@@ -870,7 +870,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
         </div>
 
         {/* Input Bar */}
-        <div className="p-3 sm:p-4 border-t border-slate-200/70 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 backdrop-blur-md">
+        <div className="p-3 sm:p-4 border-t border-white/65 dark:border-[#82BFFF]/20 bg-white/52 dark:bg-[#0E2042]/60">
           <form
             onSubmit={(e) => {
               e.preventDefault();

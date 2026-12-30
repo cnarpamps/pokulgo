@@ -276,7 +276,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
           <div className="flex items-center gap-3">
             <M3ScallopedIcon
               sizeClass="w-12 h-12"
-              polyClass="m3-poly-12"
+              polyClass="rounded-full"
               outerClass={
                 isCompletedToday
                   ? 'bg-[#FFDEAA] dark:bg-[#5E4200]'
@@ -394,7 +394,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
             {[1, 2, 3].map((row) => (
               <div
                 key={row}
-                className="h-9 rounded-2xl bg-[#E4EAF3] dark:bg-[#272A33]"
+                className="h-9 rounded-full soft-glass-sub"
               />
             ))}
           </div>
@@ -413,10 +413,10 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                   key={entry.id}
                   type="button"
                   onClick={() => onNavigate('leaderboard')}
-                  className={`w-full flex items-center justify-between gap-2.5 px-2 py-1.5 rounded-2xl text-left transition-colors cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2.5 px-2.5 py-1.5 rounded-full text-left transition-colors cursor-pointer ${
                     entry.isMe
                       ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
-                      : 'hover:bg-[#E4EAF3] dark:hover:bg-[#272A33]'
+                      : 'hover:bg-white/60 dark:hover:bg-white/10'
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
@@ -446,9 +446,9 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('leaderboard')}
-            className="w-full p-3 rounded-[20px] bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] flex items-center gap-2.5 text-left cursor-pointer transition-colors"
+            className="w-full px-3.5 py-2.5 rounded-full hyper-capsule-glass hover:border-[#0B69E3]/45 flex items-center gap-2.5 text-left cursor-pointer transition-colors"
           >
-            <div className="w-9 h-9 m3-shape-clover bg-[#FFDEAA] dark:bg-[#5E4200] text-[#7D5700] dark:text-[#F4BF50] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-full bg-[#FFDEAA] dark:bg-[#5E4200] text-[#7D5700] dark:text-[#F4BF50] flex items-center justify-center shrink-0">
               <Trophy className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -482,7 +482,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                 key={q.id}
                 type="button"
                 onClick={() => onNavigate(q.actionTab)}
-                className="w-full text-left space-y-1 cursor-pointer group"
+                className="w-full text-left space-y-1.5 p-2.5 rounded-[20px] soft-glass-sub hover:border-[#0B69E3]/45 cursor-pointer group transition-colors"
               >
                 <div className="flex items-start justify-between gap-2 text-[11px] font-bold">
                   <span

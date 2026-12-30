@@ -187,7 +187,7 @@ function renderStreakCardBlob(params: {
 
     const fontStack = `'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif`;
 
-    // Material 3 Expressive okulGO Blue hero canvas
+    // Soft Glass okulGO Blue hero canvas
     ctx.fillStyle = '#0D84FF';
     ctx.fillRect(0, 0, W, H);
 
@@ -216,7 +216,7 @@ function renderStreakCardBlob(params: {
     ctx.fillText('OKULGO STREAK', W / 2, 124);
     ctx.restore();
 
-    // Central crisp white Material 3 surface card
+    // Central crisp Soft Glass glass surface card
     ctx.save();
     drawRoundedRect(ctx, 76, 206, W - 152, 910, 60);
     ctx.fillStyle = '#FFFFFF';
@@ -265,7 +265,7 @@ function renderStreakCardBlob(params: {
       844
     );
 
-    // 7-day strip inside card with Material 3 rounded-polygon badges
+    // 7-day strip inside card with clean circular crystal badges
     const stripY = 905;
     const itemW = 108;
     const gap = 14;
@@ -536,23 +536,19 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
           type="button"
           onClick={closeModal}
           aria-label="Kapat"
-          className="absolute top-3.5 right-3.5 z-20 w-9 h-9 m3-poly bg-[#003B80]/60 hover:bg-[#003B80] text-white flex items-center justify-center cursor-pointer transition-colors"
+          className="absolute top-3.5 right-3.5 z-20 w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center cursor-pointer transition-colors"
         >
           <X className="w-4 h-4" />
         </button>
 
-        {/* Official Material Design 3 Expressive Hero Card */}
-        <div className="bg-[#0B57D0] dark:bg-[#0842A0] text-white px-6 pt-7 pb-6 text-center space-y-3.5 relative overflow-hidden">
-          {/* Decorative rounded polygon silhouettes */}
-          <svg
-            viewBox="0 0 240 240"
+        {/* Soft Glass Hero Card */}
+        <div className="bg-gradient-to-br from-[#0D84FF]/88 via-[#0B69E3]/84 to-[#0842A0]/88 text-white px-6 pt-7 pb-6 text-center space-y-3.5 relative overflow-hidden">
+          {/* Subtle Soft Glass ambient radial glow */}
+          <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-14 -top-14 w-48 h-48 text-[#5E5699]/[0.45]"
-            fill="currentColor"
-          >
-            <path d="M120 12C139 12 146 31 163 39C180 47 200 39 211 55C222 71 209 88 214 107C219 126 234 139 228 158C222 177 201 178 189 192C177 206 177 226 158 231C139 236 125 220 107 220C89 220 75 236 56 230C37 224 41 203 29 189C17 175 -2 172 -4 152C-6 132 13 121 15 102C17 83 3 66 15 50C27 34 48 42 66 34C84 26 92 12 120 12Z" />
-          </svg>
-          <div className="pointer-events-none absolute -left-8 -bottom-10 w-28 h-28 m3-poly bg-[#A8C7FA]/[0.26]" />
+            className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,transparent_70%)]"
+          />
+          <div className="pointer-events-none absolute -left-8 -bottom-10 w-28 h-28 rounded-[28%] bg-[#A8C7FA]/20" />
 
           <div className="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFDEAA] text-[#281800] text-[11px] font-extrabold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -563,7 +559,7 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             <div className="mb-2">
               <M3ScallopedIcon
                 sizeClass="w-24 h-24"
-                polyClass="m3-poly-12"
+                polyClass="rounded-full"
                 outerClass="bg-white/20"
                 innerClass="bg-[#FFDEAA] text-[#281800]"
               >
@@ -587,7 +583,7 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             </p>
           </div>
 
-          {/* 7-day Material 3 polygon strip */}
+          {/* 7-day Soft Glass crystal strip */}
           <div className="relative z-10 grid grid-cols-7 gap-1.5 pt-1">
             {weekDays.map((day) => (
               <div
@@ -596,7 +592,7 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
               >
                 <span className="text-[10px] font-bold text-[#D3E3FD]">{day.shortDay}</span>
                 <div
-                  className={`w-8 h-8 m3-poly flex items-center justify-center text-[11px] font-extrabold ${
+                  className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-extrabold ${
                     day.completed
                       ? 'bg-[#FFDEAA] text-[#281800]'
                       : day.frozen
@@ -618,7 +614,7 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
         </div>
 
         {/* Share actions body */}
-        <div className="p-5 space-y-3 bg-white dark:bg-[#1C2028]">
+        <div className="p-5 space-y-3 soft-glass-sub">
           {feedback && (
             <div className="px-3.5 py-2 rounded-2xl bg-[#FFDEAA] dark:bg-[#5E4200] text-[11.5px] font-bold text-[#281800] dark:text-[#FFDEAA] text-center">
               {feedback}
@@ -629,7 +625,7 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             type="button"
             onClick={handleNativeShare}
             disabled={sharingImage}
-            className="w-full py-3 m3e-fab-square bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
+            className="w-full py-3 rounded-full bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A] text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 transition-colors"
           >
             {sharingImage ? (
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -643,9 +639,9 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             <button
               type="button"
               onClick={handleWhatsAppShare}
-              className="py-2.5 px-2 rounded-[22px] bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD] text-[11px] font-extrabold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-full hyper-capsule-glass hover:border-[#0B69E3]/45 text-[#0F1E36] dark:text-[#EAF2FF] text-[11px] font-extrabold flex flex-col items-center gap-1 cursor-pointer transition-colors"
             >
-              <span className="w-8 h-8 m3-poly-12 bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center">
+              <span className="w-8 h-8 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center">
                 <MessageCircle className="w-4 h-4" />
               </span>
               <span>WhatsApp</span>
@@ -655,9 +651,9 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
               type="button"
               onClick={handleDownloadPng}
               disabled={sharingImage}
-              className="py-2.5 px-2 rounded-[22px] bg-[#E5DEFF] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF] text-[11px] font-extrabold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-full hyper-capsule-glass hover:border-[#5E5699]/45 text-[#0F1E36] dark:text-[#EAF2FF] text-[11px] font-extrabold flex flex-col items-center gap-1 cursor-pointer transition-colors"
             >
-              <span className="w-8 h-8 m3-poly bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767] flex items-center justify-center">
+              <span className="w-8 h-8 rounded-full bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767] flex items-center justify-center">
                 <Download className="w-4 h-4" />
               </span>
               <span>PNG İndir</span>
@@ -666,10 +662,10 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             <button
               type="button"
               onClick={handleCopyText}
-              className="py-2.5 px-2 rounded-[22px] bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA] text-[11px] font-extrabold flex flex-col items-center gap-1.5 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-full hyper-capsule-glass hover:border-[#7D5700]/45 text-[#0F1E36] dark:text-[#EAF2FF] text-[11px] font-extrabold flex flex-col items-center gap-1 cursor-pointer transition-colors"
             >
               <span
-                className={`w-8 h-8 m3-poly-7 flex items-center justify-center ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center ${
                   copied
                     ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
                     : 'bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800]'

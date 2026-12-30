@@ -103,7 +103,7 @@ const M3_PDF = {
   inkVariant: [68, 82, 104] as [number, number, number],        // #445268
 };
 
-// Draws a crisp vector Material 3 Expressive rounded-corner scalloped polygon (matches web M3ShapeDefs)
+// Draws a crisp vector rounded-corner scalloped polygon emblem for PDF exports
 function drawM3RoundedPoly(
   doc: jsPDF,
   cx: number,

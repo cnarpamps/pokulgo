@@ -7,16 +7,16 @@
   --font-serif: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Xiaomi HyperOS Soft Glass & M3 Shape Scale */
-  --radius-xs: 0.25rem;
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-xl: 1.5rem;
-  --radius-2xl: 1.625rem;
-  --radius-3xl: 1.875rem;
+  /* Soft Glass & Capsule Shape Scale */
+  --radius-xs: 0.375rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.375rem;
+  --radius-xl: 1.625rem;
+  --radius-2xl: 1.75rem;
+  --radius-3xl: 2rem;
 
-  /* okulGO Seed Blue (#0D84FF) HyperOS Soft Glass Tokens */
+  /* okulGO Azure (#0B69E3) Soft Glass Tokens */
   --color-m3-primary: var(--md-sys-color-primary);
   --color-m3-on-primary: var(--md-sys-color-on-primary);
   --color-m3-primary-container: var(--md-sys-color-primary-container);
@@ -36,22 +36,22 @@
 }
 
 /* ============================================================================
-   XIAOMI HYPEROS SOFT GLASS — BLUE & WHITE LUMINOUS GLASS SYSTEM
+   SOFT GLASS — BLUE & WHITE LUMINOUS GLASS SYSTEM
    ============================================================================ */
 
 :root {
   color-scheme: light;
 
-  /* Blue-White Soft Glass Surface Ladder (Light) */
-  --md-sys-color-background: #E6F0FF;
-  --md-sys-color-surface: #F2F7FF;
-  --md-sys-color-surface-container-lowest: rgba(255, 255, 255, 0.82);
-  --md-sys-color-surface-container-low: rgba(242, 248, 255, 0.64);
-  --md-sys-color-surface-container: rgba(232, 243, 255, 0.72);
-  --md-sys-color-surface-container-high: rgba(220, 236, 255, 0.80);
-  --md-sys-color-surface-container-highest: rgba(206, 227, 255, 0.88);
+  /* Soft Light-Blue & White Glass Surface Ladder */
+  --md-sys-color-background: #E8F3FF;
+  --md-sys-color-surface: rgba(255, 255, 255, 0.34);
+  --md-sys-color-surface-container-lowest: rgba(255, 255, 255, 0.40);
+  --md-sys-color-surface-container-low: rgba(255, 255, 255, 0.24);
+  --md-sys-color-surface-container: rgba(236, 246, 255, 0.32);
+  --md-sys-color-surface-container-high: rgba(220, 237, 255, 0.40);
+  --md-sys-color-surface-container-highest: rgba(202, 226, 255, 0.48);
 
-  /* Primary: HyperOS Azure Blue */
+  /* Primary: okulGO Azure Blue */
   --md-sys-color-primary: #0B69E3;
   --md-sys-color-primary-hover: #0854BA;
   --md-sys-color-on-primary: #FFFFFF;
@@ -100,7 +100,7 @@
   --hyper-orange: #3D629C;
   --hyper-amber: #7D5700;
 
-  /* HyperOS Spring Physics */
+  /* Soft Glass Spring Physics */
   --md-spring-spatial: cubic-bezier(0.32, 1.38, 0.56, 1);
   --md-spring-effects: cubic-bezier(0.2, 0, 0, 1);
   --hyper-ease: var(--md-spring-spatial);
@@ -109,16 +109,16 @@
 html.dark {
   color-scheme: dark;
 
-  /* Midnight Sapphire Soft Glass Ladder (Dark) */
-  --md-sys-color-background: #081326;
-  --md-sys-color-surface: #0D1B33;
-  --md-sys-color-surface-container-lowest: rgba(13, 27, 51, 0.78);
-  --md-sys-color-surface-container-low: rgba(17, 34, 64, 0.68);
-  --md-sys-color-surface-container: rgba(23, 44, 80, 0.74);
-  --md-sys-color-surface-container-high: rgba(30, 56, 98, 0.82);
-  --md-sys-color-surface-container-highest: rgba(39, 70, 120, 0.88);
+  /* Midnight Sapphire Soft Glass Ladder (Dark — True Translucent Glass) */
+  --md-sys-color-background: #050F22;
+  --md-sys-color-surface: rgba(14, 34, 68, 0.38);
+  --md-sys-color-surface-container-lowest: rgba(14, 34, 68, 0.36);
+  --md-sys-color-surface-container-low: rgba(18, 42, 82, 0.30);
+  --md-sys-color-surface-container: rgba(22, 50, 96, 0.36);
+  --md-sys-color-surface-container-high: rgba(28, 60, 114, 0.44);
+  --md-sys-color-surface-container-highest: rgba(36, 74, 134, 0.52);
 
-  /* Primary: HyperOS Ice Blue Dark */
+  /* Primary: Ice Blue Dark */
   --md-sys-color-primary: #82BFFF;
   --md-sys-color-primary-hover: #A8D2FF;
   --md-sys-color-on-primary: #06285A;
@@ -168,7 +168,7 @@ html.dark {
 }
 
 /* ============================================================================
-   MATERIAL DESIGN 3 EXPRESSIVE — YILBAŞI MODU (CRANBERRY, PINE & GOLD HCT)
+   SOFT GLASS — YILBAŞI MODU (CRANBERRY, PINE & GOLD PALETTE)
    ============================================================================ */
 
 html.newyear {
@@ -318,7 +318,7 @@ html.dark.newyear {
     color: #EAF2FF;
   }
 
-  /* Material 3 Expressive + HyperOS Spring Tactile Feedback (GPU-friendly) */
+  /* Soft Glass Spring Tactile Feedback (GPU-friendly) */
   button:not(:disabled) {
     transition:
       transform 180ms var(--md-spring-spatial),
@@ -376,144 +376,144 @@ html.dark.newyear {
 }
 
 /* ============================================================================
-   XIAOMI HYPEROS SOFT GLASS — BLUE & WHITE GRADIENT ATMOSPHERE & SURFACES
+   SOFT GLASS — BLUE & WHITE GRADIENT ATMOSPHERE & SURFACES
    ============================================================================ */
 
-/* Blue-White HyperOS Gradient Canvas */
+/* Soft Light-Blue & White Atmospheric Canvas */
 .soft-glass-viewport,
 .soft-glass-app {
-  background-color: #E3EFFF !important;
+  background-color: #E8F3FF !important;
   background-image:
-    radial-gradient(ellipse 75% 52% at 10% 4%, rgba(77, 163, 255, 0.38), transparent 64%),
-    radial-gradient(ellipse 68% 48% at 90% 8%, rgba(255, 255, 255, 0.94), transparent 62%),
-    radial-gradient(ellipse 72% 48% at 78% 92%, rgba(120, 190, 255, 0.34), transparent 66%),
-    linear-gradient(155deg, #C7E0FF 0%, #E6F1FF 34%, #F9FCFF 66%, #D6E9FF 100%) !important;
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(164, 210, 255, 0.36), transparent 65%),
+    radial-gradient(ellipse 75% 58% at 88% 18%, rgba(206, 230, 255, 0.42), transparent 68%),
+    radial-gradient(ellipse 78% 58% at 75% 88%, rgba(154, 204, 255, 0.30), transparent 68%),
+    linear-gradient(155deg, #DDEEFF 0%, #EDF6FF 38%, #F4F9FF 68%, #DFEEFF 100%) !important;
 }
 
 html.dark .soft-glass-viewport,
 html.dark .soft-glass-app {
-  background-color: #081326 !important;
+  background-color: #040D1E !important;
   background-image:
-    radial-gradient(ellipse 72% 50% at 12% 5%, rgba(35, 118, 255, 0.32), transparent 66%),
-    radial-gradient(ellipse 64% 46% at 90% 10%, rgba(118, 182, 255, 0.16), transparent 62%),
-    radial-gradient(ellipse 70% 48% at 50% 98%, rgba(22, 84, 186, 0.26), transparent 68%),
-    linear-gradient(155deg, #071224 0%, #0D1F3C 48%, #091830 100%) !important;
+    radial-gradient(ellipse 78% 54% at 10% 4%, rgba(28, 122, 255, 0.46), transparent 66%),
+    radial-gradient(ellipse 68% 48% at 92% 10%, rgba(98, 174, 255, 0.26), transparent 62%),
+    radial-gradient(ellipse 74% 50% at 52% 96%, rgba(16, 86, 206, 0.38), transparent 68%),
+    linear-gradient(150deg, #030A18 0%, #0A2046 46%, #05122B 100%) !important;
 }
 
-/* Main Content Region: Translucent Milky Soft Glass Sheet */
+/* Main Content Region: Crystal-Clear Rim Sheet (no milky double-wash blocking backdrop depth) */
 .hyper-canvas {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.54) 0%, rgba(235, 245, 255, 0.42) 100%) !important;
-  border-color: rgba(255, 255, 255, 0.84) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 14px 40px -16px rgba(11, 87, 208, 0.12) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: rgba(255, 255, 255, 0.62) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
 }
 
 html.dark .hyper-canvas {
-  background: linear-gradient(160deg, rgba(16, 33, 62, 0.62) 0%, rgba(11, 24, 46, 0.52) 100%) !important;
-  border-color: rgba(154, 198, 255, 0.20) !important;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 16px 42px -14px rgba(0, 0, 0, 0.52) !important;
+  background: rgba(6, 18, 42, 0.08) !important;
+  border-color: rgba(148, 198, 255, 0.16) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Chrome: Dynamic Island, Left Rail, Right Sidebar, Footer (HyperOS Soft Glass) */
+/* Chrome: Dynamic Island, Left Rail, Right Sidebar, Footer (Legible Frosted Translucent Glass) */
 .hyper-glass {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(236, 246, 255, 0.70) 100%) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(232, 244, 255, 0.48) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(255, 255, 255, 0.92) !important;
+  border-color: rgba(255, 255, 255, 0.86) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.98),
-    0 8px 26px -10px rgba(13, 87, 208, 0.14) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 26px -10px rgba(11, 95, 215, 0.14) !important;
+  transform: translateZ(0);
 }
 
 html.dark .hyper-glass {
-  background: linear-gradient(155deg, rgba(20, 40, 74, 0.82) 0%, rgba(13, 27, 52, 0.72) 100%) !important;
+  background: linear-gradient(155deg, rgba(16, 36, 72, 0.66) 0%, rgba(9, 22, 46, 0.52) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(154, 198, 255, 0.22) !important;
+  border-color: rgba(148, 198, 255, 0.24) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.12),
-    0 12px 30px -10px rgba(0, 0, 0, 0.50) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 12px 28px -10px rgba(0, 0, 0, 0.48) !important;
+  transform: translateZ(0);
 }
 
-/* Primary Cards: HyperOS Soft Glass Tiles */
+/* Primary Cards: Crisp Crystal-Frosted Soft Glass Tiles (Zero Scroll Blur = Locked 60fps+) */
 .soft-glass-card,
 .notebook-paper-bg {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(242, 248, 255, 0.68) 100%) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.54) 0%, rgba(232, 244, 255, 0.34) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.84) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.96),
-    0 6px 20px -8px rgba(13, 87, 208, 0.10) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 6px 18px -8px rgba(11, 95, 215, 0.11) !important;
 }
 
 html.dark .soft-glass-card,
 html.dark .notebook-paper-bg {
-  background: linear-gradient(155deg, rgba(22, 42, 76, 0.78) 0%, rgba(14, 28, 54, 0.68) 100%) !important;
+  background: linear-gradient(155deg, rgba(16, 38, 76, 0.52) 0%, rgba(10, 24, 50, 0.34) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(154, 198, 255, 0.20) !important;
+  border-color: rgba(148, 198, 255, 0.24) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.10),
-    0 8px 22px -10px rgba(0, 0, 0, 0.44) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 8px 20px -10px rgba(0, 0, 0, 0.42) !important;
 }
 
-/* HyperOS Vivid Hero Glass */
+/* Soft Glass Vivid Hero Glass */
 .hyper-vivid-glass {
   position: relative;
-  border-color: rgba(255, 255, 255, 0.88) !important;
+  border-color: rgba(255, 255, 255, 0.62) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 10px 28px -12px rgba(11, 105, 227, 0.18) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.68),
+    0 8px 22px -10px rgba(11, 105, 227, 0.20) !important;
 }
 
 .hyper-vivid-glass::after {
   content: none !important;
 }
 
-/* Modals, Drawers & Menus: High-Legibility Frosted Soft Glass Panel */
+/* Modals, Drawers & Menus: Legible High-Clarity Frosted Glass Panel */
 .ultra-solid-panel {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.93) 0%, rgba(240, 247, 255, 0.88) 100%) !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.78) 0%, rgba(235, 246, 255, 0.66) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(255, 255, 255, 0.95) !important;
+  border-color: rgba(255, 255, 255, 0.90) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 22px 52px -14px rgba(11, 70, 165, 0.22) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 20px 44px -14px rgba(11, 70, 165, 0.22) !important;
+  transform: translateZ(0);
 }
 
 html.dark .ultra-solid-panel {
-  background: linear-gradient(160deg, rgba(22, 41, 74, 0.94) 0%, rgba(13, 27, 50, 0.92) 100%) !important;
+  background: linear-gradient(160deg, rgba(16, 36, 72, 0.84) 0%, rgba(9, 22, 46, 0.72) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(154, 198, 255, 0.26) !important;
+  border-color: rgba(148, 198, 255, 0.30) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 24px 56px -12px rgba(0, 0, 0, 0.64) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 22px 48px -12px rgba(0, 0, 0, 0.62) !important;
+  transform: translateZ(0);
 }
 
-/* Sub-cards, Inputs, Selects, Textareas: Clean Ice-Glass Controls */
+/* Sub-cards, Inputs, Selects, Textareas: Clean Translucent Soft Glass Controls */
 .soft-glass-sub,
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent),
 select,
 textarea {
-  background-color: rgba(235, 245, 255, 0.72) !important;
+  background-color: rgba(255, 255, 255, 0.42) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(180, 212, 248, 0.62) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.76) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
 }
 
 .soft-glass-sub {
-  border-color: rgba(255, 255, 255, 0.84) !important;
+  border-color: rgba(255, 255, 255, 0.74) !important;
 }
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent):focus,
 select:focus,
 textarea:focus {
-  background-color: rgba(255, 255, 255, 0.94) !important;
+  background-color: rgba(255, 255, 255, 0.74) !important;
   border-color: var(--md-sys-color-primary) !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #546A8A !important;
+  color: #3E5577 !important;
   opacity: 1 !important;
 }
 
@@ -521,122 +521,276 @@ html.dark .soft-glass-sub,
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent),
 html.dark select,
 html.dark textarea {
-  background-color: rgba(24, 46, 82, 0.74) !important;
+  background-color: rgba(18, 42, 84, 0.42) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(154, 198, 255, 0.22) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(148, 198, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
 }
 
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent):focus,
 html.dark select:focus,
 html.dark textarea:focus {
-  background-color: rgba(30, 56, 98, 0.90) !important;
+  background-color: rgba(26, 56, 108, 0.68) !important;
   border-color: var(--md-sys-color-primary) !important;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #98B2D8 !important;
+  color: #A2BCE0 !important;
   opacity: 1 !important;
 }
 
-/* Harmonize nested white cards into Soft Glass HyperOS Surfaces */
-.bg-white[class*="dark:bg-"]:not(:disabled),
-.bg-white\/95[class*="dark:bg-"]:not(:disabled),
-.bg-white\/90[class*="dark:bg-"]:not(:disabled),
-.bg-white\/85[class*="dark:bg-"]:not(:disabled),
-.bg-white\/80[class*="dark:bg-"]:not(:disabled),
-.bg-white\/70[class*="dark:bg-"]:not(:disabled),
-.bg-white\/60[class*="dark:bg-"]:not(:disabled),
-.rounded-2xl.bg-white:not(button):not(:disabled),
-.rounded-3xl.bg-white:not(button):not(:disabled) {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(242, 248, 255, 0.70) 100%) !important;
-  border-color: rgba(255, 255, 255, 0.88) !important;
+/* Harmonize ALL white & legacy hex surface containers into Translucent Soft Glass (Light) */
+html:not(.newyear):not(.dark) .bg-white[class*="dark:bg-"]:not(:disabled),
+html:not(.newyear):not(.dark) .bg-white\/95[class*="dark:bg-"]:not(:disabled),
+html:not(.newyear):not(.dark) .bg-white\/90[class*="dark:bg-"]:not(:disabled),
+html:not(.newyear):not(.dark) .bg-white\/85[class*="dark:bg-"]:not(:disabled),
+html:not(.newyear):not(.dark) .bg-white\/80[class*="dark:bg-"]:not(:disabled),
+html:not(.newyear):not(.dark) .bg-white\/70[class*="dark:bg-"]:not(:disabled),
+html:not(.newyear):not(.dark) .bg-white\/60[class*="dark:bg-"]:not(:disabled),
+html:not(.newyear):not(.dark) .rounded-2xl.bg-white:not(button):not(:disabled),
+html:not(.newyear):not(.dark) .rounded-3xl.bg-white:not(button):not(:disabled),
+html:not(.newyear):not(.dark) .bg-\[\#FFFFFF\]:not(.bg-transparent),
+html:not(.newyear):not(.dark) .bg-\[\#F4F6FB\],
+html:not(.newyear):not(.dark) .bg-\[\#F1F4FA\],
+html:not(.newyear):not(.dark) .bg-\[\#EBF0F7\],
+html:not(.newyear):not(.dark) .bg-\[\#E5EDF8\],
+html:not(.newyear):not(.dark) .bg-\[\#E4EAF3\],
+html:not(.newyear):not(.dark) .bg-\[\#DDE3EE\] {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.50) 0%, rgba(232, 244, 255, 0.34) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.78) !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.94),
-    0 4px 16px -6px rgba(13, 87, 208, 0.08) !important;
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    0 4px 12px -6px rgba(13, 87, 208, 0.08) !important;
 }
 
-html.dark .bg-white[class*="dark:bg-"]:not(:disabled),
-html.dark .bg-white\/95[class*="dark:bg-"]:not(:disabled),
-html.dark .bg-white\/90[class*="dark:bg-"]:not(:disabled),
-html.dark .bg-white\/85[class*="dark:bg-"]:not(:disabled),
-html.dark .bg-white\/80[class*="dark:bg-"]:not(:disabled),
-html.dark .bg-white\/70[class*="dark:bg-"]:not(:disabled),
-html.dark .bg-white\/60[class*="dark:bg-"]:not(:disabled),
-html.dark .rounded-2xl.bg-white:not(button):not(:disabled),
-html.dark .rounded-3xl.bg-white:not(button):not(:disabled) {
-  background: linear-gradient(155deg, rgba(22, 42, 76, 0.78) 0%, rgba(14, 28, 54, 0.68) 100%) !important;
-  border-color: rgba(154, 198, 255, 0.20) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+html.dark:not(.newyear) .bg-white[class*="dark:bg-"]:not(:disabled),
+html.dark:not(.newyear) .bg-white\/95[class*="dark:bg-"]:not(:disabled),
+html.dark:not(.newyear) .bg-white\/90[class*="dark:bg-"]:not(:disabled),
+html.dark:not(.newyear) .bg-white\/85[class*="dark:bg-"]:not(:disabled),
+html.dark:not(.newyear) .bg-white\/80[class*="dark:bg-"]:not(:disabled),
+html.dark:not(.newyear) .bg-white\/70[class*="dark:bg-"]:not(:disabled),
+html.dark:not(.newyear) .bg-white\/60[class*="dark:bg-"]:not(:disabled),
+html.dark:not(.newyear) .rounded-2xl.bg-white:not(button):not(:disabled),
+html.dark:not(.newyear) .rounded-3xl.bg-white:not(button):not(:disabled),
+html.dark:not(.newyear) .dark\:bg-\[\#10131A\],
+html.dark:not(.newyear) .dark\:bg-\[\#181C23\],
+html.dark:not(.newyear) .dark\:bg-\[\#1C2028\],
+html.dark:not(.newyear) .dark\:bg-\[\#272A33\],
+html.dark:not(.newyear) .dark\:bg-\[\#32353E\] {
+  background: linear-gradient(155deg, rgba(18, 42, 82, 0.48) 0%, rgba(11, 26, 54, 0.34) 100%) !important;
+  border-color: rgba(148, 198, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
 }
 
-/* Desktop GPU Soft Glass Frosted Blur (kept disabled on mobile/Android for 60fps) */
+/* Harmonize flat Material 3 neutral borders & inks into luminous Soft Glass */
+html:not(.newyear):not(.dark) .border-\[\#C4C6D0\],
+html:not(.newyear):not(.dark) .hover\:border-\[\#C4C6D0\]:hover {
+  border-color: rgba(255, 255, 255, 0.78) !important;
+}
+html.dark:not(.newyear) .dark\:border-\[\#44474F\],
+html.dark:not(.newyear) .dark\:hover\:border-\[\#44474F\]:hover {
+  border-color: rgba(148, 198, 255, 0.22) !important;
+}
+html:not(.newyear):not(.dark) .text-\[\#191C22\] {
+  color: #0F1E36 !important;
+}
+html:not(.newyear):not(.dark) .text-\[\#44474F\] {
+  color: #415572 !important;
+}
+html.dark:not(.newyear) .dark\:text-\[\#E1E2EA\] {
+  color: #EAF2FF !important;
+}
+html.dark:not(.newyear) .dark\:text-\[\#C4C6D0\] {
+  color: #B4C8E6 !important;
+}
+
+/* Hover feedback on translucent Soft Glass tiles */
+html:not(.newyear):not(.dark) .hover\:bg-\[\#EBF0F7\]:hover,
+html:not(.newyear):not(.dark) .hover\:bg-\[\#E4EAF3\]:hover,
+html:not(.newyear):not(.dark) .hover\:bg-\[\#DDE3EE\]:hover {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.68) 0%, rgba(226, 241, 255, 0.52) 100%) !important;
+}
+html.dark:not(.newyear) .dark\:hover\:bg-\[\#272A33\]:hover,
+html.dark:not(.newyear) .dark\:hover\:bg-\[\#32353E\]:hover {
+  background: linear-gradient(155deg, rgba(28, 60, 114, 0.58) 0%, rgba(18, 40, 80, 0.44) 100%) !important;
+}
+
+/* Desktop GPU Frosted Blur: ONLY on persistent fixed chrome & active overlays (NOT scrolling cards!) */
 @media (min-width: 1025px) and (hover: hover) {
   .hyper-glass,
   .ultra-solid-panel,
+  .hyper-dock,
   .m3e-floating-toolbar {
-    -webkit-backdrop-filter: blur(16px) saturate(155%) !important;
-    backdrop-filter: blur(16px) saturate(155%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(165%);
+    backdrop-filter: blur(16px) saturate(165%);
   }
+}
 
-  .soft-glass-card,
-  .hyper-canvas {
-    -webkit-backdrop-filter: blur(10px) saturate(135%);
-    backdrop-filter: blur(10px) saturate(135%);
-  }
+/* Lightweight GPU frosted blur strictly on persistent floating chrome across touch/tablet devices */
+.hyper-glass,
+.ultra-solid-panel,
+.hyper-dock,
+.m3e-floating-toolbar {
+  -webkit-backdrop-filter: blur(10px) saturate(145%);
+  backdrop-filter: blur(10px) saturate(145%);
+}
+/* Prevent broken Chromium double-blur when .ultra-solid-panel is rendered inside .hyper-glass header */
+.hyper-glass .ultra-solid-panel {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 246, 255, 0.90) 100%) !important;
+}
+html.dark .hyper-glass .ultra-solid-panel {
+  background: linear-gradient(160deg, rgba(16, 36, 72, 0.94) 0%, rgba(9, 22, 46, 0.92) 100%) !important;
 }
 
 /* ============================================================================
-   OFFICIAL MATERIAL DESIGN 3 — TONAL CONTAINER & INK MAPPING
-   Strictly maps utility tints into Primary (#0B57D0), Secondary (#435E91),
-   Tertiary (#5E5699), and M3 Amber (#7D5700) tonal levels.
+   TRANSLUCENT SOFT GLASS — LUMINOUS TINTED CONTAINERS (NON-NEWYEAR)
+   Replaces opaque Material pastel blocks with sheer specular frosted glass
    ============================================================================ */
 
-/* Primary Container: Soft Glass Ice-Blue Tonal Tint */
-.bg-sky-50, .bg-sky-100, .bg-blue-50, .bg-blue-100,
+/* Primary Tonal Container: Sheer Ice-Azure Frosted Glass */
+html:not(.newyear):not(.dark) .bg-\[\#D3E3FD\]:not(.m3e-emblem-spin),
+html:not(.newyear):not(.dark) .bg-\[\#D8E2FF\],
+html:not(.newyear):not(.dark) .bg-\[\#D6E9FF\],
+.bg-sky-50,
+.bg-sky-100,
+.bg-blue-50,
+.bg-blue-100,
 .bg-sky-50\/80, .bg-blue-50\/80, .bg-sky-50\/70, .bg-blue-50\/70,
-.bg-emerald-50, .bg-emerald-100, .bg-teal-50, .bg-teal-100, .bg-cyan-50, .bg-cyan-100,
+.bg-emerald-50,
+.bg-emerald-100,
+.bg-teal-50,
+.bg-teal-100,
+.bg-cyan-50,
+.bg-cyan-100,
 .bg-emerald-50\/80, .bg-emerald-50\/70, .bg-teal-50\/80, .bg-cyan-50\/80 {
-  background-color: rgba(214, 233, 255, 0.78) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+  background: linear-gradient(160deg, rgba(232, 245, 255, 0.72) 0%, rgba(186, 222, 255, 0.42) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 12px -6px rgba(11, 105, 227, 0.14) !important;
 }
-html.dark .bg-sky-50, html.dark .bg-sky-100, html.dark .bg-blue-50, html.dark .bg-blue-100,
+html:not(.newyear):not(.dark) .bg-\[\#C4EED0\] {
+  background: linear-gradient(160deg, rgba(226, 252, 238, 0.72) 0%, rgba(178, 240, 208, 0.44) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 12px -6px rgba(16, 120, 74, 0.14) !important;
+}
+html.dark:not(.newyear) .dark\:bg-\[\#0842A0\],
+html.dark:not(.newyear) .dark\:bg-\[\#2B4678\],
+html.dark:not(.newyear) .dark\:bg-\[\#1D2A42\],
+html.dark .bg-sky-50,
+html.dark .bg-sky-100,
+html.dark .bg-blue-50,
+html.dark .bg-blue-100,
 html.dark .bg-sky-50\/80, html.dark .bg-blue-50\/80, html.dark .bg-sky-50\/70, html.dark .bg-blue-50\/70,
-html.dark .bg-emerald-50, html.dark .bg-emerald-100, html.dark .bg-teal-50, html.dark .bg-teal-100, html.dark .bg-cyan-50, html.dark .bg-cyan-100,
+html.dark .bg-emerald-50,
+html.dark .bg-emerald-100,
+html.dark .bg-teal-50,
+html.dark .bg-teal-100,
+html.dark .bg-cyan-50,
+html.dark .bg-cyan-100,
 html.dark .bg-emerald-50\/80, html.dark .bg-emerald-50\/70, html.dark .bg-teal-50\/80, html.dark .bg-cyan-50\/80 {
-  background-color: rgba(17, 68, 152, 0.62) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+  background: linear-gradient(160deg, rgba(22, 82, 178, 0.50) 0%, rgba(12, 48, 112, 0.34) 100%) !important;
+  border: 1px solid rgba(148, 198, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 6px 14px -6px rgba(0, 0, 0, 0.36) !important;
+}
+html.dark:not(.newyear) .dark\:bg-\[\#0F5223\] {
+  background: linear-gradient(160deg, rgba(20, 108, 62, 0.50) 0%, rgba(12, 68, 38, 0.36) 100%) !important;
+  border: 1px solid rgba(136, 217, 155, 0.28) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
-/* Tertiary Container: Soft Periwinkle Glass Tint */
-.bg-indigo-50, .bg-indigo-100, .bg-violet-50, .bg-violet-100, .bg-purple-50, .bg-purple-100, .bg-fuchsia-50, .bg-fuchsia-100,
-.bg-rose-50, .bg-rose-100, .bg-pink-50, .bg-pink-100 {
-  background-color: rgba(226, 224, 255, 0.78) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+/* Tertiary Tonal Container: Sheer Periwinkle Crystal Glass */
+html:not(.newyear):not(.dark) .bg-\[\#E5DEFF\],
+html:not(.newyear):not(.dark) .bg-\[\#DCE4FF\],
+.bg-indigo-50,
+.bg-indigo-100,
+.bg-violet-50,
+.bg-violet-100,
+.bg-purple-50,
+.bg-purple-100,
+.bg-fuchsia-50,
+.bg-fuchsia-100,
+.bg-rose-50,
+.bg-rose-100,
+.bg-pink-50,
+.bg-pink-100 {
+  background: linear-gradient(160deg, rgba(242, 240, 255, 0.72) 0%, rgba(212, 208, 255, 0.42) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 12px -6px rgba(94, 86, 153, 0.14) !important;
 }
-html.dark .bg-indigo-50, html.dark .bg-indigo-100, html.dark .bg-violet-50, html.dark .bg-violet-100, html.dark .bg-purple-50, html.dark .bg-purple-100, html.dark .bg-fuchsia-50, html.dark .bg-fuchsia-100,
-html.dark .bg-rose-50, html.dark .bg-rose-100, html.dark .bg-pink-50, html.dark .bg-pink-100 {
-  background-color: rgba(68, 62, 134, 0.62) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+html:not(.newyear):not(.dark) .bg-\[\#FFDAD6\] {
+  background: linear-gradient(160deg, rgba(255, 238, 238, 0.72) 0%, rgba(255, 210, 210, 0.46) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.90) !important;
+}
+html.dark:not(.newyear) .dark\:bg-\[\#463E7F\],
+html.dark:not(.newyear) .dark\:bg-\[\#2F2A56\],
+html.dark .bg-indigo-50,
+html.dark .bg-indigo-100,
+html.dark .bg-violet-50,
+html.dark .bg-violet-100,
+html.dark .bg-purple-50,
+html.dark .bg-purple-100,
+html.dark .bg-fuchsia-50,
+html.dark .bg-fuchsia-100,
+html.dark .bg-rose-50,
+html.dark .bg-rose-100,
+html.dark .bg-pink-50,
+html.dark .bg-pink-100 {
+  background: linear-gradient(160deg, rgba(84, 74, 162, 0.50) 0%, rgba(50, 44, 108, 0.36) 100%) !important;
+  border: 1px solid rgba(201, 191, 255, 0.26) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 14px -6px rgba(0, 0, 0, 0.36) !important;
+}
+html.dark:not(.newyear) .dark\:bg-\[\#93000A\],
+html.dark:not(.newyear) .dark\:bg-\[\#5C1418\] {
+  background: linear-gradient(160deg, rgba(138, 28, 38, 0.52) 0%, rgba(92, 16, 24, 0.38) 100%) !important;
+  border: 1px solid rgba(255, 180, 171, 0.26) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
 }
 
-/* Warm Highlight Container: Soft Warm Amber Glass */
-.bg-amber-50, .bg-amber-100, .bg-orange-50, .bg-orange-100, .bg-yellow-50, .bg-yellow-100 {
-  background-color: rgba(255, 227, 178, 0.80) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
+/* Warm Highlight Container: Sheer Amber Crystal Glass */
+html:not(.newyear):not(.dark) .bg-\[\#FFDEAA\],
+.bg-amber-50,
+.bg-amber-100,
+.bg-orange-50,
+.bg-orange-100,
+.bg-yellow-50,
+.bg-yellow-100 {
+  background: linear-gradient(160deg, rgba(255, 242, 214, 0.74) 0%, rgba(255, 220, 158, 0.46) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.84) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    0 4px 12px -6px rgba(180, 120, 10, 0.14) !important;
 }
-html.dark .bg-amber-50, html.dark .bg-amber-100, html.dark .bg-orange-50, html.dark .bg-orange-100, html.dark .bg-yellow-50, html.dark .bg-yellow-100 {
-  background-color: rgba(94, 66, 0, 0.66) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
-}
-  box-shadow: none !important;
+html.dark:not(.newyear) .dark\:bg-\[\#5E4200\],
+html.dark .bg-amber-50,
+html.dark .bg-amber-100,
+html.dark .bg-orange-50,
+html.dark .bg-orange-100,
+html.dark .bg-yellow-50,
+html.dark .bg-yellow-100 {
+  background: linear-gradient(160deg, rgba(128, 88, 12, 0.48) 0%, rgba(76, 52, 6, 0.34) 100%) !important;
+  border: 1px solid rgba(244, 191, 80, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 14px -6px rgba(0, 0, 0, 0.36) !important;
 }
 
 /* Harmonized icon badge tints */
 .bg-emerald-500\/10, .bg-emerald-500\/15, .bg-emerald-500\/20,
 .bg-teal-500\/10, .bg-teal-500\/15, .bg-cyan-500\/15 {
-  background-color: rgba(11, 87, 208, 0.12) !important;
+  background-color: rgba(11, 87, 208, 0.14) !important;
 }
 html.dark .bg-emerald-500\/10, html.dark .bg-emerald-500\/15, html.dark .bg-emerald-500\/20,
 html.dark .bg-teal-500\/10, html.dark .bg-teal-500\/15, html.dark .bg-cyan-500\/15 {
@@ -645,52 +799,52 @@ html.dark .bg-teal-500\/10, html.dark .bg-teal-500\/15, html.dark .bg-cyan-500\/
 
 .bg-amber-500\/10, .bg-amber-500\/15, .bg-amber-500\/20,
 .bg-orange-500\/10, .bg-orange-500\/15, .bg-orange-500\/20 {
-  background-color: rgba(125, 87, 0, 0.14) !important;
+  background-color: rgba(125, 87, 0, 0.16) !important;
 }
 html.dark .bg-amber-500\/10, html.dark .bg-amber-500\/15, html.dark .bg-amber-500\/20,
 html.dark .bg-orange-500\/10, html.dark .bg-orange-500\/15, html.dark .bg-orange-500\/20 {
-  background-color: rgba(244, 191, 80, 0.18) !important;
+  background-color: rgba(244, 191, 80, 0.20) !important;
 }
 
 .bg-violet-500\/10, .bg-violet-500\/15, .bg-purple-500\/15,
 .bg-indigo-500\/10, .bg-indigo-500\/15,
 .bg-rose-500\/10, .bg-rose-500\/15 {
-  background-color: rgba(94, 86, 153, 0.14) !important;
+  background-color: rgba(94, 86, 153, 0.16) !important;
 }
 html.dark .bg-violet-500\/10, html.dark .bg-violet-500\/15, html.dark .bg-purple-500\/15,
 html.dark .bg-indigo-500\/10, html.dark .bg-indigo-500\/15,
 html.dark .bg-rose-500\/10, html.dark .bg-rose-500\/15 {
-  background-color: rgba(201, 191, 255, 0.18) !important;
+  background-color: rgba(201, 191, 255, 0.20) !important;
 }
 
 /* M3 Outline Variant Tonal Borders */
 .border-emerald-200, .border-emerald-300, .border-teal-200, .border-cyan-200 {
-  border-color: #A8C7FA !important;
+  border-color: rgba(168, 199, 250, 0.72) !important;
 }
 .border-amber-200, .border-amber-300, .border-orange-200, .border-orange-300 {
-  border-color: #E5C17A !important;
+  border-color: rgba(229, 193, 122, 0.65) !important;
 }
 .border-violet-200, .border-purple-200, .border-indigo-200,
 .border-rose-200, .border-pink-200 {
-  border-color: #C4BCE8 !important;
+  border-color: rgba(196, 188, 232, 0.65) !important;
 }
 html.dark .border-emerald-200, html.dark .border-emerald-300, html.dark .border-teal-200, html.dark .border-cyan-200 {
-  border-color: #2B5CA8 !important;
+  border-color: rgba(92, 158, 255, 0.30) !important;
 }
 html.dark .border-amber-200, html.dark .border-amber-300, html.dark .border-orange-200, html.dark .border-orange-300 {
-  border-color: #846016 !important;
+  border-color: rgba(244, 191, 80, 0.30) !important;
 }
 html.dark .border-violet-200, html.dark .border-purple-200, html.dark .border-indigo-200,
 html.dark .border-rose-200, html.dark .border-pink-200 {
-  border-color: #5C5499 !important;
+  border-color: rgba(180, 168, 255, 0.30) !important;
 }
 
-/* M3 Accessible On-Container Typography (WCAG AAA >= 7:1) */
+/* M3 Accessible On-Container Typography (WCAG AA+) */
 .text-emerald-700, .text-emerald-600, .text-teal-700, .text-teal-600, .text-cyan-700, .text-cyan-600 {
   color: #0842A0 !important;
 }
 .text-indigo-700, .text-indigo-600, .text-violet-700, .text-violet-600, .text-purple-700, .text-purple-600 {
-  color: #463E7F !important;
+  color: #3B3472 !important;
 }
 .text-amber-700, .text-amber-600, .text-orange-700, .text-orange-600 {
   color: #6B4A00 !important;
@@ -710,7 +864,7 @@ html.dark .text-orange-700, html.dark .text-orange-600, html.dark .text-orange-4
   color: #FFDEAA !important;
 }
 
-/* Harmonize slate/gray surface pills into Soft Glass Surface Container */
+/* Harmonize slate/gray surface boxes into translucent Soft Glass Surface Container */
 .bg-slate-50:not([class*="dark:bg-"]),
 .bg-slate-100:not([class*="dark:bg-"]),
 .bg-gray-50:not([class*="dark:bg-"]),
@@ -726,7 +880,7 @@ html.dark .dark\:bg-\[\#0B1220\],
 html.dark .dark\:bg-\[\#121D31\],
 html.dark .dark\:bg-\[\#151F32\],
 html.dark .dark\:bg-\[\#13233E\] {
-  background-color: rgba(16, 33, 62, 0.78) !important;
+  background-color: rgba(16, 36, 70, 0.44) !important;
 }
 html.dark .dark\:bg-\[\#17243B\],
 html.dark .dark\:bg-\[\#1D2A42\],
@@ -734,16 +888,16 @@ html.dark .dark\:bg-\[\#1E2E4A\],
 html.dark .dark\:bg-\[\#1A2F52\],
 html.dark .dark\:bg-\[\#223149\],
 html.dark .dark\:bg-\[\#26354E\] {
-  background-color: rgba(24, 46, 84, 0.76) !important;
+  background-color: rgba(22, 48, 92, 0.42) !important;
 }
 html.dark .dark\:border-\[\#26354E\],
 html.dark .dark\:border-\[\#293A57\],
 html.dark .dark\:border-\[\#2D4060\],
 html.dark .dark\:border-\[\#253D66\] {
-  border-color: rgba(154, 198, 255, 0.22) !important;
+  border-color: rgba(148, 198, 255, 0.24) !important;
 }
 
-/* Remap leftover legacy #0D84FF button/text/border/ring instances smoothly to HyperOS Azure */
+/* Remap leftover legacy #0D84FF button/text/border/ring instances smoothly to okulGO Azure */
 .bg-\[\#0D84FF\] {
   background-color: #0B69E3 !important;
 }
@@ -778,14 +932,14 @@ html.dark .rounded-full.bg-\[\#0D84FF\] {
 }
 
 /* ============================================================================
-   UNIVERSAL HYPEROS SOFT GLASS — ALL SCREENS, MODALS, INPUTS & CONTROLS
+   UNIVERSAL SOFT GLASS — ALL SCREENS, MODALS, INPUTS & CONTROLS
    ============================================================================ */
 
 /* Global Soft Glass specular & cool sky borders */
 .border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80,
 .border-slate-300, .border-gray-100, .border-gray-200, .border-gray-300,
 .border-zinc-200, .border-zinc-300, .border-\[\#CFD9E8\], .border-\[\#C2D5EE\] {
-  border-color: rgba(185, 214, 248, 0.72) !important;
+  border-color: rgba(255, 255, 255, 0.66) !important;
 }
 html.dark .dark\:border-slate-600, html.dark .dark\:border-slate-700,
 html.dark .dark\:border-slate-700\/60, html.dark .dark\:border-slate-700\/70,
@@ -794,7 +948,7 @@ html.dark .dark\:border-zinc-700, html.dark .dark\:border-zinc-800,
 html.dark .dark\:border-gray-700, html.dark .dark\:border-gray-800,
 html.dark .dark\:border-\[\#1F2A3E\], html.dark .dark\:border-\[\#24324B\],
 html.dark .dark\:border-\[\#294775\], html.dark .dark\:border-\[\#3F3166\] {
-  border-color: rgba(154, 198, 255, 0.22) !important;
+  border-color: rgba(148, 198, 255, 0.22) !important;
 }
 
 /* Global Soft Glass surface ladder for legacy slate/gray/zinc backgrounds */
@@ -805,7 +959,7 @@ html.dark .dark\:border-\[\#294775\], html.dark .dark\:border-\[\#3F3166\] {
 html.dark .dark\:bg-slate-950,
 html.dark .dark\:bg-zinc-950,
 html.dark .dark\:bg-gray-950 {
-  background-color: #081326 !important;
+  background-color: #050F22 !important;
 }
 html.dark .dark\:bg-slate-900,
 html.dark .dark\:bg-slate-900\/70,
@@ -814,7 +968,7 @@ html.dark .dark\:bg-zinc-900,
 html.dark .dark\:bg-gray-900,
 html.dark .dark\:bg-\[\#101A2C\],
 html.dark .dark\:bg-\[\#142036\] {
-  background-color: rgba(15, 31, 58, 0.78) !important;
+  background-color: rgba(14, 34, 68, 0.40) !important;
 }
 html.dark .dark\:bg-slate-800,
 html.dark .dark\:bg-slate-800\/70,
@@ -825,74 +979,74 @@ html.dark .dark\:bg-\[\#1B2B47\],
 html.dark .dark\:bg-\[\#182B49\],
 html.dark .dark\:bg-\[\#231C3A\],
 html.dark .dark\:bg-\[\#2B2010\] {
-  background-color: rgba(21, 41, 76, 0.78) !important;
+  background-color: rgba(20, 44, 84, 0.42) !important;
 }
 html.dark .dark\:bg-slate-700,
 html.dark .dark\:bg-zinc-700,
 html.dark .dark\:bg-gray-700 {
-  background-color: rgba(30, 56, 98, 0.82) !important;
+  background-color: rgba(28, 60, 114, 0.48) !important;
 }
 
-/* Global solid tonal conversion for legacy decorative card/button gradients (preserving soft-glass-gradient & hyper-vivid-glass) */
-[class*="bg-gradient-to-"]:not(svg):not([class*="text-transparent"]):not(.bg-clip-text):not(.soft-glass-gradient):not(.hyper-vivid-glass) {
+/* Global translucent crystal glass conversion for legacy opaque card gradients (zero heavy scroll blur) */
+[class*="bg-gradient-to-"]:not(svg):not(button):not(a):not([class*="text-transparent"]):not(.bg-clip-text):not(.soft-glass-gradient):not(.hyper-vivid-glass):not(.soft-glass-card):not(.hyper-glass):not([class*="/"]) {
   background-image: none !important;
 }
-[class*="bg-gradient-to-"][class*="from-sky-"],
-[class*="bg-gradient-to-"][class*="from-blue-"],
-[class*="bg-gradient-to-"][class*="from-cyan-"],
-[class*="bg-gradient-to-"][class*="from-emerald-"],
-[class*="bg-gradient-to-"][class*="from-teal-"] {
-  background-color: #0B57D0 !important;
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-sky-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-blue-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-cyan-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-emerald-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-teal-"]:not(button):not(a):not([class*="/"]) {
+  background-color: rgba(18, 108, 224, 0.72) !important;
   color: #FFFFFF;
 }
-[class*="bg-gradient-to-"][class*="from-indigo-"],
-[class*="bg-gradient-to-"][class*="from-violet-"],
-[class*="bg-gradient-to-"][class*="from-purple-"],
-[class*="bg-gradient-to-"][class*="from-fuchsia-"] {
-  background-color: #5E5699 !important;
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-indigo-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-violet-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-purple-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-fuchsia-"]:not(button):not(a):not([class*="/"]) {
+  background-color: rgba(94, 86, 153, 0.72) !important;
   color: #FFFFFF;
 }
-[class*="bg-gradient-to-"][class*="from-amber-"],
-[class*="bg-gradient-to-"][class*="from-orange-"],
-[class*="bg-gradient-to-"][class*="from-yellow-"] {
-  background-color: #FFDEAA !important;
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-amber-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-orange-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-yellow-"]:not(button):not(a):not([class*="/"]) {
+  background-color: rgba(255, 222, 166, 0.56) !important;
   color: #281800 !important;
 }
-[class*="bg-gradient-to-"][class*="from-rose-"],
-[class*="bg-gradient-to-"][class*="from-pink-"],
-[class*="bg-gradient-to-"][class*="from-red-"] {
-  background-color: #E5DEFF !important;
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-rose-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-pink-"]:not(button):not(a):not([class*="/"]),
+html:not(.newyear):not(.dark) [class*="bg-gradient-to-"][class*="from-red-"]:not(button):not(a):not([class*="/"]) {
+  background-color: rgba(226, 218, 255, 0.56) !important;
   color: #1A124F !important;
 }
-html.dark [class*="bg-gradient-to-"][class*="from-sky-"],
-html.dark [class*="bg-gradient-to-"][class*="from-blue-"],
-html.dark [class*="bg-gradient-to-"][class*="from-cyan-"],
-html.dark [class*="bg-gradient-to-"][class*="from-emerald-"],
-html.dark [class*="bg-gradient-to-"][class*="from-teal-"] {
-  background-color: #0842A0 !important;
-  color: #D3E3FD !important;
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-sky-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-blue-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-cyan-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-emerald-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-teal-"]:not(button):not(a):not([class*="/"]) {
+  background-color: rgba(12, 68, 158, 0.56) !important;
+  color: #DCEBFF !important;
 }
-html.dark [class*="bg-gradient-to-"][class*="from-indigo-"],
-html.dark [class*="bg-gradient-to-"][class*="from-violet-"],
-html.dark [class*="bg-gradient-to-"][class*="from-purple-"],
-html.dark [class*="bg-gradient-to-"][class*="from-fuchsia-"] {
-  background-color: #463E7F !important;
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-indigo-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-violet-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-purple-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-fuchsia-"]:not(button):not(a):not([class*="/"]) {
+  background-color: rgba(70, 62, 127, 0.54) !important;
   color: #E5DEFF !important;
 }
-html.dark [class*="bg-gradient-to-"][class*="from-amber-"],
-html.dark [class*="bg-gradient-to-"][class*="from-orange-"],
-html.dark [class*="bg-gradient-to-"][class*="from-yellow-"] {
-  background-color: #5E4200 !important;
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-amber-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-orange-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-yellow-"]:not(button):not(a):not([class*="/"]) {
+  background-color: rgba(94, 66, 0, 0.52) !important;
   color: #FFDEAA !important;
 }
-html.dark [class*="bg-gradient-to-"][class*="from-rose-"],
-html.dark [class*="bg-gradient-to-"][class*="from-pink-"],
-html.dark [class*="bg-gradient-to-"][class*="from-red-"] {
-  background-color: #463E7F !important;
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-rose-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-pink-"]:not(button):not(a):not([class*="/"]),
+html.dark:not(.newyear) [class*="bg-gradient-to-"][class*="from-red-"]:not(button):not(a):not([class*="/"]) {
+  background-color: rgba(70, 62, 127, 0.54) !important;
   color: #E5DEFF !important;
 }
 
-/* Global Material 3 Expressive Shape Scale for Cards & Interactive Buttons */
+/* Global Soft Glass & Capsule Glass ("Kapsül Cam") Shape Scale */
 main section.rounded-xl,
 main article.rounded-xl,
 main div.rounded-xl.border,
@@ -904,30 +1058,106 @@ main article.rounded-2xl,
 main div.rounded-2xl.border:not(input):not(textarea) {
   border-radius: 26px;
 }
-button.rounded-lg:not([class*="rounded-t-"]):not([class*="rounded-b-"]),
-button.rounded-xl:not([class*="rounded-t-"]):not([class*="rounded-b-"]) {
-  border-radius: 16px;
+/* Turn inline & bottom action buttons across every screen into sleek Soft Glass Capsules */
+button.rounded-lg:not(.flex-col):not(.text-left):not([class*="rounded-t-"]):not([class*="rounded-b-"]),
+button.rounded-xl:not(.flex-col):not(.text-left):not([class*="w-8 h-8"]):not([class*="w-9 h-9"]):not([class*="w-10 h-10"]):not([class*="rounded-t-"]):not([class*="rounded-b-"]),
+a.rounded-lg:not(.flex-col),
+a.rounded-xl:not(.flex-col) {
+  border-radius: 9999px;
 }
 button.rounded-lg:not(:disabled):active,
 button.rounded-xl:not(:disabled):active {
-  border-radius: 10px;
+  transform: scale(0.97);
 }
 
-/* Clean solid M3 tonal elevation (removes heavy glass blur & excessive drop shadows) */
-main [class*="backdrop-blur"] {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+/* Signature Capsule Glass ("Kapsül Cam") utility */
+.hyper-capsule-glass {
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(226, 242, 255, 0.44) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 4px 14px -6px rgba(11, 105, 227, 0.16) !important;
 }
+.hyper-capsule-glass:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(232, 245, 255, 0.64) 100%) !important;
+}
+html.dark .hyper-capsule-glass {
+  background: linear-gradient(180deg, rgba(22, 50, 96, 0.62) 0%, rgba(12, 30, 62, 0.46) 100%) !important;
+  border: 1px solid rgba(148, 198, 255, 0.28) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 6px 16px -6px rgba(0, 0, 0, 0.42) !important;
+}
+html.dark .hyper-capsule-glass:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(30, 66, 124, 0.76) 0%, rgba(18, 42, 84, 0.60) 100%) !important;
+}
+
+/* Automatic Capsule Glass finish across neutral/tonal rounded-full buttons & tabs (non-NewYear) */
+html:not(.newyear):not(.dark) button.rounded-full.bg-\[\#EBF0F7\],
+html:not(.newyear):not(.dark) button.rounded-full.bg-\[\#F1F4FA\],
+html:not(.newyear):not(.dark) button.rounded-full.bg-\[\#DDE3EE\],
+html:not(.newyear):not(.dark) button.rounded-full.bg-slate-100,
+html:not(.newyear):not(.dark) button.rounded-full.bg-slate-200,
+html:not(.newyear):not(.dark) button.rounded-full.bg-gray-100,
+html:not(.newyear):not(.dark) button.rounded-full.soft-glass-sub {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.66) 0%, rgba(226, 241, 255, 0.42) 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.86) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 3px 10px -4px rgba(11, 105, 227, 0.12) !important;
+}
+html.dark:not(.newyear) button.rounded-full.dark\:bg-\[\#272A33\],
+html.dark:not(.newyear) button.rounded-full.dark\:bg-\[\#1C2028\],
+html.dark:not(.newyear) button.rounded-full.dark\:bg-\[\#32353E\],
+html.dark:not(.newyear) button.rounded-full.dark\:bg-slate-800,
+html.dark:not(.newyear) button.rounded-full.soft-glass-sub {
+  background: linear-gradient(180deg, rgba(22, 48, 92, 0.58) 0%, rgba(12, 28, 58, 0.42) 100%) !important;
+  border: 1px solid rgba(148, 198, 255, 0.24) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 12px -4px rgba(0, 0, 0, 0.36) !important;
+}
+
+/* Specular crystal highlight rim on vivid & tonal capsule action buttons */
+html:not(.newyear) button.rounded-full[class*="bg-[#0B"]:not([class*="dark:text-[#06"]),
+html:not(.newyear) button.rounded-full[class*="bg-[#0D"]:not([class*="dark:text-"]),
+html:not(.newyear) button.rounded-full[class*="bg-[#2E"]:not([class*="dark:text-"]),
+html:not(.newyear) button.rounded-full[class*="bg-[#02"]:not([class*="dark:text-"]),
+html:not(.newyear) button.rounded-full[class*="bg-[#5E"]:not([class*="dark:text-"]) {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 6px 16px -6px rgba(11, 105, 227, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.36);
+}
+html:not(.newyear):not(.dark) button.rounded-full.bg-\[\#D3E3FD\],
+html:not(.newyear):not(.dark) button.rounded-full.bg-\[\#E5DEFF\],
+html:not(.newyear):not(.dark) button.rounded-full.bg-\[\#FFDEAA\] {
+  border: 1px solid rgba(255, 255, 255, 0.85) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    0 4px 12px -4px rgba(11, 105, 227, 0.18) !important;
+}
+
+/* Clean Soft Glass shadow elevation (keep blur enabled for frosted glass!) */
 main .shadow-xl:not([role="dialog"] *),
 main .shadow-2xl:not([role="dialog"] *) {
-  box-shadow: 0 2px 10px -2px rgba(25, 28, 34, 0.08) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 8px 24px -10px rgba(11, 87, 208, 0.12) !important;
 }
 html.dark main .shadow-xl:not([role="dialog"] *),
 html.dark main .shadow-2xl:not([role="dialog"] *) {
-  box-shadow: 0 4px 14px -4px rgba(0, 0, 0, 0.35) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 8px 24px -10px rgba(0, 0, 0, 0.42) !important;
 }
 
-/* Material 3 Expressive Form Controls (Checkboxes, Radios & Thick Sliders) */
+/* ============================================================================
+   CAPSULE GLASS ("KAPSÜL CAM") & LUMINOUS CONTROLS
+   ============================================================================ */
+
+/* Soft Glass Glass Form Controls (Checkboxes, Radios & Capsule Sliders) */
 input[type="checkbox"],
 input[type="radio"] {
   accent-color: var(--md-sys-color-primary);
@@ -945,11 +1175,11 @@ input[type="range"] {
 input[type="range"]::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 6px;
-  height: 26px;
+  width: 14px;
+  height: 24px;
   border-radius: 9999px;
   background-color: var(--md-sys-color-primary);
-  border: 2px solid var(--md-sys-color-surface-container-lowest);
+  border: 2px solid rgba(255, 255, 255, 0.92);
   box-shadow: 0 2px 6px rgba(11, 87, 208, 0.28);
   transition: transform 180ms var(--md-spring-spatial);
 }
@@ -957,263 +1187,257 @@ input[type="range"]::-webkit-slider-thumb:hover {
   transform: scale(1.15);
 }
 input[type="range"]::-moz-range-thumb {
-  width: 6px;
-  height: 26px;
+  width: 14px;
+  height: 24px;
   border-radius: 9999px;
   background-color: var(--md-sys-color-primary);
-  border: 2px solid var(--md-sys-color-surface-container-lowest);
+  border: 2px solid rgba(255, 255, 255, 0.92);
 }
 
-/* Crisp M3 Scrollbar */
+/* Crisp Soft Glass Scrollbar */
 html.dark ::-webkit-scrollbar-thumb {
-  background: #44474F;
+  background: rgba(130, 191, 255, 0.28);
 }
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #A8C7FA;
+  background: #82BFFF;
 }
 
 /* ============================================================================
-   MATERIAL 3 EXPRESSIVE 35-SHAPE VOCABULARY & ROUNDED POLYGON SHAPES
+   SOFT GLASS CIRCULAR ORBS, CAPSULE BOXES & FLOATING DOCKS
+   Completely eliminates all Material polygon clip-paths and square FABs
    ============================================================================ */
 
-/* Iconic rounded-corner multi-sided polygons (clip-path from M3ShapeDefs) */
-.m3-poly {
-  clip-path: url(#m3-rounded-poly-8);
-  transition: transform 320ms var(--md-spring-spatial);
+/* Legacy M3 badge selectors neutralized into clean Soft Glass Crystal Circular Orbs */
+.m3-poly,
+.m3-poly-12,
+.m3-poly-7,
+.m3-shape-squircle,
+.m3-shape-arch,
+.m3-shape-leaf,
+.m3-shape-cookie,
+.m3-shape-soft-burst,
+.m3-shape-clover,
+.m3-shape-flower {
+  clip-path: none !important;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.62),
+    0 4px 12px -4px rgba(11, 105, 227, 0.18);
+  transition: transform 220ms var(--md-spring-spatial), box-shadow 200ms ease;
+}
+html.dark .m3-poly,
+html.dark .m3-poly-12,
+html.dark .m3-poly-7,
+html.dark .m3-shape-squircle,
+html.dark .m3-shape-arch,
+html.dark .m3-shape-leaf,
+html.dark .m3-shape-cookie,
+html.dark .m3-shape-soft-burst,
+html.dark .m3-shape-clover,
+html.dark .m3-shape-flower {
+  border-color: rgba(148, 198, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 4px 12px -4px rgba(0, 0, 0, 0.40);
 }
 .group:hover .m3-poly,
-.m3-poly:hover {
-  transform: rotate(12deg) scale(1.06);
-}
-
-.m3-poly-12 {
-  clip-path: url(#m3-rounded-poly-12);
-  transition: transform 360ms var(--md-spring-spatial);
-}
+.m3-poly:hover,
 .group:hover .m3-poly-12,
-.m3-poly-12:hover {
-  transform: rotate(18deg) scale(1.06);
-}
-
-.m3-poly-7 {
-  clip-path: url(#m3-rounded-poly-7);
-  transition: transform 340ms var(--md-spring-spatial);
-}
+.m3-poly-12:hover,
 .group:hover .m3-poly-7,
-.m3-poly-7:hover {
-  transform: rotate(-14deg) scale(1.06);
-}
-
-/* Soft rounded polygon fallback/helper (also clipped on hover) */
-.m3-shape-squircle {
-  clip-path: url(#m3-rounded-poly-8);
-  transition: transform 320ms var(--md-spring-spatial);
-}
+.m3-poly-7:hover,
 .group:hover .m3-shape-squircle,
-.m3-shape-squircle:hover {
-  transform: rotate(12deg) scale(1.05);
+.m3-shape-squircle:hover,
+.group:hover .m3-shape-arch,
+.m3-shape-arch:hover,
+.group:hover .m3-shape-leaf,
+.m3-shape-leaf:hover,
+.group:hover .m3-shape-cookie,
+.m3-shape-cookie:hover,
+.group:hover .m3-shape-soft-burst,
+.m3-shape-soft-burst:hover,
+.group:hover .m3-shape-clover,
+.m3-shape-clover:hover,
+.group:hover .m3-shape-flower,
+.m3-shape-flower:hover {
+  transform: scale(1.05);
 }
 
-/* Expressive pill-to-rounded-square morph button */
+/* Smooth Soft Glass Pill Action */
 .m3-morph-pill {
   border-radius: 9999px;
   transition:
-    border-radius 280ms var(--md-spring-spatial),
-    transform 280ms var(--md-spring-spatial),
-    background-color 180ms var(--md-spring-effects);
+    transform 220ms var(--md-spring-spatial),
+    background-color 180ms var(--md-spring-effects),
+    box-shadow 180ms ease;
 }
 .m3-morph-pill:active {
-  border-radius: 14px;
-}
-
-/* Expressive arch / dome shape */
-.m3-shape-arch {
-  clip-path: url(#m3-rounded-poly-12);
-  transition: transform 320ms var(--md-spring-spatial);
-}
-.group:hover .m3-shape-arch,
-.m3-shape-arch:hover {
-  transform: rotate(16deg) scale(1.06);
-}
-
-/* Expressive tilted leaf / polygon shape */
-.m3-shape-leaf {
-  clip-path: url(#m3-rounded-poly-7);
-  transition: transform 320ms var(--md-spring-spatial);
-}
-.group:hover .m3-shape-leaf,
-.m3-shape-leaf:hover {
-  transform: rotate(-12deg) scale(1.06);
-}
-
-/* Expressive scalloped cookie / polygon shape */
-.m3-shape-cookie {
-  clip-path: url(#m3-rounded-poly-12);
-  transition: transform 420ms var(--md-spring-spatial);
-}
-.group:hover .m3-shape-cookie,
-.m3-shape-cookie:hover {
-  transform: rotate(22deg) scale(1.06);
-}
-
-/* Expressive soft burst polygon */
-.m3-shape-soft-burst {
-  clip-path: url(#m3-rounded-poly-8);
-  transition: transform 340ms var(--md-spring-spatial);
-}
-.group:hover .m3-shape-soft-burst,
-.m3-shape-soft-burst:hover {
-  transform: rotate(15deg) scale(1.06);
-}
-
-/* Official M3 Expressive 4-lobe Clover & 6-petal Flower shapes */
-.m3-shape-clover {
-  clip-path: url(#m3-rounded-clover-4);
-  transition: transform 360ms var(--md-spring-spatial);
-}
-.group:hover .m3-shape-clover,
-.m3-shape-clover:hover {
-  transform: rotate(18deg) scale(1.06);
-}
-
-.m3-shape-flower {
-  clip-path: url(#m3-rounded-flower-6);
-  transition: transform 360ms var(--md-spring-spatial);
-}
-.group:hover .m3-shape-flower,
-.m3-shape-flower:hover {
-  transform: rotate(-16deg) scale(1.06);
+  transform: scale(0.97);
 }
 
 /* ============================================================================
-   MATERIAL 3 EXPRESSIVE — CONNECTED GROUPS, SPLIT BUTTONS, TOOLBARS & FABs
+   CAPSULE GLASS — SEGMENTED CAPSULES, SPLIT CAPSULES & GLASS TILES
    ============================================================================ */
 
-/* M3 Expressive Split Button (Primary Action + Morphing Dropdown Trigger) */
+/* Soft Glass Unified Split Capsule */
 .m3e-split-group {
   display: inline-flex;
   align-items: stretch;
-  gap: 3px;
+  gap: 0;
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 6px 18px -6px rgba(11, 105, 227, 0.25);
 }
 
 .m3e-split-leading {
-  border-radius: 9999px 10px 10px 9999px;
+  border-radius: 9999px 0 0 9999px;
+  border-right: 1px solid rgba(255, 255, 255, 0.24);
   transition:
-    border-radius 240ms var(--md-spring-spatial),
     transform 180ms var(--md-spring-spatial),
     background-color 150ms var(--md-spring-effects);
 }
 .m3e-split-leading:active {
-  border-radius: 16px 8px 8px 16px;
+  transform: scale(0.98);
 }
 
 .m3e-split-trailing {
-  border-radius: 10px 9999px 9999px 10px;
+  border-radius: 0 9999px 9999px 0;
   transition:
-    border-radius 260ms var(--md-spring-spatial),
     transform 180ms var(--md-spring-spatial),
     background-color 150ms var(--md-spring-effects);
 }
 .m3e-split-trailing[data-open="true"] {
-  border-radius: 9999px;
+  filter: brightness(1.06);
 }
 
-/* Connected Button Group (active morphs to full pill, inactive share tight inner radius) */
+/* Soft Glass Frosted Segmented Capsule Track */
+.hyper-capsule-track,
 .m3e-group {
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(226, 241, 255, 0.36) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 4px 14px -6px rgba(11, 87, 208, 0.14);
+}
+html.dark .hyper-capsule-track,
+html.dark .m3e-group {
+  background: linear-gradient(180deg, rgba(22, 48, 92, 0.54) 0%, rgba(12, 28, 58, 0.40) 100%);
+  border-color: rgba(148, 198, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 4px 14px -6px rgba(0, 0, 0, 0.38);
 }
 
+.hyper-capsule-btn,
 .m3e-group-btn {
-  border-radius: 10px;
+  border-radius: 9999px;
   transition:
-    border-radius 240ms var(--md-spring-spatial),
     transform 200ms var(--md-spring-spatial),
     background-color 160ms var(--md-spring-effects),
-    color 160ms var(--md-spring-effects);
+    color 160ms var(--md-spring-effects),
+    box-shadow 160ms ease;
 }
-.m3e-group-btn:first-child {
-  border-top-left-radius: 9999px;
-  border-bottom-left-radius: 9999px;
-}
-.m3e-group-btn:last-child {
-  border-top-right-radius: 9999px;
-  border-bottom-right-radius: 9999px;
-}
+.hyper-capsule-btn:active,
 .m3e-group-btn:active {
-  border-radius: 14px;
+  transform: scale(0.96);
 }
 
+.hyper-capsule-btn[data-active="true"],
 .m3e-group-btn[data-active="true"],
 .m3e-group-btn-active {
   border-radius: 9999px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 2px 8px -2px rgba(11, 105, 227, 0.24);
 }
 
-/* Expressive Rounded-Square Action FAB (morphs toward full pill on hover/press) */
+/* Soft Glass Circular / Capsule Glass Action Orb (never square Material FAB) */
 .m3e-fab-square {
-  border-radius: 22px;
+  border-radius: 9999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.54);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.58),
+    0 8px 20px -6px rgba(11, 105, 227, 0.28);
   transition:
-    border-radius 260ms var(--md-spring-spatial),
     transform 220ms var(--md-spring-spatial),
     background-color 160ms var(--md-spring-effects),
     box-shadow 180ms var(--md-spring-effects);
 }
 .m3e-fab-square:hover {
-  border-radius: 28px;
+  transform: scale(1.04);
 }
 .m3e-fab-square:active {
-  border-radius: 16px;
   transform: scale(0.94);
 }
 
-/* Expressive Squircle Action Tile (as in M3 Expressive Quick Settings & Dashboard) */
+/* Soft Glass Frosted Glass Action Tile */
 .m3e-squircle-tile {
   border-radius: 28px;
-  border-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.80);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.90),
+    0 6px 18px -8px rgba(11, 87, 208, 0.12);
   transition:
-    border-radius 260ms var(--md-spring-spatial),
-    transform 240ms var(--md-spring-spatial),
-    background-color 180ms var(--md-spring-effects);
+    transform 220ms var(--md-spring-spatial),
+    background-color 180ms var(--md-spring-effects),
+    box-shadow 180ms ease;
+}
+html.dark .m3e-squircle-tile {
+  border-color: rgba(148, 198, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 6px 18px -8px rgba(0, 0, 0, 0.42);
 }
 .m3e-squircle-tile:hover {
   transform: translateY(-2px);
 }
 .m3e-squircle-tile:active {
-  border-radius: 18px;
   transform: scale(0.97);
 }
 
-/* Expressive Floating Toolbar Capsule (HyperOS Soft Glass Dock) */
+/* Soft Glass Floating Capsule Dock (Legible Frosted Soft Glass Dock) */
+.hyper-dock,
 .m3e-floating-toolbar {
   border-radius: 9999px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(236, 246, 255, 0.78) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.94);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.64) 0%, rgba(226, 242, 255, 0.46) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.90);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 12px 32px -10px rgba(11, 87, 208, 0.20);
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 10px 28px -8px rgba(11, 87, 208, 0.22);
+  transform: translateZ(0);
 }
+html.dark .hyper-dock,
 html.dark .m3e-floating-toolbar {
-  background: linear-gradient(155deg, rgba(22, 42, 76, 0.86) 0%, rgba(13, 27, 52, 0.78) 100%);
-  border-color: rgba(154, 198, 255, 0.24);
+  background: linear-gradient(155deg, rgba(16, 36, 72, 0.70) 0%, rgba(10, 24, 50, 0.54) 100%);
+  border-color: rgba(148, 198, 255, 0.28);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    0 14px 34px -10px rgba(0, 0, 0, 0.58);
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 12px 30px -10px rgba(0, 0, 0, 0.56);
+  transform: translateZ(0);
 }
 
-/* Expressive Tonal Pill Action (e.g. FAB menu & drawer items) */
+/* Soft Glass Pill Action */
+.hyper-pill-btn,
 .m3e-pill-action {
   border-radius: 9999px;
   transition:
-    border-radius 240ms var(--md-spring-spatial),
-    transform 220ms var(--md-spring-spatial),
+    transform 200ms var(--md-spring-spatial),
     background-color 160ms var(--md-spring-effects);
 }
+.hyper-pill-btn:active,
 .m3e-pill-action:active {
-  border-radius: 14px;
+  transform: scale(0.97);
 }
 
-/* M3 Expressive Loading Emblem Animation (GPU-only transform) */
+/* Soft Glass Loading Emblem Animation (GPU-only transform) */
 @keyframes m3e-emblem-spin {
   0% {
     transform: rotate(0deg) scale(1);
@@ -1230,7 +1454,7 @@ html.dark .m3e-floating-toolbar {
   will-change: transform;
 }
 
-/* Expressive M3 Scrim Modal Overlay (blur only on desktop GPUs) */
+/* Soft Glass Scrim Modal Overlay */
 .fixed.inset-0[class*="bg-[#070B14]"],
 .fixed.inset-0[class*="bg-slate-950"],
 .fixed.inset-0[class*="bg-black"],
@@ -1245,50 +1469,34 @@ html.dark .absolute.inset-0[class*="bg-[#070B14]"] {
   background-color: rgba(4, 9, 18, 0.78) !important;
 }
 
-/* Global kill of heaviest Gaussian blurs (backdrop-blur-xl/2xl/3xl drop budget Android to <15fps) */
+/* Global 60fps Fluidity Engine: Eliminate scrolling backdrop-filter readbacks across ALL viewports */
 [class*="backdrop-blur-xl"],
 [class*="backdrop-blur-2xl"],
-[class*="backdrop-blur-3xl"] {
+[class*="backdrop-blur-3xl"],
+main [class*="backdrop-blur"]:not(.hyper-glass):not(.ultra-solid-panel):not(.hyper-dock):not(.m3e-floating-toolbar) {
   -webkit-backdrop-filter: none !important;
   backdrop-filter: none !important;
 }
 
-/* Low-end Android / Mobile / Touch 60fps Fluidity Engine */
+/* Mobile / Touch 60fps Fluidity Engine */
 @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
-  [class*="backdrop-blur"] {
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-  }
-
-  /* Avoid expensive software SVG clip-path masks on budget Mali/Adreno GPUs while keeping playful M3 rounded silhouettes */
+  /* Circular Soft Glass crystal orbs on touch/mobile */
   .m3-poly,
   .m3-shape-squircle,
-  .m3-shape-soft-burst {
-    clip-path: none !important;
-    border-radius: 34%;
-    transition: transform 160ms var(--md-spring-effects);
-  }
+  .m3-shape-soft-burst,
   .m3-poly-12,
   .m3-shape-arch,
-  .m3-shape-cookie {
-    clip-path: none !important;
-    border-radius: 40%;
-    transition: transform 160ms var(--md-spring-effects);
-  }
+  .m3-shape-cookie,
   .m3-poly-7,
   .m3-shape-leaf,
-  .m3-shape-clover {
-    clip-path: none !important;
-    border-radius: 30% 42% 30% 42%;
-    transition: transform 160ms var(--md-spring-effects);
-  }
+  .m3-shape-clover,
   .m3-shape-flower {
     clip-path: none !important;
-    border-radius: 38%;
+    border-radius: 9999px !important;
     transition: transform 160ms var(--md-spring-effects);
   }
 
-  /* Disable sticky hover transforms & expensive border-radius repaint animations on touch */
+  /* Disable sticky hover transforms on touch */
   .group:hover .m3-poly,
   .m3-poly:hover,
   .group:hover .m3-poly-12,
@@ -1315,6 +1523,8 @@ html.dark .absolute.inset-0[class*="bg-[#070B14]"] {
   }
 
   .m3-morph-pill,
+  .hyper-capsule-btn,
+  .hyper-pill-btn,
   .m3e-group-btn,
   .m3e-fab-square,
   .m3e-squircle-tile,
@@ -1610,7 +1820,7 @@ a[href*='netlify.com'][class*='badge'] {
 }
 
 /* ============================================================================
-   MATERIAL 3 EXPRESSIVE — YILBAŞI MODU ATMOSPHERE & HARMONIZED ACCENTS
+   SOFT GLASS — YILBAŞI MODU ATMOSPHERE & HARMONIZED ACCENTS
    ============================================================================ */
 
 .ny-garland-ribbon {
@@ -1660,7 +1870,10 @@ html.dark .ny-snowflake {
   }
 }
 
-/* Festive Radial Atmosphere (Zero Blur) */
+/* Festive Radial Atmosphere (Zero Blur + Hide cold cyan orbs) */
+html.newyear .soft-glass-orbs {
+  display: none !important;
+}
 html.newyear:not(.dark) .soft-glass-viewport,
 html.newyear:not(.dark) .soft-glass-app {
   background-color: var(--md-sys-color-background) !important;

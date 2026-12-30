@@ -307,7 +307,7 @@ export const RobiMascotIcon: React.FC<RobiMascotIconProps> = ({
       {polyBackdrop && (
         <span
           aria-hidden="true"
-          className={`absolute inset-0 m3-poly-12 transition-colors duration-200 ${polyBg}`}
+          className={`absolute inset-0 rounded-full transition-colors duration-200 ${polyBg}`}
         />
       )}
       <span

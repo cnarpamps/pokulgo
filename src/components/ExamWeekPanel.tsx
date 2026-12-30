@@ -646,16 +646,16 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
         </div>
       </div>
 
-      {/* M3 Expressive Connected Mode Switcher */}
-      <div className="m3e-group grid grid-cols-2 w-full sm:w-auto sm:inline-grid sm:min-w-[380px]">
+      {/* Soft Glass Frosted Mode Switcher */}
+      <div className="hyper-capsule-track grid grid-cols-2 w-full sm:w-auto sm:inline-grid sm:min-w-[380px]">
         <button
           type="button"
           data-active={viewMode === 'grades' ? 'true' : 'false'}
           onClick={() => setViewMode('grades')}
-          className={`m3e-group-btn h-11 px-4 text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer ${
+          className={`hyper-capsule-btn h-10 px-4 text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer ${
             viewMode === 'grades'
-              ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
-              : 'bg-[#EBF0F7] dark:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0]'
+              ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]'
+              : 'bg-transparent text-[#0F1E36] dark:text-[#EAF2FF] hover:bg-white/55 dark:hover:bg-white/10'
           }`}
         >
           <Award className="w-4 h-4 shrink-0" />
@@ -666,10 +666,10 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
           type="button"
           data-active={viewMode === 'calendar' ? 'true' : 'false'}
           onClick={() => setViewMode('calendar')}
-          className={`m3e-group-btn h-11 px-4 text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer ${
+          className={`hyper-capsule-btn h-10 px-4 text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer ${
             viewMode === 'calendar'
-              ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
-              : 'bg-[#EBF0F7] dark:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0]'
+              ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]'
+              : 'bg-transparent text-[#0F1E36] dark:text-[#EAF2FF] hover:bg-white/55 dark:hover:bg-white/10'
           }`}
         >
           <CalendarClock className="w-4 h-4 shrink-0" />
@@ -681,7 +681,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
         <div className="space-y-5">
           {/* KPI Summary Strip */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3.5">
-            <div className="rounded-[24px] bg-[#D3E3FD] dark:bg-[#0842A0] p-4 space-y-1 min-w-0">
+            <div className="rounded-[24px] bg-[#D3E3FD] dark:bg-[#0842A0] border border-white/70 dark:border-sky-300/20 p-4 space-y-1 min-w-0">
               <span className="text-[11px] font-bold text-[#0842A0] dark:text-[#A8C7FA] block leading-tight">
                 Ortalama Not
               </span>
@@ -693,7 +693,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
               </span>
             </div>
 
-            <div className="rounded-[24px] bg-[#C4EED0] dark:bg-[#0F5223] p-4 space-y-1 min-w-0">
+            <div className="rounded-[24px] bg-[#C4EED0] dark:bg-[#0F5223] border border-white/70 dark:border-emerald-300/20 p-4 space-y-1 min-w-0">
               <span className="text-[11px] font-bold text-[#072711] dark:text-[#C4EED0] block leading-tight">
                 En Yüksek Not
               </span>
@@ -705,7 +705,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
               </span>
             </div>
 
-            <div className="rounded-[24px] bg-[#FFDEAA] dark:bg-[#5E4200] p-4 space-y-1 min-w-0">
+            <div className="rounded-[24px] bg-[#FFDEAA] dark:bg-[#5E4200] border border-white/70 dark:border-amber-300/20 p-4 space-y-1 min-w-0">
               <span className="text-[11px] font-bold text-[#6B4A00] dark:text-[#FFDEAA] block leading-tight">
                 1. Dönem Ort.
               </span>
@@ -717,7 +717,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
               </span>
             </div>
 
-            <div className="rounded-[24px] bg-[#E5DEFF] dark:bg-[#463E7F] p-4 space-y-1 min-w-0">
+            <div className="rounded-[24px] bg-[#E5DEFF] dark:bg-[#463E7F] border border-white/70 dark:border-indigo-300/20 p-4 space-y-1 min-w-0">
               <span className="text-[11px] font-bold text-[#463E7F] dark:text-[#E5DEFF] block leading-tight">
                 2. Dönem Ort.
               </span>
@@ -751,7 +751,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                   <button
                     type="button"
                     onClick={resetGradeForm}
-                    className="px-2.5 py-1 rounded-full bg-[#EBF0F7] dark:bg-[#272A33] text-xs font-bold text-[#44474F] dark:text-[#C4C6D0] inline-flex items-center gap-1 cursor-pointer shrink-0"
+                    className="px-2.5 py-1 rounded-full hyper-capsule-glass text-xs font-bold text-[#415572] dark:text-[#B4C8E6] inline-flex items-center gap-1 cursor-pointer shrink-0"
                   >
                     <X className="w-3.5 h-3.5" />
                     <span>Vazgeç</span>
@@ -807,7 +807,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                 <span className="text-[11px] font-bold uppercase tracking-wider text-[#44474F] dark:text-[#C4C6D0] block">
                   Dönem
                 </span>
-                <div className="m3e-group grid grid-cols-2 w-full">
+                <div className="hyper-capsule-track grid grid-cols-2 w-full">
                   {EXAM_TERMS.map((t) => {
                     const active = gradeTerm === t;
                     return (
@@ -816,10 +816,10 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                         type="button"
                         data-active={active ? 'true' : 'false'}
                         onClick={() => setGradeTerm(t)}
-                        className={`m3e-group-btn h-9 px-3 text-xs font-extrabold cursor-pointer ${
+                        className={`hyper-capsule-btn h-8 px-3 text-xs font-extrabold cursor-pointer ${
                           active
-                            ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
-                            : 'bg-[#EBF0F7] dark:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA]'
+                            ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]'
+                            : 'bg-transparent text-[#0F1E36] dark:text-[#EAF2FF] hover:bg-white/55 dark:hover:bg-white/10'
                         }`}
                       >
                         {t}
@@ -985,8 +985,8 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                         onClick={() => setFilterTerm(t)}
                         className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                           active
-                            ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
-                            : 'bg-[#EBF0F7] dark:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA]'
+                            ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]'
+                            : 'hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF]'
                         }`}
                       >
                         {t === 'all' ? 'Tüm Dönemler' : t}
@@ -999,7 +999,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                   aria-label="Derse göre filtrele"
                   value={filterSubject}
                   onChange={(e) => setFilterSubject(e.target.value)}
-                  className="rounded-full bg-[#EBF0F7] dark:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] px-3.5 py-1.5 text-[11px] font-bold focus:outline-none cursor-pointer"
+                  className="rounded-full hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF] px-3.5 py-1.5 text-[11px] font-bold focus:outline-none cursor-pointer"
                 >
                   <option value="all">Tüm Dersler</option>
                   {subjectsList.map((s) => (
@@ -1040,7 +1040,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                       >
                         <div className="flex items-start sm:items-center gap-3.5 min-w-0 flex-1">
                           <div
-                            className={`w-14 h-14 m3-poly-12 border flex flex-col items-center justify-center shrink-0 ${tone.badgeClass}`}
+                            className={`w-14 h-14 rounded-full border flex flex-col items-center justify-center shrink-0 ${tone.badgeClass}`}
                           >
                             <span className="text-lg font-extrabold tabular-nums leading-none">
                               {rec.score}
@@ -1052,10 +1052,10 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
 
                           <div className="min-w-0 flex-1 space-y-0.5">
                             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                              <h4 className="text-sm sm:text-base font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-tight">
+                              <h4 className="text-sm sm:text-base font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight">
                                 {rec.subject}
                               </h4>
-                              <span className="px-2 py-0.5 rounded-full bg-[#EBF0F7] dark:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] text-[10px] font-bold">
+                              <span className="px-2.5 py-0.5 rounded-full hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF] text-[10px] font-bold">
                                 {rec.examType}
                               </span>
                               <span className="text-[10.5px] font-bold text-[#0B57D0] dark:text-[#A8C7FA]">
@@ -1309,7 +1309,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                         className={`px-4 py-2 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer border transition-colors ${
                           linkedGrade
                             ? getScoreTone(linkedGrade.score).badgeClass
-                            : 'bg-[#EBF0F7] dark:bg-[#272A33] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] text-[#191C22] dark:text-[#E1E2EA] border-transparent'
+                            : 'hyper-capsule-glass hover:border-[#0B69E3]/45 text-[#0F1E36] dark:text-[#EAF2FF]'
                         }`}
                       >
                         <Award className="w-3.5 h-3.5 shrink-0" />

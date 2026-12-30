@@ -261,7 +261,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
       {/* Hero Banner */}
       <div className="rounded-[30px] soft-glass-card text-slate-900 dark:text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="flex items-start sm:items-center gap-5">
-          <div className="w-20 h-20 m3-poly-12 bg-[#FFD43B] flex items-center justify-center shrink-0">
+          <div className="w-20 h-20 rounded-full bg-[#FFD43B] flex items-center justify-center shrink-0">
             <LeagueShieldIcon tier={myActiveLeagueId} className="w-14 h-14" />
           </div>
 
@@ -321,7 +321,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
       {showLastWeekBanner && lastWeekFromTier && (
         <div className="rounded-[26px] border border-[#FFD43B] bg-[#FFF8DB] dark:bg-[#2B240C] p-4 sm:p-5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-11 h-11 m3-poly-12 bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center shrink-0">
+            <div className="w-11 h-11 rounded-full bg-[#FFD43B] text-[#3B2A00] flex items-center justify-center shrink-0">
               {lastWeekDelta > 0 ? (
                 <TrendingUp className="w-5 h-5" />
               ) : lastWeekDelta < 0 ? (
@@ -347,7 +347,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
             type="button"
             onClick={handleDismissRolloverBanner}
             aria-label="Bildirimi kapat"
-            className="min-w-[40px] min-h-[40px] m3-poly bg-[#F5E096] dark:bg-[#403513] text-[#3B2A00] dark:text-[#FFE37A] flex items-center justify-center shrink-0 cursor-pointer"
+            className="min-w-[40px] min-h-[40px] rounded-full bg-[#F5E096] dark:bg-[#403513] text-[#3B2A00] dark:text-[#FFE37A] flex items-center justify-center shrink-0 cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -488,7 +488,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
               avatarConfig={user.avatarConfig}
               sizeClass="w-14 h-14"
             />
-            <div className="w-14 h-14 m3-poly-12 bg-sky-100 dark:bg-[#1D2A42] flex items-center justify-center shrink-0">
+            <div className="w-14 h-14 rounded-full bg-sky-100 dark:bg-[#1D2A42] flex items-center justify-center shrink-0">
               <LeagueShieldIcon tier={myActiveLeagueId} className="w-10 h-10" />
             </div>
             <div className="space-y-1">
