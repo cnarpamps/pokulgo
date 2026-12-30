@@ -255,16 +255,16 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
 
   const containerClass =
     variant === 'sidebar'
-      ? 'w-full p-4 rounded-[32px] hyper-glass border space-y-3.5'
-      : 'w-full p-4 sm:p-5 rounded-[32px] soft-glass-card border space-y-3.5';
+      ? 'w-full p-3 rounded-[28px] hyper-glass border space-y-2.5'
+      : 'w-full p-3.5 sm:p-4 rounded-[28px] soft-glass-card border space-y-2.5';
 
   const cardClass =
-    'rounded-[24px] bg-[#F1F4FA] dark:bg-[#1C2028] p-4';
+    'rounded-[22px] soft-glass-card border p-3 sm:p-3.5';
 
   return (
     <aside aria-label="İlerleme Paneli" className={containerClass}>
-      <div className="flex items-center justify-between px-1.5">
-        <h2 className="text-[18px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] tracking-tight">
+      <div className="flex items-center justify-between px-1">
+        <h2 className="text-[16px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] tracking-tight">
           İlerleme Paneli
         </h2>
       </div>
@@ -302,7 +302,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
           </div>
 
           <div className="space-y-1">
-            <div className="text-[22px] font-extrabold text-slate-900 dark:text-white tracking-tight leading-none tabular-nums">
+            <div className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight tabular-nums">
               {effective.currentStreak} Günlük Streak
             </div>
 
@@ -465,11 +465,11 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
 
       {/* Card 3: Günlük Görevler (Her gün 00:00'da yenilenir) */}
       <div className={`${cardClass} space-y-3`}>
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
           <span className="text-[10.5px] font-extrabold tracking-wider text-[#44474F] dark:text-[#C4C6D0] uppercase">
             GÜNLÜK GÖREVLER ({todayQuests.filter((q) => q.completed).length}/{todayQuests.length})
           </span>
-          <span className="text-[10px] font-bold text-[#0B57D0] dark:text-[#A8C7FA]">
+          <span className="text-[10px] font-bold text-[#0B57D0] dark:text-[#A8C7FA] whitespace-nowrap">
             00:00 Yenileme
           </span>
         </div>
@@ -484,9 +484,9 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                 onClick={() => onNavigate(q.actionTab)}
                 className="w-full text-left space-y-1 cursor-pointer group"
               >
-                <div className="flex items-center justify-between gap-2 text-[11px] font-bold">
+                <div className="flex items-start justify-between gap-2 text-[11px] font-bold">
                   <span
-                    className={`truncate transition-colors ${
+                    className={`leading-tight line-clamp-2 min-w-0 transition-colors ${
                       q.completed
                         ? 'text-[#0842A0] dark:text-[#A8C7FA] line-through'
                         : 'text-[#191C22] dark:text-[#E1E2EA] group-hover:text-[#0B57D0] dark:group-hover:text-[#A8C7FA]'
@@ -494,7 +494,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                   >
                     {q.title}
                   </span>
-                  <span className="text-[10px] text-[#44474F] dark:text-[#C4C6D0] tabular-nums shrink-0">
+                  <span className="text-[10px] text-[#44474F] dark:text-[#C4C6D0] tabular-nums shrink-0 mt-0.5">
                     {q.current}/{q.target}
                   </span>
                 </div>

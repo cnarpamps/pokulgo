@@ -317,6 +317,26 @@ service cloud.firestore {
         (!('nextReviewAt' in data) || (data.nextReviewAt is string && data.nextReviewAt.size() <= 64));
     }
 
+    function isValidExamGrade(data) {
+      return data.keys().hasAll(['id', 'userId', 'subject', 'term', 'examType', 'score', 'examDate', 'grade', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'id', 'userId', 'subject', 'term', 'examType', 'score', 'examDate',
+          'grade', 'note', 'linkedExamId', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) && data.id.size() <= 128 &&
+        data.userId is string && data.userId.size() > 0 && data.userId.size() <= 128 &&
+        data.subject is string && data.subject.size() >= 1 && data.subject.size() <= 80 &&
+        data.term in ['1. Dönem', '2. Dönem'] &&
+        data.examType in ['1. Yazılı', '2. Yazılı', 'Performans', 'Proje', 'Deneme'] &&
+        isNonNegNumber(data.score, 100) &&
+        data.examDate is string && data.examDate.size() == 10 && data.examDate.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+        data.grade is string && data.grade.size() >= 1 && data.grade.size() <= 40 &&
+        (!('note' in data) || (data.note is string && data.note.size() <= 240)) &&
+        (!('linkedExamId' in data) || (data.linkedExamId is string && data.linkedExamId.size() <= 128)) &&
+        data.createdAt is string && data.createdAt.size() > 0 && data.createdAt.size() <= 64 &&
+        data.updatedAt is string && data.updatedAt.size() > 0 && data.updatedAt.size() <= 64;
+    }
+
     function isValidWeeklyChallenge(data) {
       return data.keys().hasAll([
           'id', 'challengerId', 'challengerName', 'opponentId', 'opponentName',
@@ -514,6 +534,28 @@ service cloud.firestore {
           isValidGameMistake(request.resource.data) &&
           (isOwner(userId) || isAdmin());
         allow delete: if isValidId(userId) && isValidId(mistakeId) && (isOwner(userId) || isAdmin());
+      }
+
+      // User-scoped private exam grades
+      match /exam_grades/{gradeId} {
+        allow get: if isValidId(userId) && isValidId(gradeId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && (isOwner(userId) || isAdmin());
+        allow create: if isValidId(userId) && isValidId(gradeId) && isAuthenticated() &&
+          isValidExamGrade(request.resource.data) &&
+          (isOwner(userId) || isAdmin()) &&
+          request.resource.data.userId == userId &&
+          request.resource.data.id == gradeId;
+        allow update: if isValidId(userId) && isValidId(gradeId) && isAuthenticated() &&
+          isValidExamGrade(request.resource.data) &&
+          (isOwner(userId) || isAdmin()) &&
+          request.resource.data.id == resource.data.id &&
+          request.resource.data.userId == resource.data.userId &&
+          request.resource.data.createdAt == resource.data.createdAt &&
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'subject', 'term', 'examType', 'score', 'examDate',
+            'grade', 'note', 'linkedExamId', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(gradeId) && (isOwner(userId) || isAdmin());
       }
     }
 

@@ -95,12 +95,12 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
   };
 
   return (
-    <div className="min-h-screen relative overflow-x-clip bg-[#F4F6FB] dark:bg-[#10131A] text-[#191C22] dark:text-[#E1E2EA] selection:bg-[#0B57D0] selection:text-white flex flex-col font-sans transition-colors duration-200">
+    <div className="min-h-screen relative overflow-x-clip soft-glass-viewport text-[#0F1E36] dark:text-[#EAF2FF] selection:bg-[#0B69E3] selection:text-white flex flex-col font-sans transition-colors duration-200">
       <M3ShapeDefs />
       <SoftGlassColorOrbs />
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-50 bg-[#FFFFFF]/95 dark:bg-[#181C23]/95 border-b border-[#C4C6D0] dark:border-[#44474F]">
-        <div className="max-w-[1320px] mx-auto px-3.5 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-6">
+      <header className="sticky top-0 z-50 hyper-glass border-b">
+        <div className="max-w-[1320px] mx-auto px-3.5 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-5">
           {/* Brand Logo */}
           <a
             href="#ust"

@@ -654,10 +654,10 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center gap-3.5 sm:gap-5 px-5 sm:px-7 py-4 sm:py-5">
           <div className="md:col-span-7 space-y-2.5">
             <span
-              className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10.5px] font-bold tracking-tight ${currentSlide.kickerBgClass}`}
+              className={`inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[10.5px] font-bold tracking-tight max-w-full leading-tight ${currentSlide.kickerBgClass}`}
             >
               <Sparkles className="w-3 h-3 shrink-0" />
-              <span className="truncate">{currentSlide.kicker}</span>
+              <span className="break-words">{currentSlide.kicker}</span>
             </span>
 
             <h1 className={`m3-headline text-[21px] leading-[1.1] sm:text-[26px] lg:text-[29px] ${currentSlide.titleClass}`}>

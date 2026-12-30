@@ -344,7 +344,7 @@ export const M3SplitButton: React.FC<M3SplitButtonProps> = ({
       {open && (
         <div
           role="menu"
-          className={`absolute top-full mt-2 z-50 w-64 rounded-[24px] bg-[#FFFFFF] dark:bg-[#272A33] border border-[#C4C6D0] dark:border-[#44474F] shadow-xl p-1.5 space-y-1 ${
+          className={`absolute top-full mt-1.5 z-50 w-60 max-w-[calc(100vw-2rem)] rounded-[22px] ultra-solid-panel border shadow-xl p-1.5 space-y-0.5 ${
             align === 'right' ? 'right-0' : 'left-0'
           }`}
         >
@@ -365,9 +365,9 @@ export const M3SplitButton: React.FC<M3SplitButtonProps> = ({
                 </span>
               )}
               <span className="min-w-0 flex-1">
-                <span className="block text-xs font-extrabold truncate">{item.label}</span>
+                <span className="block text-xs font-extrabold leading-tight">{item.label}</span>
                 {item.description && (
-                  <span className="block text-[10.5px] font-medium text-[#44474F] dark:text-[#C4C6D0] truncate">
+                  <span className="block text-[10.5px] font-medium text-[#44474F] dark:text-[#C4C6D0] leading-snug mt-0.5">
                     {item.description}
                   </span>
                 )}

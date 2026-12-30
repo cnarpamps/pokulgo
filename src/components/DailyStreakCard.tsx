@@ -315,9 +315,9 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
 
       {/* Başarım Rozetleri (Achievements) Section */}
       <div className="pt-4 border-t border-slate-200 dark:border-[#1F2A3E] space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-            <Trophy className="w-4 h-4 text-amber-500" />
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-bold text-slate-900 dark:text-white">
+            <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
             <span>Başarım Rozetleri</span>
             <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
               ({unlockedCount}/{badges.length} Açıldı)
@@ -327,7 +327,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
           <button
             type="button"
             onClick={() => setShowAllBadges((v) => !v)}
-            className="text-xs font-bold text-[#0D84FF] dark:text-sky-400 hover:underline cursor-pointer"
+            className="text-xs font-bold text-[#0D84FF] dark:text-sky-400 hover:underline cursor-pointer shrink-0 whitespace-nowrap"
           >
             {showAllBadges ? 'Daha Az Göster' : `Tümünü Gör (${badges.length})`}
           </button>
@@ -354,8 +354,8 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
               </div>
 
               <div className="min-w-0 space-y-0.5">
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                <div className="flex items-start justify-between gap-1">
+                  <span className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
                     {badge.title}
                   </span>
                 </div>

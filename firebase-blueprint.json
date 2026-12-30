@@ -239,6 +239,26 @@
       },
       "required": ["id", "itemKey", "grade", "subject", "sourceType", "prompt", "options", "correctIndex", "wrongCount", "lastMissedAt"]
     },
+    "ExamGrade": {
+      "title": "ExamGrade",
+      "description": "Student exam grade record (0-100) synced privately per user",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "term": { "type": "string", "enum": ["1. Dönem", "2. Dönem"] },
+        "examType": { "type": "string", "enum": ["1. Yazılı", "2. Yazılı", "Performans", "Proje", "Deneme"] },
+        "score": { "type": "number" },
+        "examDate": { "type": "string", "maxLength": 10, "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "grade": { "type": "string", "maxLength": 40 },
+        "note": { "type": "string", "maxLength": 240 },
+        "linkedExamId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "subject", "term", "examType", "score", "examDate", "grade", "createdAt", "updatedAt"]
+    },
     "WeeklyChallenge": {
       "title": "WeeklyChallenge",
       "description": "7-day friendly competition between followed okulGO friends",
@@ -355,6 +375,10 @@
     "/users/{userId}/mistakes/{mistakeId}": {
       "schema": { "$ref": "#/entities/GameMistake" },
       "description": "User-owned automatic game and test mistakes synced across devices"
+    },
+    "/users/{userId}/exam_grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/ExamGrade" },
+      "description": "User-owned private exam scores and notes synced across devices"
     },
     "/public_profiles/{userId}": {
       "schema": { "$ref": "#/entities/PublicProfile" },

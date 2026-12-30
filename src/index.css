@@ -2,21 +2,21 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 
-  /* Material 3 Expressive Shape Scale */
+  /* Xiaomi HyperOS Soft Glass & M3 Shape Scale */
   --radius-xs: 0.25rem;
   --radius-sm: 0.5rem;
   --radius-md: 0.875rem;
   --radius-lg: 1.25rem;
   --radius-xl: 1.5rem;
-  --radius-2xl: 1.75rem;
-  --radius-3xl: 2rem;
+  --radius-2xl: 1.625rem;
+  --radius-3xl: 1.875rem;
 
-  /* okulGO Seed Blue (#0D84FF) Expressive Tonal Tokens */
+  /* okulGO Seed Blue (#0D84FF) HyperOS Soft Glass Tokens */
   --color-m3-primary: var(--md-sys-color-primary);
   --color-m3-on-primary: var(--md-sys-color-on-primary);
   --color-m3-primary-container: var(--md-sys-color-primary-container);
@@ -36,52 +36,53 @@
 }
 
 /* ============================================================================
-   OFFICIAL MATERIAL DESIGN 3 (M3) TONAL COLOR SYSTEM — SEED BLUE (#0B57D0)
-   Derived from Google Material Theme Builder HCT tonal levels (40/90/10 & 80/30/90/20)
+   XIAOMI HYPEROS SOFT GLASS — BLUE & WHITE LUMINOUS GLASS SYSTEM
    ============================================================================ */
 
 :root {
   color-scheme: light;
 
-  /* M3 Neutral-Tinted Surface Ladder (Light) */
-  --md-sys-color-background: #F4F6FB;
-  --md-sys-color-surface: #F8F9FD;
-  --md-sys-color-surface-container-lowest: #FFFFFF;
-  --md-sys-color-surface-container-low: #F1F4FA;
-  --md-sys-color-surface-container: #EBF0F7;
-  --md-sys-color-surface-container-high: #E4EAF3;
-  --md-sys-color-surface-container-highest: #DDE3EE;
+  /* Blue-White Soft Glass Surface Ladder (Light) */
+  --md-sys-color-background: #E6F0FF;
+  --md-sys-color-surface: #F2F7FF;
+  --md-sys-color-surface-container-lowest: rgba(255, 255, 255, 0.82);
+  --md-sys-color-surface-container-low: rgba(242, 248, 255, 0.64);
+  --md-sys-color-surface-container: rgba(232, 243, 255, 0.72);
+  --md-sys-color-surface-container-high: rgba(220, 236, 255, 0.80);
+  --md-sys-color-surface-container-highest: rgba(206, 227, 255, 0.88);
 
-  /* Primary: M3 Blue (T40 / T100 / T90 / T10) */
-  --md-sys-color-primary: #0B57D0;
-  --md-sys-color-primary-hover: #0842A0;
+  /* Primary: HyperOS Azure Blue */
+  --md-sys-color-primary: #0B69E3;
+  --md-sys-color-primary-hover: #0854BA;
   --md-sys-color-on-primary: #FFFFFF;
-  --md-sys-color-primary-container: #D3E3FD;
-  --md-sys-color-on-primary-container: #041E49;
+  --md-sys-color-primary-container: #D5E8FF;
+  --md-sys-color-on-primary-container: #052659;
 
-  /* Secondary: M3 Slate Blue (T40 / T100 / T90 / T10) */
-  --md-sys-color-secondary: #435E91;
+  /* Secondary: Soft Ice Blue */
+  --md-sys-color-secondary: #3D629C;
   --md-sys-color-on-secondary: #FFFFFF;
-  --md-sys-color-secondary-container: #D8E2FF;
-  --md-sys-color-on-secondary-container: #001A41;
+  --md-sys-color-secondary-container: #DFECFF;
+  --md-sys-color-on-secondary-container: #06214D;
 
-  /* Tertiary: M3 Soft Iris (T40 / T100 / T90 / T10 — Analogous M3 Expressive Hue) */
-  --md-sys-color-tertiary: #5E5699;
+  /* Tertiary: Cool Periwinkle Glass */
+  --md-sys-color-tertiary: #4E5BA6;
   --md-sys-color-on-tertiary: #FFFFFF;
-  --md-sys-color-tertiary-container: #E5DEFF;
-  --md-sys-color-on-tertiary-container: #1A124F;
+  --md-sys-color-tertiary-container: #E4EAFF;
+  --md-sys-color-on-tertiary-container: #161F59;
 
-  /* Warm Highlight Role: M3 Amber (Streak / Stars / Trophies) */
+  /* Warm Highlight Role: Amber (Streak / Stars / Trophies) */
   --md-sys-color-accent-yellow: #E5A93B;
   --md-sys-color-accent-yellow-strong: #7D5700;
   --md-sys-color-accent-yellow-container: #FFDEAA;
   --md-sys-color-on-accent-yellow-container: #281800;
 
-  /* Ink & Outline (T10 / T30 / T50 / T80) */
-  --md-sys-color-on-surface: #191C22;
-  --md-sys-color-on-surface-variant: #44474F;
-  --md-sys-color-outline: #747780;
-  --md-sys-color-outline-variant: #C4C6D0;
+  /* Ink & Specular Glass Rim (Light) */
+  --md-sys-color-on-surface: #0F1E36;
+  --md-sys-color-on-surface-variant: #415572;
+  --md-sys-color-outline: #7993B8;
+  --md-sys-color-outline-variant: rgba(255, 255, 255, 0.85);
+  --hyper-glass-edge: rgba(164, 200, 245, 0.45);
+  --hyper-glass-specular: rgba(255, 255, 255, 0.94);
 
   /* Legacy CSS variable aliases */
   --hyper-bg: var(--md-sys-color-background);
@@ -89,18 +90,18 @@
   --hyper-surface-sub: var(--md-sys-color-surface-container-low);
   --hyper-surface-tile: var(--md-sys-color-surface-container);
   --hyper-ink: var(--md-sys-color-on-surface);
-  --hyper-ink-secondary: #2B303A;
+  --hyper-ink-secondary: #223654;
   --hyper-ink-muted: var(--md-sys-color-on-surface-variant);
-  --hyper-border: var(--md-sys-color-outline-variant);
+  --hyper-border: #C9DEF8;
   --hyper-blue: var(--md-sys-color-primary);
   --hyper-blue-hover: var(--md-sys-color-primary-hover);
   --hyper-blue-soft: var(--md-sys-color-primary-container);
-  --hyper-emerald: #0B57D0;
-  --hyper-orange: #435E91;
+  --hyper-emerald: #0B69E3;
+  --hyper-orange: #3D629C;
   --hyper-amber: #7D5700;
 
-  /* Material 3 Expressive Motion Physics */
-  --md-spring-spatial: cubic-bezier(0.34, 1.48, 0.56, 1);
+  /* HyperOS Spring Physics */
+  --md-spring-spatial: cubic-bezier(0.32, 1.38, 0.56, 1);
   --md-spring-effects: cubic-bezier(0.2, 0, 0, 1);
   --hyper-ease: var(--md-spring-spatial);
 }
@@ -108,54 +109,56 @@
 html.dark {
   color-scheme: dark;
 
-  /* M3 Neutral-Tinted Surface Ladder (Dark T6 / T4 / T10 / T12 / T17 / T22) */
-  --md-sys-color-background: #10131A;
-  --md-sys-color-surface: #10131A;
-  --md-sys-color-surface-container-lowest: #0B0E14;
-  --md-sys-color-surface-container-low: #181C23;
-  --md-sys-color-surface-container: #1C2028;
-  --md-sys-color-surface-container-high: #272A33;
-  --md-sys-color-surface-container-highest: #32353E;
+  /* Midnight Sapphire Soft Glass Ladder (Dark) */
+  --md-sys-color-background: #081326;
+  --md-sys-color-surface: #0D1B33;
+  --md-sys-color-surface-container-lowest: rgba(13, 27, 51, 0.78);
+  --md-sys-color-surface-container-low: rgba(17, 34, 64, 0.68);
+  --md-sys-color-surface-container: rgba(23, 44, 80, 0.74);
+  --md-sys-color-surface-container-high: rgba(30, 56, 98, 0.82);
+  --md-sys-color-surface-container-highest: rgba(39, 70, 120, 0.88);
 
-  /* Primary: M3 Blue Dark (T80 / T20 / T30 / T90) */
-  --md-sys-color-primary: #A8C7FA;
-  --md-sys-color-primary-hover: #C2D9FF;
-  --md-sys-color-on-primary: #062E6F;
-  --md-sys-color-primary-container: #0842A0;
-  --md-sys-color-on-primary-container: #D3E3FD;
+  /* Primary: HyperOS Ice Blue Dark */
+  --md-sys-color-primary: #82BFFF;
+  --md-sys-color-primary-hover: #A8D2FF;
+  --md-sys-color-on-primary: #06285A;
+  --md-sys-color-primary-container: rgba(18, 72, 158, 0.68);
+  --md-sys-color-on-primary-container: #DCEBFF;
 
-  /* Secondary: M3 Slate Blue Dark (T80 / T20 / T30 / T90) */
-  --md-sys-color-secondary: #ADC6FF;
-  --md-sys-color-on-secondary: #112F60;
-  --md-sys-color-secondary-container: #2B4678;
-  --md-sys-color-on-secondary-container: #D8E2FF;
+  /* Secondary: Soft Sky Dark */
+  --md-sys-color-secondary: #A6C8FF;
+  --md-sys-color-on-secondary: #0E2B57;
+  --md-sys-color-secondary-container: rgba(36, 67, 118, 0.72);
+  --md-sys-color-on-secondary-container: #DDEAFF;
 
-  /* Tertiary: M3 Soft Iris Dark (T80 / T20 / T30 / T90) */
-  --md-sys-color-tertiary: #C9BFFF;
-  --md-sys-color-on-tertiary: #2F2767;
-  --md-sys-color-tertiary-container: #463E7F;
-  --md-sys-color-on-tertiary-container: #E5DEFF;
+  /* Tertiary: Soft Periwinkle Dark */
+  --md-sys-color-tertiary: #C1CAFF;
+  --md-sys-color-on-tertiary: #222B69;
+  --md-sys-color-tertiary-container: rgba(54, 66, 128, 0.68);
+  --md-sys-color-on-tertiary-container: #E4E9FF;
 
-  /* Warm Highlight Role: M3 Amber Dark (T80 / T30 / T90) */
+  /* Warm Highlight Role: Amber Dark */
   --md-sys-color-accent-yellow: #F4BF50;
   --md-sys-color-accent-yellow-strong: #F4BF50;
-  --md-sys-color-accent-yellow-container: #5E4200;
+  --md-sys-color-accent-yellow-container: rgba(94, 66, 0, 0.72);
   --md-sys-color-on-accent-yellow-container: #FFDEAA;
 
-  /* Ink & Outline (T90 / T80 / T60 / T30) */
-  --md-sys-color-on-surface: #E1E2EA;
-  --md-sys-color-on-surface-variant: #C4C6D0;
-  --md-sys-color-outline: #8E909A;
-  --md-sys-color-outline-variant: #44474F;
+  /* Ink & Glass Rim (Dark) */
+  --md-sys-color-on-surface: #EAF2FF;
+  --md-sys-color-on-surface-variant: #B4C8E6;
+  --md-sys-color-outline: #5C76A0;
+  --md-sys-color-outline-variant: rgba(154, 198, 255, 0.22);
+  --hyper-glass-edge: rgba(154, 198, 255, 0.18);
+  --hyper-glass-specular: rgba(255, 255, 255, 0.16);
 
   --hyper-bg: var(--md-sys-color-background);
   --hyper-surface: var(--md-sys-color-surface-container-low);
   --hyper-surface-sub: var(--md-sys-color-surface-container);
   --hyper-surface-tile: var(--md-sys-color-surface-container-high);
   --hyper-ink: var(--md-sys-color-on-surface);
-  --hyper-ink-secondary: #D4D7E0;
+  --hyper-ink-secondary: #D4E4FC;
   --hyper-ink-muted: var(--md-sys-color-on-surface-variant);
-  --hyper-border: var(--md-sys-color-outline-variant);
+  --hyper-border: rgba(154, 198, 255, 0.22);
   --hyper-blue: var(--md-sys-color-primary);
   --hyper-blue-hover: var(--md-sys-color-primary-hover);
   --hyper-blue-soft: var(--md-sys-color-primary-container);
@@ -242,10 +245,10 @@ html.dark.newyear {
 
 @layer base {
   html {
-    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 500;
-    font-optical-sizing: auto;
-    font-variation-settings: 'ROND' 0;
+    font-family: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 450;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
     font-synthesis: none;
     background-color: var(--md-sys-color-background);
     color: var(--md-sys-color-on-surface);
@@ -256,10 +259,10 @@ html.dark.newyear {
   }
 
   body {
-    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 500;
-    font-optical-sizing: auto;
-    font-variation-settings: 'ROND' 0;
+    font-family: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 450;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
     font-synthesis: none;
     background-color: var(--md-sys-color-background);
     color: var(--md-sys-color-on-surface);
@@ -275,31 +278,29 @@ html.dark.newyear {
   }
 
   h1, h2, h3, h4, h5, h6, .hyper-display, .m3-display {
-    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 700;
-    font-optical-sizing: auto;
-    font-variation-settings: 'ROND' 100;
-    letter-spacing: -0.025em;
+    letter-spacing: -0.028em;
+    line-height: 1.15;
     text-wrap: balance;
   }
 
   strong, b, th {
-    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 700;
-    font-variation-settings: 'ROND' 40;
+    font-family: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 650;
   }
 
   button {
-    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 600;
-    font-variation-settings: 'ROND' 65;
+    letter-spacing: -0.016em;
     font-variant-numeric: tabular-nums;
   }
 
   input, select, textarea, code, pre, kbd, samp, .font-mono {
-    font-family: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    font-weight: 500;
-    font-variation-settings: 'ROND' 0;
+    font-family: 'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 480;
+    letter-spacing: -0.012em;
     font-variant-numeric: tabular-nums;
   }
 
@@ -309,15 +310,15 @@ html.dark.newyear {
 
   select option {
     background-color: #FFFFFF;
-    color: #101B2D;
+    color: #0F1E36;
   }
 
   html.dark select option {
-    background-color: #121D31;
-    color: #E8EFFA;
+    background-color: #0D1B33;
+    color: #EAF2FF;
   }
 
-  /* Material 3 Expressive Spring Tactile Feedback (GPU-friendly) */
+  /* Material 3 Expressive + HyperOS Spring Tactile Feedback (GPU-friendly) */
   button:not(:disabled) {
     transition:
       transform 180ms var(--md-spring-spatial),
@@ -349,160 +350,170 @@ html.dark.newyear {
 }
 
 /* ============================================================================
-   EXPRESSIVE TYPOGRAPHY HELPERS
+   EXPRESSIVE TYPOGRAPHY HELPERS (MiSans Tight & Sleek)
    ============================================================================ */
 
 .hyper-title,
 .m3-headline {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-variation-settings: 'ROND' 100;
-  letter-spacing: -0.03em;
+  font-weight: 700;
+  letter-spacing: -0.032em;
   line-height: 1.08;
 }
 
 .hyper-num {
   font-family: var(--font-display);
-  font-weight: 800;
-  font-variation-settings: 'ROND' 100;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.032em;
 }
 
 .okulgo-logo-font,
 .okulgo-logo-font * {
   font-family: var(--font-display) !important;
-  font-weight: 800 !important;
-  font-variation-settings: 'ROND' 100 !important;
+  font-weight: 700 !important;
+  letter-spacing: -0.035em;
 }
 
 /* ============================================================================
-   MATERIAL 3 EXPRESSIVE — SOLID TONAL SURFACES (Replaces Frosted Glass)
+   XIAOMI HYPEROS SOFT GLASS — BLUE & WHITE GRADIENT ATMOSPHERE & SURFACES
    ============================================================================ */
 
-/* Material 3 Expressive Tonal Atmosphere (whisper-soft Blue + Iris haze, zero blur) */
+/* Blue-White HyperOS Gradient Canvas */
 .soft-glass-viewport,
 .soft-glass-app {
-  background-color: var(--md-sys-color-background) !important;
+  background-color: #E3EFFF !important;
   background-image:
-    radial-gradient(ellipse 66% 42% at 10% 0%, rgba(11, 87, 208, 0.09), transparent 68%),
-    radial-gradient(ellipse 54% 38% at 92% 4%, rgba(94, 86, 153, 0.08), transparent 66%),
-    radial-gradient(ellipse 52% 36% at 50% 100%, rgba(67, 94, 145, 0.07), transparent 68%) !important;
+    radial-gradient(ellipse 75% 52% at 10% 4%, rgba(77, 163, 255, 0.38), transparent 64%),
+    radial-gradient(ellipse 68% 48% at 90% 8%, rgba(255, 255, 255, 0.94), transparent 62%),
+    radial-gradient(ellipse 72% 48% at 78% 92%, rgba(120, 190, 255, 0.34), transparent 66%),
+    linear-gradient(155deg, #C7E0FF 0%, #E6F1FF 34%, #F9FCFF 66%, #D6E9FF 100%) !important;
 }
 
 html.dark .soft-glass-viewport,
 html.dark .soft-glass-app {
-  background-color: #10131A !important;
+  background-color: #081326 !important;
   background-image:
-    radial-gradient(ellipse 68% 44% at 10% 0%, rgba(168, 199, 250, 0.11), transparent 68%),
-    radial-gradient(ellipse 54% 40% at 92% 6%, rgba(201, 191, 255, 0.09), transparent 66%),
-    radial-gradient(ellipse 56% 38% at 50% 100%, rgba(43, 70, 120, 0.14), transparent 70%) !important;
+    radial-gradient(ellipse 72% 50% at 12% 5%, rgba(35, 118, 255, 0.32), transparent 66%),
+    radial-gradient(ellipse 64% 46% at 90% 10%, rgba(118, 182, 255, 0.16), transparent 62%),
+    radial-gradient(ellipse 70% 48% at 50% 98%, rgba(22, 84, 186, 0.26), transparent 68%),
+    linear-gradient(155deg, #071224 0%, #0D1F3C 48%, #091830 100%) !important;
 }
 
-/* Main Content Region: Official M3 Surface Container Low */
+/* Main Content Region: Translucent Milky Soft Glass Sheet */
 .hyper-canvas {
-  background-color: var(--md-sys-color-surface-container-low) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: none !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.54) 0%, rgba(235, 245, 255, 0.42) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.84) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 14px 40px -16px rgba(11, 87, 208, 0.12) !important;
 }
 
 html.dark .hyper-canvas {
-  background-color: var(--md-sys-color-surface-container-low) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: none !important;
+  background: linear-gradient(160deg, rgba(16, 33, 62, 0.62) 0%, rgba(11, 24, 46, 0.52) 100%) !important;
+  border-color: rgba(154, 198, 255, 0.20) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 16px 42px -14px rgba(0, 0, 0, 0.52) !important;
 }
 
-/* Chrome: Top Navigation Pill, Left Rail, Right Sidebar, Bottom Dock */
+/* Chrome: Dynamic Island, Left Rail, Right Sidebar, Footer (HyperOS Soft Glass) */
 .hyper-glass {
-  background-color: var(--md-sys-color-surface-container-lowest) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(236, 246, 255, 0.70) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 2px 10px -2px rgba(25, 28, 34, 0.06) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  border-color: rgba(255, 255, 255, 0.92) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.98),
+    0 8px 26px -10px rgba(13, 87, 208, 0.14) !important;
 }
 
 html.dark .hyper-glass {
-  background-color: var(--md-sys-color-surface-container) !important;
+  background: linear-gradient(155deg, rgba(20, 40, 74, 0.82) 0%, rgba(13, 27, 52, 0.72) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.45) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  border-color: rgba(154, 198, 255, 0.22) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 12px 30px -10px rgba(0, 0, 0, 0.50) !important;
 }
 
-/* Primary Cards: Surface Container Lowest in Light / Surface Container in Dark */
+/* Primary Cards: HyperOS Soft Glass Tiles */
 .soft-glass-card,
 .notebook-paper-bg {
-  background-color: var(--md-sys-color-surface-container-lowest) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(242, 248, 255, 0.68) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 1px 2px rgba(25, 28, 34, 0.04) !important;
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    0 6px 20px -8px rgba(13, 87, 208, 0.10) !important;
 }
 
 html.dark .soft-glass-card,
 html.dark .notebook-paper-bg {
-  background-color: var(--md-sys-color-surface-container) !important;
+  background: linear-gradient(155deg, rgba(22, 42, 76, 0.78) 0%, rgba(14, 28, 54, 0.68) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: none !important;
+  border-color: rgba(154, 198, 255, 0.20) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 8px 22px -10px rgba(0, 0, 0, 0.44) !important;
 }
 
-/* Material 3 Expressive Hero Surface */
+/* HyperOS Vivid Hero Glass */
 .hyper-vivid-glass {
   position: relative;
-  border-color: transparent !important;
-  box-shadow: 0 6px 20px -10px rgba(11, 87, 208, 0.18) !important;
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 28px -12px rgba(11, 105, 227, 0.18) !important;
 }
 
 .hyper-vivid-glass::after {
   content: none !important;
 }
 
-/* Modals, Drawers & Menus: Solid M3 Surface Container High */
+/* Modals, Drawers & Menus: High-Legibility Frosted Soft Glass Panel */
 .ultra-solid-panel {
-  background-color: #FFFFFF !important;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.93) 0%, rgba(240, 247, 255, 0.88) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 20px 48px -12px rgba(25, 28, 34, 0.18) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  border-color: rgba(255, 255, 255, 0.95) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 22px 52px -14px rgba(11, 70, 165, 0.22) !important;
 }
 
 html.dark .ultra-solid-panel {
-  background-color: var(--md-sys-color-surface-container-high) !important;
+  background: linear-gradient(160deg, rgba(22, 41, 74, 0.94) 0%, rgba(13, 27, 50, 0.92) 100%) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 24px 56px -12px rgba(0, 0, 0, 0.58) !important;
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
+  border-color: rgba(154, 198, 255, 0.26) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 24px 56px -12px rgba(0, 0, 0, 0.64) !important;
 }
 
-/* Sub-cards, Inputs, Selects, Textareas: Clean Tonal Surface Container */
+/* Sub-cards, Inputs, Selects, Textareas: Clean Ice-Glass Controls */
 .soft-glass-sub,
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent),
 select,
 textarea {
-  background-color: var(--md-sys-color-surface-container) !important;
+  background-color: rgba(235, 245, 255, 0.72) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
+  border-color: rgba(180, 212, 248, 0.62) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8) !important;
 }
 
 .soft-glass-sub {
-  border-color: var(--md-sys-color-outline-variant) !important;
+  border-color: rgba(255, 255, 255, 0.84) !important;
 }
 
 input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent):focus,
 select:focus,
 textarea:focus {
-  background-color: var(--md-sys-color-surface-container-lowest) !important;
+  background-color: rgba(255, 255, 255, 0.94) !important;
   border-color: var(--md-sys-color-primary) !important;
 }
 
 input::placeholder,
 textarea::placeholder {
-  color: #5C6B82 !important;
+  color: #546A8A !important;
   opacity: 1 !important;
 }
 
@@ -510,26 +521,26 @@ html.dark .soft-glass-sub,
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent),
 html.dark select,
 html.dark textarea {
-  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-color: rgba(24, 46, 82, 0.74) !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: none !important;
+  border-color: rgba(154, 198, 255, 0.22) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
 html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.bg-transparent):focus,
 html.dark select:focus,
 html.dark textarea:focus {
-  background-color: var(--md-sys-color-surface-container-highest) !important;
+  background-color: rgba(30, 56, 98, 0.90) !important;
   border-color: var(--md-sys-color-primary) !important;
 }
 
 html.dark input::placeholder,
 html.dark textarea::placeholder {
-  color: #9FB1CB !important;
+  color: #98B2D8 !important;
   opacity: 1 !important;
 }
 
-/* Harmonize nested white cards into crisp tonal M3 surfaces */
+/* Harmonize nested white cards into Soft Glass HyperOS Surfaces */
 .bg-white[class*="dark:bg-"]:not(:disabled),
 .bg-white\/95[class*="dark:bg-"]:not(:disabled),
 .bg-white\/90[class*="dark:bg-"]:not(:disabled),
@@ -539,9 +550,11 @@ html.dark textarea::placeholder {
 .bg-white\/60[class*="dark:bg-"]:not(:disabled),
 .rounded-2xl.bg-white:not(button):not(:disabled),
 .rounded-3xl.bg-white:not(button):not(:disabled) {
-  background-color: #FFFFFF !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: 0 1px 2px rgba(13, 38, 76, 0.04) !important;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.82) 0%, rgba(242, 248, 255, 0.70) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.88) !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.94),
+    0 4px 16px -6px rgba(13, 87, 208, 0.08) !important;
 }
 
 html.dark .bg-white[class*="dark:bg-"]:not(:disabled),
@@ -553,9 +566,25 @@ html.dark .bg-white\/70[class*="dark:bg-"]:not(:disabled),
 html.dark .bg-white\/60[class*="dark:bg-"]:not(:disabled),
 html.dark .rounded-2xl.bg-white:not(button):not(:disabled),
 html.dark .rounded-3xl.bg-white:not(button):not(:disabled) {
-  background-color: var(--md-sys-color-surface-container) !important;
-  border-color: var(--md-sys-color-outline-variant) !important;
-  box-shadow: none !important;
+  background: linear-gradient(155deg, rgba(22, 42, 76, 0.78) 0%, rgba(14, 28, 54, 0.68) 100%) !important;
+  border-color: rgba(154, 198, 255, 0.20) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Desktop GPU Soft Glass Frosted Blur (kept disabled on mobile/Android for 60fps) */
+@media (min-width: 1025px) and (hover: hover) {
+  .hyper-glass,
+  .ultra-solid-panel,
+  .m3e-floating-toolbar {
+    -webkit-backdrop-filter: blur(16px) saturate(155%) !important;
+    backdrop-filter: blur(16px) saturate(155%) !important;
+  }
+
+  .soft-glass-card,
+  .hyper-canvas {
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+    backdrop-filter: blur(10px) saturate(135%);
+  }
 }
 
 /* ============================================================================
@@ -564,41 +593,43 @@ html.dark .rounded-3xl.bg-white:not(button):not(:disabled) {
    Tertiary (#5E5699), and M3 Amber (#7D5700) tonal levels.
    ============================================================================ */
 
-/* Primary Container: M3 Blue T90 / T30 */
+/* Primary Container: Soft Glass Ice-Blue Tonal Tint */
 .bg-sky-50, .bg-sky-100, .bg-blue-50, .bg-blue-100,
 .bg-sky-50\/80, .bg-blue-50\/80, .bg-sky-50\/70, .bg-blue-50\/70,
 .bg-emerald-50, .bg-emerald-100, .bg-teal-50, .bg-teal-100, .bg-cyan-50, .bg-cyan-100,
 .bg-emerald-50\/80, .bg-emerald-50\/70, .bg-teal-50\/80, .bg-cyan-50\/80 {
-  background-color: #D3E3FD !important;
-  box-shadow: none !important;
+  background-color: rgba(214, 233, 255, 0.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
 }
 html.dark .bg-sky-50, html.dark .bg-sky-100, html.dark .bg-blue-50, html.dark .bg-blue-100,
 html.dark .bg-sky-50\/80, html.dark .bg-blue-50\/80, html.dark .bg-sky-50\/70, html.dark .bg-blue-50\/70,
 html.dark .bg-emerald-50, html.dark .bg-emerald-100, html.dark .bg-teal-50, html.dark .bg-teal-100, html.dark .bg-cyan-50, html.dark .bg-cyan-100,
 html.dark .bg-emerald-50\/80, html.dark .bg-emerald-50\/70, html.dark .bg-teal-50\/80, html.dark .bg-cyan-50\/80 {
-  background-color: #0842A0 !important;
-  box-shadow: none !important;
+  background-color: rgba(17, 68, 152, 0.62) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Tertiary Container: M3 Soft Iris T90 / T30 */
+/* Tertiary Container: Soft Periwinkle Glass Tint */
 .bg-indigo-50, .bg-indigo-100, .bg-violet-50, .bg-violet-100, .bg-purple-50, .bg-purple-100, .bg-fuchsia-50, .bg-fuchsia-100,
 .bg-rose-50, .bg-rose-100, .bg-pink-50, .bg-pink-100 {
-  background-color: #E5DEFF !important;
-  box-shadow: none !important;
+  background-color: rgba(226, 224, 255, 0.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
 }
 html.dark .bg-indigo-50, html.dark .bg-indigo-100, html.dark .bg-violet-50, html.dark .bg-violet-100, html.dark .bg-purple-50, html.dark .bg-purple-100, html.dark .bg-fuchsia-50, html.dark .bg-fuchsia-100,
 html.dark .bg-rose-50, html.dark .bg-rose-100, html.dark .bg-pink-50, html.dark .bg-pink-100 {
-  background-color: #463E7F !important;
-  box-shadow: none !important;
+  background-color: rgba(68, 62, 134, 0.62) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
 }
 
-/* Warm Highlight Container: M3 Amber T90 / T30 */
+/* Warm Highlight Container: Soft Warm Amber Glass */
 .bg-amber-50, .bg-amber-100, .bg-orange-50, .bg-orange-100, .bg-yellow-50, .bg-yellow-100 {
-  background-color: #FFDEAA !important;
-  box-shadow: none !important;
+  background-color: rgba(255, 227, 178, 0.80) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72) !important;
 }
 html.dark .bg-amber-50, html.dark .bg-amber-100, html.dark .bg-orange-50, html.dark .bg-orange-100, html.dark .bg-yellow-50, html.dark .bg-yellow-100 {
-  background-color: #5E4200 !important;
+  background-color: rgba(94, 66, 0, 0.66) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+}
   box-shadow: none !important;
 }
 
@@ -679,7 +710,7 @@ html.dark .text-orange-700, html.dark .text-orange-600, html.dark .text-orange-4
   color: #FFDEAA !important;
 }
 
-/* Harmonize slate/gray surface pills into M3 Surface Container */
+/* Harmonize slate/gray surface pills into Soft Glass Surface Container */
 .bg-slate-50:not([class*="dark:bg-"]),
 .bg-slate-100:not([class*="dark:bg-"]),
 .bg-gray-50:not([class*="dark:bg-"]),
@@ -695,7 +726,7 @@ html.dark .dark\:bg-\[\#0B1220\],
 html.dark .dark\:bg-\[\#121D31\],
 html.dark .dark\:bg-\[\#151F32\],
 html.dark .dark\:bg-\[\#13233E\] {
-  background-color: #181C23 !important;
+  background-color: rgba(16, 33, 62, 0.78) !important;
 }
 html.dark .dark\:bg-\[\#17243B\],
 html.dark .dark\:bg-\[\#1D2A42\],
@@ -703,59 +734,58 @@ html.dark .dark\:bg-\[\#1E2E4A\],
 html.dark .dark\:bg-\[\#1A2F52\],
 html.dark .dark\:bg-\[\#223149\],
 html.dark .dark\:bg-\[\#26354E\] {
-  background-color: #272A33 !important;
+  background-color: rgba(24, 46, 84, 0.76) !important;
 }
 html.dark .dark\:border-\[\#26354E\],
 html.dark .dark\:border-\[\#293A57\],
 html.dark .dark\:border-\[\#2D4060\],
 html.dark .dark\:border-\[\#253D66\] {
-  border-color: #44474F !important;
+  border-color: rgba(154, 198, 255, 0.22) !important;
 }
 
-/* Remap leftover legacy #0D84FF button/text/border/ring instances smoothly to M3 Primary */
+/* Remap leftover legacy #0D84FF button/text/border/ring instances smoothly to HyperOS Azure */
 .bg-\[\#0D84FF\] {
-  background-color: #0B57D0 !important;
+  background-color: #0B69E3 !important;
 }
 .hover\:bg-\[\#006EE6\]:hover,
 .hover\:bg-\[\#006FE6\]:hover,
 .hover\:bg-\[\#0071EB\]:hover,
 .hover\:bg-blue-600:hover {
-  background-color: #0842A0 !important;
+  background-color: #0854BA !important;
 }
 .border-\[\#0D84FF\] {
-  border-color: #0B57D0 !important;
+  border-color: #0B69E3 !important;
 }
 .hover\:border-\[\#0D84FF\]:hover {
-  border-color: #0B57D0 !important;
+  border-color: #0B69E3 !important;
 }
 .text-\[\#0D84FF\]:not(.dark\:text-\[\#0D84FF\]) {
-  color: #0B57D0;
+  color: #0B69E3;
 }
 html.dark .text-\[\#0D84FF\] {
-  color: #A8C7FA !important;
+  color: #82BFFF !important;
 }
 html.dark .border-\[\#0D84FF\] {
-  border-color: #A8C7FA !important;
+  border-color: #82BFFF !important;
 }
 html.dark .hover\:border-\[\#0D84FF\]:hover {
-  border-color: #A8C7FA !important;
+  border-color: #82BFFF !important;
 }
 html.dark .rounded-full.bg-\[\#0D84FF\] {
-  background-color: #A8C7FA !important;
-  color: #062E6F !important;
+  background-color: #82BFFF !important;
+  color: #06285A !important;
   box-shadow: none !important;
 }
 
 /* ============================================================================
-   UNIVERSAL MATERIAL 3 EXPRESSIVE — ALL SCREENS, MODALS, INPUTS & CONTROLS
-   Brings every single subpage and panel onto the official M3 tonal system.
+   UNIVERSAL HYPEROS SOFT GLASS — ALL SCREENS, MODALS, INPUTS & CONTROLS
    ============================================================================ */
 
-/* Global M3 neutral-tinted borders across every sub-component */
+/* Global Soft Glass specular & cool sky borders */
 .border-slate-100, .border-slate-200, .border-slate-200\/70, .border-slate-200\/80,
 .border-slate-300, .border-gray-100, .border-gray-200, .border-gray-300,
 .border-zinc-200, .border-zinc-300, .border-\[\#CFD9E8\], .border-\[\#C2D5EE\] {
-  border-color: var(--md-sys-color-outline-variant) !important;
+  border-color: rgba(185, 214, 248, 0.72) !important;
 }
 html.dark .dark\:border-slate-600, html.dark .dark\:border-slate-700,
 html.dark .dark\:border-slate-700\/60, html.dark .dark\:border-slate-700\/70,
@@ -764,10 +794,10 @@ html.dark .dark\:border-zinc-700, html.dark .dark\:border-zinc-800,
 html.dark .dark\:border-gray-700, html.dark .dark\:border-gray-800,
 html.dark .dark\:border-\[\#1F2A3E\], html.dark .dark\:border-\[\#24324B\],
 html.dark .dark\:border-\[\#294775\], html.dark .dark\:border-\[\#3F3166\] {
-  border-color: #44474F !important;
+  border-color: rgba(154, 198, 255, 0.22) !important;
 }
 
-/* Global M3 surface ladder for legacy slate/gray/zinc backgrounds */
+/* Global Soft Glass surface ladder for legacy slate/gray/zinc backgrounds */
 .bg-slate-200:not([class*="dark:bg-"]),
 .bg-gray-200:not([class*="dark:bg-"]) {
   background-color: var(--md-sys-color-surface-container-high) !important;
@@ -775,7 +805,7 @@ html.dark .dark\:border-\[\#294775\], html.dark .dark\:border-\[\#3F3166\] {
 html.dark .dark\:bg-slate-950,
 html.dark .dark\:bg-zinc-950,
 html.dark .dark\:bg-gray-950 {
-  background-color: #10131A !important;
+  background-color: #081326 !important;
 }
 html.dark .dark\:bg-slate-900,
 html.dark .dark\:bg-slate-900\/70,
@@ -784,7 +814,7 @@ html.dark .dark\:bg-zinc-900,
 html.dark .dark\:bg-gray-900,
 html.dark .dark\:bg-\[\#101A2C\],
 html.dark .dark\:bg-\[\#142036\] {
-  background-color: #181C23 !important;
+  background-color: rgba(15, 31, 58, 0.78) !important;
 }
 html.dark .dark\:bg-slate-800,
 html.dark .dark\:bg-slate-800\/70,
@@ -795,16 +825,16 @@ html.dark .dark\:bg-\[\#1B2B47\],
 html.dark .dark\:bg-\[\#182B49\],
 html.dark .dark\:bg-\[\#231C3A\],
 html.dark .dark\:bg-\[\#2B2010\] {
-  background-color: #1C2028 !important;
+  background-color: rgba(21, 41, 76, 0.78) !important;
 }
 html.dark .dark\:bg-slate-700,
 html.dark .dark\:bg-zinc-700,
 html.dark .dark\:bg-gray-700 {
-  background-color: #272A33 !important;
+  background-color: rgba(30, 56, 98, 0.82) !important;
 }
 
-/* Global solid tonal conversion for legacy decorative card/button gradients */
-[class*="bg-gradient-to-"]:not(svg):not([class*="text-transparent"]):not(.bg-clip-text) {
+/* Global solid tonal conversion for legacy decorative card/button gradients (preserving soft-glass-gradient & hyper-vivid-glass) */
+[class*="bg-gradient-to-"]:not(svg):not([class*="text-transparent"]):not(.bg-clip-text):not(.soft-glass-gradient):not(.hyper-vivid-glass) {
   background-image: none !important;
 }
 [class*="bg-gradient-to-"][class*="from-sky-"],
@@ -1154,17 +1184,21 @@ html.dark ::-webkit-scrollbar-thumb:hover {
   transform: scale(0.97);
 }
 
-/* Expressive Floating Toolbar Capsule */
+/* Expressive Floating Toolbar Capsule (HyperOS Soft Glass Dock) */
 .m3e-floating-toolbar {
   border-radius: 9999px;
-  background-color: var(--md-sys-color-surface-container-lowest);
-  border: 1px solid var(--md-sys-color-outline-variant);
-  box-shadow: 0 10px 30px -10px rgba(13, 38, 76, 0.22);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(236, 246, 255, 0.78) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.94);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    0 12px 32px -10px rgba(11, 87, 208, 0.20);
 }
 html.dark .m3e-floating-toolbar {
-  background-color: var(--md-sys-color-surface-container-high);
-  border-color: var(--md-sys-color-outline-variant);
-  box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55);
+  background: linear-gradient(155deg, rgba(22, 42, 76, 0.86) 0%, rgba(13, 27, 52, 0.78) 100%);
+  border-color: rgba(154, 198, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 14px 34px -10px rgba(0, 0, 0, 0.58);
 }
 
 /* Expressive Tonal Pill Action (e.g. FAB menu & drawer items) */
@@ -1291,14 +1325,23 @@ html.dark .absolute.inset-0[class*="bg-[#070B14]"] {
       opacity 120ms ease !important;
   }
 
-  /* Remove heavy layered shadows on mobile lists so scrolling stays flat & silky 60fps */
+  /* Keep mobile cards luminous Soft Glass with lightweight crisp rim & zero lag */
   .soft-glass-card,
   .notebook-paper-bg,
   .hyper-vivid-glass,
   .shadow-lg,
   .shadow-xl,
   .shadow-2xl {
-    box-shadow: 0 1px 2px rgba(25, 28, 34, 0.05) !important;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.88),
+      0 4px 12px -4px rgba(13, 87, 208, 0.10) !important;
+  }
+  html.dark .soft-glass-card,
+  html.dark .notebook-paper-bg,
+  html.dark .hyper-vivid-glass {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 4px 12px -4px rgba(0, 0, 0, 0.40) !important;
   }
 
   /* Pause purely decorative idle infinite animations to keep CPU cool & scrolling instant */

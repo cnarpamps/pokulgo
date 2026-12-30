@@ -238,12 +238,11 @@ export default function App() {
   });
   const [isNewYearMode, setIsNewYearMode] = useState<boolean>(() => {
     try {
-      const stored = localStorage.getItem('okulgo_newyear_mode_v2');
-      if (stored === '0' || stored === 'false') return false;
+      const stored = localStorage.getItem('okulgo_newyear_mode_v3');
       if (stored === '1' || stored === 'true') return true;
-      return true;
+      return false;
     } catch {
-      return true;
+      return false;
     }
   });
 
@@ -278,13 +277,13 @@ export default function App() {
           ? '#140F10'
           : '#FFF8F6'
         : isDarkMode
-        ? '#10131A'
-        : '#F4F6FB';
+        ? '#081326'
+        : '#DCEBFF';
       themeColorMeta.setAttribute('content', nextColor);
     }
     try {
       localStorage.setItem('okulgo_theme_v6', isDarkMode ? 'dark' : 'light');
-      localStorage.setItem('okulgo_newyear_mode_v2', isNewYearMode ? '1' : '0');
+      localStorage.setItem('okulgo_newyear_mode_v3', isNewYearMode ? '1' : '0');
       localStorage.removeItem('okulgo_theme_v5');
       localStorage.removeItem('okulgo_theme_v4');
       localStorage.removeItem('okulgo_theme_v3');
@@ -293,6 +292,7 @@ export default function App() {
       localStorage.removeItem('okulgo_winter_theme');
       localStorage.removeItem('okulgo_newyear_theme');
       localStorage.removeItem('okulgo_newyear_mode_v1');
+      localStorage.removeItem('okulgo_newyear_mode_v2');
     } catch {
       // ignore storage errors
     }
@@ -724,16 +724,16 @@ export default function App() {
         </div>
       )}
 
-      {/* Desktop Shell: Official M3 Expressive Collapsible/Expandable Navigation Rail + Center Canvas */}
-      <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto flex items-start gap-4 lg:px-5 lg:pt-5">
+      {/* Desktop Shell: Xiaomi HyperOS Soft Glass Navigation Rail + Center Canvas */}
+      <div className="relative z-10 flex-1 w-full max-w-[1440px] mx-auto flex items-start gap-3 lg:px-4 lg:pt-3.5">
         <div
-          className={`hidden lg:flex flex-col sticky top-[88px] z-30 shrink-0 print:hidden transition-[width] duration-200 ${
-            navRailCollapsed ? 'w-[82px]' : 'w-[206px]'
+          className={`hidden lg:flex flex-col sticky top-[76px] z-30 shrink-0 print:hidden transition-[width] duration-200 ${
+            navRailCollapsed ? 'w-[78px]' : 'w-[198px]'
           }`}
         >
           <aside
             aria-label="Ana Gezinme Çubuğu"
-            className="flex flex-col w-full p-2.5 rounded-[28px] hyper-glass gap-1.5"
+            className="flex flex-col w-full p-2 rounded-[26px] hyper-glass border gap-1"
           >
             {/* M3 Expressive Rail Collapse/Expand Toggle Header */}
             <div className={`flex items-center ${navRailCollapsed ? 'justify-center' : 'justify-between px-1.5'} pb-1`}>
@@ -927,7 +927,7 @@ export default function App() {
         </div>
 
         {/* Main Content Canvas */}
-        <main className="flex-1 min-w-0 lg:rounded-[34px] lg:border lg:mb-6 pb-24 lg:pb-16 min-h-[calc(100vh-140px)] overflow-x-clip hyper-canvas">
+        <main className="flex-1 min-w-0 lg:rounded-[30px] lg:border lg:mb-5 pb-24 lg:pb-14 min-h-[calc(100vh-132px)] overflow-x-clip hyper-canvas">
           {user && user.emailVerified === false && !dismissedVerifyNotice && (
             <div className="mx-3 sm:mx-6 mt-4 p-3 sm:px-4 rounded-[24px] bg-[#FFDEAA] dark:bg-[#5E4200] border border-[#E5C17A] dark:border-[#846016] flex flex-wrap items-center justify-between gap-2.5 text-xs">
               <div className="flex items-center gap-2 min-w-0">
@@ -1279,7 +1279,7 @@ export default function App() {
 
         {/* Right Progress Sidebar ("İlerleme Paneli") on Desktop Home */}
         {activeTab === 'home' && !activeCategory && (
-          <div className="hidden xl:flex flex-col sticky top-[88px] z-20 shrink-0 print:hidden w-[264px]">
+          <div className="hidden xl:flex flex-col sticky top-[76px] z-20 shrink-0 print:hidden w-[254px]">
             <RightProgressSidebar
               user={user}
               currentSchedule={currentSchedule}
@@ -1342,7 +1342,7 @@ export default function App() {
         aria-label="Mobil Alt Gezinme Çubuğu"
         className="lg:hidden fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-3 right-3 max-w-md mx-auto z-50 print:hidden flex items-center justify-center gap-2.5 pointer-events-none"
       >
-        <div className="pointer-events-auto m3e-floating-toolbar flex-1 max-w-[332px] h-[64px] px-2 flex items-center justify-around gap-1">
+        <div className="pointer-events-auto m3e-floating-toolbar flex-1 max-w-[360px] h-[64px] px-1.5 sm:px-2 flex items-center justify-around gap-0.5 sm:gap-1">
           {[
             { id: 'home' as const, label: 'Ana Sayfa', icon: Home, activeBg: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]' },
             { id: 'social' as const, label: 'Sosyal', icon: Users, activeBg: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]' },
@@ -1383,7 +1383,7 @@ export default function App() {
                 }`}
               >
                 <Icon className={`w-[19px] h-[19px] ${isActive ? 'stroke-[2.4]' : 'stroke-[2]'}`} />
-                <span className="text-[10px] leading-tight mt-0.5 truncate max-w-full font-bold">
+                <span className="text-[9.5px] sm:text-[10px] leading-tight mt-0.5 whitespace-nowrap font-bold">
                   {item.label}
                 </span>
                 {item.badge && item.badge > 0 ? (
@@ -1425,9 +1425,9 @@ export default function App() {
             onClick={() => setMobileSheetOpen(false)}
             className="absolute inset-0 bg-[#0B0E14]/70"
           />
-          <div className="relative z-10 w-full lg:max-w-[780px] rounded-t-[32px] lg:rounded-[32px] bg-[#FFFFFF] dark:bg-[#1C2028] text-[#191C22] dark:text-[#E1E2EA] border border-[#C4C6D0] dark:border-[#44474F] shadow-xl max-h-[86dvh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
+          <div className="relative z-10 w-full lg:max-w-[780px] rounded-t-[30px] lg:rounded-[30px] ultra-solid-panel border text-[#0F1E36] dark:text-[#EAF2FF] shadow-xl max-h-[86dvh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
             {/* Expressive Sheet Header */}
-            <div className="px-5 sm:px-6 pt-3 pb-4 shrink-0 space-y-3 bg-[#FFFFFF] dark:bg-[#1C2028]">
+            <div className="px-4 sm:px-5 pt-2.5 pb-3 shrink-0 space-y-2.5 border-b border-white/60 dark:border-white/10">
               <div className="w-10 h-1 rounded-full bg-[#747780]/40 dark:bg-[#8E909A]/50 mx-auto lg:hidden" />
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
@@ -1612,7 +1612,7 @@ export default function App() {
                       >
                         <ActionIcon className="w-4 h-4" />
                       </span>
-                      <span className="text-[11.5px] font-extrabold truncate">
+                      <span className="text-[11.5px] font-extrabold leading-tight min-w-0 break-words">
                         {action.label}
                       </span>
                       {action.badge && action.badge > 0 ? (
@@ -1630,12 +1630,12 @@ export default function App() {
               {/* Expressive Settings Strip: Connected Grade Switcher + Theme + Yılbaşı Modu */}
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                 {user && (
-                  <div className="sm:col-span-6 rounded-[24px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3 flex flex-col gap-2">
+                  <div className="sm:col-span-12 rounded-[24px] bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] p-3 flex flex-col gap-2">
                     <div className="flex items-center gap-1.5 px-1 text-[11px] font-extrabold text-[#44474F] dark:text-[#C4C6D0]">
                       <GraduationCap className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
                       <span>Sınıf Seçimi</span>
                     </div>
-                    <div className="m3e-group grid grid-cols-4 w-full">
+                    <div className="m3e-group grid grid-cols-2 sm:grid-cols-4 gap-1 sm:gap-0 w-full">
                       {(['5. Sınıf', '6. Sınıf', '7. Sınıf', '8. Sınıf (LGS)'] as MaarifGradeKey[]).map((gr) => {
                         const active = user.grade === gr;
                         return (
@@ -1645,14 +1645,14 @@ export default function App() {
                             disabled={changingGrade}
                             data-active={active ? 'true' : 'false'}
                             onClick={() => handleChangeGrade(gr)}
-                            className={`m3e-group-btn h-9 px-2 text-[11px] font-extrabold flex items-center justify-center gap-1 cursor-pointer ${
+                            className={`m3e-group-btn h-9 px-2.5 text-[11.5px] font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer ${
                               active
                                 ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F]'
                                 : 'bg-[#FFFFFF] dark:bg-[#272A33] text-[#191C22] dark:text-[#E1E2EA] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0]'
                             }`}
                           >
                             <span>{gr.replace(' (LGS)', '')}</span>
-                            {active && <Check className="w-3 h-3 shrink-0" />}
+                            {active && <Check className="w-3.5 h-3.5 shrink-0" />}
                           </button>
                         );
                       })}
@@ -1663,11 +1663,9 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => setIsDarkMode((prev) => !prev)}
-                  className={`${
-                    user ? 'sm:col-span-3' : 'sm:col-span-6'
-                  } m3e-squircle-tile bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] p-3 flex sm:flex-col items-center sm:items-start justify-between gap-2 text-left cursor-pointer group`}
+                  className="sm:col-span-6 m3e-squircle-tile bg-[#F1F4FA] dark:bg-[#181C23] border border-[#C4C6D0] dark:border-[#44474F] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer group"
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <span className="w-9 h-9 m3-poly-12 bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA] flex items-center justify-center shrink-0">
                       {isDarkMode ? (
                         <Sun className="w-4 h-4" />
@@ -1675,16 +1673,16 @@ export default function App() {
                         <Moon className="w-4 h-4" />
                       )}
                     </span>
-                    <div>
-                      <div className="text-[11.5px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-tight">
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-tight">
                         Görünüm
                       </div>
-                      <div className="text-[10.5px] font-semibold text-[#0B57D0] dark:text-[#A8C7FA]">
+                      <div className="text-[11px] font-semibold text-[#0B57D0] dark:text-[#A8C7FA]">
                         {isDarkMode ? 'Koyu Mod' : 'Açık Mod'}
                       </div>
                     </div>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#272A33] text-[10px] font-extrabold text-[#041E49] dark:text-[#D3E3FD] shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-[#FFFFFF] dark:bg-[#272A33] text-[10.5px] font-extrabold text-[#041E49] dark:text-[#D3E3FD] shrink-0 whitespace-nowrap">
                     Değiştir
                   </span>
                 </button>
@@ -1692,15 +1690,13 @@ export default function App() {
                 <button
                   type="button"
                   onClick={handleToggleNewYearMode}
-                  className={`${
-                    user ? 'sm:col-span-3' : 'sm:col-span-6'
-                  } m3e-squircle-tile border p-3 flex sm:flex-col items-center sm:items-start justify-between gap-2 text-left cursor-pointer group ${
+                  className={`sm:col-span-6 m3e-squircle-tile border p-3 flex items-center justify-between gap-2.5 text-left cursor-pointer group ${
                     isNewYearMode
                       ? 'bg-[#FFDAD6] dark:bg-[#5C1418] border-[#B3261E]/30 dark:border-[#FFB4AB]/30 text-[#410002] dark:text-[#FFDAD6]'
                       : 'bg-[#F1F4FA] dark:bg-[#181C23] border-[#C4C6D0] dark:border-[#44474F] hover:bg-[#D3E3FD] dark:hover:bg-[#0842A0] text-[#191C22] dark:text-[#E1E2EA]'
                   }`}
                 >
-                  <div className="flex items-center gap-2.5">
+                  <div className="flex items-center gap-2.5 min-w-0">
                     <span
                       className={`w-9 h-9 m3-poly-12 flex items-center justify-center shrink-0 ${
                         isNewYearMode
@@ -1710,17 +1706,17 @@ export default function App() {
                     >
                       <Snowflake className="w-4 h-4" />
                     </span>
-                    <div>
-                      <div className="text-[11.5px] font-extrabold leading-tight">
+                    <div className="min-w-0">
+                      <div className="text-[12px] font-extrabold leading-tight">
                         Yılbaşı Modu
                       </div>
-                      <div className="text-[10.5px] font-semibold opacity-90">
+                      <div className="text-[11px] font-semibold opacity-90">
                         {isNewYearMode ? 'Açık (2027)' : 'Kapalı'}
                       </div>
                     </div>
                   </div>
                   <span
-                    className={`px-2.5 py-1 rounded-full text-[10px] font-extrabold shrink-0 ${
+                    className={`px-2.5 py-1 rounded-full text-[10.5px] font-extrabold shrink-0 whitespace-nowrap ${
                       isNewYearMode
                         ? 'bg-[#146C2E] text-white dark:bg-[#88D99B] dark:text-[#003917]'
                         : 'bg-[#FFFFFF] dark:bg-[#272A33] text-[#041E49] dark:text-[#D3E3FD]'
@@ -1748,10 +1744,10 @@ export default function App() {
                             <CatIcon className="w-4 h-4" />
                           </span>
                           <div className="min-w-0">
-                            <h3 className="text-[13px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-tight truncate">
+                            <h3 className="text-[13px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-tight">
                               {cat.title}
                             </h3>
-                            <p className="text-[10.5px] font-medium text-[#44474F] dark:text-[#C4C6D0] truncate">
+                            <p className="text-[10.5px] font-medium text-[#44474F] dark:text-[#C4C6D0] leading-snug">
                               {cat.subtitle}
                             </p>
                           </div>
@@ -1789,14 +1785,14 @@ export default function App() {
                               </span>
                               <div className="min-w-0 flex-1">
                                 <div
-                                  className={`text-xs font-extrabold truncate ${
+                                  className={`text-xs font-extrabold leading-tight ${
                                     isCurrent ? 'text-white dark:text-[#062E6F]' : 'text-[#191C22] dark:text-[#E1E2EA]'
                                   }`}
                                 >
                                   {item.label}
                                 </div>
                                 <div
-                                  className={`text-[10.5px] font-medium truncate ${
+                                  className={`text-[10.5px] font-medium leading-snug mt-0.5 line-clamp-2 ${
                                     isCurrent ? 'text-white/85 dark:text-[#062E6F]/80' : 'text-[#44474F] dark:text-[#C4C6D0]'
                                   }`}
                                 >

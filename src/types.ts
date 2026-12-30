@@ -292,6 +292,25 @@ export interface ExamCountdownItem {
   createdAt: string;
 }
 
+export type ExamTerm = '1. Dönem' | '2. Dönem';
+
+export type ExamGradeType = '1. Yazılı' | '2. Yazılı' | 'Performans' | 'Proje' | 'Deneme';
+
+export interface ExamGradeRecord {
+  id: string;
+  userId: string;
+  subject: string;
+  term: ExamTerm;
+  examType: ExamGradeType;
+  score: number; // 0-100
+  examDate: string; // YYYY-MM-DD
+  grade: string;
+  note?: string;
+  linkedExamId?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
 export interface FlashcardItem {
   id: string;
   grade: string;

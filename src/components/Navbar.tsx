@@ -173,7 +173,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       { id: 'act-games', label: 'Maarif Oyun, Test & Hata Kutusu', sublabel: currentGradeKey ? `${currentGradeKey} Konu Oyunları` : 'Kayıtlı öğrencilere özel', tab: 'games' },
       { id: 'act-duel', label: 'Arkadaşla Bilgi Düellosu', sublabel: '5-10 soruluk canlı sınıf düellosu & PDF rapor', tab: 'games' },
       { id: 'act-tracker', label: 'Günlük Soru Sayacı & Deneme Net Grafiği', sublabel: 'Ders ders soru girişi ve Optik AI net birleştirme', tab: 'tracker' },
-      { id: 'act-exams', label: 'Yazılı Haftası Modu & Geri Sayım', sublabel: 'Okul yazılı tarihleri, otomatik tekrar & prova', tab: 'exams' },
+      { id: 'act-exams', label: 'Sınav Notlarım & Yazılı Haftası', sublabel: 'Notlarını gir, ortalamanı gör, geri sayım & prova', tab: 'exams' },
       { id: 'act-flashcards', label: 'Çevirmeli Bilgi Kartları (Flashcard)', sublabel: 'İngilizce, Fen, İnkılap Biliyorum / Tekrar Et', tab: 'flashcards' },
       { id: 'act-notes', label: 'Robi Notes', sublabel: 'El yazısı düzeltme & Robi AI konu analizi', tab: 'notes' },
       { id: 'act-teacher', label: 'Öğretmen Merkezi (Ödev, Not & Dosya)', sublabel: 'Öğretmen paylaşımları ve öğretmen kaydı', tab: 'teacher' },
@@ -272,41 +272,41 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const islandCapsuleClass = isNewYearMode
     ? isDarkMode
-      ? 'bg-[#2B1215] text-[#FFDAD6] border-[#FFB4AB]/30 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.6)]'
-      : 'bg-[#FFDAD6] text-[#410002] border-[#B3261E]/25 shadow-[0_10px_24px_-8px_rgba(179,38,30,0.22)]'
+      ? 'bg-[#2B1215]/92 text-[#FFDAD6] border-[#FFB4AB]/30 shadow-[0_12px_28px_-8px_rgba(0,0,0,0.6)]'
+      : 'bg-[#FFDAD6]/92 text-[#410002] border-[#B3261E]/25 shadow-[0_10px_24px_-8px_rgba(179,38,30,0.22)]'
     : isDarkMode
-    ? 'bg-[#1C2028] text-[#E1E2EA] border-[#44474F] shadow-[0_12px_28px_-8px_rgba(0,0,0,0.55)]'
-    : 'bg-[#FFFFFF] text-[#191C22] border-[#C4C6D0] shadow-[0_8px_24px_-8px_rgba(11,87,208,0.18)]';
+    ? 'soft-glass-gradient bg-gradient-to-b from-[#1A315A]/88 to-[#0F203E]/82 text-[#EAF2FF] border-[#82BFFF]/28 shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_28px_-8px_rgba(0,0,0,0.58)]'
+    : 'soft-glass-gradient bg-gradient-to-b from-white/90 to-[#E6F1FF]/80 text-[#0F1E36] border-white/95 shadow-[inset_0_1px_0_rgba(255,255,255,1),0_10px_28px_-10px_rgba(11,105,227,0.24)]';
 
   const islandGoColorClass = isNewYearMode
     ? isDarkMode
       ? 'text-[#FFB4AB]'
       : 'text-[#B3261E]'
     : isDarkMode
-    ? 'text-[#A8C7FA]'
-    : 'text-[#0B57D0]';
+    ? 'text-[#82BFFF]'
+    : 'text-[#0B69E3]';
 
   const islandMenuPillClass = isNewYearMode
     ? isDarkMode
       ? 'bg-[#0F5223] text-[#C4EED0]'
       : 'bg-[#C4EED0] text-[#072711]'
     : isDarkMode
-    ? 'bg-[#0842A0] text-[#D3E3FD]'
-    : 'bg-[#D3E3FD] text-[#041E49]';
+    ? 'bg-[#124594]/80 text-[#D6E9FF] border border-[#82BFFF]/25'
+    : 'bg-[#D6E9FF]/90 text-[#083B82] border border-white/80';
 
   const islandDotBorderClass = isNewYearMode
     ? isDarkMode
       ? 'border-[#2B1215]'
       : 'border-[#FFDAD6]'
     : isDarkMode
-    ? 'border-[#1C2028]'
+    ? 'border-[#122444]'
     : 'border-[#FFFFFF]';
 
   return (
-    <header className="sticky top-2.5 sm:top-3 z-40 px-3 sm:px-5 pointer-events-none flex flex-col items-center">
+    <header className="sticky top-2 sm:top-2.5 z-40 px-3 sm:px-5 pointer-events-none flex flex-col items-center">
       <div
         ref={islandRef}
-        className="pointer-events-auto relative flex flex-col items-center w-full max-w-[540px]"
+        className="pointer-events-auto relative flex flex-col items-center w-full max-w-[520px]"
       >
         {/* Dynamic Island Capsule Trigger */}
         <button
@@ -318,12 +318,12 @@ export const Navbar: React.FC<NavbarProps> = ({
               ? 'Dinamik Ada menüsünü kapat'
               : 'Dinamik Ada menüsünü ve seçenekleri aç'
           }
-          className={`group relative inline-flex items-center justify-between gap-2.5 sm:gap-3.5 rounded-full cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.34,1.48,0.56,1)] border ${
+          className={`group relative inline-flex items-center justify-between gap-2 sm:gap-3.5 rounded-full cursor-pointer transition-all duration-300 ease-[cubic-bezier(0.34,1.48,0.56,1)] border max-w-[calc(100vw-24px)] ${
             showPomodoroIsland
-              ? 'min-w-[238px] sm:min-w-[304px] max-w-full px-2.5 sm:px-3.5 h-11 sm:h-12'
-              : 'min-w-[196px] sm:min-w-[248px] max-w-full px-3 sm:px-4 h-11 sm:h-12'
+              ? 'min-w-[224px] sm:min-w-[304px] px-2.5 sm:px-3.5 h-11 sm:h-12'
+              : 'min-w-[188px] sm:min-w-[248px] px-3 sm:px-4 h-11 sm:h-12'
           } ${
-            islandExpanded ? 'scale-[1.03]' : 'hover:scale-[1.02] active:scale-[0.97]'
+            islandExpanded ? 'scale-[1.02]' : 'hover:scale-[1.02] active:scale-[0.97]'
           } ${islandCapsuleClass}`}
         >
           {/* Left Zone: Timer Icon when Pomodoro active OR Robi Logo */}
@@ -422,7 +422,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div
             role="dialog"
             aria-label="Dinamik Ada Seçenekleri"
-            className="di-panel-enter w-full mt-2 rounded-[28px] sm:rounded-[32px] border ultra-solid-panel p-3.5 sm:p-4 space-y-3"
+            className="di-panel-enter w-full mt-1.5 rounded-[26px] sm:rounded-[28px] border ultra-solid-panel p-3 sm:p-3.5 space-y-2.5"
           >
             {/* Header Strip inside Expanded Island */}
             <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#C4C6D0]/60 dark:border-[#44474F]">
@@ -482,7 +482,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   />
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => {
@@ -490,17 +490,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setLivePomodoro(next);
                       setRemainingSeconds(computeRemainingSeconds(next));
                     }}
-                    className="flex-1 h-9 px-3 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="flex-1 min-w-[104px] h-9 px-3 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                   >
                     {livePomodoro.isRunning ? (
                       <>
-                        <Pause className="w-3.5 h-3.5" />
+                        <Pause className="w-3.5 h-3.5 shrink-0" />
                         <span>Duraklat</span>
                       </>
                     ) : (
                       <>
-                        <Play className="w-3.5 h-3.5 fill-current" />
-                        <span>Başlat / Devam</span>
+                        <Play className="w-3.5 h-3.5 fill-current shrink-0" />
+                        <span>Başlat</span>
                       </>
                     )}
                   </button>
@@ -521,7 +521,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <button
                       type="button"
                       onClick={() => handleNavigate('pomodoro')}
-                      className="h-9 px-3 rounded-full bg-white/80 hover:bg-white dark:bg-black/25 dark:hover:bg-black/40 text-xs font-extrabold cursor-pointer shrink-0"
+                      className="h-9 px-3 rounded-full bg-white/80 hover:bg-white dark:bg-black/25 dark:hover:bg-black/40 text-xs font-extrabold whitespace-nowrap cursor-pointer shrink-0"
                     >
                       Ekranı Aç
                     </button>
@@ -602,10 +602,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={() => handleNavigate('creator')}
-                className="m3e-squircle-tile bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer"
+                className="m3e-squircle-tile bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] px-2.5 sm:px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer min-w-0"
               >
                 <Rocket className="w-4 h-4 shrink-0" />
-                <span className="text-xs font-extrabold truncate">Program Kur</span>
+                <span className="text-[11px] sm:text-xs font-extrabold leading-tight">Program Kur</span>
               </button>
 
               <button
@@ -617,10 +617,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     isNewCheckIn: false,
                   });
                 }}
-                className="m3e-squircle-tile bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA] px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer tabular-nums"
+                className="m3e-squircle-tile bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA] px-2.5 sm:px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer tabular-nums min-w-0"
               >
                 <Flame className="w-4 h-4 fill-current shrink-0" />
-                <span className="text-xs font-extrabold truncate">{streakCount} Gün Seri</span>
+                <span className="text-[11px] sm:text-xs font-extrabold leading-tight">{streakCount} Gün Seri</span>
               </button>
 
               {onOpenOtherPanel && (
@@ -630,10 +630,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setIslandExpanded(false);
                     onOpenOtherPanel();
                   }}
-                  className="m3e-squircle-tile bg-[#E5DEFF] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF] px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer"
+                  className="m3e-squircle-tile bg-[#E5DEFF] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF] px-2.5 sm:px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer min-w-0"
                 >
                   <LayoutGrid className="w-4 h-4 shrink-0" />
-                  <span className="text-xs font-extrabold truncate">Tüm Araçlar</span>
+                  <span className="text-[11px] sm:text-xs font-extrabold leading-tight">Tüm Araçlar</span>
                 </button>
               )}
 
@@ -641,10 +641,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => handleNavigate('pomodoro')}
-                  className="m3e-squircle-tile bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD] px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer"
+                  className="m3e-squircle-tile bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD] px-2.5 sm:px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer min-w-0"
                 >
                   <Timer className="w-4 h-4 shrink-0" />
-                  <span className="text-xs font-extrabold truncate">Pomodoro</span>
+                  <span className="text-[11px] sm:text-xs font-extrabold leading-tight">Pomodoro</span>
                 </button>
               )}
 
@@ -653,14 +653,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   type="button"
                   onClick={onToggleNewYearMode}
                   aria-pressed={isNewYearMode}
-                  className={`m3e-squircle-tile px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer ${
+                  className={`m3e-squircle-tile px-2.5 sm:px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer min-w-0 ${
                     isNewYearMode
                       ? 'bg-[#C4EED0] hover:bg-[#B0E4BF] dark:bg-[#0F5223] dark:hover:bg-[#146C2E] text-[#072711] dark:text-[#C4EED0]'
                       : 'bg-[#EBF0F7] hover:bg-[#DDE3EE] dark:bg-[#272A33] dark:hover:bg-[#32353E] text-[#191C22] dark:text-[#E1E2EA]'
                   }`}
                 >
                   <Snowflake className="w-4 h-4 shrink-0 text-[#B3261E] dark:text-[#FFB4AB]" />
-                  <span className="text-xs font-extrabold truncate">
+                  <span className="text-[11px] sm:text-xs font-extrabold leading-tight">
                     {isNewYearMode ? 'Yılbaşı Açık' : 'Yılbaşı Modu'}
                   </span>
                 </button>
@@ -669,14 +669,14 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onToggleDarkMode}
-                className="m3e-squircle-tile bg-[#EBF0F7] hover:bg-[#DDE3EE] dark:bg-[#272A33] dark:hover:bg-[#32353E] text-[#191C22] dark:text-[#E1E2EA] px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer"
+                className="m3e-squircle-tile bg-[#EBF0F7] hover:bg-[#DDE3EE] dark:bg-[#272A33] dark:hover:bg-[#32353E] text-[#191C22] dark:text-[#E1E2EA] px-2.5 sm:px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer min-w-0"
               >
                 {isDarkMode ? (
                   <Sun className="w-4 h-4 text-[#F4BF50] shrink-0" />
                 ) : (
                   <Moon className="w-4 h-4 text-[#0B57D0] shrink-0" />
                 )}
-                <span className="text-xs font-extrabold truncate">
+                <span className="text-[11px] sm:text-xs font-extrabold leading-tight">
                   {isDarkMode ? 'Açık Mod' : 'Koyu Mod'}
                 </span>
               </button>
@@ -688,14 +688,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setIslandExpanded(false);
                     onOpenUltra();
                   }}
-                  className={`m3e-squircle-tile px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer ${
+                  className={`m3e-squircle-tile px-2.5 sm:px-3 py-2.5 flex items-center gap-2 text-left cursor-pointer min-w-0 ${
                     isUltraActive
                       ? 'bg-[#0B57D0] text-white dark:bg-[#A8C7FA] dark:text-[#062E6F]'
                       : 'bg-[#EBF0F7] hover:bg-[#DDE3EE] dark:bg-[#272A33] dark:hover:bg-[#32353E] text-[#191C22] dark:text-[#E1E2EA]'
                   }`}
                 >
                   <ShieldCheck className="w-4 h-4 shrink-0" />
-                  <span className="text-xs font-extrabold truncate">Super okulGO</span>
+                  <span className="text-[11px] sm:text-xs font-extrabold leading-tight">Super okulGO</span>
                 </button>
               )}
             </div>

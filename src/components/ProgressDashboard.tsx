@@ -252,7 +252,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
           </div>
 
           <div className="p-3.5 sm:p-4 rounded-3xl bg-emerald-100 dark:bg-[#133227] border border-emerald-200 dark:border-emerald-700 space-y-1">
-            <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block truncate">
+            <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400 block leading-tight">
               Konu Başarısı ({activeGrade})
             </span>
             <span className="text-xl sm:text-3xl text-emerald-800 dark:text-emerald-200 block hyper-num">
