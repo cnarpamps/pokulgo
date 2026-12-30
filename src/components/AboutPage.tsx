@@ -75,6 +75,15 @@ const DESIGNERS = [
     focus: 'Arayüz Düzeni · Görsel Uyum · Bileşen Desteği',
     accentBg: 'bg-sky-500',
   },
+  {
+    initials: 'HT',
+    name: 'Hamza Toygun Toy',
+    role: 'Geliştirici',
+    summary:
+      'okulGO’nun geliştirme sürecine, özellik iyileştirmelerine ve öğrenci deneyimini güçlendiren yazılım çalışmalarına katkı sağladı.',
+    focus: 'Geliştirme · Özellik İyileştirme · Yazılım Desteği',
+    accentBg: 'bg-emerald-600',
+  },
 ];
 
 export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
@@ -178,7 +187,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
           {DESIGNERS.map((designer) => (
             <div
               key={designer.name}
@@ -192,7 +201,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                     {designer.initials}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white truncate">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
                       {designer.name}
                     </h3>
                     <p className="text-xs sm:text-sm font-bold text-[#0D84FF] dark:text-sky-400">

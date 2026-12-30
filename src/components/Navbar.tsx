@@ -215,7 +215,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       { id: 'act-admin', label: 'Dosyalar & Ders Programları', sublabel: 'PDF föyleri ve kaynaklar', tab: 'admin' },
       { id: 'act-beta', label: 'Beta Tester & Hata Bildir', sublabel: 'Beta kodu girişi, erken erişim ve hata bildirimi', tab: 'beta' },
       { id: 'act-faq', label: 'Sıkça Sorulan Sorular (SSS)', sublabel: 'Platform kullanımı, Ligler, Optik AI & üyelik yanıtları', tab: 'faq' },
-      { id: 'act-about', label: 'Hakkımızda, Kurucular & Tasarımcılarımız', sublabel: 'okulGO nasıl geliştirildi? Çınar Çetin, Osman Efe Elmas & Muhammet Dağ', tab: 'about' },
+      { id: 'act-about', label: 'Hakkımızda, Kurucular & Tasarımcılarımız', sublabel: 'okulGO nasıl geliştirildi? Çınar Çetin, Osman Efe Elmas, Muhammet Dağ & Hamza Toygun Toy', tab: 'about' },
     ];
 
     if (!q) return [];
