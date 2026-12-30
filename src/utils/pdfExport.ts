@@ -2803,7 +2803,31 @@ export async function exportWeeklyReportCardToPDF(
   doc.save(`okulGO_Haftalik_Karne_${safeName}_${new Date().toISOString().slice(0, 10)}.pdf`);
 }
 
-export async function exportResourceLessonToPDF(
+function addPdfPageFooters(
+  doc: jsPDF,
+  fontName: string,
+  footerLabel: string,
+  margin: number
+) {
+  const totalPages = doc.getNumberOfPages();
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  for (let p = 1; p <= totalPages; p++) {
+    doc.setPage(p);
+    doc.setDrawColor(226, 232, 240);
+    doc.setLineWidth(0.3);
+    doc.line(margin, pageHeight - 9, pageWidth - margin, pageHeight - 9);
+    doc.setFont(fontName, 'normal');
+    doc.setFontSize(7.2);
+    doc.setTextColor(100, 116, 139);
+    doc.text(footerLabel, margin, pageHeight - 5);
+    doc.text(`Sayfa ${p} / ${totalPages}`, pageWidth - margin, pageHeight - 5, {
+      align: 'right',
+    });
+  }
+}
+
+export async function exportRobiStlTopicPDF(
   lesson: ResourceLessonPackage,
   studentName?: string
 ) {
@@ -2829,9 +2853,9 @@ export async function exportResourceLessonToPDF(
     pageWidth,
     margin,
     fontName,
-    txt('Kaynaktan Ders Özeti'),
-    txt(`${lesson.grade} · ${lesson.detectedSubject} · ${lesson.detectedTopic} · ${lesson.estimatedMinutes} dk`),
-    txt(studentName ? studentName.slice(0, 18) : 'DERS ÖZETİ'),
+    txt('Robi STL · Konu PDF'),
+    txt(`Source to Lesson · ${lesson.grade} · ${lesson.detectedSubject} · ${lesson.detectedTopic} · ${lesson.estimatedMinutes} dk`),
+    txt(studentName ? studentName.slice(0, 18) : 'KONU PDF'),
     txt(lesson.sourceLabel.slice(0, 22)),
     robiDataUrl
   );
@@ -2839,69 +2863,180 @@ export async function exportResourceLessonToPDF(
   let y = 31;
 
   doc.setFont(fontName, 'bold');
-  doc.setFontSize(12.5);
+  doc.setFontSize(13);
   doc.setTextColor(15, 23, 42);
   const titleLines = doc.splitTextToSize(txt(lesson.title), usableWidth);
   doc.text(titleLines, margin, y);
-  y += titleLines.length * 5.2 + 2;
+  y += titleLines.length * 5.4 + 2;
 
-  doc.setFont(fontName, 'normal');
-  doc.setFontSize(8.8);
-  doc.setTextColor(51, 65, 85);
-  const overviewLines = doc.splitTextToSize(txt(lesson.overviewSummary || lesson.gradeFitNote), usableWidth);
-  doc.text(overviewLines, margin, y);
-  y += overviewLines.length * 4.2 + 5;
+  if (lesson.overviewSummary || lesson.gradeFitNote) {
+    doc.setFont(fontName, 'normal');
+    doc.setFontSize(8.7);
+    doc.setTextColor(51, 65, 85);
+    const overviewLines = doc.splitTextToSize(
+      txt(lesson.overviewSummary || lesson.gradeFitNote),
+      usableWidth
+    );
+    doc.text(overviewLines, margin, y);
+    y += overviewLines.length * 4.2 + 3;
+  }
 
-  autoTable(doc, {
-    startY: y,
-    margin: { left: margin, right: margin },
-    head: [[txt('Bölüm'), txt('Konu Anlatımı & Altın Kural'), txt('Örnek & Çözüm')]],
-    body: lesson.chapters.map((ch) => [
-      txt(`${ch.chapterNumber}. ${ch.title}\n(${ch.timeLabel})`),
-      txt(`${ch.teachingContent.slice(0, 380)}\n\nAltın Kural: ${ch.keyRuleOrFormula}`),
-      txt(`${ch.workedExample.title}\nSoru: ${ch.workedExample.problem}\nÇözüm: ${ch.workedExample.solution}`),
-    ]),
-    styles: {
-      font: fontName,
-      fontSize: 7.6,
-      cellPadding: 2.5,
-      textColor: [30, 41, 59],
-      overflow: 'linebreak',
-    },
-    headStyles: {
-      fillColor: accent,
-      textColor: [255, 255, 255],
-      fontStyle: 'bold',
-      fontSize: 8.2,
-    },
-    columnStyles: {
-      0: { cellWidth: 34, fontStyle: 'bold' },
-      1: { cellWidth: 86 },
-      2: { cellWidth: 66 },
-    },
-    alternateRowStyles: {
-      fillColor: [248, 250, 252],
-    },
-  });
+  if (lesson.gradeFitNote) {
+    const fitLines = doc.splitTextToSize(
+      txt(`Sınıf Düzeyi Uyumu: ${lesson.gradeFitNote}`),
+      usableWidth - 6
+    );
+    const fitBoxH = fitLines.length * 3.8 + 5;
+    doc.setFillColor(239, 246, 255);
+    doc.setDrawColor(191, 219, 254);
+    doc.roundedRect(margin, y, usableWidth, fitBoxH, 2.5, 2.5, 'FD');
+    doc.setFont(fontName, 'normal');
+    doc.setFontSize(7.8);
+    doc.setTextColor(30, 64, 175);
+    doc.text(fitLines, margin + 3, y + 4.3);
+    y += fitBoxH + 5;
+  }
 
-  // @ts-ignore
-  y = (doc.lastAutoTable?.finalY || y + 40) + 6;
+  // Full structured lecture sections (not truncated)
+  for (const ch of lesson.chapters) {
+    const bodyLines = doc.splitTextToSize(txt(ch.teachingContent), usableWidth - 6);
+    const ruleLines = ch.keyRuleOrFormula
+      ? doc.splitTextToSize(txt(`Altın Kural / Formül: ${ch.keyRuleOrFormula}`), usableWidth - 10)
+      : [];
+    const exProblemLines = ch.workedExample?.problem
+      ? doc.splitTextToSize(txt(`Soru: ${ch.workedExample.problem}`), usableWidth - 10)
+      : [];
+    const exSolLines = ch.workedExample?.solution
+      ? doc.splitTextToSize(txt(`Çözüm: ${ch.workedExample.solution}`), usableWidth - 10)
+      : [];
 
+    const estimatedBlockH =
+      14 +
+      bodyLines.length * 3.9 +
+      (ruleLines.length > 0 ? ruleLines.length * 3.7 + 7 : 0) +
+      (exProblemLines.length + exSolLines.length > 0
+        ? (exProblemLines.length + exSolLines.length) * 3.7 + 11
+        : 0);
+
+    if (y + Math.min(estimatedBlockH, 62) > pageHeight - 16) {
+      doc.addPage();
+      y = margin + 4;
+    }
+
+    // Chapter header bar
+    doc.setFillColor(...accent);
+    doc.roundedRect(margin, y, usableWidth, 7.5, 2, 2, 'F');
+    doc.setFont(fontName, 'bold');
+    doc.setFontSize(9.2);
+    doc.setTextColor(255, 255, 255);
+    doc.text(
+      txt(`${ch.chapterNumber}. ${ch.title}`),
+      margin + 3,
+      y + 5.1
+    );
+    doc.setFontSize(7.6);
+    doc.text(txt(ch.timeLabel), pageWidth - margin - 3, y + 5, { align: 'right' });
+    y += 10.5;
+
+    // Summary line
+    if (ch.summary) {
+      doc.setFont(fontName, 'italic');
+      doc.setFontSize(8);
+      doc.setTextColor(71, 85, 105);
+      const sumLines = doc.splitTextToSize(txt(ch.summary), usableWidth - 4);
+      doc.text(sumLines, margin + 2, y);
+      y += sumLines.length * 3.8 + 2.2;
+    }
+
+    // Teaching content paragraphs
+    doc.setFont(fontName, 'normal');
+    doc.setFontSize(8.5);
+    doc.setTextColor(15, 23, 42);
+    for (const para of bodyLines) {
+      if (y > pageHeight - 16) {
+        doc.addPage();
+        y = margin + 4;
+      }
+      doc.text(para, margin + 2, y);
+      y += 4.0;
+    }
+    y += 2;
+
+    // Key Rule / Formula callout
+    if (ruleLines.length > 0) {
+      const ruleH = ruleLines.length * 3.8 + 5.5;
+      if (y + ruleH > pageHeight - 15) {
+        doc.addPage();
+        y = margin + 4;
+      }
+      doc.setFillColor(235, 246, 255);
+      doc.setDrawColor(...accent);
+      doc.setLineWidth(0.35);
+      doc.roundedRect(margin + 2, y, usableWidth - 4, ruleH, 2, 2, 'FD');
+      doc.setFont(fontName, 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(...accent);
+      doc.text(ruleLines, margin + 5, y + 4.4);
+      y += ruleH + 3;
+    }
+
+    // Worked example box
+    if (exProblemLines.length + exSolLines.length > 0) {
+      const exH = (exProblemLines.length + exSolLines.length) * 3.8 + 11.5;
+      if (y + exH > pageHeight - 15) {
+        doc.addPage();
+        y = margin + 4;
+      }
+      doc.setFillColor(248, 250, 252);
+      doc.setDrawColor(203, 213, 225);
+      doc.setLineWidth(0.25);
+      doc.roundedRect(margin + 2, y, usableWidth - 4, exH, 2, 2, 'FD');
+      doc.setFont(fontName, 'bold');
+      doc.setFontSize(8);
+      doc.setTextColor(15, 23, 42);
+      doc.text(
+        txt(`Çözümlü Örnek: ${ch.workedExample.title || 'Örnek Soru'}`),
+        margin + 5,
+        y + 4.6
+      );
+      let ey = y + 8.6;
+      doc.setFont(fontName, 'normal');
+      doc.setFontSize(7.9);
+      doc.setTextColor(30, 41, 59);
+      doc.text(exProblemLines, margin + 5, ey);
+      ey += exProblemLines.length * 3.8 + 1.5;
+      doc.setFont(fontName, 'bold');
+      doc.setTextColor(21, 128, 61);
+      doc.text(exSolLines, margin + 5, ey);
+      y += exH + 4.5;
+    } else {
+      y += 2;
+    }
+  }
+
+  // Exam Tips Summary Table
   if (lesson.examTips.length > 0) {
     if (y > pageHeight - 45) {
       doc.addPage();
       y = margin + 4;
     }
+    doc.setFont(fontName, 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(15, 23, 42);
+    doc.text(txt('Sınavlık Kritik Kavramlar & İpuçları'), margin, y);
+    y += 3;
+
     autoTable(doc, {
       startY: y,
-      margin: { left: margin, right: margin },
-      head: [[txt('Sınavlık Kritik Kavram / İpucu'), txt('Açıklama')]],
+      margin: { left: margin, right: margin, bottom: 14 },
+      head: [[txt('Kavram / İpucu'), txt('Açıklama')]],
       body: lesson.examTips.map((t) => [txt(t.term), txt(t.detail)]),
       styles: {
         font: fontName,
-        fontSize: 7.8,
-        cellPadding: 2.4,
+        fontSize: 7.9,
+        cellPadding: 2.5,
         textColor: [30, 41, 59],
+        overflow: 'linebreak',
       },
       headStyles: {
         fillColor: [15, 23, 42],
@@ -2911,11 +3046,359 @@ export async function exportResourceLessonToPDF(
       columnStyles: {
         0: { cellWidth: 52, fontStyle: 'bold' },
       },
+      alternateRowStyles: {
+        fillColor: [248, 250, 252],
+      },
     });
   }
 
-  const safeTitle = trToAscii(lesson.title || 'Ders_Ozeti').replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 40);
-  doc.save(`okulGO_Kaynaktan_Ders_${safeTitle}_${new Date().toISOString().slice(0, 10)}.pdf`);
+  addPdfPageFooters(
+    doc,
+    fontName,
+    txt('okulGO · Robi STL (Source to Lesson) · Konu PDF'),
+    margin
+  );
+
+  const safeTitle = trToAscii(lesson.title || 'Konu').replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 40);
+  doc.save(`okulGO_Robi_STL_Konu_${safeTitle}_${new Date().toISOString().slice(0, 10)}.pdf`);
+}
+
+export async function exportRobiStlStudyPDF(
+  lesson: ResourceLessonPackage,
+  studentName?: string
+) {
+  const doc = new jsPDF({
+    orientation: 'portrait',
+    unit: 'mm',
+    format: 'a4',
+  });
+
+  const hasTr = await ensureTurkishFonts(doc);
+  const fontName = hasTr ? 'LiberationSans' : 'helvetica';
+  const txt = (s: string | undefined | null) => (hasTr ? s || '' : trToAscii(s));
+  const robiDataUrl = await ensureRobiImageDataUrl();
+
+  const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const margin = 12;
+  const usableWidth = pageWidth - margin * 2;
+  const accent = getSubjectRgb(lesson.detectedSubject);
+  const optionLetters = ['A', 'B', 'C', 'D', 'E'];
+
+  drawBluePrinterHeader(
+    doc,
+    pageWidth,
+    margin,
+    fontName,
+    txt('Robi STL · Çalışma PDF'),
+    txt(`Source to Lesson · Alıştırma Föyü · ${lesson.grade} · ${lesson.detectedSubject}`),
+    txt(studentName ? studentName.slice(0, 18) : 'ÇALIŞMA FÖYÜ'),
+    txt(lesson.detectedTopic.slice(0, 22)),
+    robiDataUrl
+  );
+
+  let y = 30;
+
+  // Printable student worksheet info bar
+  doc.setFillColor(248, 250, 252);
+  doc.setDrawColor(203, 213, 225);
+  doc.roundedRect(margin, y, usableWidth, 10, 2, 2, 'FD');
+  doc.setFont(fontName, 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(51, 65, 85);
+  doc.text(txt(`Ad Soyad: ${studentName || '____________________'}`), margin + 3, y + 6.2);
+  doc.text(txt(`Tarih: ____ / ____ / 202_`), margin + 76, y + 6.2);
+  doc.text(txt(`Süre: ${lesson.estimatedMinutes} dk`), margin + 125, y + 6.2);
+  doc.text(txt(`Puan: ______ / 100`), pageWidth - margin - 3, y + 6.2, { align: 'right' });
+  y += 14.5;
+
+  doc.setFont(fontName, 'bold');
+  doc.setFontSize(12);
+  doc.setTextColor(15, 23, 42);
+  const titleLines = doc.splitTextToSize(txt(`${lesson.title} — Çalışma Föyü`), usableWidth);
+  doc.text(titleLines, margin, y);
+  y += titleLines.length * 5 + 3;
+
+  // Section 1: Chapter Checklist
+  doc.setFont(fontName, 'bold');
+  doc.setFontSize(9.5);
+  doc.setTextColor(...accent);
+  doc.text(txt('1. Çalışma Kontrol Listesi'), margin, y);
+  y += 3;
+
+  autoTable(doc, {
+    startY: y,
+    margin: { left: margin, right: margin, bottom: 14 },
+    head: [[txt('Durum'), txt('Bölüm'), txt('Kısa Tekrar Hedefi')]],
+    body: lesson.chapters.map((ch) => [
+      txt('[   ]'),
+      txt(`${ch.chapterNumber}. ${ch.title}`),
+      txt(ch.summary || ch.keyRuleOrFormula || ''),
+    ]),
+    styles: {
+      font: fontName,
+      fontSize: 7.8,
+      cellPadding: 2.3,
+      textColor: [30, 41, 59],
+      overflow: 'linebreak',
+    },
+    headStyles: {
+      fillColor: accent,
+      textColor: [255, 255, 255],
+      fontStyle: 'bold',
+    },
+    columnStyles: {
+      0: { cellWidth: 15, halign: 'center', fontStyle: 'bold' },
+      1: { cellWidth: 62, fontStyle: 'bold' },
+    },
+    alternateRowStyles: {
+      fillColor: [248, 250, 252],
+    },
+  });
+
+  // @ts-ignore
+  y = (doc.lastAutoTable?.finalY || y + 25) + 6;
+
+  // Section 2: Practice Flashcards (answer blank to write on paper)
+  if (lesson.flashcards.length > 0) {
+    if (y > pageHeight - 46) {
+      doc.addPage();
+      y = margin + 4;
+    }
+    doc.setFont(fontName, 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...accent);
+    doc.text(txt('2. Kendini Dene · Kavram Kartları (Kendi cevabını yaz)'), margin, y);
+    y += 3;
+
+    autoTable(doc, {
+      startY: y,
+      margin: { left: margin, right: margin, bottom: 14 },
+      head: [[txt('#'), txt('Kavram / Soru'), txt('İpucu'), txt('Cevabım')]],
+      body: lesson.flashcards.map((fc, idx) => [
+        String(idx + 1),
+        txt(fc.front),
+        txt(fc.hint || '—'),
+        '',
+      ]),
+      styles: {
+        font: fontName,
+        fontSize: 7.8,
+        cellPadding: 3.2,
+        minCellHeight: 11,
+        textColor: [30, 41, 59],
+        overflow: 'linebreak',
+      },
+      headStyles: {
+        fillColor: [30, 64, 175],
+        textColor: [255, 255, 255],
+        fontStyle: 'bold',
+      },
+      columnStyles: {
+        0: { cellWidth: 10, halign: 'center', fontStyle: 'bold' },
+        1: { cellWidth: 64, fontStyle: 'bold' },
+        2: { cellWidth: 42, textColor: [71, 85, 105] },
+        3: { cellWidth: 70 },
+      },
+      alternateRowStyles: {
+        fillColor: [248, 250, 252],
+      },
+    });
+
+    // @ts-ignore
+    y = (doc.lastAutoTable?.finalY || y + 25) + 6;
+  }
+
+  // Section 3: Practice Quiz (no answers spoiled here)
+  if (lesson.quizQuestions.length > 0) {
+    if (y > pageHeight - 48) {
+      doc.addPage();
+      y = margin + 4;
+    }
+    doc.setFont(fontName, 'bold');
+    doc.setFontSize(9.5);
+    doc.setTextColor(...accent);
+    doc.text(txt('3. Değerlendirme Soruları (Cevap Anahtarı Son Sayfada)'), margin, y);
+    y += 5;
+
+    lesson.quizQuestions.forEach((q, qIdx) => {
+      const promptLines = doc.splitTextToSize(
+        txt(`${qIdx + 1}. ${q.prompt}`),
+        usableWidth - 6
+      );
+      const optLinesCount = q.options.reduce((acc, opt, oIdx) => {
+        const lines = doc.splitTextToSize(
+          txt(`( ) ${optionLetters[oIdx] || oIdx + 1}) ${opt}`),
+          usableWidth - 12
+        );
+        return acc + lines.length;
+      }, 0);
+      const qBoxH = promptLines.length * 4 + optLinesCount * 3.8 + 8;
+
+      if (y + qBoxH > pageHeight - 15) {
+        doc.addPage();
+        y = margin + 4;
+      }
+
+      doc.setFillColor(255, 255, 255);
+      doc.setDrawColor(203, 213, 225);
+      doc.setLineWidth(0.25);
+      doc.roundedRect(margin, y, usableWidth, qBoxH, 2, 2, 'FD');
+
+      let qy = y + 5;
+      doc.setFont(fontName, 'bold');
+      doc.setFontSize(8.3);
+      doc.setTextColor(15, 23, 42);
+      doc.text(promptLines, margin + 3, qy);
+      qy += promptLines.length * 4 + 1.5;
+
+      doc.setFont(fontName, 'normal');
+      doc.setFontSize(8);
+      doc.setTextColor(51, 65, 85);
+      q.options.forEach((opt, oIdx) => {
+        const lines = doc.splitTextToSize(
+          txt(`( ) ${optionLetters[oIdx] || oIdx + 1}) ${opt}`),
+          usableWidth - 12
+        );
+        doc.text(lines, margin + 6, qy);
+        qy += lines.length * 3.8;
+      });
+
+      y += qBoxH + 3.5;
+    });
+  }
+
+  // Section 4: Lined Notes Area
+  if (y > pageHeight - 42) {
+    doc.addPage();
+    y = margin + 4;
+  } else {
+    y += 2;
+  }
+  doc.setFont(fontName, 'bold');
+  doc.setFontSize(9.5);
+  doc.setTextColor(...accent);
+  doc.text(txt('4. Kendi Notlarım & Önemli Formüller'), margin, y);
+  y += 4;
+  const lineCount = Math.max(4, Math.min(8, Math.floor((pageHeight - y - 16) / 7)));
+  doc.setDrawColor(203, 213, 225);
+  doc.setLineWidth(0.25);
+  for (let i = 0; i < lineCount; i++) {
+    doc.line(margin, y + i * 7, pageWidth - margin, y + i * 7);
+  }
+
+  // Final Page: Answer Key & Flashcard Solutions
+  if (lesson.quizQuestions.length > 0 || lesson.flashcards.length > 0) {
+    doc.addPage();
+    let ay = margin + 4;
+
+    doc.setFont(fontName, 'bold');
+    doc.setFontSize(12);
+    doc.setTextColor(15, 23, 42);
+    doc.text(txt('Cevap Anahtarı & Kısa Çözümler'), margin, ay);
+    doc.setFont(fontName, 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(100, 116, 139);
+    doc.text(
+      txt('Soruları tamamladıktan sonra kontrol etmek için bu sayfayı kullanabilirsin.'),
+      margin,
+      ay + 4.5
+    );
+    ay += 9;
+
+    if (lesson.quizQuestions.length > 0) {
+      autoTable(doc, {
+        startY: ay,
+        margin: { left: margin, right: margin, bottom: 14 },
+        head: [[txt('Soru'), txt('Doğru'), txt('Açıklama / Kısa Çözüm')]],
+        body: lesson.quizQuestions.map((q, idx) => [
+          txt(`${idx + 1}. ${q.prompt.slice(0, 72)}${q.prompt.length > 72 ? '…' : ''}`),
+          optionLetters[q.correctIndex] || String(q.correctIndex + 1),
+          txt(q.explanation || '—'),
+        ]),
+        styles: {
+          font: fontName,
+          fontSize: 7.7,
+          cellPadding: 2.3,
+          textColor: [30, 41, 59],
+          overflow: 'linebreak',
+        },
+        headStyles: {
+          fillColor: [21, 128, 61],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+        },
+        columnStyles: {
+          0: { cellWidth: 66 },
+          1: { cellWidth: 16, halign: 'center', fontStyle: 'bold', textColor: [21, 128, 61] },
+        },
+        alternateRowStyles: {
+          fillColor: [240, 253, 244],
+        },
+      });
+      // @ts-ignore
+      ay = (doc.lastAutoTable?.finalY || ay + 30) + 7;
+    }
+
+    if (lesson.flashcards.length > 0) {
+      if (ay > pageHeight - 40) {
+        doc.addPage();
+        ay = margin + 4;
+      }
+      doc.setFont(fontName, 'bold');
+      doc.setFontSize(9.5);
+      doc.setTextColor(15, 23, 42);
+      doc.text(txt('Kavram Kartları Cevapları'), margin, ay);
+      ay += 3;
+
+      autoTable(doc, {
+        startY: ay,
+        margin: { left: margin, right: margin, bottom: 14 },
+        head: [[txt('#'), txt('Kavram / Soru'), txt('Doğru Cevap')]],
+        body: lesson.flashcards.map((fc, idx) => [
+          String(idx + 1),
+          txt(fc.front),
+          txt(fc.back),
+        ]),
+        styles: {
+          font: fontName,
+          fontSize: 7.7,
+          cellPadding: 2.3,
+          textColor: [30, 41, 59],
+          overflow: 'linebreak',
+        },
+        headStyles: {
+          fillColor: [15, 23, 42],
+          textColor: [255, 255, 255],
+          fontStyle: 'bold',
+        },
+        columnStyles: {
+          0: { cellWidth: 10, halign: 'center', fontStyle: 'bold' },
+          1: { cellWidth: 64, fontStyle: 'bold' },
+        },
+        alternateRowStyles: {
+          fillColor: [248, 250, 252],
+        },
+      });
+    }
+  }
+
+  addPdfPageFooters(
+    doc,
+    fontName,
+    txt('okulGO · Robi STL (Source to Lesson) · Çalışma PDF'),
+    margin
+  );
+
+  const safeTitle = trToAscii(lesson.title || 'Calisma').replace(/[^a-zA-Z0-9]+/g, '_').slice(0, 40);
+  doc.save(`okulGO_Robi_STL_Calisma_${safeTitle}_${new Date().toISOString().slice(0, 10)}.pdf`);
+}
+
+export async function exportResourceLessonToPDF(
+  lesson: ResourceLessonPackage,
+  studentName?: string
+) {
+  return exportRobiStlTopicPDF(lesson, studentName);
 }
 
 export async function exportTrialReportToPDF(

@@ -40,7 +40,7 @@ import {
 import { MaarifGradeKey } from '../data/maarifGamesRegistry';
 import { safeJsonFetch } from '../utils/safeFetch';
 import { getAuthToken } from '../utils/authStorage';
-import { exportResourceLessonToPDF } from '../utils/pdfExport';
+import { exportRobiStlTopicPDF, exportRobiStlStudyPDF } from '../utils/pdfExport';
 import { analyzeResourceLessonWithGemini } from '../services/geminiClient';
 import { createRobiSpeechUtterance, loadSavedRobiVoiceConfig } from '../utils/robiVoice';
 import type { AppTab } from './HomePage';
@@ -158,7 +158,8 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
   const [activeChapterIdx, setActiveChapterIdx] = useState<number>(0);
   const [showWorkedSolution, setShowWorkedSolution] = useState<boolean>(false);
   const [tipsExpanded, setTipsExpanded] = useState<boolean>(true);
-  const [exportingPdf, setExportingPdf] = useState<boolean>(false);
+  const [exportingTopicPdf, setExportingTopicPdf] = useState<boolean>(false);
+  const [exportingStudyPdf, setExportingStudyPdf] = useState<boolean>(false);
 
   // Completed chapters map: { [lessonId]: number[] }
   const [completedChaptersMap, setCompletedChaptersMap] = useState<Record<string, number[]>>(() =>
@@ -526,13 +527,23 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
     });
   };
 
-  const handleExportPdf = async () => {
-    if (!activeLesson || exportingPdf) return;
-    setExportingPdf(true);
+  const handleExportTopicPdf = async () => {
+    if (!activeLesson || exportingTopicPdf) return;
+    setExportingTopicPdf(true);
     try {
-      await exportResourceLessonToPDF(activeLesson, user?.name);
+      await exportRobiStlTopicPDF(activeLesson, user?.name);
     } finally {
-      setExportingPdf(false);
+      setExportingTopicPdf(false);
+    }
+  };
+
+  const handleExportStudyPdf = async () => {
+    if (!activeLesson || exportingStudyPdf) return;
+    setExportingStudyPdf(true);
+    try {
+      await exportRobiStlStudyPDF(activeLesson, user?.name);
+    } finally {
+      setExportingStudyPdf(false);
     }
   };
 
@@ -560,15 +571,15 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="hyper-title text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                  Kaynaktan Ders Öğren
+                  Robi STL
                 </h1>
                 <span className="px-3 py-1 rounded-full bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-xs font-extrabold text-[#0D84FF] dark:text-sky-300 inline-flex items-center gap-1.5">
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>AI Ders Stüdyosu</span>
+                  <span>Source to Lesson</span>
                 </span>
               </div>
               <p className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
-                PDF ders föyü, kitap sayfası fotoğrafı veya not yükle — AI analiz edip normal ders arayüzüne dönüştürsün.
+                PDF föyü, fotoğraf veya not yükle — Robi STL derse çevirip 2 ayrı PDF (Konu PDF ve Çalışma PDF) oluştursun.
               </p>
             </div>
           </div>
@@ -990,7 +1001,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
 
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-[#26354E]">
             <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-              AI yanıtı yalnızca seçtiğin <strong>{selectedGrade}</strong> Maarif müfredatı düzeyine göre hazırlanır.
+              AI yanıtı <strong>{selectedGrade}</strong> düzeyine göre hazırlanır; dersle birlikte <strong>Konu PDF</strong> ve <strong>Çalışma PDF</strong> indirmeye hazır olur.
             </p>
             <button
               type="submit"
@@ -1005,7 +1016,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
               ) : (
                 <>
                   <Sparkles className="w-4 h-4" />
-                  <span>Kaynağı Analiz Et &amp; Dersi Başlat</span>
+                  <span>Analiz Et &amp; Robi STL Başlat</span>
                 </>
               )}
             </button>
@@ -1504,12 +1515,24 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
 
                   <button
                     type="button"
-                    onClick={handleExportPdf}
-                    disabled={exportingPdf}
-                    className="min-h-[40px] px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                    onClick={handleExportTopicPdf}
+                    disabled={exportingTopicPdf}
+                    title="Tam konu anlatımı, altın kurallar ve çözümlü örnekleri içeren PDF"
+                    className="min-h-[40px] px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] disabled:opacity-60 text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
                   >
-                    <Download className="w-4 h-4 text-[#0D84FF]" />
-                    <span>{exportingPdf ? 'Hazırlanıyor...' : 'Ders Özeti PDF İndir'}</span>
+                    <Download className="w-4 h-4 text-[#0B69E3] dark:text-[#82BFFF]" />
+                    <span>{exportingTopicPdf ? 'Hazırlanıyor...' : 'Konu PDF İndir'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleExportStudyPdf}
+                    disabled={exportingStudyPdf}
+                    title="Kontrol listesi, boşluklu kavram kartları, alıştırma testi ve cevap anahtarı PDF"
+                    className="min-h-[40px] px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] disabled:opacity-60 text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                  >
+                    <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
+                    <span>{exportingStudyPdf ? 'Hazırlanıyor...' : 'Çalışma PDF İndir'}</span>
                   </button>
                 </div>
 

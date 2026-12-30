@@ -1695,16 +1695,356 @@ html.dark .text-\[\#0D84FF\]:not([class*="dark:text-"]):not(.bg-white):not(.bg-s
   animation: wrapped-stat-pop 0.48s var(--md-spring-spatial) both;
 }
 
+/* ============================================================================
+   LIQUID GLASS — 60FPS GPU OPTICAL MOTION SYSTEM
+   ============================================================================ */
+
+/* 1. Ambient Organic Orb Drift (GPU transform only) */
+@keyframes lg-drift-a {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(42px, 28px, 0) scale(1.06);
+  }
+  66% {
+    transform: translate3d(-24px, 46px, 0) scale(0.96);
+  }
+}
+
+@keyframes lg-drift-b {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  40% {
+    transform: translate3d(-38px, 34px, 0) scale(1.05);
+  }
+  75% {
+    transform: translate3d(18px, -22px, 0) scale(0.97);
+  }
+}
+
+@keyframes lg-drift-c {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(34px, -30px, 0) scale(1.08);
+  }
+}
+
+.lg-orb-a {
+  animation: lg-drift-a 22s ease-in-out infinite;
+  will-change: transform;
+}
+.lg-orb-b {
+  animation: lg-drift-b 26s ease-in-out infinite;
+  will-change: transform;
+}
+.lg-orb-c {
+  animation: lg-drift-c 20s ease-in-out infinite;
+  will-change: transform;
+}
+.lg-orb-d {
+  animation: lg-drift-b 24s ease-in-out infinite reverse;
+  will-change: transform;
+}
+.lg-orb-e {
+  animation: lg-drift-a 28s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+/* 2. Specular Diagonal Liquid Sheen Sweep (no layout or blur readback) */
+.liquid-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.liquid-sheen::after {
+  content: '';
+  position: absolute;
+  inset: -20% -60%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.34) 47%,
+    rgba(210, 236, 255, 0.44) 50%,
+    rgba(255, 255, 255, 0.22) 53%,
+    transparent 66%
+  );
+  transform: translate3d(-65%, 0, 0);
+  opacity: 0;
+  transition:
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 260ms ease;
+}
+
+html.dark .liquid-sheen::after {
+  background: linear-gradient(
+    112deg,
+    transparent 35%,
+    rgba(160, 214, 255, 0.14) 48%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(130, 191, 255, 0.12) 53%,
+    transparent 65%
+  );
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .liquid-sheen:hover::after,
+  .liquid-sheen:focus-visible::after {
+    opacity: 1;
+    transform: translate3d(65%, 0, 0);
+  }
+}
+
+/* Gentle idle shimmer strictly on the hero glass anchor */
+@keyframes lg-hero-shimmer {
+  0%, 62% {
+    opacity: 0;
+    transform: translate3d(-70%, 0, 0);
+  }
+  72% {
+    opacity: 0.72;
+  }
+  92% {
+    opacity: 0.18;
+    transform: translate3d(70%, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(70%, 0, 0);
+  }
+}
+
+.liquid-hero-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.liquid-hero-sheen::after {
+  content: '';
+  position: absolute;
+  inset: -15% -55%;
+  pointer-events: none;
+  z-index: 0;
+  background: linear-gradient(
+    110deg,
+    transparent 36%,
+    rgba(255, 255, 255, 0.28) 48%,
+    rgba(218, 240, 255, 0.36) 51%,
+    transparent 64%
+  );
+  animation: lg-hero-shimmer 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+html.dark .liquid-hero-sheen::after {
+  background: linear-gradient(
+    110deg,
+    transparent 36%,
+    rgba(130, 191, 255, 0.12) 48%,
+    rgba(255, 255, 255, 0.16) 51%,
+    transparent 64%
+  );
+}
+
+.liquid-hero-sheen > :not(.absolute):not(.fixed) {
+  position: relative;
+  z-index: 1;
+}
+
+/* 3. Elastic Liquid Capsule Hover & Press Physics */
+.hyper-capsule-glass {
+  transition:
+    transform 260ms cubic-bezier(0.22, 1.38, 0.36, 1),
+    background 200ms ease,
+    border-color 200ms ease,
+    box-shadow 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  button.hyper-capsule-glass:hover:not(:disabled),
+  a.hyper-capsule-glass:hover {
+    transform: translate3d(0, -1.5px, 0) scale(1.012);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 1),
+      0 10px 24px -8px rgba(11, 105, 227, 0.24) !important;
+  }
+  html.dark button.hyper-capsule-glass:hover:not(:disabled),
+  html.dark a.hyper-capsule-glass:hover {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.24),
+      0 12px 26px -8px rgba(2, 12, 34, 0.62) !important;
+  }
+}
+
+button.hyper-capsule-glass:active:not(:disabled),
+a.hyper-capsule-glass:active {
+  transform: translate3d(0, 0.5px, 0) scale(0.968);
+  transition-duration: 110ms;
+}
+
+/* Smooth lift on interactive Soft Glass cards */
+@media (hover: hover) and (pointer: fine) {
+  button.soft-glass-card {
+    transition:
+      transform 280ms cubic-bezier(0.22, 1.34, 0.36, 1),
+      border-color 200ms ease,
+      box-shadow 240ms ease;
+  }
+  button.soft-glass-card:hover:not(:disabled) {
+    transform: translate3d(0, -2px, 0) scale(1.008);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.98),
+      0 14px 28px -12px rgba(11, 105, 227, 0.22) !important;
+  }
+  html.dark button.soft-glass-card:hover:not(:disabled) {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.20),
+      0 16px 32px -12px rgba(0, 0, 0, 0.56) !important;
+  }
+}
+button.soft-glass-card:active:not(:disabled) {
+  transform: translate3d(0, 0, 0) scale(0.975);
+  transition-duration: 110ms;
+}
+
+/* 4. Fluid Floating Dock Rim Specular Reflection */
+@keyframes lg-dock-glint {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.hyper-dock {
+  background-size: 180% 180%;
+  animation: lg-dock-glint 9s ease-in-out infinite;
+}
+
+/* 5. Active Capsule Soft Refraction Glow */
+@keyframes lg-active-refract {
+  0%, 100% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.52),
+      0 4px 14px -4px rgba(11, 105, 227, 0.34);
+  }
+  50% {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.72),
+      0 6px 18px -4px rgba(56, 152, 255, 0.48);
+  }
+}
+
+.hyper-capsule-btn[data-active="true"] {
+  animation: lg-active-refract 3.6s ease-in-out infinite;
+}
+
+/* 6. Staggered Liquid Glass Entrance & Panel Morph */
+@keyframes lg-glass-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.lg-enter {
+  animation: lg-glass-enter 460ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.lg-enter-1 { animation-delay: 20ms; }
+.lg-enter-2 { animation-delay: 85ms; }
+.lg-enter-3 { animation-delay: 150ms; }
+.lg-enter-4 { animation-delay: 215ms; }
+.lg-enter-5 { animation-delay: 280ms; }
+
+@keyframes lg-panel-swap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0) scale(0.99);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.lg-panel-swap {
+  animation: lg-panel-swap 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 7. Liquid Glass Banner Progress Bar (GPU scaleX only) */
+@keyframes lg-banner-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.lg-banner-progress-bar {
+  transform-origin: left center;
+  animation: lg-banner-progress 6.2s linear forwards;
+}
+
+.lg-banner-progress-paused {
+  animation-play-state: paused;
+}
+
+/* Subtle mobile breathing balance: keep ambient drift gentle on small screens */
+@media (max-width: 768px) {
+  .lg-orb-c,
+  .lg-orb-d {
+    animation: none;
+  }
+  .lg-orb-a,
+  .lg-orb-b,
+  .lg-orb-e {
+    animation-duration: 34s;
+  }
+  .liquid-hero-sheen::after {
+    animation: none;
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .robi-float,
   .m3-spin-slow,
   .m3-spin-poly,
   .m3e-emblem-spin,
   .wrapped-card-enter,
-  .wrapped-stat-pop {
-    animation: none;
+  .wrapped-stat-pop,
+  .lg-orb-a,
+  .lg-orb-b,
+  .lg-orb-c,
+  .lg-orb-d,
+  .lg-orb-e,
+  .lg-enter,
+  .lg-panel-swap,
+  .hyper-dock,
+  .hyper-capsule-btn[data-active="true"],
+  .liquid-hero-sheen::after,
+  .lg-banner-progress-bar {
+    animation: none !important;
   }
-  .hyper-card:hover {
+  .liquid-sheen::after {
+    display: none !important;
+  }
+  .hyper-card:hover,
+  button.hyper-capsule-glass:hover,
+  a.hyper-capsule-glass:hover,
+  button.soft-glass-card:hover {
     transform: none !important;
   }
 }

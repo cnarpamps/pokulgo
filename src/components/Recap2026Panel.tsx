@@ -193,8 +193,8 @@ export const ACTIVE_RECAP_FEATURES: ActiveRecapFeature[] = [
   {
     id: 'feat-resource-lesson',
     number: '11',
-    title: 'Kaynaktan Ders Öğren (PDF & Not Analizi)',
-    summary: 'PDF, fotoğraf veya ders notu yükleyip okulGO ders arayüzü içinde etkileşimli konu anlatımına dönüştürme.',
+    title: 'Robi STL (Source to Lesson)',
+    summary: 'PDF, fotoğraf veya ders notu yükleyip ders arayüzüne dönüştürme ve ayrı Konu PDF + Çalışma PDF oluşturma.',
     category: 'maarif',
     categoryLabel: 'Maarif & Oyun',
     targetTab: 'resourceLesson',
@@ -1310,7 +1310,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                     id: 'maarif' as const,
                     title: 'Maarif & Oyun',
                     count: categoryCounts.maarif,
-                    desc: `${TOTAL_MAARIF_GAMES_COUNT} Oyun, Kaynaktan Ders, Düello & Robi`,
+                    desc: `${TOTAL_MAARIF_GAMES_COUNT} Oyun, Robi STL, Düello & Robi`,
                     icon: Gamepad2,
                   },
                   {

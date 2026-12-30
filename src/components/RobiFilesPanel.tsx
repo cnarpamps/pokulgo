@@ -357,7 +357,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
             className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
             <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span>Kaynaktan Ders</span>
+            <span>Robi STL</span>
           </button>
 
           <button

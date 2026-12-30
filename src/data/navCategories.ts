@@ -159,8 +159,8 @@ export const NAV_CATEGORIES: NavCategory[] = [
     items: [
       {
         id: 'resourceLesson',
-        label: 'Kaynaktan Ders Öğren',
-        description: 'PDF, fotoğraf veya not yükle, AI derse çevirsin',
+        label: 'Robi STL',
+        description: 'Source to Lesson · Konu & Çalışma PDF oluştur',
         icon: FileUp,
         iconTint: M3_PRIMARY_TINT,
       },
