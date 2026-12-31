@@ -295,14 +295,14 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
               <div className="text-[11px] font-bold text-[#6B4A00] dark:text-[#F4BF50] truncate">
                 okulGO Streak
               </div>
-              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums mt-0.5">
+              <div className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums mt-0.5">
                 Bu Hafta: {weeklyCompletedCount}/7
               </div>
             </div>
           </div>
 
           <div className="space-y-1">
-            <div className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight tabular-nums">
+            <div className="text-xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight leading-tight tabular-nums">
               {effective.currentStreak} Günlük Streak
             </div>
 
@@ -341,7 +341,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
         </div>
 
         {/* Hairline Divider */}
-        <div className="border-t border-slate-200 dark:border-[#26354E]" />
+        <div className="border-t border-[#C4D1E6] dark:border-[#26354E]" />
 
         {/* M3 Expressive Wavy Circular Daily Goal Ring */}
         <button
@@ -516,7 +516,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
           })}
         </div>
 
-        <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+        <div className="text-[10px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
           {dailyResetLabel}
         </div>
       </div>

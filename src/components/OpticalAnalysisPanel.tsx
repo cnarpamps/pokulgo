@@ -686,12 +686,12 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
             <ScanLine className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
             <span>Yapay Zekâ Destekli Optik Okuyucu &amp; Konu Analizi</span>
           </div>
-          <h1 className="hyper-title text-xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+          <h1 className="hyper-title text-xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white">
             Kitap Cevap Anahtarı &amp; AI Optik Rapor Merkezi
           </h1>
-          <p className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
+          <p className="text-xs sm:text-sm font-medium text-[#5A6D88] dark:text-[#9FB0CC] leading-relaxed">
             Çözdüğün test kitabının cevap anahtarını ekle, doldurduğun optik formu gönder; yapay zekâ tüm soruları kontrol edip{' '}
-            <strong className="text-slate-900 dark:text-white font-bold">doğru-yanlışlarını ve eksik olduğun konuları</strong> öğreten PDF raporunu hemen hazırlasın.
+            <strong className="text-[#0D1B2A] dark:text-white font-bold">doğru-yanlışlarını ve eksik olduğun konuları</strong> öğreten PDF raporunu hemen hazırlasın.
           </p>
         </div>
 
@@ -717,7 +717,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
           <button
             type="button"
             onClick={() => setShowAddKeyForm((prev) => !prev)}
-            className="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+            className="px-5 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-none transition-colors"
           >
             <Plus className="w-4 h-4" />
             <span>{showAddKeyForm ? 'Formu Kapat' : 'Kitap Cevap Anahtarı Ekle'}</span>
@@ -731,16 +731,16 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
           onSubmit={handleSaveAnswerKey}
           className="rounded-[30px] soft-glass-card border-[#0D84FF] p-6 sm:p-7 space-y-6"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 dark:border-[#26354E] pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#C4D1E6] dark:border-[#26354E] pb-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-2xl bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-[#0D84FF] dark:text-sky-300 flex items-center justify-center">
                 <BookOpen className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h2 className="text-lg font-bold text-[#0D1B2A] dark:text-white">
                   Yeni Kitap Cevap Anahtarı Ekle
                 </h2>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   İster kitabın arka sayfasının fotoğrafını yükleyip AI ile çıkar, ister harfleri hızlıca yapıştır veya işaretle.
                 </p>
               </div>
@@ -759,11 +759,11 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 value={extractHint}
                 onChange={(e) => setExtractHint(e.target.value)}
                 placeholder="Fotoğrafta birden fazla test varsa belirtin (örn: Matematik Test 4)"
-                className="w-full px-4 py-2 rounded-full soft-glass-sub text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-2 rounded-full soft-glass-sub text-xs font-medium text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
 
-            <label className="px-4 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 shadow-md transition-colors">
+            <label className="px-4 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0 shadow-none transition-colors">
               {extractingKey ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
@@ -805,7 +805,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
           {/* Metadata Inputs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block">
                 Kitap Adı *
               </label>
               <input
@@ -814,18 +814,18 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 value={bookTitle}
                 onChange={(e) => setBookTitle(e.target.value)}
                 placeholder="Örn: Hız Yayınları Matematik"
-                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-medium text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block">
                 Sınıf
               </label>
               <select
                 value={grade}
                 onChange={(e) => setGrade(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               >
                 {GRADES.map((g) => (
                   <option key={g} value={g}>
@@ -836,13 +836,13 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block">
                 Ders *
               </label>
               <select
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               >
                 {SUBJECTS.map((s) => (
                   <option key={s} value={s}>
@@ -853,7 +853,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block">
                 Test Numarası / Adı *
               </label>
               <input
@@ -862,14 +862,14 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 value={testNumber}
                 onChange={(e) => setTestNumber(e.target.value)}
                 placeholder="Örn: Test 4"
-                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-medium text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3.5">
             <div className="md:col-span-2 space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block">
                 Test Konu Başlıkları (AI eksik konu tespiti için çok faydalıdır)
               </label>
               <input
@@ -877,12 +877,12 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 value={topicOverview}
                 onChange={(e) => setTopicOverview(e.target.value)}
                 placeholder="Örn: Rasyonel Sayılarla İşlemler, Oran ve Orantı"
-                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-medium text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block">
                 Soru Sayısı
               </label>
               <div className="flex items-center gap-1.5">
@@ -893,8 +893,8 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                     onClick={() => setQuestionCount(cnt)}
                     className={`flex-1 py-2.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${
                       questionCount === cnt
-                        ? 'bg-[#0D84FF] text-white shadow-md'
-                        : 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                        ? 'bg-[#0D84FF] text-white shadow-none'
+                        : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6]'
                     }`}
                   >
                     {cnt === 20 ? '20 (Deneme)' : cnt}
@@ -907,7 +907,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
           {/* Quick Paste + Clickable Grid */}
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA]">
                 Doğru Cevaplar (Hızlı harf yapıştır veya tek tek tıkla)
               </label>
               <input
@@ -915,7 +915,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 value={quickPasteText}
                 onChange={(e) => handleQuickPaste(e.target.value)}
                 placeholder="Hızlı giriş: Örn. ABCDA BCDAB CABCD"
-                className="sm:w-72 px-4 py-2 rounded-full soft-glass-sub text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="sm:w-72 px-4 py-2 rounded-full soft-glass-sub text-xs font-medium text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
 
@@ -942,7 +942,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                           className={`w-7 h-7 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                             chosen === opt
                               ? 'bg-[#0D84FF] text-white shadow-sm'
-                              : 'bg-white dark:bg-[#151F32] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#26354E] hover:border-[#0D84FF]'
+                              : 'bg-white dark:bg-[#151F32] text-[#445369] dark:text-[#B4C8E6] border border-[#C4D1E6] dark:border-[#26354E] hover:border-[#0D84FF]'
                           }`}
                         >
                           {opt}
@@ -956,7 +956,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                         setKeyTopicDraftMap((prev) => ({ ...prev, [qNum]: e.target.value }))
                       }
                       placeholder="Konu (ops.)"
-                      className="w-24 px-2.5 py-1 rounded-full bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-[10px] font-medium text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                      className="w-24 px-2.5 py-1 rounded-full bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-[10px] font-medium text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
                     />
                   </div>
                 );
@@ -968,14 +968,14 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
             <button
               type="button"
               onClick={() => setShowAddKeyForm(false)}
-              className="px-5 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer hover:bg-slate-200 dark:hover:bg-[#26354E] transition-colors"
+              className="px-5 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-[#445369] dark:text-[#B4C8E6] cursor-pointer hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] transition-colors"
             >
               Vazgeç
             </button>
             <button
               type="submit"
               disabled={savingKey}
-              className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-md transition-colors"
+              className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-none transition-colors"
             >
               {savingKey ? <Loader2 className="w-4 h-4 animate-spin" /> : <Check className="w-4 h-4" />}
               <span>{savingKey ? 'Kaydediliyor...' : 'Cevap Anahtarını Kaydet'}</span>
@@ -990,10 +990,10 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
         <section className="lg:col-span-5 rounded-[30px] soft-glass-card p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white">
                 1. Kitap Cevap Anahtarı Seç
               </h2>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 Tek test veya 2×15 optik form için iki ayrı test seçebilirsin.
               </p>
             </div>
@@ -1011,13 +1011,13 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Kitap, test no veya konu ara..."
-                className="w-full bg-transparent text-xs font-medium text-slate-900 dark:text-white focus:outline-none"
+                className="w-full bg-transparent text-xs font-medium text-[#0D1B2A] dark:text-white focus:outline-none"
               />
             </div>
             <select
               value={filterGrade}
               onChange={(e) => setFilterGrade(e.target.value)}
-              className="px-3.5 py-2 rounded-full soft-glass-sub text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+              className="px-3.5 py-2 rounded-full soft-glass-sub text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
             >
               <option value="Tümü">Tüm Sınıflar</option>
               {GRADES.map((g) => (
@@ -1029,7 +1029,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
           </div>
 
           {loadingKeys ? (
-            <div className="py-10 text-center text-xs font-bold text-slate-500 dark:text-slate-400 flex flex-col items-center gap-2">
+            <div className="py-10 text-center text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] flex flex-col items-center gap-2">
               <Loader2 className="w-5 h-5 animate-spin text-[#0D84FF]" />
               <span>Cevap anahtarları yükleniyor...</span>
             </div>
@@ -1037,17 +1037,17 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
             <div className="py-8 px-4 rounded-3xl soft-glass-sub border-dashed text-center space-y-3">
               <BookOpen className="w-8 h-8 text-[#0D84FF] mx-auto" />
               <div className="space-y-1">
-                <p className="text-xs font-bold text-slate-900 dark:text-white">
+                <p className="text-xs font-bold text-[#0D1B2A] dark:text-white">
                   Henüz kayıtlı kitap cevap anahtarı yok
                 </p>
-                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Çözdüğün kitabın cevap anahtarını ekleyerek AI optik okuma başlatabilirsin.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddKeyForm(true)}
-                className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+                className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-none transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>İlk Cevap Anahtarını Ekle</span>
@@ -1072,21 +1072,21 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
-                          <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#151F32] text-[#0D84FF] dark:text-sky-300 border border-slate-200 dark:border-[#26354E]">
+                          <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#151F32] text-[#0D84FF] dark:text-sky-300 border border-[#C4D1E6] dark:border-[#26354E]">
                             {k.grade}
                           </span>
                           <span className="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-[#1E1F3A] text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-700">
                             {k.subject}
                           </span>
-                          <span className="text-slate-500 dark:text-slate-400">
+                          <span className="text-[#5A6D88] dark:text-[#9FB0CC]">
                             {k.items.length} Soru
                           </span>
                         </div>
-                        <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white mt-1 truncate">
+                        <h3 className="text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white mt-1 truncate">
                           {k.bookTitle} · {k.testNumber}
                         </h3>
                         {k.topicOverview && (
-                          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 line-clamp-1">
+                          <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] line-clamp-1">
                             Konu: {k.topicOverview}
                           </p>
                         )}
@@ -1097,7 +1097,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                           type="button"
                           onClick={() => handleDeleteKey(k.id)}
                           title="Cevap Anahtarını Sil"
-                          className="p-1.5 rounded-full text-slate-400 hover:text-rose-600 hover:bg-slate-200 dark:hover:bg-[#26354E] cursor-pointer transition-colors"
+                          className="p-1.5 rounded-full text-slate-400 hover:text-rose-600 hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] cursor-pointer transition-colors"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -1127,7 +1127,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                         className={`flex-1 py-1.5 px-3 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                           isTest1
                             ? 'bg-[#0D84FF] text-white shadow-sm'
-                            : 'bg-white dark:bg-[#151F32] text-slate-800 dark:text-slate-100 border border-slate-200 dark:border-[#26354E] hover:border-[#0D84FF]'
+                            : 'bg-white dark:bg-[#151F32] text-[#16263D] dark:text-[#E2EBFA] border border-[#C4D1E6] dark:border-[#26354E] hover:border-[#0D84FF]'
                         }`}
                       >
                         {isTest1
@@ -1156,8 +1156,8 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                           }}
                           className={`flex-1 py-1.5 px-3 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                             isTest2
-                              ? 'bg-violet-600 text-white shadow-sm'
-                              : 'bg-white dark:bg-[#151F32] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#26354E] hover:border-violet-500'
+                              ? 'bg-[#0B57D0] text-white shadow-sm'
+                              : 'bg-white dark:bg-[#151F32] text-[#445369] dark:text-[#B4C8E6] border border-[#C4D1E6] dark:border-[#26354E] hover:border-violet-500'
                           }`}
                         >
                           {isTest2 ? '✓ 2. Test Seçili' : '+ 2. Test (Ops.)'}
@@ -1175,10 +1175,10 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
         <section className="lg:col-span-7 rounded-[30px] soft-glass-card p-5 sm:p-6 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div className="space-y-1">
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white">
                 2. Optik Cevaplarını Gir & AI ile Analiz Et
               </h2>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 {opticalFormType === 'deneme20'
                   ? 'Cevap anahtarı eklerkenki gibi 20 soruluk deneme cevaplarını harflerle yapıştır veya şıklara tıkla.'
                   : 'Cevap anahtarı eklerkenki gibi test cevaplarını harflerle yapıştır veya şıklara tıkla.'}
@@ -1193,7 +1193,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                   opticalFormType === '2x15'
                     ? 'bg-[#0D84FF] text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300'
+                    : 'text-[#445369] dark:text-[#B4C8E6]'
                 }`}
               >
                 2×15 Test Optiği
@@ -1208,8 +1208,8 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 }}
                 className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                   opticalFormType === 'deneme20'
-                    ? 'bg-violet-600 text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300'
+                    ? 'bg-[#0B57D0] text-white shadow-sm'
+                    : 'text-[#445369] dark:text-[#B4C8E6]'
                 }`}
               >
                 20 Soruluk Deneme
@@ -1225,7 +1225,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                   ? '20 SORULUK DENEME CEVAP ANAHTARI'
                   : '1. SÜTUN (1. TEST) CEVAP ANAHTARI'}
               </span>
-              <span className="text-xs font-bold text-slate-900 dark:text-white mt-0.5 block truncate">
+              <span className="text-xs font-bold text-[#0D1B2A] dark:text-white mt-0.5 block truncate">
                 {selectedKey1
                   ? `${selectedKey1.bookTitle} · ${selectedKey1.testNumber} (${selectedKey1.items.length} soru)`
                   : 'Soldan bir kitap veya deneme cevap anahtarı seçin'}
@@ -1234,10 +1234,10 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
 
             {opticalFormType === '2x15' && (
               <div className="p-3.5 rounded-3xl soft-glass-sub">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400 block">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-[#0B57D0] dark:text-[#A8C7FA] block">
                   2. SÜTUN (2. TEST · OPSİYONEL)
                 </span>
-                <span className="text-xs font-bold text-slate-900 dark:text-white mt-0.5 block truncate">
+                <span className="text-xs font-bold text-[#0D1B2A] dark:text-white mt-0.5 block truncate">
                   {selectedKey2
                     ? `${selectedKey2.bookTitle} · ${selectedKey2.testNumber} (${selectedKey2.items.length} soru)`
                     : 'İkinci testi de aynı anda analiz etmek için seçilebilir'}
@@ -1253,7 +1253,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
+                    <span className="text-xs font-bold text-[#0D1B2A] dark:text-white">
                       {opticalFormType === 'deneme20'
                         ? `Deneme Cevapların (${selectedKey1.testNumber})`
                         : `1. Test (${selectedKey1.testNumber}) Cevapların`}
@@ -1283,7 +1283,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                     value={quickOpticalPaste1}
                     onChange={(e) => handleQuickOpticalPaste1(e.target.value)}
                     placeholder="Hızlı giriş: Örn. ABCDA BCDAB (- = Boş)"
-                    className="sm:w-72 px-4 py-2 rounded-full soft-glass-sub text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                    className="sm:w-72 px-4 py-2 rounded-full soft-glass-sub text-xs font-medium text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
                   />
                 </div>
 
@@ -1313,7 +1313,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                               className={`w-7 h-7 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                                 val === opt
                                   ? 'bg-[#0D84FF] text-white shadow-sm'
-                                  : 'bg-white dark:bg-[#151F32] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#26354E] hover:border-[#0D84FF]'
+                                  : 'bg-white dark:bg-[#151F32] text-[#445369] dark:text-[#B4C8E6] border border-[#C4D1E6] dark:border-[#26354E] hover:border-[#0D84FF]'
                               }`}
                             >
                               {opt}
@@ -1332,7 +1332,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                           className={`px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${
                             val === 'BOS'
                               ? 'bg-slate-600 text-white'
-                              : 'bg-white dark:bg-[#151F32] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-[#26354E]'
+                              : 'bg-white dark:bg-[#151F32] text-[#5A6D88] dark:text-[#9FB0CC] border border-[#C4D1E6] dark:border-[#26354E]'
                           }`}
                         >
                           Boş
@@ -1345,10 +1345,10 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
 
               {/* Test 2 Answer Grid (when 2nd test is selected in 2x15 mode) */}
               {opticalFormType === '2x15' && selectedKey2 && (
-                <div className="space-y-3 pt-4 border-t border-slate-200 dark:border-[#26354E]">
+                <div className="space-y-3 pt-4 border-t border-[#C4D1E6] dark:border-[#26354E]">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-xs font-bold text-violet-600 dark:text-violet-400">
+                      <span className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA]">
                         2. Test ({selectedKey2.testNumber}) Cevapların
                       </span>
                       <span className="px-2.5 py-0.5 rounded-full bg-violet-100 dark:bg-[#231B3E] text-[10px] font-bold text-violet-700 dark:text-violet-300 tabular-nums">
@@ -1376,7 +1376,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                       value={quickOpticalPaste2}
                       onChange={(e) => handleQuickOpticalPaste2(e.target.value)}
                       placeholder="Hızlı giriş: 2. Test harflerini yapıştır"
-                      className="sm:w-72 px-4 py-2 rounded-full soft-glass-sub text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-violet-500"
+                      className="sm:w-72 px-4 py-2 rounded-full soft-glass-sub text-xs font-medium text-[#0D1B2A] dark:text-white focus:outline-none focus:border-violet-500"
                     />
                   </div>
 
@@ -1388,7 +1388,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                           key={`opt2-${item.questionNumber}`}
                           className="p-2.5 rounded-2xl soft-glass-sub flex items-center justify-between gap-2"
                         >
-                          <span className="text-xs font-bold text-violet-600 dark:text-violet-400 tabular-nums w-7">
+                          <span className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] tabular-nums w-7">
                             {String(item.questionNumber).padStart(2, '0')}.
                           </span>
                           <div className="flex items-center gap-1">
@@ -1405,8 +1405,8 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                                 }}
                                 className={`w-7 h-7 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                                   val === opt
-                                    ? 'bg-violet-600 text-white shadow-sm'
-                                    : 'bg-white dark:bg-[#151F32] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-[#26354E] hover:border-violet-500'
+                                    ? 'bg-[#0B57D0] text-white shadow-sm'
+                                    : 'bg-white dark:bg-[#151F32] text-[#445369] dark:text-[#B4C8E6] border border-[#C4D1E6] dark:border-[#26354E] hover:border-violet-500'
                                 }`}
                               >
                                 {opt}
@@ -1425,7 +1425,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                             className={`px-2.5 py-1 rounded-full text-[10px] font-bold cursor-pointer transition-colors ${
                               val === 'BOS'
                                 ? 'bg-slate-600 text-white'
-                                : 'bg-white dark:bg-[#151F32] text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-[#26354E]'
+                                : 'bg-white dark:bg-[#151F32] text-[#5A6D88] dark:text-[#9FB0CC] border border-[#C4D1E6] dark:border-[#26354E]'
                             }`}
                           >
                             Boş
@@ -1440,10 +1440,10 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
           ) : (
             <div className="p-6 rounded-3xl soft-glass-sub border-dashed text-center space-y-2">
               <ClipboardCheck className="w-7 h-7 text-[#0D84FF] mx-auto" />
-              <p className="text-xs font-bold text-slate-900 dark:text-white">
+              <p className="text-xs font-bold text-[#0D1B2A] dark:text-white">
                 Önce sol taraftan bir kitap veya deneme cevap anahtarı seçin
               </p>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 Cevap anahtarı seçtiğinizde tıpkı cevap anahtarı ekranındaki gibi soru ve şık kutucukları burada açılacaktır.
               </p>
             </div>
@@ -1467,7 +1467,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-300 block">
                   Kâğıt Optik Fotoğrafı / PDF Yükle (Opsiyonel)
                 </span>
-                <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300 block truncate">
+                <span className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] block truncate">
                   {opticalFile
                     ? `${opticalFile.name} yüklendi`
                     : 'Şıkları yukarıdan işaretlediysen fotoğraf yüklemen gerekmez; dilersen fotoğraf da gönderebilirsin.'}
@@ -1485,7 +1485,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                   Kaldır
                 </button>
               )}
-              <label className="px-4 py-2 rounded-full bg-white dark:bg-[#151F32] hover:bg-slate-100 dark:hover:bg-[#26354E] text-[#0D84FF] dark:text-sky-300 border border-slate-200 dark:border-[#2D4060] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors">
+              <label className="px-4 py-2 rounded-full bg-white dark:bg-[#151F32] hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] text-[#0D84FF] dark:text-sky-300 border border-[#C4D1E6] dark:border-[#2D4060] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm transition-colors">
                 <Camera className="w-3.5 h-3.5" />
                 <span>{opticalFile ? 'Değiştir' : 'Fotoğraf / PDF Seç'}</span>
                 <input
@@ -1501,7 +1501,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
           {/* Optional Question Page Upload / Topic Notes for Exact Topic Gap Detection */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block">
                 Soru Konu Notu (Opsiyonel)
               </label>
               <input
@@ -1509,15 +1509,15 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                 value={questionTopicsNote}
                 onChange={(e) => setQuestionTopicsNote(e.target.value)}
                 placeholder="Örn: 1-5 Tam Sayılar, 6-15 Rasyonel Sayılar"
-                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-medium text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-2.5 rounded-full soft-glass-sub text-xs font-medium text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
 
             <div className="space-y-1.5">
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block">
                 Test Sorularının Fotoğrafı (Opsiyonel)
               </label>
-              <label className="w-full px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-xs font-medium text-slate-500 dark:text-slate-400 flex items-center justify-between gap-2 cursor-pointer transition-colors">
+              <label className="w-full px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] flex items-center justify-between gap-2 cursor-pointer transition-colors">
                 <span className="truncate">
                   {questionPagesFile ? questionPagesFile.name : 'AI konularını görsün istersen ekle'}
                 </span>
@@ -1543,7 +1543,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
             type="button"
             onClick={handleAnalyzeOptical}
             disabled={analyzing}
-            className="w-full py-3.5 px-6 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-md transition-colors"
+            className="w-full py-3.5 px-6 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-none transition-colors"
           >
             {analyzing ? (
               <>
@@ -1567,13 +1567,13 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
           ref={reportSectionRef}
           className="rounded-[30px] soft-glass-card border-[#0D84FF] p-6 sm:p-8 space-y-6"
         >
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-[#26354E] pb-5">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#C4D1E6] dark:border-[#26354E] pb-5">
             <div className="space-y-1.5">
               <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 dark:bg-[#133227] border border-emerald-200 dark:border-emerald-700 text-[11px] font-bold text-emerald-700 dark:text-emerald-300">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>AI Analiz Tamamlandı · {currentReport.bookTitle}</span>
               </div>
-              <h2 className="hyper-title text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+              <h2 className="hyper-title text-xl sm:text-2xl font-bold text-[#0D1B2A] dark:text-white">
                 {currentReport.subject} · {currentReport.testSummaryLabel}
               </h2>
             </div>
@@ -1582,7 +1582,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
               type="button"
               onClick={() => handleDownloadReportPdf(currentReport)}
               disabled={exportingReportPdf}
-              className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 shrink-0 shadow-md transition-colors"
+              className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 shrink-0 shadow-none transition-colors"
             >
               <Download className="w-4 h-4" />
               <span>{exportingReportPdf ? 'PDF Hazırlanıyor...' : 'Eksik Konu & Analiz Raporunu İndir (PDF)'}</span>
@@ -1593,31 +1593,31 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <div className="p-4 rounded-3xl bg-emerald-50 dark:bg-[#133227] border border-emerald-200 dark:border-emerald-700 text-center">
               <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 block">DOĞRU</span>
-              <span className="hyper-num text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="hyper-num text-2xl font-bold text-[#0D1B2A] dark:text-white tabular-nums">
                 {currentReport.correctCount}
               </span>
             </div>
             <div className="p-4 rounded-3xl bg-rose-50 dark:bg-[#3A1624] border border-rose-200 dark:border-rose-700 text-center">
               <span className="text-[11px] font-bold text-rose-600 dark:text-rose-300 block">YANLIŞ</span>
-              <span className="hyper-num text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="hyper-num text-2xl font-bold text-[#0D1B2A] dark:text-white tabular-nums">
                 {currentReport.wrongCount}
               </span>
             </div>
             <div className="p-4 rounded-3xl soft-glass-sub text-center">
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">BOŞ</span>
-              <span className="hyper-num text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block">BOŞ</span>
+              <span className="hyper-num text-2xl font-bold text-[#0D1B2A] dark:text-white tabular-nums">
                 {currentReport.blankCount}
               </span>
             </div>
             <div className="p-4 rounded-3xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-center">
               <span className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-300 block">NET (3Y=1D)</span>
-              <span className="hyper-num text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="hyper-num text-2xl font-bold text-[#0D1B2A] dark:text-white tabular-nums">
                 {currentReport.netScore}
               </span>
             </div>
             <div className="col-span-2 sm:col-span-1 p-4 rounded-3xl bg-amber-50 dark:bg-[#2B2010] border border-amber-200 dark:border-amber-700 text-center">
               <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 block">BAŞARI</span>
-              <span className="hyper-num text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="hyper-num text-2xl font-bold text-[#0D1B2A] dark:text-white tabular-nums">
                 %{currentReport.accuracyPercent}
               </span>
             </div>
@@ -1629,14 +1629,14 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
               <Sparkles className="w-4 h-4" />
               okulGO AI Genel Değerlendirme
             </span>
-            <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+            <p className="text-xs sm:text-sm font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
               {currentReport.overallSummary}
             </p>
           </div>
 
           {/* Missing Topics Diagnosis */}
           <div className="space-y-3">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white">
               Tespit Edilen Eksik Konular &amp; Nasıl Telafi Edilir?
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -1646,7 +1646,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                   className="p-4 rounded-3xl soft-glass-sub space-y-2"
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-bold text-slate-900 dark:text-white">
+                    <span className="text-sm font-bold text-[#0D1B2A] dark:text-white">
                       {mt.topicName}
                     </span>
                     <span
@@ -1670,14 +1670,14 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                         </span>
                       )}
                       {mt.blankQuestions.length > 0 && (
-                        <span className="px-3 py-0.5 rounded-full bg-slate-200 dark:bg-[#26354E] text-slate-600 dark:text-slate-300">
+                        <span className="px-3 py-0.5 rounded-full bg-[#DCE7FA] dark:bg-[#26354E] text-[#445369] dark:text-[#B4C8E6]">
                           Boş Sorular: {mt.blankQuestions.join(', ')}
                         </span>
                       )}
                     </div>
                   )}
 
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 leading-relaxed">
+                  <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] leading-relaxed">
                     {mt.explanation}
                   </p>
                   <p className="text-xs text-[#0D84FF] dark:text-sky-400 font-bold leading-relaxed">
@@ -1690,13 +1690,13 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
 
           {/* Question-by-Question Table */}
           <div className="space-y-3">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+            <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white">
               Soru Bazlı Doğru / Yanlış / Boş Kontrolü
             </h3>
             <div className="overflow-x-auto rounded-3xl soft-glass-sub">
               <table className="w-full text-left border-collapse text-xs">
                 <thead>
-                  <tr className="bg-slate-100 dark:bg-[#111827] text-slate-900 dark:text-white border-b border-slate-200 dark:border-[#26354E] font-bold">
+                  <tr className="bg-[#E8F0FE] dark:bg-[#111827] text-[#0D1B2A] dark:text-white border-b border-[#C4D1E6] dark:border-[#26354E] font-bold">
                     <th className="py-3 px-3.5 whitespace-nowrap">Test / Soru</th>
                     <th className="py-3 px-3.5">Konu / Kazanım</th>
                     <th className="py-3 px-3 text-center">Senin</th>
@@ -1709,12 +1709,12 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                   {currentReport.questionResults.map((q) => (
                     <tr
                       key={`${q.testIndex}-${q.questionNumber}`}
-                      className="hover:bg-slate-100 dark:hover:bg-[#26354E] transition-colors"
+                      className="hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] transition-colors"
                     >
-                      <td className="py-2.5 px-3.5 font-bold text-slate-900 dark:text-white whitespace-nowrap tabular-nums">
+                      <td className="py-2.5 px-3.5 font-bold text-[#0D1B2A] dark:text-white whitespace-nowrap tabular-nums">
                         {q.testIndex}. Test · S{String(q.questionNumber).padStart(2, '0')}
                       </td>
-                      <td className="py-2.5 px-3.5 text-slate-500 dark:text-slate-400 font-medium">
+                      <td className="py-2.5 px-3.5 text-[#5A6D88] dark:text-[#9FB0CC] font-medium">
                         {q.topic}
                       </td>
                       <td className="py-2.5 px-3 text-center font-bold tabular-nums">
@@ -1741,7 +1741,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                           </span>
                         )}
                       </td>
-                      <td className="py-2.5 px-3.5 text-slate-700 dark:text-slate-200 font-medium leading-snug">
+                      <td className="py-2.5 px-3.5 text-[#283B54] dark:text-[#E2EBFA] font-medium leading-snug">
                         {q.teachingNote}
                       </td>
                     </tr>
@@ -1759,7 +1759,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
               </span>
               <ul className="space-y-1.5">
                 {currentReport.actionPlan.map((step, idx) => (
-                  <li key={idx} className="text-xs font-medium text-slate-700 dark:text-slate-200 flex items-start gap-2">
+                  <li key={idx} className="text-xs font-medium text-[#283B54] dark:text-[#E2EBFA] flex items-start gap-2">
                     <span className="font-bold text-indigo-600 dark:text-indigo-300 tabular-nums">{idx + 1}.</span>
                     <span>{step}</span>
                   </li>
@@ -1773,7 +1773,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
       {/* Recent Optical Reports History */}
       {recentReports.length > 0 && (
         <div className="rounded-[28px] soft-glass-card p-5 sm:p-6 space-y-3">
-          <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+          <h3 className="text-sm font-bold text-[#0D1B2A] dark:text-white">
             Son Optik Analiz Raporların
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -1786,10 +1786,10 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                   <span className="text-[10px] font-bold text-[#0D84FF] dark:text-sky-400 block">
                     {rep.subject} · {new Date(rep.analyzedAt).toLocaleDateString('tr-TR')}
                   </span>
-                  <h4 className="text-xs font-bold text-slate-900 dark:text-white truncate mt-0.5">
+                  <h4 className="text-xs font-bold text-[#0D1B2A] dark:text-white truncate mt-0.5">
                     {rep.bookTitle} ({rep.testSummaryLabel})
                   </h4>
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums mt-1">
+                  <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums mt-1">
                     {rep.correctCount}D · {rep.wrongCount}Y · {rep.blankCount}B · Net: {rep.netScore} (%{rep.accuracyPercent})
                   </p>
                 </div>
@@ -1800,7 +1800,7 @@ export const OpticalAnalysisPanel: React.FC<OpticalAnalysisPanelProps> = ({ user
                       setCurrentReport(rep);
                       reportSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                     }}
-                    className="flex-1 py-1.5 px-3 rounded-full bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-[11px] font-bold text-slate-800 dark:text-white hover:bg-slate-100 dark:hover:bg-[#26354E] cursor-pointer transition-colors"
+                    className="flex-1 py-1.5 px-3 rounded-full bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-[11px] font-bold text-[#16263D] dark:text-white hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] cursor-pointer transition-colors"
                   >
                     Görüntüle
                   </button>

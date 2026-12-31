@@ -36,6 +36,7 @@ import {
   Users,
   Pin,
   SlidersHorizontal,
+  Box,
 } from 'lucide-react';
 import { ScallopBadge } from './ScallopBadge';
 import { HomeBanners, type BannerPresetPayload } from './HomeBanners';
@@ -409,6 +410,17 @@ export const HomePage: React.FC<HomePageProps> = ({
     orbCls: string;
     onClick: () => void;
   }> = [
+    ...(!user || user.role === 'admin' || user.role === 'teacher' || normalizeGradeKey(user.grade) === '7. Sınıf'
+      ? [
+          {
+            label: 'Beta 3D Oyunlar',
+            subtitle: '7. Sınıf Özel · 41 Sahne',
+            icon: Box,
+            orbCls: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49]',
+            onClick: () => onNavigate('beta'),
+          },
+        ]
+      : []),
     {
       label: 'Robi STL',
       subtitle: 'Source to Lesson · 2 PDF',
@@ -479,33 +491,32 @@ export const HomePage: React.FC<HomePageProps> = ({
 
   return (
     <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-3 sm:py-5 space-y-5">
-      {/* 1. Robi Greeting Capsule Card (Material 3 Expressive) */}
-      <section className="lg-enter lg-enter-1 rounded-[32px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 p-4.5 sm:p-6 shadow-[0_8px_32px_rgba(11,87,208,0.08)]">
+      {/* 1. Robi Greeting Card (Material 3 Expressive) */}
+      <section className="lg-enter lg-enter-1 rounded-[28px] bg-[#D3E3FD] dark:bg-[#162136] border border-[#A8C7FA] dark:border-[#2E4163] p-5 sm:p-6">
         <div className="flex items-center gap-3.5 sm:gap-4">
           <div className="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0 flex items-center justify-center">
-            <ScallopBadge variant="blue" size="xl" shape="circle">
+            <ScallopBadge variant="white" size="xl" shape="circle">
               <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-9 h-9 sm:w-11 sm:h-11" />
             </ScallopBadge>
           </div>
 
           <div className="min-w-0">
             <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA]">
-              <span className="w-2 h-2 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA]" />
               <span>Robi · Asistan</span>
             </div>
-            <h1 className="text-[19px] sm:text-[23px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] leading-snug tracking-tight mt-0.5">
+            <h1 className="text-[19px] sm:text-[24px] font-extrabold text-[#041E49] dark:text-[#E2EBFA] leading-snug tracking-tight mt-0.5">
               Merhaba {greetingName || 'Öğrenci'},<br className="hidden sm:inline" /> bugün ne yapıyoruz?
             </h1>
           </div>
         </div>
       </section>
 
-      {/* 2. "📌 Hızlı Mini Kartlarım" (2x2 Grid of 4 Expressive Capsule Cards) */}
+      {/* 2. "Hızlı Mini Kartlarım" (2x2 Grid of 4 Expressive Tonal Cards) */}
       <section aria-label="Hızlı Mini Kartlarım" className="lg-enter lg-enter-2 space-y-3">
         <div className="flex items-center justify-between gap-2 px-1">
           <div className="flex items-center gap-1.5">
             <Pin className="w-4 h-4 text-[#0B57D0] dark:text-[#A8C7FA] stroke-[2.5]" />
-            <h2 className="text-[16px] sm:text-[18px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+            <h2 className="text-[16px] sm:text-[18px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] tracking-tight">
               Hızlı Mini Kartlarım
             </h2>
           </div>
@@ -513,7 +524,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate(hasSchedule ? 'view' : 'creator')}
-            className="px-3.5 py-1.5 rounded-full hyper-capsule-glass hover:border-[#0B57D0]/45 text-xs font-bold text-[#0D1B2A] dark:text-[#D0DFF7] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-sm transition-colors"
+            className="px-3.5 py-1.5 rounded-2xl bg-[#E8F0FE] hover:bg-[#D3E3FD] dark:bg-[#1D2A44] dark:hover:bg-[#243452] border border-[#C4D1E6] dark:border-[#2E4163] text-xs font-bold text-[#0D1B2A] dark:text-[#E2EBFA] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors active:scale-[0.97]"
           >
             <SlidersHorizontal className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
             <span>Kartları Düzenle</span>
@@ -525,10 +536,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('pomodoro')}
-            className="p-4 sm:p-5 rounded-[28px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 shadow-[0_6px_24px_rgba(11,87,208,0.08)] text-left hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+            className="p-4 sm:p-5 rounded-[24px] bg-[#EFF4FF] hover:bg-[#E8F0FE] dark:bg-[#111A2C] dark:hover:bg-[#162136] border border-[#C4D1E6] dark:border-[#2E4163] text-left active:scale-[0.98] transition-all cursor-pointer group"
           >
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#C4D1E6]">
+              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#9FB0CC]">
                 Pomodoro
               </span>
               <ScallopBadge variant="blue" size="md" shape="square">
@@ -536,7 +547,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </ScallopBadge>
             </div>
             <div className="mt-3">
-              <div className="text-[18px] sm:text-[22px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+              <div className="text-[18px] sm:text-[22px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] tracking-tight tabular-nums">
                 {user?.pomodoroCount || 0} Oturum
               </div>
               <div className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] mt-0.5">
@@ -554,10 +565,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                 isNewCheckIn: false,
               })
             }
-            className="p-4 sm:p-5 rounded-[28px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 shadow-[0_6px_24px_rgba(11,87,208,0.08)] text-left hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+            className="p-4 sm:p-5 rounded-[24px] bg-[#EFF4FF] hover:bg-[#E8F0FE] dark:bg-[#111A2C] dark:hover:bg-[#162136] border border-[#C4D1E6] dark:border-[#2E4163] text-left active:scale-[0.98] transition-all cursor-pointer group"
           >
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#C4D1E6]">
+              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#9FB0CC]">
                 okulGO Streak
               </span>
               <ScallopBadge variant="yellow" size="md" shape="square">
@@ -565,10 +576,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               </ScallopBadge>
             </div>
             <div className="mt-3">
-              <div className="text-[18px] sm:text-[22px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+              <div className="text-[18px] sm:text-[22px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] tracking-tight tabular-nums">
                 {effectiveStreak.currentStreak} Gün
               </div>
-              <div className="text-xs font-bold text-[#445369] dark:text-[#C4D1E6] mt-0.5">
+              <div className="text-xs font-bold text-[#445369] dark:text-[#9FB0CC] mt-0.5">
                 Rekor: {effectiveStreak.longestStreak} Gün
               </div>
             </div>
@@ -578,10 +589,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('teacher')}
-            className="p-4 sm:p-5 rounded-[28px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 shadow-[0_6px_24px_rgba(11,87,208,0.08)] text-left hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+            className="p-4 sm:p-5 rounded-[24px] bg-[#EFF4FF] hover:bg-[#E8F0FE] dark:bg-[#111A2C] dark:hover:bg-[#162136] border border-[#C4D1E6] dark:border-[#2E4163] text-left active:scale-[0.98] transition-all cursor-pointer group"
           >
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#C4D1E6]">
+              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#9FB0CC]">
                 Öğretmen Ödevleri
               </span>
               <ScallopBadge variant="rose" size="md" shape="square">
@@ -589,7 +600,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </ScallopBadge>
             </div>
             <div className="mt-3">
-              <div className="text-[18px] sm:text-[22px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+              <div className="text-[18px] sm:text-[22px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] tracking-tight tabular-nums">
                 {pendingHomeworksCount} Bekleyen
               </div>
               <div className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] mt-0.5">
@@ -602,10 +613,10 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('leaderboard')}
-            className="p-4 sm:p-5 rounded-[28px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 shadow-[0_6px_24px_rgba(11,87,208,0.08)] text-left hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+            className="p-4 sm:p-5 rounded-[24px] bg-[#EFF4FF] hover:bg-[#E8F0FE] dark:bg-[#111A2C] dark:hover:bg-[#162136] border border-[#C4D1E6] dark:border-[#2E4163] text-left active:scale-[0.98] transition-all cursor-pointer group"
           >
             <div className="flex items-start justify-between gap-2">
-              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#C4D1E6]">
+              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#9FB0CC]">
                 Ligim
               </span>
               <ScallopBadge variant="amber" size="md" shape="square">
@@ -613,10 +624,10 @@ export const HomePage: React.FC<HomePageProps> = ({
               </ScallopBadge>
             </div>
             <div className="mt-3">
-              <div className="text-[18px] sm:text-[22px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+              <div className="text-[18px] sm:text-[22px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] tracking-tight">
                 {myLeague.name}
               </div>
-              <div className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] mt-0.5">
+              <div className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] mt-0.5 tabular-nums">
                 {myScore} Puan · +45 p
               </div>
             </div>
@@ -624,18 +635,18 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* 3. "İstatistikler" Capsule Card */}
-      <section className="lg-enter lg-enter-3 rounded-[32px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 p-4.5 sm:p-5 shadow-[0_8px_32px_rgba(11,87,208,0.08)] space-y-3.5">
+      {/* 3. "İstatistikler" M3 Expressive Card */}
+      <section className="lg-enter lg-enter-3 rounded-[28px] bg-[#EFF4FF] dark:bg-[#111A2C] border border-[#C4D1E6] dark:border-[#2E4163] p-4.5 sm:p-5 space-y-3.5">
         <div className="flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 min-w-0">
             <ScallopBadge variant="primaryBlue" size="md" shape="square">
               <BarChart3 className="w-4 h-4 stroke-[2.5]" />
             </ScallopBadge>
             <div>
-              <h2 className="text-[16px] sm:text-[17px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight leading-tight">
+              <h2 className="text-[16px] sm:text-[17px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] tracking-tight leading-tight">
                 İstatistikler
               </h2>
-              <p className="text-xs font-medium text-[#445369] dark:text-[#C4D1E6] mt-0.5">
+              <p className="text-xs font-medium text-[#445369] dark:text-[#9FB0CC] mt-0.5">
                 Bugün: {totalStudyMinutes} dk çalışma
               </p>
             </div>
@@ -644,38 +655,38 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('tracker')}
-            className="px-3.5 py-1.5 rounded-full bg-[#D3E3FD] hover:bg-[#A8C7FA] dark:bg-[#0842A0] dark:hover:bg-[#0949B5] text-xs font-extrabold text-[#041E49] dark:text-[#D3E3FD] inline-flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
+            className="px-3.5 py-1.5 rounded-2xl bg-[#D3E3FD] hover:bg-[#BDD5FA] dark:bg-[#0842A0] dark:hover:bg-[#0B57D0] text-xs font-extrabold text-[#041E49] dark:text-[#D3E3FD] inline-flex items-center gap-1 cursor-pointer transition-colors active:scale-[0.97]"
           >
             <span>Tümü</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        {/* 2 Stats Pills */}
+        {/* 2 Stats Rounded Rectangles */}
         <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
-          <div className="px-3 sm:px-3.5 py-2.5 rounded-full bg-[#E8F0FE] dark:bg-[#1D2A44] border border-[#D0DFF7] dark:border-[#445369]/35 flex items-center gap-2.5 min-w-0">
+          <div className="px-3 sm:px-3.5 py-2.5 rounded-2xl bg-[#E8F0FE] dark:bg-[#1D2A44] border border-[#C4D1E6] dark:border-[#2E4163] flex items-center gap-2.5 min-w-0">
             <ScallopBadge variant="yellow" size="sm" shape="circle">
               <Flame className="w-3.5 h-3.5 text-[#B27B00] dark:text-[#F4BF50] stroke-[2.5]" />
             </ScallopBadge>
             <div className="min-w-0">
-              <div className="text-[13.5px] sm:text-[14px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] leading-tight">
+              <div className="text-[13.5px] sm:text-[14px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] leading-tight tabular-nums">
                 {effectiveStreak.currentStreak} Gün
               </div>
-              <div className="text-[10px] sm:text-[10.5px] font-medium text-[#445369] dark:text-[#C4D1E6] leading-none mt-0.5 truncate">
+              <div className="text-[10px] sm:text-[10.5px] font-medium text-[#445369] dark:text-[#9FB0CC] leading-none mt-0.5 truncate">
                 Seri · Rekor {effectiveStreak.longestStreak}
               </div>
             </div>
           </div>
 
-          <div className="px-3 sm:px-3.5 py-2.5 rounded-full bg-[#E8F0FE] dark:bg-[#1D2A44] border border-[#D0DFF7] dark:border-[#445369]/35 flex items-center gap-2.5 min-w-0">
+          <div className="px-3 sm:px-3.5 py-2.5 rounded-2xl bg-[#E8F0FE] dark:bg-[#1D2A44] border border-[#C4D1E6] dark:border-[#2E4163] flex items-center gap-2.5 min-w-0">
             <ScallopBadge variant="blue" size="sm" shape="circle">
               <Clock className="w-3.5 h-3.5 stroke-[2.5]" />
             </ScallopBadge>
             <div className="min-w-0">
-              <div className="text-[13.5px] sm:text-[14px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] leading-tight">
+              <div className="text-[13.5px] sm:text-[14px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] leading-tight tabular-nums">
                 {totalStudyMinutes > 0 ? `${totalStudyMinutes} dk` : '25 dk'}
               </div>
-              <div className="text-[10px] sm:text-[10.5px] font-medium text-[#445369] dark:text-[#C4D1E6] leading-none mt-0.5 truncate">
+              <div className="text-[10px] sm:text-[10.5px] font-medium text-[#445369] dark:text-[#9FB0CC] leading-none mt-0.5 truncate">
                 {user?.pomodoroCount || 0} Pomodoro
               </div>
             </div>
@@ -704,17 +715,17 @@ export const HomePage: React.FC<HomePageProps> = ({
           </span>
         </div>
 
-        <div className="rounded-[26px] soft-glass-card border border-white/85 dark:border-[#A8C7FA]/22 p-4 sm:p-5 space-y-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_10px_24px_-16px_rgba(11,87,208,0.18)]">
+        <div className="rounded-[24px] bg-[#EFF4FF] dark:bg-[#111A2C] border border-[#C4D1E6] dark:border-[#2E4163] p-4 sm:p-5 space-y-3.5">
           <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2.5 min-w-0">
-              <span className="w-8 h-8 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49] flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-xl bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49] flex items-center justify-center shrink-0">
                 <ListTodo className="w-4 h-4" />
               </span>
               <span className="text-[14px] font-extrabold text-[#0B57D0] dark:text-[#A8C7FA] truncate">
                 Bekleyen Etkinlikler
               </span>
             </div>
-            <span className="text-[11px] font-semibold text-[#64748B] dark:text-[#9CB2D4] shrink-0">
+            <span className="text-[11px] font-semibold text-[#445369] dark:text-[#9FB0CC] shrink-0">
               {dailyResetLabel}
             </span>
           </div>
@@ -724,11 +735,11 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('teacher')}
-                className="w-full rounded-[18px] bg-white/55 dark:bg-white/6 hover:bg-white/80 dark:hover:bg-white/10 border border-white/75 dark:border-white/12 px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors"
+                className="w-full rounded-2xl bg-[#E8F0FE] hover:bg-[#D3E3FD] dark:bg-[#1D2A44] dark:hover:bg-[#243452] border border-[#C4D1E6] dark:border-[#2E4163] px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
                   <BookOpenCheck className="w-4 h-4 text-[#0B57D0] dark:text-[#A8C7FA] shrink-0" />
-                  <span className="text-[13px] font-bold text-[#0F1E36] dark:text-[#EAF2FF] truncate">
+                  <span className="text-[13px] font-bold text-[#0D1B2A] dark:text-[#E2EBFA] truncate">
                     {pendingHomeworksCount} bekleyen öğretmen ödevi
                   </span>
                 </div>
@@ -743,19 +754,19 @@ export const HomePage: React.FC<HomePageProps> = ({
                   key={quest.id}
                   type="button"
                   onClick={() => onNavigate(quest.actionTab)}
-                  className="w-full rounded-[18px] bg-white/52 dark:bg-white/6 hover:bg-white/80 dark:hover:bg-white/10 border border-white/75 dark:border-white/12 px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer transition-colors"
+                  className="w-full rounded-2xl bg-[#E8F0FE] hover:bg-[#DCE7FA] dark:bg-[#1D2A44] dark:hover:bg-[#243452] border border-[#C4D1E6] dark:border-[#2E4163] px-3.5 py-2.5 flex items-center gap-2.5 text-left cursor-pointer transition-colors"
                 >
                   <span
-                    className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
                       quest.completed
-                        ? 'bg-[#D3E3FD] dark:bg-[#0842A0]/70 text-[#041E49] dark:text-[#D3E3FD]'
-                        : 'bg-[#EEF5FF] dark:bg-white/10 text-[#415572] dark:text-[#B4C8E6]'
+                        ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
+                        : 'bg-[#FFFFFF] dark:bg-[#162136] text-[#445369] dark:text-[#9FB0CC] border border-[#C4D1E6] dark:border-[#2E4163]'
                     }`}
                   >
                     {quest.completed ? (
-                      <CheckCircle2 className="w-3.5 h-3.5" />
+                      <CheckCircle2 className="w-4 h-4" />
                     ) : (
-                      <Target className="w-3.5 h-3.5" />
+                      <Target className="w-4 h-4" />
                     )}
                   </span>
                   <span className="min-w-0 flex-1 space-y-1">
@@ -763,20 +774,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                       <span
                         className={`text-[12.5px] font-bold truncate ${
                           quest.completed
-                            ? 'text-[#64748B] dark:text-[#8CA4C9] line-through'
-                            : 'text-[#0F1E36] dark:text-[#EAF2FF]'
+                            ? 'text-[#6B7D96] dark:text-[#7084A6] line-through'
+                            : 'text-[#0D1B2A] dark:text-[#E2EBFA]'
                         }`}
                       >
                         {quest.title}
                       </span>
-                      <span className="text-[11px] font-bold text-[#64748B] dark:text-[#9CB2D4] tabular-nums shrink-0">
+                      <span className="text-[11px] font-bold text-[#445369] dark:text-[#9FB0CC] tabular-nums shrink-0">
                         {quest.current}/{quest.target}
                       </span>
                     </span>
                     <M3WavyLinearProgress
                       percent={pct}
                       completed={quest.completed}
-                      activeColor={quest.completed ? '#435E91' : '#0B57D0'}
+                      activeColor={quest.completed ? '#4C5F7A' : '#0B57D0'}
                     />
                   </span>
                 </button>
@@ -789,7 +800,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* 3. Clean 2×3 Subjects Grid */}
       <section aria-label="Derslerim" className="lg-enter lg-enter-3 space-y-3">
         <div className="flex items-center justify-between gap-2 px-0.5">
-          <h2 className="text-[15px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] tracking-tight">
+          <h2 className="text-[15px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] tracking-tight">
             Derslerim
           </h2>
           <button
@@ -808,31 +819,31 @@ export const HomePage: React.FC<HomePageProps> = ({
               key={subj.title}
               type="button"
               onClick={() => handleOpenSubjectCard(subj.hint)}
-              className="rounded-full hyper-capsule-glass hover:border-[#0B57D0]/45 px-3.5 py-2.5 flex items-center gap-3 text-left cursor-pointer group min-w-0"
+              className="rounded-2xl bg-[#EFF4FF] hover:bg-[#D3E3FD] dark:bg-[#111A2C] dark:hover:bg-[#1D2A44] border border-[#C4D1E6] dark:border-[#2E4163] hover:border-[#0B57D0]/50 px-3.5 py-2.5 flex items-center gap-3 text-left cursor-pointer group min-w-0 transition-colors active:scale-[0.98]"
             >
               <span
-                className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border border-white/55 dark:border-white/15 ${subj.orbCls}`}
+                className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${subj.orbCls}`}
               >
                 {subj.node}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight truncate">
+                <span className="block text-[13px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] leading-tight truncate">
                   {subj.title}
                 </span>
-                <span className="block text-[11px] font-medium text-[#415572] dark:text-[#B4C8E6] leading-snug truncate mt-0.5">
+                <span className="block text-[11px] font-medium text-[#445369] dark:text-[#9FB0CC] leading-snug truncate mt-0.5">
                   {subj.topic}
                 </span>
               </span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#415572]/70 dark:text-[#B4C8E6]/70 group-hover:text-[#0B57D0] dark:group-hover:text-[#A8C7FA] group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#445369]/70 dark:text-[#9FB0CC]/70 group-hover:text-[#0B57D0] dark:group-hover:text-[#A8C7FA] group-hover:translate-x-0.5 transition-all shrink-0" />
             </button>
           ))}
         </div>
       </section>
 
-      {/* 4. Quick Shortcuts & Tools (8 compact capsules, rest cleanly expandable) */}
+      {/* 4. Quick Shortcuts & Tools (8 compact rounded-rect tiles, rest cleanly expandable) */}
       <section aria-label="Hızlı Kısayollar" className="lg-enter lg-enter-4 space-y-3">
         <div className="flex items-center justify-between gap-2 px-0.5">
-          <h2 className="text-[15px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] tracking-tight">
+          <h2 className="text-[15px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] tracking-tight">
             Hızlı Kısayollar
           </h2>
           <button
@@ -858,20 +869,20 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key={tool.label}
                 type="button"
                 onClick={tool.onClick}
-                className={`px-3.5 py-2.5 rounded-full hyper-capsule-glass hover:border-[#0B57D0]/45 text-left flex items-center gap-2.5 cursor-pointer min-w-0 ${
+                className={`px-3.5 py-2.5 rounded-2xl bg-[#EFF4FF] hover:bg-[#D3E3FD] dark:bg-[#111A2C] dark:hover:bg-[#1D2A44] border border-[#C4D1E6] dark:border-[#2E4163] hover:border-[#0B57D0]/50 text-left flex items-center gap-2.5 cursor-pointer min-w-0 transition-colors active:scale-[0.98] ${
                   idx >= primaryTools.length ? 'lg-panel-swap' : ''
                 }`}
               >
                 <span
-                  className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 border border-white/55 dark:border-white/15 ${tool.orbCls}`}
+                  className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 ${tool.orbCls}`}
                 >
                   <Icon className="w-4 h-4" />
                 </span>
                 <span className="min-w-0">
-                  <span className="block text-[12.5px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight truncate">
+                  <span className="block text-[12.5px] font-extrabold text-[#0D1B2A] dark:text-[#E2EBFA] leading-tight truncate">
                     {tool.label}
                   </span>
-                  <span className="block text-[10.5px] font-medium text-[#415572] dark:text-[#B4C8E6] leading-snug truncate">
+                  <span className="block text-[10.5px] font-medium text-[#445369] dark:text-[#9FB0CC] leading-snug truncate">
                     {tool.subtitle}
                   </span>
                 </span>

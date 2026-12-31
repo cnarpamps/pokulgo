@@ -115,17 +115,17 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/75"
     >
-      <div className="w-full max-w-lg ultra-solid-panel rounded-[28px] border shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
-        <div className="px-6 py-4 border-b border-slate-200/80 dark:border-[#26354E] flex items-center justify-between gap-3">
+      <div className="w-full max-w-lg ultra-solid-panel rounded-[28px] border shadow-none overflow-hidden max-h-[92vh] flex flex-col">
+        <div className="px-6 py-4 border-b border-[#C4D1E6]/80 dark:border-[#26354E] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="w-10 h-10 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0">
               <UserPlus className="w-5 h-5" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-base font-extrabold text-slate-900 dark:text-white truncate">
+              <h3 className="text-base font-extrabold text-[#0D1B2A] dark:text-white truncate">
                 Yeni Üye Ekle
               </h3>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+              <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                 Eklenen üye anında canlı listeye ve veritabanına düşer.
               </p>
             </div>
@@ -135,7 +135,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
             onClick={onClose}
             disabled={submitting}
             aria-label="Kapat"
-            className="p-2 rounded-full soft-glass-sub text-slate-500 hover:text-slate-800 dark:text-slate-300 cursor-pointer"
+            className="p-2 rounded-full soft-glass-sub text-[#5A6D88] hover:text-slate-800 dark:text-[#B4C8E6] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -151,7 +151,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                 Ad Soyad *
               </label>
               <input
@@ -161,12 +161,12 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Örn: Zeynep Kaya"
-                className="w-full px-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                className="w-full px-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                 Kullanıcı Adı (Opsiyonel)
               </label>
               <div className="relative">
@@ -176,14 +176,14 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
                   value={username}
                   onChange={(e) => setUsername(normalizeUsername(e.target.value))}
                   placeholder="zeynep.kaya"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full pl-10 pr-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                 />
               </div>
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
               E-posta Adresi *
             </label>
             <div className="relative">
@@ -194,18 +194,18 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="ornek@okulgo.com"
-                className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none masked-email-input"
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none masked-email-input"
               />
             </div>
             {email.includes('@') && (
-              <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <p className="mt-1 text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
                 Gizli görünüm: <span className="text-[#0D84FF] dark:text-sky-400">{maskEmail(email)}</span>
               </p>
             )}
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
               Giriş Şifresi (En az 6 karakter) *
             </label>
             <div className="relative">
@@ -217,14 +217,14 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                 Kullanıcı Rolü
               </label>
               <select
@@ -238,7 +238,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
                     setGrade('8. Sınıf (LGS)');
                   }
                 }}
-                className="w-full px-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer"
+                className="w-full px-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer"
               >
                 <option value="student">Öğrenci</option>
                 <option value="teacher">Öğretmen (Pro Yetkili)</option>
@@ -247,14 +247,14 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                 Abonelik Paketi
               </label>
               <select
                 value={role === 'admin' ? 'pro' : subscriptionTier}
                 disabled={role === 'admin'}
                 onChange={(e) => setSubscriptionTier(e.target.value as 'free' | 'plus' | 'pro')}
-                className="w-full px-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer disabled:opacity-60"
+                className="w-full px-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer disabled:opacity-60"
               >
                 <option value="free">Standart (Free)</option>
                 <option value="plus">okulGO Plus</option>
@@ -265,13 +265,13 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+              <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                 Sınıf Seviyesi
               </label>
               <select
                 value={grade}
                 onChange={(e) => setGrade(e.target.value)}
-                className="w-full px-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer"
+                className="w-full px-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer"
               >
                 {GRADES.map((g) => (
                   <option key={g} value={g}>
@@ -283,7 +283,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
 
             {role === 'teacher' ? (
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                   Branş
                 </label>
                 <input
@@ -291,18 +291,18 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
                   value={branch}
                   onChange={(e) => setBranch(e.target.value)}
                   placeholder="Örn: Matematik"
-                  className="w-full px-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                 />
               </div>
             ) : (
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                   Şube
                 </label>
                 <select
                   value={section}
                   onChange={(e) => setSection(e.target.value)}
-                  className="w-full px-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer"
+                  className="w-full px-3.5 py-2.5 text-sm font-semibold soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer"
                 >
                   {SECTIONS.map((sec) => (
                     <option key={sec} value={sec}>
@@ -315,7 +315,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+            <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
               Okul (Opsiyonel)
             </label>
             <div className="relative">
@@ -325,7 +325,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
                 value={school}
                 onChange={(e) => setSchool(e.target.value)}
                 placeholder="Örn: Atatürk Ortaokulu"
-                className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
               />
             </div>
           </div>
@@ -337,24 +337,24 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
               onChange={(e) => setEmailVerified(e.target.checked)}
               className="w-4 h-4 accent-[#0D84FF] rounded"
             />
-            <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+            <span className="text-xs font-semibold text-[#283B54] dark:text-[#B4C8E6]">
               E-posta adresini doğrudan onaylı (doğrulanmış) olarak işaretle
             </span>
           </label>
 
-          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-slate-200/80 dark:border-[#26354E]">
+          <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#C4D1E6]/80 dark:border-[#26354E]">
             <button
               type="button"
               onClick={onClose}
               disabled={submitting}
-              className="px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] cursor-pointer"
             >
               Vazgeç
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-xs font-bold cursor-pointer shadow-md inline-flex items-center gap-2"
+              className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-xs font-bold cursor-pointer shadow-none inline-flex items-center gap-2"
             >
               <UserPlus className="w-4 h-4" />
               <span>{submitting ? 'Ekleniyor...' : 'Üyeyi Oluştur'}</span>

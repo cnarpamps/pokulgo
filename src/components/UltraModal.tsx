@@ -68,9 +68,9 @@ export const UltraModal: React.FC<UltraModalProps> = ({
       aria-modal="true"
       aria-labelledby="ultra-modal-title"
     >
-      <div className="w-full max-w-md bg-white dark:bg-[#151F32] rounded-[32px] border border-slate-200 dark:border-[#26354E] shadow-2xl overflow-hidden flex flex-col text-slate-900 dark:text-white">
+      <div className="w-full max-w-md bg-white dark:bg-[#151F32] rounded-[32px] border border-[#C4D1E6] dark:border-[#26354E] shadow-none overflow-hidden flex flex-col text-[#0D1B2A] dark:text-white">
         {/* Crisp Header */}
-        <div className="bg-slate-50 dark:bg-[#111827] border-b border-slate-200 dark:border-[#1F2A3E] p-6 relative overflow-hidden">
+        <div className="bg-[#EFF4FF] dark:bg-[#111827] border-b border-[#C4D1E6] dark:border-[#1F2A3E] p-6 relative overflow-hidden">
           <div className="absolute right-4 top-4 flex items-center gap-1.5">
             {onToggleDarkMode && (
               <button
@@ -78,7 +78,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                 onClick={onToggleDarkMode}
                 title={isDarkMode ? 'Site Açık Moduna Geç' : 'Site Koyu Modunu Aç'}
                 aria-label={isDarkMode ? 'Site Açık Moduna Geç' : 'Site Koyu Modunu Aç'}
-                className="px-3 py-1.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#283B54] dark:text-[#E2EBFA] text-[11px] font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {isDarkMode ? (
                   <>
@@ -97,14 +97,14 @@ export const UltraModal: React.FC<UltraModalProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Kapat"
-              className="p-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-500 dark:text-slate-300 transition-colors cursor-pointer"
+              className="p-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#5A6D88] dark:text-[#B4C8E6] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="px-3.5 h-12 rounded-3xl bg-[#0B57D0] text-white flex items-center justify-center shrink-0 whitespace-nowrap shadow-md">
+            <div className="px-3.5 h-12 rounded-3xl bg-[#0B57D0] text-white flex items-center justify-center shrink-0 whitespace-nowrap shadow-none">
               <span className="text-sm font-extrabold tracking-tight">Super okulGO</span>
             </div>
 
@@ -112,10 +112,10 @@ export const UltraModal: React.FC<UltraModalProps> = ({
               <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B57D0] dark:text-sky-400 block">
                 okulGO Yönetim
               </span>
-              <h2 id="ultra-modal-title" className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              <h2 id="ultra-modal-title" className="text-xl font-extrabold tracking-tight text-[#0D1B2A] dark:text-white">
                 Super okulGO
               </h2>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+              <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] mt-0.5">
                 Sonsuz Pro ve tam yönetim yetkisi
               </p>
             </div>
@@ -131,21 +131,21 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-sm font-extrabold text-slate-900 dark:text-white">
+                  <div className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                     Super okulGO Yetkisi Aktif
                   </div>
-                  <div className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">
+                  <div className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] truncate">
                     {user?.name} · {user?.grade}
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-3xl soft-glass-sub p-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
-                <div className="flex items-center gap-2 font-bold text-slate-900 dark:text-white">
+              <div className="rounded-3xl soft-glass-sub p-4 space-y-2 text-xs text-[#445369] dark:text-[#B4C8E6]">
+                <div className="flex items-center gap-2 font-bold text-[#0D1B2A] dark:text-white">
                   <Crown className="w-4 h-4 text-amber-500" />
                   <span>Super okulGO Ayrıcalıkları Açık</span>
                 </div>
-                <p className="leading-relaxed font-medium text-slate-500 dark:text-slate-400">
+                <p className="leading-relaxed font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Üyelere Sonsuz okulGO Pro, Plus veya Super okulGO verebilir, dosya ve kaynak yükleyebilir, tüm okulGO araçlarını sınırsız kullanabilirsiniz.
                 </p>
               </div>
@@ -157,7 +157,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                     onClose();
                     onGoToUltraPanel();
                   }}
-                  className="w-full py-3 px-5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md"
+                  className="w-full py-3 px-5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-none"
                 >
                   <FolderOpen className="w-4 h-4" />
                   <span>Super okulGO Paneli &amp; Dosyalar&apos;ı Aç</span>
@@ -167,11 +167,11 @@ export const UltraModal: React.FC<UltraModalProps> = ({
           ) : (
             <>
               <div className="rounded-3xl soft-glass-sub p-4 space-y-1.5">
-                <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
+                <div className="flex items-center gap-2 text-xs font-bold text-[#0D1B2A] dark:text-white">
                   <Sparkles className="w-4 h-4 text-[#0B57D0]" />
                   <span>Super okulGO Nedir?</span>
                 </div>
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] leading-relaxed">
                   Super okulGO, özel yönetim ve kaynak paylaşım katmanıdır. Super okulGO kodunu girerek Sonsuz Pro ve tüm yönetim araçlarını aktif edebilirsiniz.
                 </p>
               </div>
@@ -194,7 +194,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                 <div>
                   <label
                     htmlFor="ultra-passcode-input"
-                    className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
+                    className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5"
                   >
                     Super okulGO Aktivasyon Kodu
                   </label>
@@ -208,7 +208,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                       value={passcode}
                       onChange={(e) => setPasscode(e.target.value)}
                       placeholder="Super okulGO kodunu giriniz"
-                      className="w-full pl-11 pr-4 py-3 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#2D4060] rounded-2xl focus:border-[#0B57D0] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+                      className="w-full pl-11 pr-4 py-3 text-sm font-medium bg-[#E8F0FE] dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#2D4060] rounded-2xl focus:border-[#0B57D0] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -216,7 +216,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                 <button
                   type="submit"
                   disabled={loading || !passcode.trim()}
-                  className="w-full py-3.5 px-5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-sm font-bold transition-colors disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 cursor-pointer flex items-center justify-center gap-2 shadow-md"
+                  className="w-full py-3.5 px-5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-sm font-bold transition-colors disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 cursor-pointer flex items-center justify-center gap-2 shadow-none"
                 >
                   {loading ? (
                     <>

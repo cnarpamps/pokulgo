@@ -64,7 +64,7 @@ const DESIGNERS = [
     summary:
       'okulGO’nun temel fikir kıvılcımlarını, öğrenci motivasyonunu artıran yenilikçi modülleri, bilgi düellosu kurgusunu ve yaratıcı ürün fikirlerini ortaya koydu.',
     focus: 'Fikir Üretimi · Yaratıcı Kurgu · Yenilikçi Özellikler',
-    accentBg: 'bg-violet-600',
+    accentBg: 'bg-[#0B57D0]',
   },
   {
     initials: 'MD',
@@ -91,7 +91,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 space-y-10">
       {/* Intro Hero */}
       <section className="soft-glass-card rounded-[30px] p-6 sm:p-9 space-y-5">
-        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+        <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
           <span className="font-bold text-[#0D84FF] dark:text-sky-400 uppercase tracking-wider">Hakkımızda</span>
           <span aria-hidden="true">·</span>
           <span>okulGO Eğitim Platformu</span>
@@ -99,11 +99,11 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <span>5–8. Sınıf &amp; LGS</span>
         </div>
 
-        <h1 className="hyper-title text-2xl sm:text-4xl text-slate-900 dark:text-white tracking-tight leading-tight max-w-3xl">
+        <h1 className="hyper-title text-2xl sm:text-4xl text-[#0D1B2A] dark:text-white tracking-tight leading-tight max-w-3xl">
           Öğrencilerin Düzenli Çalışması İçin Tasarlanan okulGO Nasıl Geliştirildi?
         </h1>
 
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-3xl">
+        <p className="text-sm sm:text-base text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed max-w-3xl">
           okulGO; ortaokul öğrencilerinin ders programı hazırlama, günlük tekrar yapma, odaklanma
           sürelerini yönetme ve deneme sınavlarındaki eksik konularını belirleme ihtiyaçlarını tek
           bir çatı altında çözmek amacıyla sıfırdan geliştirildi. Amacımız karmaşık menüler yerine
@@ -115,7 +115,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('creator')}
-            className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors shadow-md"
+            className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors shadow-none"
           >
             <Calendar className="w-4 h-4" />
             <span>Program Oluştur</span>
@@ -123,7 +123,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('optical')}
-            className="px-6 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+            className="px-6 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
           >
             <ScanLine className="w-4 h-4 text-[#0D84FF] dark:text-sky-400" />
             <span>Optik AI Analizi Gör</span>
@@ -138,7 +138,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
             <Compass className="w-4 h-4" />
             <span>Geliştirme Sürecimiz</span>
           </div>
-          <h2 className="hyper-title text-2xl sm:text-[28px] text-slate-900 dark:text-white tracking-tight">
+          <h2 className="hyper-title text-2xl sm:text-[28px] text-[#0D1B2A] dark:text-white tracking-tight">
             Adım Adım okulGO&apos;yu Nasıl Geliştirdik?
           </h2>
         </div>
@@ -160,10 +160,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                       <Icon className="w-5 h-5" />
                     </div>
                   </div>
-                  <h3 className="text-lg font-extrabold text-slate-900 dark:text-white leading-snug">
+                  <h3 className="text-lg font-extrabold text-[#0D1B2A] dark:text-white leading-snug">
                     {stage.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
                     {stage.description}
                   </p>
                 </div>
@@ -179,10 +179,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <span className="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider block">
             Kurucularımız &amp; Tasarım Ekibi
           </span>
-          <h2 className="hyper-title text-2xl sm:text-[28px] text-slate-900 dark:text-white tracking-tight">
+          <h2 className="hyper-title text-2xl sm:text-[28px] text-[#0D1B2A] dark:text-white tracking-tight">
             Kurucularımız &amp; Tasarımcılarımız
           </h2>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-2xl">
+          <p className="text-xs sm:text-sm text-[#5A6D88] dark:text-[#9FB0CC] font-medium max-w-2xl">
             okulGO&apos;nun fikir temellerini, eğitim vizyonunu, öğrenci odaklı araçlarını ve görsel arayüzünü şekillendiren ekip.
           </p>
         </div>
@@ -201,24 +201,24 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
                     {designer.initials}
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0D1B2A] dark:text-white leading-snug">
                       {designer.name}
                     </h3>
                     <p className="text-xs sm:text-sm font-bold text-[#0D84FF] dark:text-sky-400">
                       {designer.role}
                     </p>
-                    <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC] mt-0.5">
                       Developer
                     </p>
                   </div>
                 </div>
 
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
                   {designer.summary}
                 </p>
               </div>
 
-              <div className="pt-3 border-t border-slate-200 dark:border-[#26354E] flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+              <div className="pt-3 border-t border-[#C4D1E6] dark:border-[#26354E] flex items-center justify-between gap-2 text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
                 <span>{designer.focus}</span>
               </div>
             </div>
@@ -229,10 +229,10 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
       {/* Bottom Action Bar */}
       <div className="soft-glass-card rounded-[28px] p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+          <h3 className="text-base sm:text-lg font-extrabold text-[#0D1B2A] dark:text-white">
             Hemen Çalışmaya Başlamaya Hazır mısın?
           </h3>
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
             Ana sayfaya dönüp günlük serini başlatabilir veya haftalık Maarif çalışma programını kurabilirsin.
           </p>
         </div>
@@ -250,7 +250,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({ onNavigate }) => {
           <button
             type="button"
             onClick={() => onNavigate('home')}
-            className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer transition-colors shadow-md"
+            className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 shrink-0 whitespace-nowrap cursor-pointer transition-colors shadow-none"
           >
             <span>Ana Sayfaya Dön</span>
             <ArrowRight className="w-4 h-4" />

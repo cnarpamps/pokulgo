@@ -67,26 +67,26 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]">
-      <div className="w-full max-w-lg ultra-solid-panel rounded-[32px] border shadow-2xl overflow-hidden flex flex-col">
+      <div className="w-full max-w-lg ultra-solid-panel rounded-[32px] border shadow-none overflow-hidden flex flex-col">
         {/* Modal Header */}
-        <div className="bg-white/35 dark:bg-slate-900/35 border-b border-slate-200/70 dark:border-[#1F2A3E]/80 p-6 relative">
+        <div className="bg-white/35 dark:bg-[#111A2C]/35 border-b border-[#C4D1E6]/70 dark:border-[#1F2A3E]/80 p-6 relative">
           <button
             type="button"
             onClick={onClose}
-            className="absolute right-4 top-4 p-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-500 dark:text-slate-300 transition-colors cursor-pointer"
+            className="absolute right-4 top-4 p-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#5A6D88] dark:text-[#B4C8E6] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
 
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-3xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-12 h-12 rounded-3xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-none">
               <Sparkles className="w-6 h-6" />
             </div>
             <div>
               <span className="text-xs text-[#0D84FF] dark:text-sky-400 font-bold uppercase tracking-wider block">
                 okulGO Üyelik Sistemleri
               </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0D1B2A] dark:text-white">
                 Plus &amp; Pro Ayrıcalıkları
               </h2>
             </div>
@@ -101,10 +101,10 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                 <Lock className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                <h3 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">
                   Oturum Açmanız Gerekiyor
                 </h3>
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-300 max-w-xs mx-auto">
+                <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] max-w-xs mx-auto">
                   okulGO Plus veya Pro üyelik haklarınızı takip etmek ve dosyalar yüklemek için giriş yapın.
                 </p>
               </div>
@@ -114,7 +114,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   onClose();
                   onOpenAuth();
                 }}
-                className="px-6 py-2.5 bg-[#0D84FF] hover:bg-[#006EE6] text-white rounded-full text-xs font-bold transition-colors cursor-pointer shadow-md"
+                className="px-6 py-2.5 bg-[#0D84FF] hover:bg-[#006EE6] text-white rounded-full text-xs font-bold transition-colors cursor-pointer shadow-none"
               >
                 okulGO Plus&apos;lı Ol!
               </button>
@@ -124,22 +124,22 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               {/* Current Status Badge */}
               <div className="p-4 rounded-3xl soft-glass-sub flex items-center justify-between gap-3">
                 <div className="space-y-1">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block">
                     Mevcut Durumunuz
                   </span>
-                  <div className="text-base font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                  <div className="text-base font-extrabold text-[#0D1B2A] dark:text-white flex items-center gap-2">
                     {isPro ? (
                       <span className="px-3.5 py-1 rounded-full bg-[#0D84FF] text-white text-xs font-bold inline-flex items-center gap-1.5">
                         <ShieldCheck className="w-3.5 h-3.5" />
                         Super okulGO (Sonsuz Pro)
                       </span>
                     ) : isPlus ? (
-                      <span className="px-3.5 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold inline-flex items-center gap-1.5">
+                      <span className="px-3.5 py-1 rounded-full bg-[#0B57D0] text-white text-xs font-bold inline-flex items-center gap-1.5">
                         <Sparkles className="w-3.5 h-3.5" />
                         okulGO Plus (Sonsuz Erişim)
                       </span>
                     ) : (
-                      <span className="px-3.5 py-1 rounded-full soft-glass-card text-slate-700 dark:text-slate-200 text-xs font-bold">
+                      <span className="px-3.5 py-1 rounded-full soft-glass-card text-[#283B54] dark:text-[#E2EBFA] text-xs font-bold">
                         Standart Üye (Free)
                       </span>
                     )}
@@ -149,7 +149,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                   <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-400 block">
                     {user.name}
                   </span>
-                  <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                     {user.grade}
                   </span>
                 </div>
@@ -171,7 +171,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               {/* Requirement Guide for Plus */}
               {!isPro && (
                 <div className="space-y-3">
-                  <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                  <h3 className="text-xs font-bold text-[#0D1B2A] dark:text-white uppercase tracking-wider">
                     okulGO Plus Kazanma Şartları
                   </h3>
 
@@ -181,7 +181,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                         <div className="w-7 h-7 rounded-full bg-[#0D84FF] text-white flex items-center justify-center font-bold">
                           1
                         </div>
-                        <span className="text-slate-900 dark:text-white font-bold">
+                        <span className="text-[#0D1B2A] dark:text-white font-bold">
                           Kayıt Sistemi Kaydı
                         </span>
                       </div>
@@ -196,10 +196,10 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
                           2
                         </div>
                         <div>
-                          <span className="text-slate-900 dark:text-white font-bold block">
+                          <span className="text-[#0D1B2A] dark:text-white font-bold block">
                             YouTube Kanalına Abone Ol
                           </span>
-                          <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                          <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                             okulGO YouTube kanalına abone olup doğrula
                           </span>
                         </div>
@@ -238,12 +238,12 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               )}
 
               {/* Pro Benefit */}
-              <div className="p-4 rounded-3xl bg-sky-50 dark:bg-[#1D2A42] text-slate-900 dark:text-white space-y-2 border border-sky-200 dark:border-[#2D4060]">
+              <div className="p-4 rounded-3xl bg-sky-50 dark:bg-[#1D2A42] text-[#0D1B2A] dark:text-white space-y-2 border border-sky-200 dark:border-[#2D4060]">
                 <div className="flex items-center gap-2 text-xs font-bold text-[#0D84FF] dark:text-sky-400">
                   <Upload className="w-4 h-4" />
                   <span>okulGO Pro &amp; Dosya Yükleme Ayrıcalığı</span>
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                <p className="text-xs text-[#445369] dark:text-[#B4C8E6] leading-relaxed font-medium">
                   Sağ üstteki <strong>Super okulGO</strong> butonundan Super okulGO kodunu doğrulayan hesaplar ile <strong>Ligler sıralamasında 1. olan şampiyonlar</strong> (1 aylık) <strong>okulGO Pro</strong> statüsüne sahiptir ve sistem üzerinden dosya (PDF, föy, deneme) yükleyebilirler.
                 </p>
               </div>
@@ -252,7 +252,7 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-4 bg-slate-50 dark:bg-[#111827] border-t border-slate-200 dark:border-[#1F2A3E] flex items-center justify-between gap-3">
+        <div className="px-6 py-4 bg-[#EFF4FF] dark:bg-[#111827] border-t border-[#C4D1E6] dark:border-[#1F2A3E] flex items-center justify-between gap-3">
           {onOpenPlansPage ? (
             <button
               type="button"
@@ -262,14 +262,14 @@ export const SubscriptionModal: React.FC<SubscriptionModalProps> = ({
               Pro ve Plus Planları Rehberini Gör →
             </button>
           ) : (
-            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+            <span className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
               okulGO Sonsuz Eğitim Desteği
             </span>
           )}
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold rounded-full transition-colors cursor-pointer shrink-0 shadow-md"
+            className="px-5 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold rounded-full transition-colors cursor-pointer shrink-0 shadow-none"
           >
             Tamam
           </button>

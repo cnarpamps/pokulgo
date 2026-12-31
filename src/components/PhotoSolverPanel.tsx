@@ -323,7 +323,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
       <section className="rounded-[28px] soft-glass-card p-4 sm:p-6 relative overflow-hidden">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-none">
               <Camera className="w-6 h-6 sm:w-7 sm:h-7" />
             </div>
             <div className="min-w-0 space-y-1">
@@ -336,10 +336,10 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
                   {selectedGrade}
                 </span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight">
                 Fotoğraflı Soru Çözücü
               </h1>
-              <p className="text-xs sm:text-[13px] font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-xs sm:text-[13px] font-medium text-[#445369] dark:text-[#B4C8E6] leading-relaxed">
                 Sorunun fotoğrafını çek veya yükle; okulGO yalnızca seçtiğin sınıf düzeyine uygun Maarif yöntemleriyle adım adım anlatsın.
               </p>
             </div>
@@ -349,7 +349,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
             <button
               type="button"
               onClick={() => setShowHistory((prev) => !prev)}
-              className="self-start sm:self-center px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+              className="self-start sm:self-center px-3.5 py-2 min-h-[44px] sm:min-h-[38px] rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] inline-flex items-center gap-1.5 cursor-pointer shrink-0"
             >
               <History className="w-4 h-4 text-[#0D84FF]" />
               <span>Son Çözümler ({history.length})</span>
@@ -362,7 +362,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
       {showHistory && history.length > 0 && (
         <section className="rounded-[26px] soft-glass-card p-4 space-y-2.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h2 className="text-xs font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
               Son Çözdüğün Sorular
             </h2>
             <button
@@ -401,10 +401,10 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
                     {new Date(item.createdAt).toLocaleDateString('tr-TR')}
                   </span>
                 </div>
-                <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                <div className="text-xs font-bold text-[#0D1B2A] dark:text-white truncate">
                   {item.detectedTopic}
                 </div>
-                <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300 line-clamp-1">
+                <div className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] line-clamp-1">
                   Cevap: {item.finalAnswer}
                 </div>
               </button>
@@ -418,7 +418,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
         {/* Step 1: Grade Level Selector */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
               1. Hangi Sınıf Seviyesine Göre Çözülsün?
             </label>
             <span className="text-[11px] font-semibold text-[#0D84FF] dark:text-sky-400">
@@ -436,8 +436,8 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
                   onClick={() => setSelectedGrade(g.grade)}
                   className={`min-h-[44px] px-3 py-2.5 rounded-2xl text-xs font-bold transition-all cursor-pointer flex items-center justify-center gap-1.5 ${
                     active
-                      ? 'bg-[#0D84FF] text-white shadow-md'
-                      : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                      ? 'bg-[#0D84FF] text-white shadow-none'
+                      : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                   }`}
                 >
                   <GraduationCap className="w-4 h-4 shrink-0" />
@@ -447,7 +447,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
             })}
           </div>
 
-          <div className="px-3.5 py-2.5 rounded-2xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-[11.5px] font-medium text-slate-700 dark:text-slate-200 flex items-start gap-2">
+          <div className="px-3.5 py-2.5 rounded-2xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-[11.5px] font-medium text-[#283B54] dark:text-[#E2EBFA] flex items-start gap-2">
             <BookOpen className="w-4 h-4 text-[#0D84FF] dark:text-sky-400 shrink-0 mt-0.5" />
             <span>
               <strong className="font-bold text-[#0D84FF] dark:text-sky-300">{activeGradeMeta.grade}:</strong>{' '}
@@ -458,7 +458,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
 
         {/* Step 2: Question Photo Capture / Upload */}
         <div className="space-y-2.5">
-          <label className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+          <label className="text-xs font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block">
             2. Soru Fotoğrafı Yükle veya Kamerayla Çek
           </label>
 
@@ -480,7 +480,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
           />
 
           {previewUrl ? (
-            <div className="relative rounded-3xl overflow-hidden border border-slate-200 dark:border-[#26354E] bg-slate-100 dark:bg-[#111827] p-3 space-y-3">
+            <div className="relative rounded-3xl overflow-hidden border border-[#C4D1E6] dark:border-[#26354E] bg-[#E8F0FE] dark:bg-[#111827] p-3 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="px-3 py-1 rounded-full bg-emerald-100 dark:bg-[#133227] text-emerald-700 dark:text-emerald-300 text-xs font-bold inline-flex items-center gap-1.5">
                   <CheckCircle2 className="w-3.5 h-3.5" />
@@ -490,7 +490,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => cameraInputRef.current?.click()}
-                    className="px-3 py-1.5 min-h-[38px] rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+                    className="px-3 py-1.5 min-h-[38px] rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <Camera className="w-3.5 h-3.5 text-[#0D84FF]" />
                     <span>Yeniden Çek</span>
@@ -529,17 +529,17 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
               className={`rounded-3xl border-2 border-dashed p-5 sm:p-7 text-center transition-colors space-y-4 ${
                 isDragging
                   ? 'border-[#0D84FF] bg-sky-50 dark:bg-[#173054]'
-                  : 'border-slate-300 dark:border-[#2D4060] bg-slate-50 dark:bg-[#111827]'
+                  : 'border-[#A8BBD6] dark:border-[#2D4060] bg-[#EFF4FF] dark:bg-[#111827]'
               }`}
             >
               <div className="w-12 h-12 mx-auto rounded-2xl bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400 flex items-center justify-center">
                 <ImagePlus className="w-6 h-6" />
               </div>
               <div className="space-y-1">
-                <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                   Test kitabı, defter veya ekran görüntüsü ekle
                 </p>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Telefondan doğrudan kamera açabilir, galeriden seçebilir veya bilgisayardan Ctrl+V ile yapıştırabilirsin.
                 </p>
               </div>
@@ -547,7 +547,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => cameraInputRef.current?.click()}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer shadow-md"
+                  className="min-h-[44px] px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer shadow-none"
                 >
                   <Camera className="w-4 h-4" />
                   <span>Kamerayla Fotoğraf Çek</span>
@@ -555,7 +555,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => galleryInputRef.current?.click()}
-                  className="min-h-[44px] px-5 py-2.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="min-h-[44px] px-5 py-2.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Upload className="w-4 h-4 text-[#0D84FF]" />
                   <span>Galeriden / Dosyadan Seç</span>
@@ -568,7 +568,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
         {/* Step 3: Optional Subject & Student Note */}
         <div className="space-y-3">
           <div className="space-y-1.5">
-            <label className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+            <label className="text-xs font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block">
               3. Ders (İsteğe Bağlı)
             </label>
             <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
@@ -582,7 +582,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
                   className={`min-h-[38px] px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer transition-colors shrink-0 ${
                     active
                       ? 'bg-[#0D84FF] text-white shadow-xs'
-                      : 'soft-glass-sub text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                      : 'soft-glass-sub text-[#283B54] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                   }`}
                 >
                   {subj}
@@ -595,7 +595,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
         <div className="space-y-1.5">
           <label
             htmlFor="solver-student-note"
-            className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 block"
+            className="text-xs font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block"
           >
             Takıldığın Yer veya Ek Not (İsteğe Bağlı)
           </label>
@@ -606,7 +606,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
             onChange={(e) => setStudentNote(e.target.value)}
             maxLength={600}
             placeholder="Örn: C şıkkını nasıl bulduğumuzu anlamadım veya bu soruyu yazılıya göre anlat..."
-            className="w-full px-4 py-3 rounded-2xl soft-glass-sub text-xs sm:text-[13px] font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0D84FF] resize-none"
+            className="w-full px-4 py-3 rounded-2xl soft-glass-sub text-xs sm:text-[13px] font-medium text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0D84FF] resize-none"
           />
         </div>
       </div>
@@ -622,7 +622,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
         <button
           type="submit"
           disabled={isSolving || (!imageBase64 && studentNote.trim().length < 8)}
-          className="min-h-[48px] px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed shadow-lg"
+          className="min-h-[48px] px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 text-white text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed shadow-none"
         >
           {isSolving ? (
             <>
@@ -645,7 +645,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
               setStudentNote('');
               handleClearImage();
             }}
-            className="min-h-[44px] px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            className="min-h-[44px] px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] inline-flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>Yeni Soru Sor</span>
@@ -661,7 +661,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
         className="rounded-[30px] soft-glass-card p-4 sm:p-6 space-y-5 border border-[#0D84FF]"
       >
         {/* Meta Badges */}
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-[#26354E]">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#C4D1E6] dark:border-[#26354E]">
           <div className="flex flex-wrap items-center gap-2">
             <span className="px-3 py-1 rounded-full bg-[#0D84FF] text-white text-xs font-bold">
               {result.grade}
@@ -669,7 +669,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
             <span className="px-3 py-1 rounded-full bg-indigo-100 dark:bg-[#231C3A] text-indigo-700 dark:text-indigo-300 text-xs font-bold">
               {result.detectedSubject}
             </span>
-            <span className="px-3 py-1 rounded-full soft-glass-sub text-slate-700 dark:text-slate-200 text-xs font-bold">
+            <span className="px-3 py-1 rounded-full soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] text-xs font-bold">
               {result.detectedTopic}
             </span>
           </div>
@@ -681,10 +681,10 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
         {/* Extracted Question */}
         {result.extractedQuestion && (
           <div className="rounded-2xl soft-glass-sub p-3.5 sm:p-4 space-y-1">
-            <div className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
               Sorunun Özeti
             </div>
-            <p className="text-xs sm:text-[13px] font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
+            <p className="text-xs sm:text-[13px] font-medium text-[#16263D] dark:text-[#E2EBFA] leading-relaxed">
               {result.extractedQuestion}
             </p>
           </div>
@@ -717,7 +717,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
               </button>
             </div>
             {showHint && (
-              <p className="text-xs font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
+              <p className="text-xs font-medium text-[#16263D] dark:text-[#E2EBFA] leading-relaxed">
                 {result.hintBeforeSolution}
               </p>
             )}
@@ -726,7 +726,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
 
         {/* Step-by-Step Solution Cards */}
         <div className="space-y-3">
-          <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
             Adım Adım Çözüm ({result.steps.length} Adım)
           </h2>
           <div className="space-y-2.5">
@@ -739,10 +739,10 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
                   {step.stepNumber || idx + 1}
                 </div>
                 <div className="min-w-0 flex-1 space-y-1.5">
-                  <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+                  <div className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                     {step.title}
                   </div>
-                  <p className="text-xs sm:text-[13px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line">
+                  <p className="text-xs sm:text-[13px] font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed whitespace-pre-line">
                     {step.explanation}
                   </p>
                   {step.mathOrKeyExpression && (
@@ -766,7 +766,7 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
               <div className="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                 Doğru Sonuç
               </div>
-              <div className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+              <div className="text-base sm:text-lg font-extrabold text-[#0D1B2A] dark:text-white">
                 {result.finalAnswer}
               </div>
             </div>
@@ -786,8 +786,8 @@ export const PhotoSolverPanel: React.FC<PhotoSolverPanelProps> = ({
 
         {/* Common Mistake & Exam Tip */}
         {result.commonMistakeWarning && (
-          <div className="rounded-2xl bg-violet-50 dark:bg-[#231C3A] border border-violet-300 dark:border-violet-700 p-3.5 flex items-start gap-2.5 text-xs font-medium text-slate-700 dark:text-slate-200">
-            <Sparkles className="w-4 h-4 text-violet-600 dark:text-violet-400 shrink-0 mt-0.5" />
+          <div className="rounded-2xl bg-violet-50 dark:bg-[#231C3A] border border-violet-300 dark:border-violet-700 p-3.5 flex items-start gap-2.5 text-xs font-medium text-[#283B54] dark:text-[#E2EBFA]">
+            <Sparkles className="w-4 h-4 text-[#0B57D0] dark:text-[#A8C7FA] shrink-0 mt-0.5" />
             <div>
               <strong className="font-bold text-violet-700 dark:text-violet-300">
                 Dikkat &amp; Sınav Püf Noktası:{' '}

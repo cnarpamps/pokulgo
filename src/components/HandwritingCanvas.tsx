@@ -941,7 +941,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
             </button>
 
             <div className="min-w-0">
-              <div className="text-[11px] font-bold text-slate-800 dark:text-slate-100 truncate">
+              <div className="text-[11px] font-bold text-[#16263D] dark:text-[#E2EBFA] truncate">
                 {liveMode
                   ? 'Yazmaya başla; durduğunda AI en yakın fontla kelimeyi düzeltir'
                   : 'Açtığında yazdığın kelimeler otomatik algılanıp en yakın fonta çevrilir'}
@@ -973,7 +973,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
 
         {/* Matched Font Picker Strip */}
         <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
-          <span className="text-[10.5px] font-bold text-slate-500 dark:text-slate-400 whitespace-nowrap inline-flex items-center gap-1 mr-1">
+          <span className="text-[10.5px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] whitespace-nowrap inline-flex items-center gap-1 mr-1">
             <Sparkles className="w-3 h-3 text-[#0D84FF]" />
             Font:
           </span>
@@ -988,7 +988,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
                 className={`px-3 py-1 rounded-full text-xs border whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   isActive
                     ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-[#0D84FF]'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
                 }`}
                 style={{ fontFamily: font.cssFamily, fontWeight: 600 }}
               >
@@ -1008,7 +1008,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
               className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 tool === 'pen'
                   ? 'bg-[#0D84FF] text-white shadow-sm'
-                  : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/10'
+                  : 'text-[#283B54] dark:text-[#E2EBFA] hover:bg-white/70 dark:hover:bg-white/10'
               }`}
             >
               <PenTool className="w-3.5 h-3.5" />
@@ -1022,7 +1022,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
               className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 tool === 'highlighter'
                   ? 'bg-amber-500 text-white shadow-sm'
-                  : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/10'
+                  : 'text-[#283B54] dark:text-[#E2EBFA] hover:bg-white/70 dark:hover:bg-white/10'
               }`}
             >
               <Highlighter className="w-3.5 h-3.5" />
@@ -1036,14 +1036,14 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
               className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
                 tool === 'eraser'
                   ? 'bg-rose-500 text-white shadow-sm'
-                  : 'text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/10'
+                  : 'text-[#283B54] dark:text-[#E2EBFA] hover:bg-white/70 dark:hover:bg-white/10'
               }`}
             >
               <Eraser className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">Silgi</span>
             </button>
 
-            <span className="h-5 w-px bg-slate-300/60 dark:bg-slate-600/60 mx-0.5 hidden sm:inline-block" />
+            <span className="h-5 w-px bg-[#C4D1E6]/60 dark:bg-slate-600/60 mx-0.5 hidden sm:inline-block" />
 
             <div className="flex items-center gap-1.5 px-1.5">
               {INK_COLORS.map((c) => {
@@ -1060,7 +1060,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
                     className={`w-5 h-5 rounded-full cursor-pointer border transition-transform ${
                       active
                         ? 'scale-110 ring-2 ring-offset-1 ring-[#0D84FF] border-white'
-                        : 'border-slate-300 dark:border-slate-500 hover:scale-105'
+                        : 'border-[#A8BBD6] dark:border-slate-500 hover:scale-105'
                     }`}
                     style={{ backgroundColor: isDark ? c.darkDisplay : c.key }}
                   />
@@ -1068,7 +1068,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
               })}
             </div>
 
-            <span className="h-5 w-px bg-slate-300/60 dark:bg-slate-600/60 mx-0.5 hidden md:inline-block" />
+            <span className="h-5 w-px bg-[#C4D1E6]/60 dark:bg-slate-600/60 mx-0.5 hidden md:inline-block" />
 
             <div className="flex items-center gap-1">
               {WIDTH_PRESETS.map((w) => (
@@ -1096,7 +1096,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <div className="flex items-center gap-0.5 p-0.5 rounded-full bg-white/60 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+            <div className="flex items-center gap-0.5 p-0.5 rounded-full bg-white/60 dark:bg-[#1D2A44]/60 border border-[#C4D1E6]/70 dark:border-[#2E4163]/70">
               {(
                 [
                   { id: 'lined', label: 'Çizgili', icon: AlignJustify },
@@ -1113,7 +1113,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
                   className={`p-1.5 rounded-full cursor-pointer transition-colors ${
                     paperStyle === id
                       ? 'bg-[#0D84FF] text-white'
-                      : 'text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                      : 'text-[#5A6D88] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -1126,7 +1126,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
               onClick={handleUndo}
               disabled={undoStack.length === 0 && strokes.length === 0}
               title="Geri Al"
-              className="p-2 rounded-full text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-40 cursor-pointer"
+              className="p-2 rounded-full text-[#283B54] dark:text-[#E2EBFA] hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-40 cursor-pointer"
             >
               <Undo2 className="w-3.5 h-3.5" />
             </button>
@@ -1136,7 +1136,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
               onClick={handleRedo}
               disabled={redoStack.length === 0}
               title="İleri Al"
-              className="p-2 rounded-full text-slate-700 dark:text-slate-200 hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-40 cursor-pointer"
+              className="p-2 rounded-full text-[#283B54] dark:text-[#E2EBFA] hover:bg-white/70 dark:hover:bg-white/10 disabled:opacity-40 cursor-pointer"
             >
               <Redo2 className="w-3.5 h-3.5" />
             </button>
@@ -1158,7 +1158,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
           className={`relative w-full ${heightClass} rounded-[26px] border-2 ${
             liveMode
               ? 'border-emerald-400/80 dark:border-emerald-600/80'
-              : 'border-slate-200/90 dark:border-[#26354E]'
+              : 'border-[#C4D1E6]/90 dark:border-[#26354E]'
           } overflow-hidden shadow-inner select-none transition-colors`}
         >
           <canvas
@@ -1178,7 +1178,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
               <div className="w-12 h-12 rounded-2xl bg-sky-50/90 dark:bg-[#1D2A42]/90 text-[#0D84FF] flex items-center justify-center border border-sky-200/70 dark:border-[#2D4060]">
                 <PenTool className="w-5 h-5" />
               </div>
-              <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+              <p className="text-xs sm:text-sm font-bold text-[#445369] dark:text-[#B4C8E6]">
                 {liveMode
                   ? 'El yazısı düzeltme açık — bir kelime yaz ve bekle!'
                   : 'Kalem, parmak veya fare ile buraya yazmaya başla'}
@@ -1191,7 +1191,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
 
           {/* Live AI processing indicator */}
           {(isProcessingLiveChunk || liveStatusText || shapeToast) && (
-            <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-slate-900/85 dark:bg-white/95 text-white dark:text-slate-900 text-[11px] font-bold shadow-lg inline-flex items-center gap-1.5 whitespace-nowrap max-w-[92%] truncate">
+            <div className="pointer-events-none absolute top-3 left-1/2 -translate-x-1/2 px-3.5 py-1.5 rounded-full bg-slate-900/85 dark:bg-white/95 text-white dark:text-slate-900 text-[11px] font-bold shadow-none inline-flex items-center gap-1.5 whitespace-nowrap max-w-[92%] truncate">
               {isProcessingLiveChunk ? (
                 <>
                   <Loader2 className="w-3 h-3 animate-spin text-emerald-400 dark:text-emerald-600 shrink-0" />
@@ -1222,7 +1222,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
                       ? `Algılanan: "${item.rawText}" → "${item.text}"`
                       : item.text
                   }
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-white max-w-[200px]"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/80 dark:bg-[#1D2A44]/80 border border-[#C4D1E6] dark:border-[#2E4163] text-xs font-semibold text-[#16263D] dark:text-white max-w-[200px]"
                   style={{ fontFamily: activeFontMeta.cssFamily }}
                 >
                   <span className="truncate">{item.text}</span>
@@ -1250,7 +1250,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
 
         {/* Bottom Actions */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 p-3 rounded-3xl soft-glass-sub">
-          <label className="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-700 dark:text-slate-200 cursor-pointer select-none px-2.5 py-1.5 rounded-full bg-white/60 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/70">
+          <label className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#283B54] dark:text-[#E2EBFA] cursor-pointer select-none px-2.5 py-1.5 rounded-full bg-white/60 dark:bg-[#1D2A44]/60 border border-[#C4D1E6]/70 dark:border-[#2E4163]/70">
             <input
               type="checkbox"
               checked={autoStraighten}
@@ -1272,7 +1272,7 @@ export const HandwritingCanvas = forwardRef<HandwritingCanvasHandle, Handwriting
               type="button"
               onClick={() => photoInputRef.current?.click()}
               disabled={isCorrectingAi}
-              className="px-3.5 py-2 rounded-full soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
+              className="px-3.5 py-2 rounded-full soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-50 transition-colors"
             >
               <Camera className="w-3.5 h-3.5 text-[#0D84FF]" />
               <span>Defter Fotoğrafı</span>

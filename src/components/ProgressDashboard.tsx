@@ -76,12 +76,12 @@ function HoursTooltip({ active, payload, label }: any) {
   if (!active || !payload || !payload.length) return null;
   const fullDay = payload[0]?.payload?.fullDay || label;
   return (
-    <div className="rounded-2xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] shadow-xl text-slate-900 dark:text-white px-3.5 py-2.5 text-xs space-y-1">
+    <div className="rounded-2xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] shadow-none text-[#0D1B2A] dark:text-white px-3.5 py-2.5 text-xs space-y-1">
       <div className="font-bold text-[#0D84FF] dark:text-sky-400">{fullDay}</div>
       {payload.map((entry: any) => (
         <div key={entry.dataKey} className="flex items-center justify-between gap-4 tabular-nums">
-          <span className="font-medium text-slate-500 dark:text-slate-400">{entry.name}:</span>
-          <span className="font-bold text-slate-900 dark:text-white">{entry.value} sa</span>
+          <span className="font-medium text-[#5A6D88] dark:text-[#9FB0CC]">{entry.name}:</span>
+          <span className="font-bold text-[#0D1B2A] dark:text-white">{entry.value} sa</span>
         </div>
       ))}
     </div>
@@ -93,12 +93,12 @@ function SubjectTooltip({ active, payload }: any) {
   const item = payload[0]?.payload;
   if (!item) return null;
   return (
-    <div className="rounded-2xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] shadow-xl text-slate-900 dark:text-white px-3.5 py-2.5 text-xs space-y-1">
+    <div className="rounded-2xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] shadow-none text-[#0D1B2A] dark:text-white px-3.5 py-2.5 text-xs space-y-1">
       <div className="font-bold text-[#0D84FF] dark:text-sky-400">{item.subject}</div>
-      <div className="tabular-nums font-bold text-slate-900 dark:text-white">
+      <div className="tabular-nums font-bold text-[#0D1B2A] dark:text-white">
         Konu Başarısı: %{item.basariYuzdesi}
       </div>
-      <div className="tabular-nums font-medium text-slate-500 dark:text-slate-400">
+      <div className="tabular-nums font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
         Tamamlanan Konu: {item.tamamlananKonu} / {item.toplamKonu}
       </div>
     </div>
@@ -190,7 +190,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
             <BarChart3 className="w-4 h-4" />
             <span>Haftalık Performans &amp; Konu Analizi</span>
           </div>
-          <h2 className="hyper-title text-xl sm:text-[26px] text-slate-900 dark:text-white tracking-tight">
+          <h2 className="hyper-title text-xl sm:text-[26px] text-[#0D1B2A] dark:text-white tracking-tight">
             İlerleme Takip Paneli
           </h2>
         </div>
@@ -199,7 +199,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
           <button
             type="button"
             onClick={() => handleQuickAddStudy(30)}
-            className="px-4.5 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer rounded-full transition-colors shadow-md whitespace-nowrap"
+            className="px-4.5 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer rounded-full transition-colors shadow-none whitespace-nowrap"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Bugüne +30 dk Ekle ({todayName})</span>
@@ -210,7 +210,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
               type="button"
               onClick={handleResetLog}
               title="Haftalık çalışma kaydını sıfırla"
-              className="px-4 py-2 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer rounded-full transition-colors"
+              className="px-4 py-2 soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white text-xs font-bold inline-flex items-center gap-1 cursor-pointer rounded-full transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" />
               <span>Sıfırla</span>
@@ -223,12 +223,12 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
       <div className="soft-glass-card rounded-[30px] overflow-hidden">
         <div className="p-4 sm:p-7 space-y-5 sm:space-y-6">
         {/* 4 KPI Summary Cells */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 pb-4 sm:pb-5 border-b border-slate-200 dark:border-[#1F2A3E]">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 pb-4 sm:pb-5 border-b border-[#C4D1E6] dark:border-[#1F2A3E]">
           <div className="p-3.5 sm:p-4 rounded-3xl soft-glass-sub space-y-1">
-            <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+            <span className="text-[10.5px] sm:text-[11px] font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block">
               Haftalık Planlanan
             </span>
-            <span className="text-xl sm:text-3xl text-slate-900 dark:text-white block hyper-num">
+            <span className="text-xl sm:text-3xl text-[#0D1B2A] dark:text-white block hyper-num">
               {totalPlannedHours} sa
             </span>
           </div>
@@ -264,13 +264,13 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
         {/* Empty State Guide */}
         {!currentSchedule && totalStudiedHours === 0 && completedTopics === 0 && (
           <div className="rounded-3xl soft-glass-sub p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+            <p className="text-xs text-[#445369] dark:text-[#B4C8E6] leading-relaxed font-medium">
               Henüz planlı çalışma veya konu verin yok. Program oluşturduğunda, Pomodoro oturumu tamamladığında veya Maarif oyunlarını oynadığında grafiklerin otomatik dolacak!
             </p>
             <button
               type="button"
               onClick={() => onNavigate('creator')}
-              className="px-4.5 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer rounded-full shadow-md whitespace-nowrap transition-colors"
+              className="px-4.5 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer rounded-full shadow-none whitespace-nowrap transition-colors"
             >
               <CalendarPlus className="w-3.5 h-3.5" />
               <span>İlk Programı Kur</span>
@@ -285,7 +285,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <Clock className="w-4 h-4 text-[#0D84FF] dark:text-sky-400 shrink-0" />
-                <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+                <h3 className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                   Haftalık Çalışma Saatleri (Pzt – Paz)
                 </h3>
               </div>
@@ -297,7 +297,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
                   className={`px-3 py-1 rounded-full cursor-pointer transition-colors font-bold ${
                     chartType === 'bar'
                       ? 'bg-[#0D84FF] text-white'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      : 'text-[#5A6D88] dark:text-[#9FB0CC] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Çubuk
@@ -308,7 +308,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
                   className={`px-3 py-1 rounded-full cursor-pointer transition-colors font-bold ${
                     chartType === 'area'
                       ? 'bg-[#0D84FF] text-white'
-                      : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                      : 'text-[#5A6D88] dark:text-[#9FB0CC] hover:text-slate-900 dark:hover:text-white'
                   }`}
                 >
                   Alan
@@ -394,11 +394,11 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
                 <CheckCircle2 className="w-4 h-4 text-[#0D84FF] dark:text-sky-400 shrink-0" />
-                <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+                <h3 className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                   Derslere Göre Konu Başarısı (%)
                 </h3>
               </div>
-              <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                 {activeGrade}
               </span>
             </div>
@@ -447,9 +447,9 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
 
         {/* Topic-Level Success Explorer */}
         {activeSubjectDetail && (
-          <div className="pt-5 border-t border-slate-200 dark:border-[#1F2A3E] space-y-3.5">
+          <div className="pt-5 border-t border-[#C4D1E6] dark:border-[#1F2A3E] space-y-3.5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
                 Konulara Göre Başarı Detayı:
               </span>
               <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
@@ -461,7 +461,7 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
                     className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold whitespace-nowrap shrink-0 cursor-pointer border transition-colors ${
                       activeSubjectDetail.subject === s.subject
                         ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                        : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:border-[#0D84FF]'
+                        : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:border-[#0D84FF]'
                     }`}
                   >
                     {s.shortSubject} (%{s.basariYuzdesi})
@@ -478,14 +478,14 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
                 >
                   <div className="min-w-0 flex-1 space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="text-slate-900 dark:text-white font-bold truncate">
+                      <span className="text-[#0D1B2A] dark:text-white font-bold truncate">
                         {topic.topicName}
                       </span>
                       <span className="text-[#0D84FF] dark:text-sky-400 font-extrabold tabular-nums shrink-0">
                         %{topic.masteryPercent}
                       </span>
                     </div>
-                    <div className="h-2.5 rounded-full bg-slate-200 dark:bg-[#151F32] overflow-hidden">
+                    <div className="h-2.5 rounded-full bg-[#DCE7FA] dark:bg-[#151F32] overflow-hidden">
                       <div
                         className="h-full bg-[#0D84FF] rounded-full transition-all duration-300"
                         style={{ width: `${topic.masteryPercent}%` }}
@@ -518,13 +518,13 @@ export const ProgressDashboard: React.FC<ProgressDashboardProps> = ({
                       type="button"
                       onClick={onOpenAuth}
                       title="Oyunları açmak için kayıt ol veya giriş yap"
-                      className="px-3.5 py-1.5 rounded-full soft-glass-card hover:bg-[#0D84FF] text-slate-600 dark:text-slate-300 hover:text-white text-[10px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
+                      className="px-3.5 py-1.5 rounded-full soft-glass-card hover:bg-[#0D84FF] text-[#445369] dark:text-[#B4C8E6] hover:text-white text-[10px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors"
                     >
                       <Lock className="w-2.5 h-2.5" />
                       <span>Kayıt Özel</span>
                     </button>
                   ) : (
-                    <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 shrink-0">
+                    <span className="text-[10px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] shrink-0">
                       {topic.scheduledDone ? 'Planlandı' : 'Bekliyor'}
                     </span>
                   )}

@@ -468,11 +468,11 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
               <FileCheck2 className="w-4 h-4 shrink-0" />
               <span>Yazılı Provası Tamamlandı!</span>
             </span>
-            <h2 className="hyper-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-tight">
+            <h2 className="hyper-title text-2xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white leading-tight">
               {activeProvaExam.title} · %{pct} Hazırsın
             </h2>
-            <p className="text-sm font-medium text-slate-600 dark:text-slate-300 tabular-nums">
-              {provaQuestions.length} sorudan <strong className="text-slate-900 dark:text-white font-bold">{scoreCorrect}</strong> tanesini doğru yanıtladın.
+            <p className="text-sm font-medium text-[#445369] dark:text-[#B4C8E6] tabular-nums">
+              {provaQuestions.length} sorudan <strong className="text-[#0D1B2A] dark:text-white font-bold">{scoreCorrect}</strong> tanesini doğru yanıtladın.
             </p>
 
             <div className="text-left space-y-2.5 max-h-80 overflow-y-auto pr-1">
@@ -487,13 +487,13 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                         : 'bg-rose-50 dark:bg-[#3A1624] border-rose-200 dark:border-rose-700'
                     }`}
                   >
-                    <div className="font-bold text-slate-900 dark:text-white mb-1">
+                    <div className="font-bold text-[#0D1B2A] dark:text-white mb-1">
                       {idx + 1}. {q.prompt}
                     </div>
                     <div className="text-emerald-700 dark:text-emerald-300 font-bold">
                       Doğru Yanıt: {q.options[q.correctIndex]}
                     </div>
-                    <p className="text-slate-600 dark:text-slate-300 font-medium mt-1">{q.explanation}</p>
+                    <p className="text-[#445369] dark:text-[#B4C8E6] font-medium mt-1">{q.explanation}</p>
                   </div>
                 );
               })}
@@ -503,7 +503,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
               <button
                 type="button"
                 onClick={() => startYaziliProva(activeProvaExam)}
-                className="px-5 py-3 rounded-full bg-orange-500 hover:bg-orange-600 shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                className="px-5 py-3 rounded-full bg-orange-500 hover:bg-orange-600 shadow-none text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Yeni Prova Oluştur</span>
@@ -511,7 +511,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
               <button
                 type="button"
                 onClick={() => setActiveProvaExam(null)}
-                className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs sm:text-sm font-bold cursor-pointer transition-colors whitespace-nowrap shrink-0"
               >
                 Yazılı Takvimine Dön
               </button>
@@ -527,7 +527,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
           <button
             type="button"
             onClick={() => setActiveProvaExam(null)}
-            className="text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#0D84FF] cursor-pointer transition-colors"
+            className="text-xs font-bold text-[#445369] dark:text-[#B4C8E6] hover:text-[#0D84FF] cursor-pointer transition-colors"
           >
             ← Yazılı Haftasına Dön
           </button>
@@ -540,7 +540,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
           <div className="text-xs font-bold uppercase tracking-wider text-[#0D84FF] dark:text-sky-400">
             {currentQ.subject} · {currentQ.topicName}
           </div>
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+          <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white leading-relaxed">
             {currentQ.prompt}
           </h3>
 
@@ -565,7 +565,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                         : isPicked
                         ? 'bg-rose-50 dark:bg-[#3A1624] border-rose-500 text-rose-600 dark:text-rose-300'
                         : 'soft-glass-sub text-slate-400 dark:text-slate-500'
-                      : 'soft-glass-sub hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42] text-slate-900 dark:text-white'
+                      : 'soft-glass-sub hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42] text-[#0D1B2A] dark:text-white'
                   }`}
                 >
                   {opt}
@@ -576,7 +576,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
 
           {picked !== undefined && (
             <div className="rounded-3xl soft-glass-sub p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div className="flex items-start gap-2.5 text-xs font-medium text-slate-800 dark:text-slate-100">
+              <div className="flex items-start gap-2.5 text-xs font-medium text-[#16263D] dark:text-[#E2EBFA]">
                 {picked === currentQ.correctIndex ? (
                   <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
                 ) : (
@@ -593,7 +593,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                     setProvaIdx((i) => i + 1);
                   }
                 }}
-                className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+                className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs font-bold inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
               >
                 <span>{provaIdx + 1 >= provaQuestions.length ? 'Sonucu Gör' : 'Sonraki Soru'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1108,20 +1108,20 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
             onSubmit={handleAddExam}
             className="lg:col-span-5 rounded-[30px] soft-glass-card p-5 sm:p-6 space-y-4"
           >
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-lg font-bold text-[#0D1B2A] dark:text-white flex items-center gap-2">
               <Plus className="w-5 h-5 text-[#0D84FF]" />
               <span>Yeni Yazılı Tarihi Ekle</span>
             </h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                   Ders
                 </label>
                 <select
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
-                  className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
                 >
                   {subjectsList.map((s) => (
                     <option key={s} value={s}>
@@ -1132,20 +1132,20 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
               </div>
 
               <div>
-                <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
+                <label className="text-[11px] font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                   Yazılı Tarihi
                 </label>
                 <input
                   type="date"
                   value={examDate}
                   onChange={(e) => setExamDate(e.target.value)}
-                  className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
+              <label className="text-[11px] font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                 Sınav Başlığı (ör. 1. Dönem 2. Matematik Yazılısı)
               </label>
               <input
@@ -1153,12 +1153,12 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder={`${subject} 1. Yazılı Sınavı`}
-                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-medium text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
               />
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block">
                 Sınav Konularını Seç ({activeGrade})
               </span>
               <div className="flex flex-wrap gap-1.5">
@@ -1172,7 +1172,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                       className={`px-3.5 py-1.5 rounded-full text-[11px] font-bold cursor-pointer border transition-colors ${
                         picked
                           ? 'bg-sky-50 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 border-[#0D84FF]'
-                          : 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                          : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6]'
                       }`}
                     >
                       {topic}
@@ -1185,7 +1185,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
             <button
               type="submit"
               disabled={creating}
-              className="w-full py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:bg-slate-400 dark:disabled:bg-slate-700"
+              className="w-full py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors disabled:bg-slate-400 dark:disabled:bg-slate-700"
             >
               <Sparkles className="w-4 h-4" />
               <span>{creating ? 'Hazırlanıyor...' : 'Geri Sayım & Kısa Tekrar Planı Kur'}</span>
@@ -1197,10 +1197,10 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
             {sortedExams.length === 0 ? (
               <div className="rounded-[30px] soft-glass-card p-10 text-center space-y-3">
                 <BookOpen className="w-10 h-10 text-[#0D84FF] mx-auto" />
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                <h3 className="text-lg font-bold text-[#0D1B2A] dark:text-white">
                   Henüz Yazılı Tarihi Eklenmedi
                 </h3>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+                <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] max-w-md mx-auto">
                   Soldaki formdan yaklaşan okul yazılılarını ekle; gün sayacı, otomatik çalışma adımları ve tek tıkla Yazılı Provası hemen açılsın.
                 </p>
               </div>
@@ -1232,15 +1232,15 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                             {exam.subject}
                           </span>
                           <span aria-hidden="true">·</span>
-                          <span className="text-slate-500 dark:text-slate-400 font-bold tabular-nums">
+                          <span className="text-[#5A6D88] dark:text-[#9FB0CC] font-bold tabular-nums">
                             Tarih: {exam.examDate}
                           </span>
                         </div>
-                        <h3 className="text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                        <h3 className="text-lg font-bold text-[#0D1B2A] dark:text-white leading-snug">
                           {exam.title}
                         </h3>
                         {exam.topics.length > 0 && (
-                          <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                          <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                             Konular: {exam.topics.join(', ')}
                           </p>
                         )}
@@ -1265,7 +1265,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
 
                     {/* Auto Short Review Plan Tasks */}
                     <div className="rounded-3xl soft-glass-sub p-4 space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-slate-900 dark:text-white">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-[#0D1B2A] dark:text-white">
                         <span>Otomatik Kısa Tekrar Planı</span>
                         <span className="text-emerald-700 dark:text-emerald-400 tabular-nums">
                           {doneTasks}/{exam.reviewPlan.length} Tamamlandı
@@ -1289,7 +1289,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                               className={`font-medium ${
                                 task.completed
                                   ? 'line-through text-slate-400'
-                                  : 'text-slate-700 dark:text-slate-200'
+                                  : 'text-[#283B54] dark:text-[#E2EBFA]'
                               }`}
                             >
                               <strong className="text-[#0D84FF] dark:text-sky-400 font-bold mr-1">
@@ -1321,7 +1321,7 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
                       <button
                         type="button"
                         onClick={() => startYaziliProva(exam)}
-                        className="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 shadow-md text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                        className="px-5 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] shadow-none text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
                       >
                         <FileCheck2 className="w-4 h-4" />
                         <span>Yazılı Provasını Başlat</span>

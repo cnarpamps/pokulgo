@@ -63,19 +63,19 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
   if (!schedule) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-6">
-        <div className="w-20 h-20 rounded-3xl soft-glass-sub text-[#0D84FF] dark:text-sky-400 flex items-center justify-center mx-auto shadow-md">
+        <div className="w-20 h-20 rounded-3xl soft-glass-sub text-[#0D84FF] dark:text-sky-400 flex items-center justify-center mx-auto shadow-none">
           <Calendar className="w-9 h-9" />
         </div>
-        <h2 className="hyper-title text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+        <h2 className="hyper-title text-2xl sm:text-3xl font-extrabold text-[#0D1B2A] dark:text-white">
           Henüz Bir Çalışma Programı Oluşturmadın
         </h2>
-        <p className="text-sm font-medium text-slate-600 dark:text-slate-300 max-w-md mx-auto">
+        <p className="text-sm font-medium text-[#445369] dark:text-[#B4C8E6] max-w-md mx-auto">
           Ders programını yükleyerek ve çalışma saatlerini seçerek Türkiye Yüzyılı Maarif Modeli müfredatına uyumlu 7 günlük çalışma planını oluştur.
         </p>
         <button
           type="button"
           onClick={onGoToCreator}
-          className="px-7 py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer transition-all"
+          className="px-7 py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer transition-all"
         >
           <Sparkles className="w-4 h-4" />
           <span>Hemen Program Oluştur</span>
@@ -176,17 +176,17 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
     if (s.includes('tarih') || s.includes('sosyal') || s.includes('inkılap'))
       return 'bg-rose-50 text-rose-700 dark:bg-[#3A1624] dark:text-rose-400 border-rose-200 dark:border-rose-700';
     if (s.includes('ingilizce') || s.includes('dil'))
-      return 'bg-violet-50 text-violet-700 dark:bg-[#231B3E] dark:text-violet-400 border-violet-200 dark:border-violet-700';
+      return 'bg-violet-50 text-violet-700 dark:bg-[#231B3E] dark:text-[#A8C7FA] border-violet-200 dark:border-violet-700';
     if (s.includes('din'))
       return 'bg-indigo-50 text-indigo-700 dark:bg-[#1E1F3A] dark:text-indigo-400 border-indigo-200 dark:border-indigo-700';
-    return 'bg-slate-100 text-slate-700 dark:bg-[#1D2A42] dark:text-slate-200 border-slate-200 dark:border-[#2D4060]';
+    return 'bg-[#E8F0FE] text-[#283B54] dark:bg-[#1D2A42] dark:text-[#E2EBFA] border-[#C4D1E6] dark:border-[#2D4060]';
   };
 
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-4 py-5 sm:py-8 space-y-5 sm:space-y-6">
       {/* Info Notice (if fallback motor was used) */}
       {notice && (
-        <div className="no-print p-4 bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] rounded-3xl flex items-start justify-between gap-3 text-xs font-medium text-slate-700 dark:text-slate-200 shadow-sm">
+        <div className="no-print p-4 bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] rounded-3xl flex items-start justify-between gap-3 text-xs font-medium text-[#283B54] dark:text-[#E2EBFA] shadow-sm">
           <div className="flex items-start gap-2.5">
             <Info className="w-4 h-4 text-[#0D84FF] shrink-0 mt-0.5" />
             <span className="leading-relaxed">{notice}</span>
@@ -196,7 +196,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
               type="button"
               onClick={onDismissNotice}
               aria-label="Bildirimi Kapat"
-              className="p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-[#26354E] cursor-pointer shrink-0"
+              className="p-1.5 rounded-full hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] cursor-pointer shrink-0"
             >
               <X className="w-4 h-4" />
             </button>
@@ -209,7 +209,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
         <div className="no-print soft-glass-card rounded-[28px] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2 shrink-0">
             <Calendar className="w-4 h-4 text-[#0D84FF]" />
-            <span className="text-xs font-bold text-slate-700 dark:text-slate-200 whitespace-nowrap">
+            <span className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] whitespace-nowrap">
               Kayıtlı Programlarım ({savedSchedules.length}):
             </span>
           </div>
@@ -231,11 +231,11 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                     className={`px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap cursor-pointer flex items-center gap-2 ${
                       isActive
                         ? 'text-[#0D84FF] dark:text-sky-400'
-                        : 'text-slate-600 dark:text-slate-300 hover:text-[#0D84FF] dark:hover:text-sky-400'
+                        : 'text-[#445369] dark:text-[#B4C8E6] hover:text-[#0D84FF] dark:hover:text-sky-400'
                     }`}
                   >
                     <span className="max-w-[200px] truncate">{sch.title}</span>
-                    <span className="text-[10px] text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span className="text-[10px] text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                       ({new Date(sch.createdAt).toLocaleDateString('tr-TR')})
                     </span>
                   </button>
@@ -257,10 +257,10 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
 
       {/* Main Schedule Header Card */}
       <div className="soft-glass-card rounded-[30px] p-5 sm:p-8 relative overflow-hidden">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 border-b border-slate-200 dark:border-[#26354E] pb-5 sm:pb-6">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 sm:gap-6 border-b border-[#C4D1E6] dark:border-[#26354E] pb-5 sm:pb-6">
           <div className="space-y-2">
             {/* Clean metadata row */}
-            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
               <span className="px-3 py-0.5 rounded-full soft-glass-sub text-[#0D84FF] dark:text-sky-400 font-semibold">
                 {schedule.studentGrade || user?.grade || '8. Sınıf (LGS)'}
               </span>
@@ -274,10 +274,10 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
               <span>Maarif Modeli Uyumlu</span>
             </div>
 
-            <h1 className="hyper-title text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white [text-wrap:balance]">
+            <h1 className="hyper-title text-2xl sm:text-3xl font-extrabold text-[#0D1B2A] dark:text-white [text-wrap:balance]">
               {schedule.programTitle || 'Haftalık Çalışma Programım'}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] leading-relaxed max-w-2xl">
               {schedule.summaryAdvice}
             </p>
           </div>
@@ -288,7 +288,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
               type="button"
               onClick={handlePdfDownload}
               disabled={isExportingPdf}
-              className="px-4 py-2.5 bg-[#0D84FF] hover:bg-[#006EE6] shadow-md disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 text-white text-xs sm:text-sm rounded-full font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 bg-[#0D84FF] hover:bg-[#006EE6] shadow-none disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 text-white text-xs sm:text-sm rounded-full font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
             >
               <Download className="w-4 h-4" />
               <span>{isExportingPdf ? 'PDF Hazırlanıyor...' : 'PDF Program İndir'}</span>
@@ -299,7 +299,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
               onClick={handleOptikDownload}
               disabled={isExportingOptik}
               title="Tek sayfa, birbirinden bağımsız 2 adet 15 soruluk (Test No kutulu · 4 şıklı) günlük test optik formu"
-              className="px-4 py-2.5 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 text-[#0D84FF] dark:text-sky-400 text-xs sm:text-sm rounded-full font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 text-[#0D84FF] dark:text-sky-400 text-xs sm:text-sm rounded-full font-semibold transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>{isExportingOptik ? 'Hazırlanıyor...' : '2×15 Optik Form'}</span>
@@ -319,7 +319,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             <button
               type="button"
               onClick={handlePrint}
-              className="px-4 py-2.5 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
+              className="px-4 py-2.5 soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#283B54] dark:text-[#E2EBFA] text-xs sm:text-sm font-semibold rounded-full transition-all flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0"
             >
               <Printer className="w-4 h-4" />
               <span>Yazdır</span>
@@ -341,16 +341,16 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             <span className="text-xs font-semibold text-[#0D84FF] dark:text-sky-400 block">
               Haftalık Çalışma
             </span>
-            <span className="hyper-num text-xl font-extrabold text-slate-900 dark:text-white mt-1 block tabular-nums">
+            <span className="hyper-num text-xl font-extrabold text-[#0D1B2A] dark:text-white mt-1 block tabular-nums">
               {schedule.totalWeeklyHours || 18} Saat
             </span>
           </div>
 
           <div className="p-4 bg-violet-50 dark:bg-[#231B3E] border border-violet-200 dark:border-violet-700 rounded-3xl">
-            <span className="text-xs font-semibold text-violet-700 dark:text-violet-400 block">
+            <span className="text-xs font-semibold text-violet-700 dark:text-[#A8C7FA] block">
               Pomodoro Düzeni
             </span>
-            <span className="text-sm font-bold text-slate-900 dark:text-white mt-1 block">
+            <span className="text-sm font-bold text-[#0D1B2A] dark:text-white mt-1 block">
               {schedule.pomodoroPattern || '25dk Ders + 5dk Mola'}
             </span>
           </div>
@@ -359,9 +359,9 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             <span className="text-xs font-semibold text-emerald-700 dark:text-emerald-400 block">
               Tamamlanan Görevler
             </span>
-            <span className="hyper-num text-xl font-extrabold text-slate-900 dark:text-white mt-1 block tabular-nums">
+            <span className="hyper-num text-xl font-extrabold text-[#0D1B2A] dark:text-white mt-1 block tabular-nums">
               %{progressPercent}{' '}
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
                 ({completedSlotsCount}/{totalSlotsCount})
               </span>
             </span>
@@ -371,7 +371,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             <span className="text-xs font-semibold text-amber-700 dark:text-amber-400 block">
               Öncelikli Dersler
             </span>
-            <span className="text-xs font-bold text-slate-900 dark:text-white mt-1 block truncate">
+            <span className="text-xs font-bold text-[#0D1B2A] dark:text-white mt-1 block truncate">
               {(schedule.subjectBreakdown || [])
                 .slice(0, 2)
                 .map((s) => s.subjectName)
@@ -383,7 +383,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
         {/* Clean Progress Bar */}
         <div className="mt-5 p-4 rounded-3xl soft-glass-sub space-y-2">
           <div className="flex items-center justify-between gap-2 text-xs font-semibold">
-            <div className="flex items-center gap-2 text-slate-800 dark:text-slate-200">
+            <div className="flex items-center gap-2 text-[#16263D] dark:text-[#E2EBFA]">
               <Rocket className="w-4 h-4 text-[#0D84FF]" />
               <span>Haftalık Tamamlanma Durumu</span>
             </div>
@@ -391,7 +391,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
               %{progressPercent}
             </span>
           </div>
-          <div className="relative h-2.5 rounded-full bg-slate-200 dark:bg-[#111827] overflow-hidden">
+          <div className="relative h-2.5 rounded-full bg-[#DCE7FA] dark:bg-[#111827] overflow-hidden">
             <div
               className="h-full rounded-full bg-[#0D84FF] transition-all duration-300"
               style={{ width: `${Math.max(4, progressPercent)}%` }}
@@ -416,8 +416,8 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             onClick={() => setSelectedDayIndex(-1)}
             className={`px-4 py-2 text-xs rounded-full font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
               selectedDayIndex === -1
-                ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-md'
-                : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-sky-300'
+                ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-none'
+                : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-sky-300'
             }`}
           >
             Tüm Hafta (7 Gün)
@@ -429,8 +429,8 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
               onClick={() => setSelectedDayIndex(idx)}
               className={`px-4 py-2 text-xs rounded-full font-semibold transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
                 selectedDayIndex === idx
-                  ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-md'
-                  : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-sky-300'
+                  ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-none'
+                  : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-sky-300'
               }`}
             >
               {day.dayName}
@@ -446,7 +446,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             className={`px-4 py-1.5 text-xs rounded-full font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
               viewMode === 'cards'
                 ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <LayoutGrid className="w-3.5 h-3.5" />
@@ -458,7 +458,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
             className={`px-4 py-1.5 text-xs rounded-full font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
               viewMode === 'table'
                 ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <Table2 className="w-3.5 h-3.5" />
@@ -473,7 +473,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-slate-50 dark:bg-[#111827] text-slate-700 dark:text-slate-200 text-xs font-bold border-b border-slate-200 dark:border-[#26354E]">
+                <tr className="bg-[#EFF4FF] dark:bg-[#111827] text-[#283B54] dark:text-[#E2EBFA] text-xs font-bold border-b border-[#C4D1E6] dark:border-[#26354E]">
                   <th className="py-3.5 px-4 whitespace-nowrap">Gün</th>
                   <th className="py-3.5 px-4 whitespace-nowrap">Saat</th>
                   <th className="py-3.5 px-4 whitespace-nowrap">Ders</th>
@@ -494,13 +494,13 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                         className={`cursor-pointer transition-colors ${
                           isDone
                             ? 'bg-emerald-50 dark:bg-[#133227]'
-                            : 'hover:bg-slate-100 dark:hover:bg-[#1D2A42]'
+                            : 'hover:bg-[#DCE7FA] dark:hover:bg-[#1D2A42]'
                         }`}
                       >
-                        <td className="py-3 px-4 text-slate-900 dark:text-white whitespace-nowrap font-bold">
+                        <td className="py-3 px-4 text-[#0D1B2A] dark:text-white whitespace-nowrap font-bold">
                           {day.dayName}
                         </td>
-                        <td className="py-3 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap tabular-nums">
+                        <td className="py-3 px-4 text-[#445369] dark:text-[#9FB0CC] whitespace-nowrap tabular-nums">
                           {slot.timeRange}
                         </td>
                         <td className="py-3 px-4 whitespace-nowrap">
@@ -508,10 +508,10 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                             {slot.subject}
                           </span>
                         </td>
-                        <td className={`py-3 px-4 text-slate-800 dark:text-slate-200 ${isDone ? 'line-through' : ''}`}>
+                        <td className={`py-3 px-4 text-[#16263D] dark:text-[#E2EBFA] ${isDone ? 'line-through' : ''}`}>
                           {slot.mebTopic}
                         </td>
-                        <td className="py-3 px-4 text-slate-600 dark:text-slate-400 whitespace-nowrap">
+                        <td className="py-3 px-4 text-[#445369] dark:text-[#9FB0CC] whitespace-nowrap">
                           {slot.activityType}
                         </td>
                         <td className="py-3 px-4 text-right text-[#0D84FF] dark:text-sky-400 font-bold whitespace-nowrap tabular-nums">
@@ -535,13 +535,13 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                 className="soft-glass-card rounded-[28px] overflow-hidden"
               >
                 <div className="p-4 sm:p-6 space-y-3.5 sm:space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-[#26354E] pb-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#C4D1E6] dark:border-[#26354E] pb-3">
                     <div className="flex items-center gap-2.5">
-                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                      <h3 className="text-lg font-extrabold text-[#0D1B2A] dark:text-white">
                         {day.dayName}
                       </h3>
                     </div>
-                    <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                    <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
                       &ldquo;{day.dailyMotivation}&rdquo;
                     </p>
                   </div>
@@ -571,7 +571,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                                 {isDone ? (
                                   <CheckCircle2 className="w-5 h-5 text-emerald-500 shrink-0" />
                                 ) : (
-                                  <Circle className="w-5 h-5 text-slate-400 dark:text-slate-400 shrink-0" />
+                                  <Circle className="w-5 h-5 text-slate-400 dark:text-[#9FB0CC] shrink-0" />
                                 )}
                               </button>
 
@@ -580,19 +580,19 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                                   <span className={`px-2.5 py-0.5 rounded-full border font-semibold ${badgeStyle}`}>
                                     {slot.subject}
                                   </span>
-                                  <span className="text-slate-600 dark:text-slate-300 tabular-nums">
+                                  <span className="text-[#445369] dark:text-[#B4C8E6] tabular-nums">
                                     {slot.timeRange} ({slot.durationMinutes} dk)
                                   </span>
                                   <span aria-hidden="true" className="text-slate-400 dark:text-slate-500">
                                     ·
                                   </span>
-                                  <span className="text-slate-700 dark:text-slate-200">
+                                  <span className="text-[#283B54] dark:text-[#E2EBFA]">
                                     {slot.activityType}
                                   </span>
                                 </div>
                                 <p
                                   className={`text-sm font-semibold ${
-                                    isDone ? 'line-through text-slate-500 dark:text-slate-400' : 'text-slate-900 dark:text-white'
+                                    isDone ? 'line-through text-[#5A6D88] dark:text-[#9FB0CC]' : 'text-[#0D1B2A] dark:text-white'
                                 }`}
                               >
                                 Maarif Teması: {slot.mebTopic}
@@ -616,7 +616,7 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
           <div className="w-10 h-10 rounded-2xl soft-glass-sub text-[#0D84FF] dark:text-sky-400 flex items-center justify-center">
             <BookOpen className="w-5 h-5" />
           </div>
-          <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">
             Maarif Modeli Ders Bazlı Haftalık Süre &amp; Hedef Temalar
           </h2>
         </div>
@@ -634,14 +634,14 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                 className="p-4 rounded-3xl soft-glass-sub space-y-3"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-sm font-bold text-slate-900 dark:text-white">{sb.subjectName}</h4>
+                  <h4 className="text-sm font-bold text-[#0D1B2A] dark:text-white">{sb.subjectName}</h4>
                   <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-400 tabular-nums whitespace-nowrap">
                     {sb.weeklyHours} Saat / Hafta
                   </span>
                 </div>
 
                 {/* Visual Hours Bar */}
-                <div className="h-2 w-full rounded-full bg-slate-200 dark:bg-[#111827] overflow-hidden">
+                <div className="h-2 w-full rounded-full bg-[#DCE7FA] dark:bg-[#111827] overflow-hidden">
                   <div
                     className="h-full rounded-full bg-[#0D84FF]"
                     style={{ width: `${widthPct}%` }}
@@ -649,14 +649,14 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
                 </div>
 
                 <div>
-                  <span className="text-[11px] font-semibold text-slate-600 dark:text-slate-400 block mb-1.5">
+                  <span className="text-[11px] font-semibold text-[#445369] dark:text-[#9FB0CC] block mb-1.5">
                     Hedef Maarif Temaları / Konuları:
                   </span>
                   <ul className="space-y-1">
                     {(sb.focusedMebTopics || []).map((t, idx) => (
                       <li
                         key={idx}
-                        className="text-xs font-normal text-slate-700 dark:text-slate-300 leading-snug"
+                        className="text-xs font-normal text-[#283B54] dark:text-[#B4C8E6] leading-snug"
                       >
                         {idx + 1}. {t}
                       </li>
@@ -674,14 +674,14 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({
         <div className="soft-glass-card rounded-[28px] p-6 space-y-4">
           <div className="flex items-center gap-2.5">
             <Rocket className="w-4 h-4 text-[#0D84FF]" />
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">Başarı ve Sınav Önerileri</h3>
+            <h3 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">Başarı ve Sınav Önerileri</h3>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {schedule.lgsOrStudyTips.map((tip, idx) => (
               <div
                 key={idx}
-                className="p-3.5 soft-glass-sub rounded-2xl text-xs font-normal text-slate-700 dark:text-slate-300 leading-relaxed flex items-start gap-2.5"
+                className="p-3.5 soft-glass-sub rounded-2xl text-xs font-normal text-[#283B54] dark:text-[#B4C8E6] leading-relaxed flex items-start gap-2.5"
               >
                 <span className="text-[#0D84FF] dark:text-sky-400 font-bold tabular-nums">{idx + 1}.</span>
                 <span>{tip}</span>

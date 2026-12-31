@@ -609,10 +609,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           <Clock className="w-3.5 h-3.5" />
           <span>Odaklanma Süresi, Ortak Oda, Lo-Fi &amp; Spotify</span>
         </div>
-        <h1 className="hyper-title text-2xl sm:text-4xl text-slate-900 dark:text-white">
+        <h1 className="hyper-title text-2xl sm:text-4xl text-[#0D1B2A] dark:text-white">
           okulGO Pomodoro &amp; Ortak Odaklanma
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+        <p className="text-xs sm:text-sm text-[#5A6D88] dark:text-[#9FB0CC] font-medium">
           Kişisel zamanlayıcınla çalış ya da arkadaşlarınla aynı saniyede senkronize Ortak Pomodoro Odası&apos;na katıl.
         </p>
 
@@ -662,11 +662,11 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             value={focusLabel}
             onChange={(e) => setFocusLabel(e.target.value)}
             placeholder="Odak Konusu / Not (ör. Matematik Denklemler, Fen Tekrarı...)"
-            className="w-full soft-glass-sub rounded-full px-4 py-2.5 text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B57D0]"
+            className="w-full soft-glass-sub rounded-full px-4 py-2.5 text-xs font-semibold text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B57D0]"
           />
         </div>
 
-        <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer shrink-0 select-none">
+        <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#445369] dark:text-[#B4C8E6] cursor-pointer shrink-0 select-none">
           <input
             type="checkbox"
             checked={autoPdfOnFinish}
@@ -752,10 +752,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
         <div className="soft-glass-card rounded-[28px] p-4 sm:p-5 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <h2 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                 İstediğin Çalışma ve Dinlenme Dakikasını Seç
               </h2>
-              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 1 dakikadan saatlerce (ör. 90, 120, 180 dk) kadar serbestçe çalışma ve mola süresi belirleyebilirsin.
               </p>
             </div>
@@ -775,7 +775,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                 <span className="text-xs font-bold text-[#0B57D0] dark:text-sky-400">
                   Çalışma Süresi (dk)
                 </span>
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                <span className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                   {workDuration} dakika
                 </span>
               </div>
@@ -785,7 +785,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                   type="button"
                   aria-label="Çalışma süresini 5 dk azalt"
                   onClick={() => applyWorkMinutes(workDuration - 5)}
-                  className="w-9 h-9 rounded-full soft-glass-sub flex items-center justify-center text-slate-800 dark:text-white hover:border-[#0B57D0] cursor-pointer shrink-0 transition-colors"
+                  className="w-9 h-9 rounded-full soft-glass-sub flex items-center justify-center text-[#16263D] dark:text-white hover:border-[#0B57D0] cursor-pointer shrink-0 transition-colors"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -811,13 +811,13 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                     const parsed = parseInt(workInput, 10);
                     applyWorkMinutes(Number.isNaN(parsed) ? 25 : parsed);
                   }}
-                  className="w-full text-center font-extrabold text-base py-1.5 rounded-full soft-glass-sub text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-[#0B57D0]"
+                  className="w-full text-center font-extrabold text-base py-1.5 rounded-full soft-glass-sub text-[#0D1B2A] dark:text-white tabular-nums focus:outline-none focus:border-[#0B57D0]"
                 />
                 <button
                   type="button"
                   aria-label="Çalışma süresini 5 dk artır"
                   onClick={() => applyWorkMinutes(workDuration + 5)}
-                  className="w-9 h-9 rounded-full soft-glass-sub flex items-center justify-center text-slate-800 dark:text-white hover:border-[#0B57D0] cursor-pointer shrink-0 transition-colors"
+                  className="w-9 h-9 rounded-full soft-glass-sub flex items-center justify-center text-[#16263D] dark:text-white hover:border-[#0B57D0] cursor-pointer shrink-0 transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -832,7 +832,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                     className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                       workDuration === m
                         ? 'bg-[#0B57D0] text-white shadow-sm'
-                        : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:text-[#0B57D0]'
+                        : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:text-[#0B57D0]'
                     }`}
                   >
                     {m} dk
@@ -847,7 +847,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                 <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
                   Dinlenme / Mola Süresi (dk)
                 </span>
-                <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                <span className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                   {breakDuration === 0 ? 'Molalı değil (0 dk)' : `${breakDuration} dakika`}
                 </span>
               </div>
@@ -857,7 +857,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                   type="button"
                   aria-label="Mola süresini 1 dk azalt"
                   onClick={() => applyBreakMinutes(breakDuration - 1)}
-                  className="w-9 h-9 rounded-full soft-glass-sub flex items-center justify-center text-slate-800 dark:text-white hover:border-[#0B57D0] cursor-pointer shrink-0 transition-colors"
+                  className="w-9 h-9 rounded-full soft-glass-sub flex items-center justify-center text-[#16263D] dark:text-white hover:border-[#0B57D0] cursor-pointer shrink-0 transition-colors"
                 >
                   <Minus className="w-4 h-4" />
                 </button>
@@ -889,13 +889,13 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                     const parsed = parseInt(breakInput, 10);
                     applyBreakMinutes(Number.isNaN(parsed) ? 5 : parsed);
                   }}
-                  className="w-full text-center font-extrabold text-base py-1.5 rounded-full soft-glass-sub text-slate-900 dark:text-white tabular-nums focus:outline-none focus:border-[#0B57D0]"
+                  className="w-full text-center font-extrabold text-base py-1.5 rounded-full soft-glass-sub text-[#0D1B2A] dark:text-white tabular-nums focus:outline-none focus:border-[#0B57D0]"
                 />
                 <button
                   type="button"
                   aria-label="Mola süresini 5 dk artır"
                   onClick={() => applyBreakMinutes(breakDuration + 5)}
-                  className="w-9 h-9 rounded-full soft-glass-sub flex items-center justify-center text-slate-800 dark:text-white hover:border-[#0B57D0] cursor-pointer shrink-0 transition-colors"
+                  className="w-9 h-9 rounded-full soft-glass-sub flex items-center justify-center text-[#16263D] dark:text-white hover:border-[#0B57D0] cursor-pointer shrink-0 transition-colors"
                 >
                   <Plus className="w-4 h-4" />
                 </button>
@@ -910,7 +910,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                     className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                       breakDuration === m
                         ? 'bg-[#0B57D0] text-white shadow-sm'
-                        : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:text-[#0B57D0]'
+                        : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:text-[#0B57D0]'
                     }`}
                   >
                     {m === 0 ? 'Molasız' : `${m} dk`}
@@ -951,7 +951,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                 type="button"
                 onClick={handleStartPause}
                 aria-label={isRunning ? 'Duraklat' : 'Başlat'}
-                className={`w-24 h-24 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-lg ${
+                className={`w-24 h-24 rounded-full flex items-center justify-center transition-all cursor-pointer shadow-none ${
                   isRunning
                     ? 'bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#ADC6FF] dark:hover:bg-[#C2D5FF] text-[#001A41] dark:text-[#112F60]'
                     : mode === 'work'
@@ -969,10 +969,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           </div>
 
           <div className="space-y-2 relative z-10">
-            <div className="text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white hyper-num">
+            <div className="text-4xl sm:text-6xl font-extrabold tracking-tight tabular-nums text-[#0D1B2A] dark:text-white hyper-num">
               {formatTime(timeLeft)}
             </div>
-            <p className="text-sm sm:text-lg text-slate-500 dark:text-slate-400 font-medium">
+            <p className="text-sm sm:text-lg text-[#5A6D88] dark:text-[#9FB0CC] font-medium">
               {isRunning
                 ? mode === 'work'
                   ? 'Derin odaklan, adım adım ilerle'
@@ -1009,7 +1009,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-full px-5 py-3.5 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 flex items-center gap-2 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap shrink-0"
+              className="rounded-full px-5 py-3.5 soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#283B54] dark:text-[#E2EBFA] flex items-center gap-2 text-xs font-bold uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap shrink-0"
               title="Sıfırla"
             >
               <RotateCcw className="w-4 h-4" />
@@ -1083,7 +1083,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             <button
               type="button"
               onClick={handleReset}
-              className="rounded-full p-4 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-600 dark:text-slate-300 cursor-pointer transition-colors"
+              className="rounded-full p-4 soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#445369] dark:text-[#B4C8E6] cursor-pointer transition-colors"
               title="Sıfırla"
             >
               <RotateCcw className="w-5 h-5" />
@@ -1103,7 +1103,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             <h4 className="text-base font-extrabold text-[#006EE6] dark:text-sky-400">
               Tamamlanan Pomodoro Oturumları
             </h4>
-            <p className="text-xs font-semibold text-slate-700 dark:text-slate-300 tabular-nums">
+            <p className="text-xs font-semibold text-[#283B54] dark:text-[#B4C8E6] tabular-nums">
               {completedSessions} oturum · Toplam {totalMinutes} dakika odaklanma kaydedildi.
             </p>
           </div>
@@ -1113,7 +1113,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           type="button"
           onClick={handleExportPomodoroPdf}
           disabled={exportingPdf}
-          className="px-5 py-3 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 shrink-0 transition-colors shadow-md whitespace-nowrap"
+          className="px-5 py-3 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs sm:text-sm font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 shrink-0 transition-colors shadow-none whitespace-nowrap"
         >
           <FileText className="w-4 h-4" />
           <span>{exportingPdf ? 'Hazırlanıyor...' : 'Pomodoro Raporu (PDF)'}</span>
@@ -1124,10 +1124,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
       {sessionHistory.length > 0 && (
         <div className="soft-glass-card rounded-[28px] p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+            <h3 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
               Son Pomodoro Oturumların
             </h3>
-            <span className="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+            <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
               {sessionHistory.length} Kayıt
             </span>
           </div>
@@ -1135,10 +1135,10 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             {sessionHistory.slice(0, 6).map((item) => (
               <div key={item.id} className="py-2.5 flex items-center justify-between gap-3 text-xs">
                 <div className="min-w-0">
-                  <span className="font-bold text-slate-900 dark:text-white block truncate">
+                  <span className="font-bold text-[#0D1B2A] dark:text-white block truncate">
                     {item.label}
                   </span>
-                  <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                     {new Date(item.completedAt).toLocaleString('tr-TR')}
                   </span>
                 </div>
@@ -1159,25 +1159,25 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
           <div className="flex items-center gap-3 min-w-0">
             <div
               className={`w-11 h-11 rounded-2xl text-white flex items-center justify-center shrink-0 shadow-sm transition-colors ${
-                musicTab === 'spotify' ? 'bg-[#1DB954]' : 'bg-indigo-600'
+                musicTab === 'spotify' ? 'bg-[#1DB954]' : 'bg-[#0B57D0]'
               }`}
             >
               {musicTab === 'spotify' ? <Headphones className="w-5 h-5" /> : <Music className="w-5 h-5" />}
             </div>
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white">
                   Odak Müziği · Lo-Fi &amp; Spotify
                 </h3>
                 {musicTab === 'lofi' && lofiPlaying && (
                   <span className="inline-flex items-end gap-0.5 h-3.5 px-1.5" aria-hidden="true">
                     <span className="w-1 bg-[#0B57D0] rounded-full animate-pulse h-2.5" />
                     <span className="w-1 bg-indigo-500 rounded-full animate-pulse h-3.5" />
-                    <span className="w-1 bg-violet-500 rounded-full animate-pulse h-2" />
+                    <span className="w-1 bg-[#0B57D0] rounded-full animate-pulse h-2" />
                   </span>
                 )}
               </div>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+              <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                 {musicTab === 'spotify'
                   ? `Spotify Çalar · ${selectedSpotify.title}`
                   : LOFI_TRACKS.find((t) => t.id === lofiTrack)?.subtitle}
@@ -1193,7 +1193,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
                 musicTab === 'lofi'
                   ? 'bg-[#0B57D0] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Music className="w-3.5 h-3.5" />
@@ -1205,7 +1205,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap ${
                 musicTab === 'spotify'
                   ? 'bg-[#1DB954] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <Headphones className="w-3.5 h-3.5" />
@@ -1260,8 +1260,8 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                       onClick={() => handleSelectTrack(track.id)}
                       className={`px-4 py-2.5 rounded-full text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-emerald-500/20 dark:bg-emerald-500/25 border border-emerald-500 text-slate-900 dark:text-white'
-                          : 'hyper-capsule-glass text-slate-600 dark:text-slate-300 hover:border-emerald-400'
+                          ? 'bg-emerald-500/20 dark:bg-emerald-500/25 border border-emerald-500 text-[#0D1B2A] dark:text-white'
+                          : 'hyper-capsule-glass text-[#445369] dark:text-[#B4C8E6] hover:border-emerald-400'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
@@ -1270,7 +1270,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                           {track.badge}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5 font-medium">{track.subtitle}</div>
+                      <div className="text-[11px] text-[#5A6D88] dark:text-[#9FB0CC] truncate mt-0.5 font-medium">{track.subtitle}</div>
                     </button>
                   );
                 })}
@@ -1293,8 +1293,8 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                       onClick={() => handleSelectTrack(track.id)}
                       className={`px-4 py-2.5 rounded-full text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-sky-500/20 dark:bg-sky-500/25 border border-[#0B57D0] text-slate-900 dark:text-white'
-                          : 'hyper-capsule-glass text-slate-600 dark:text-slate-300 hover:border-[#0B57D0]'
+                          ? 'bg-sky-500/20 dark:bg-sky-500/25 border border-[#0B57D0] text-[#0D1B2A] dark:text-white'
+                          : 'hyper-capsule-glass text-[#445369] dark:text-[#B4C8E6] hover:border-[#0B57D0]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
@@ -1303,7 +1303,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                           {track.badge}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-1 font-medium">{track.subtitle}</div>
+                      <div className="text-[11px] text-[#5A6D88] dark:text-[#9FB0CC] truncate mt-1 font-medium">{track.subtitle}</div>
                     </button>
                   );
                 })}
@@ -1311,13 +1311,13 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             </div>
 
             {/* Volume & Timer Sync Row */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-[#26354E]">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#C4D1E6] dark:border-[#26354E]">
               <div className="flex items-center gap-2.5 flex-1 max-w-xs">
                 <button
                   type="button"
                   onClick={() => setLofiMuted((prev) => !prev)}
                   aria-label={lofiMuted ? 'Sesi Aç' : 'Sesi Kapat'}
-                  className="p-2 rounded-full soft-glass-sub text-slate-700 dark:text-white cursor-pointer"
+                  className="p-2 rounded-full soft-glass-sub text-[#283B54] dark:text-white cursor-pointer"
                 >
                   {lofiMuted || lofiVolume === 0 ? (
                     <VolumeX className="w-4 h-4 text-rose-500" />
@@ -1338,12 +1338,12 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                   }}
                   className="w-full accent-[#0B57D0] cursor-pointer"
                 />
-                <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums w-9 text-right">
+                <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums w-9 text-right">
                   %{lofiMuted ? 0 : lofiVolume}
                 </span>
               </div>
 
-              <label className="inline-flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300 cursor-pointer select-none">
+              <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#445369] dark:text-[#B4C8E6] cursor-pointer select-none">
                 <input
                   type="checkbox"
                   checked={syncLofiWithTimer}
@@ -1366,7 +1366,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                 <button
                   type="button"
                   onClick={() => setSpotifyCompact((prev) => !prev)}
-                  className="px-3 py-1 rounded-full soft-glass-sub border text-[11px] font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1 rounded-full soft-glass-sub border text-[11px] font-bold text-[#283B54] dark:text-[#E2EBFA] inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {spotifyCompact ? (
                     <>
@@ -1392,8 +1392,8 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                       onClick={() => handleSelectSpotifyItem(item)}
                       className={`px-4 py-2.5 rounded-full text-left transition-colors cursor-pointer ${
                         active
-                          ? 'bg-emerald-500/20 dark:bg-emerald-500/25 border border-[#1DB954] text-slate-900 dark:text-white'
-                          : 'hyper-capsule-glass text-slate-600 dark:text-slate-300 hover:border-[#1DB954]'
+                          ? 'bg-emerald-500/20 dark:bg-emerald-500/25 border border-[#1DB954] text-[#0D1B2A] dark:text-white'
+                          : 'hyper-capsule-glass text-[#445369] dark:text-[#B4C8E6] hover:border-[#1DB954]'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-1.5">
@@ -1402,7 +1402,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                           {item.badge}
                         </span>
                       </div>
-                      <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-1 font-medium">
+                      <div className="text-[11px] text-[#5A6D88] dark:text-[#9FB0CC] truncate mt-1 font-medium">
                         {item.subtitle}
                       </div>
                     </button>
@@ -1425,8 +1425,8 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
                         key={item.key}
                         className={`inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1.5 rounded-full border text-xs font-bold ${
                           active
-                            ? 'bg-emerald-50 dark:bg-[#133227] border-[#1DB954] text-slate-900 dark:text-white'
-                            : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                            ? 'bg-emerald-50 dark:bg-[#133227] border-[#1DB954] text-[#0D1B2A] dark:text-white'
+                            : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                         }`}
                       >
                         <button
@@ -1453,7 +1453,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
 
             {/* Add Custom Spotify Link Form */}
             <form onSubmit={handleAddCustomSpotifyLink} className="rounded-3xl soft-glass-sub border p-3.5 space-y-2.5">
-              <div className="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-white">
+              <div className="flex items-center gap-2 text-xs font-bold text-[#16263D] dark:text-white">
                 <Link2 className="w-3.5 h-3.5 text-[#1DB954] shrink-0" />
                 <span>Kendi Spotify Çalma Listeni veya Şarkını Ekle</span>
               </div>
@@ -1492,7 +1492,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
             </form>
 
             {/* Live Spotify Embed IFrame */}
-            <div className="rounded-[24px] overflow-hidden border border-slate-200/80 dark:border-white/15 bg-black/5 dark:bg-black/30 shadow-inner">
+            <div className="rounded-[24px] overflow-hidden border border-[#C4D1E6]/80 dark:border-white/15 bg-black/5 dark:bg-black/30 shadow-inner">
               <iframe
                 key={`${selectedSpotify.key}-${spotifyCompact ? 'mini' : 'full'}`}
                 title={`Spotify: ${selectedSpotify.title}`}
@@ -1505,7 +1505,7 @@ export const PomodoroTimer: React.FC<PomodoroTimerProps> = ({
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
               <span>
                 Tarayıcında Spotify hesabın açıksa şarkılar tam uzunlukta çalar; giriş yapılmamışsa Spotify 30 sn önizleme sunar.
               </span>

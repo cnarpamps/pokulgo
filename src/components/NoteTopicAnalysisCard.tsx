@@ -77,10 +77,10 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
                 {analysis.masteryLevel} · %{analysis.masteryScore}
               </span>
             </div>
-            <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+            <h3 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white truncate">
               {analysis.detectedSubject} — {analysis.detectedTopic}
             </h3>
-            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+            <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
               {analysis.gradeAlignment}
             </p>
           </div>
@@ -90,7 +90,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
           type="button"
           onClick={onClose}
           title="Analizi Kapat"
-          className="p-1.5 rounded-full text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-white/10 cursor-pointer"
+          className="p-1.5 rounded-full text-[#5A6D88] hover:text-slate-900 dark:hover:text-white hover:bg-white/70 dark:hover:bg-white/10 cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -98,18 +98,18 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
 
       {/* Mastery bar + overview */}
       <div className="space-y-2.5">
-        <div className="flex items-center justify-between text-[11px] font-bold text-slate-600 dark:text-slate-300">
+        <div className="flex items-center justify-between text-[11px] font-bold text-[#445369] dark:text-[#B4C8E6]">
           <span>Not Kapsayıcılık Puanı</span>
           <span className="tabular-nums">{analysis.masteryScore} / 100</span>
         </div>
-        <div className="h-2.5 w-full rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+        <div className="h-2.5 w-full rounded-full bg-[#DCE7FA]/80 dark:bg-[#1D2A44] overflow-hidden">
           <div
             className={`h-full rounded-full transition-all duration-500 ${scoreTone.bar}`}
             style={{ width: `${analysis.masteryScore}%` }}
           />
         </div>
         {analysis.topicOverview && (
-          <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed pt-1">
+          <p className="text-xs sm:text-sm font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed pt-1">
             {analysis.topicOverview}
           </p>
         )}
@@ -118,7 +118,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
       {/* Key Points */}
       {analysis.keyPoints.length > 0 && (
         <div className="space-y-2.5">
-          <h4 className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
+          <h4 className="text-xs font-extrabold text-[#0D1B2A] dark:text-white uppercase tracking-wider flex items-center gap-1.5">
             <BookOpen className="w-3.5 h-3.5 text-[#0D84FF]" />
             Kritik Öğrenme Noktaları
           </h4>
@@ -128,7 +128,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
                 <div className="text-xs font-bold text-[#0D84FF] dark:text-sky-300">
                   {kp.heading}
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-snug">
+                <p className="text-xs text-[#445369] dark:text-[#B4C8E6] font-medium leading-snug">
                   {kp.detail}
                 </p>
               </div>
@@ -174,7 +174,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
       {analysis.quickQuiz.length > 0 && (
         <div className="space-y-3 pt-2 border-t border-sky-200/70 dark:border-[#2D4060]">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-xs font-extrabold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
+            <h4 className="text-xs font-extrabold text-[#0D1B2A] dark:text-white uppercase tracking-wider flex items-center gap-1.5">
               <HelpCircle className="w-3.5 h-3.5 text-[#0D84FF]" />
               Hızlı Pekiştirme Testi ({analysis.quickQuiz.length} Soru)
             </h4>
@@ -191,7 +191,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
               const isAnswered = picked !== undefined;
               return (
                 <div key={qIdx} className="rounded-2xl soft-glass-sub p-4 space-y-2.5">
-                  <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                  <p className="text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white leading-snug">
                     {qIdx + 1}. {q.question}
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -199,7 +199,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
                       const isCorrectOpt = oIdx === q.correctIndex;
                       const isPicked = picked === oIdx;
                       let btnClass =
-                        'bg-white/75 dark:bg-slate-800/70 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-[#0D84FF]';
+                        'bg-white/75 dark:bg-[#1D2A44]/70 border-[#C4D1E6] dark:border-[#2E4163] text-[#16263D] dark:text-[#E2EBFA] hover:border-[#0D84FF]';
                       if (isAnswered) {
                         if (isCorrectOpt) {
                           btnClass =
@@ -209,7 +209,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
                             'bg-rose-50 dark:bg-rose-950/60 border-rose-500 text-rose-800 dark:text-rose-200';
                         } else {
                           btnClass =
-                            'bg-white/40 dark:bg-slate-900/40 border-slate-200/60 dark:border-slate-800 text-slate-400';
+                            'bg-white/40 dark:bg-[#111A2C]/40 border-[#C4D1E6]/60 dark:border-[#2E4163] text-slate-400';
                         }
                       }
                       return (
@@ -233,7 +233,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
                     })}
                   </div>
                   {isAnswered && q.explanation && (
-                    <div className="pt-1.5 text-[11px] font-semibold text-slate-600 dark:text-slate-300 flex items-start gap-1.5">
+                    <div className="pt-1.5 text-[11px] font-semibold text-[#445369] dark:text-[#B4C8E6] flex items-start gap-1.5">
                       <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500 shrink-0 mt-0.5" />
                       <span>{q.explanation}</span>
                     </div>
@@ -249,7 +249,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
       {analysis.studyPlan.length > 0 && (
         <div className="rounded-2xl soft-glass-sub p-4 space-y-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-xs font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+            <h4 className="text-xs font-extrabold text-[#0D1B2A] dark:text-white flex items-center gap-1.5">
               <Target className="w-3.5 h-3.5 text-emerald-500" />
               Robi’nin Sonraki Adım Planı
             </h4>
@@ -262,7 +262,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
               Görevlere Ekle
             </button>
           </div>
-          <ol className="space-y-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 list-decimal list-inside">
+          <ol className="space-y-1.5 text-xs font-medium text-[#283B54] dark:text-[#E2EBFA] list-decimal list-inside">
             {analysis.studyPlan.map((step, i) => (
               <li key={i}>{step}</li>
             ))}

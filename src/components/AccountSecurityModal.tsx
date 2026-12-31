@@ -230,20 +230,20 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#0B1220]/80 overflow-y-auto"
     >
-      <div className="relative w-full max-w-md my-auto max-h-[92dvh] overflow-y-auto ultra-solid-panel rounded-[32px] shadow-2xl border">
+      <div className="relative w-full max-w-md my-auto max-h-[92dvh] overflow-y-auto ultra-solid-panel rounded-[32px] shadow-none border">
         {/* Header */}
-        <div className="p-5 sm:p-6 pb-4 border-b border-slate-200/70 dark:border-[#1F2A3E]/80 relative bg-white/35 dark:bg-slate-900/35">
+        <div className="p-5 sm:p-6 pb-4 border-b border-[#C4D1E6]/70 dark:border-[#1F2A3E]/80 relative bg-white/35 dark:bg-[#111A2C]/35">
           <button
             type="button"
             onClick={onClose}
             aria-label="Kapat"
-            className="absolute top-4 right-4 p-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-500 dark:text-slate-300 transition-colors cursor-pointer"
+            className="absolute top-4 right-4 p-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#5A6D88] dark:text-[#B4C8E6] transition-colors cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
 
           <div className="flex items-center gap-3.5 pr-10">
-            <div className="w-12 h-12 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-12 h-12 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-none">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <div className="min-w-0">
@@ -252,11 +252,11 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
               </span>
               <h2
                 id="account-security-title"
-                className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white truncate"
+                className="text-lg sm:text-xl font-extrabold tracking-tight text-[#0D1B2A] dark:text-white truncate"
               >
                 Şifre &amp; E-posta Doğrulama
               </h2>
-              <p className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">
+              <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] truncate">
                 {user.name} · {maskEmail(user.email)}
               </p>
             </div>
@@ -272,7 +272,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
               className={`flex-1 min-h-[40px] py-2 px-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'password'
                   ? 'bg-[#0D84FF] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <KeyRound className="w-3.5 h-3.5 shrink-0" />
@@ -285,7 +285,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
               className={`flex-1 min-h-[40px] py-2 px-2.5 rounded-full text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                 activeTab === 'verify'
                   ? 'bg-[#0D84FF] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                  : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
               }`}
             >
               <MailCheck className="w-3.5 h-3.5 shrink-0" />
@@ -300,7 +300,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
           {activeTab === 'password' ? (
             <form onSubmit={handlePasswordSubmit} noValidate className="space-y-3.5">
               {user.authProvider === 'google' && !user.hasPassword && (
-                <div className="p-3.5 rounded-2xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-xs font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+                <div className="p-3.5 rounded-2xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-xs font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
                   Google ile bağlı hesabına ek bir okulGO şifresi belirleyerek dilersen e-posta ve şifre ile de giriş yapabilirsin.
                 </div>
               )}
@@ -327,7 +327,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
 
               {requiresCurrentPassword && (
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                  <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                     Mevcut Şifre *
                   </label>
                   <div className="relative">
@@ -338,14 +338,14 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
                       value={currentPassword}
                       onChange={(e) => setCurrentPassword(e.target.value)}
                       placeholder="••••••••"
-                      className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                      className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                     />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                   Yeni Şifre *
                 </label>
                 <div className="relative">
@@ -356,13 +356,13 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="En az 6 karakter (••••••)"
-                    className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                    className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                   Yeni Şifre (Tekrar) *
                 </label>
                 <div className="relative">
@@ -373,7 +373,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
                     value={confirmPassword}
                     onChange={(e) => setConfirmPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                    className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                   />
                 </div>
               </div>
@@ -381,7 +381,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
               <button
                 type="submit"
                 disabled={pwLoading}
-                className="w-full py-3.5 px-5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md"
+                className="w-full py-3.5 px-5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-none"
               >
                 <KeyRound className="w-4 h-4" />
                 <span>{pwLoading ? 'Şifre Güncelleniyor...' : 'Şifreyi Güncelle'}</span>
@@ -456,7 +456,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
                           <Sparkles className="w-3 h-3" />
                           <span>Anlık Doğrulama Kodun</span>
                         </span>
-                        <div className="text-xl font-black tracking-[0.22em] text-slate-900 dark:text-white mt-0.5 tabular-nums">
+                        <div className="text-xl font-black tracking-[0.22em] text-[#0D1B2A] dark:text-white mt-0.5 tabular-nums">
                           {previewCode}
                         </div>
                       </div>
@@ -475,7 +475,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
                       type="button"
                       onClick={handleSendVerification}
                       disabled={sendLoading || cooldownSec > 0}
-                      className="w-full py-2.5 px-4 rounded-full soft-glass-sub hover:border-[#0D84FF] disabled:opacity-60 text-slate-800 dark:text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                      className="w-full py-2.5 px-4 rounded-full soft-glass-sub hover:border-[#0D84FF] disabled:opacity-60 text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
                     >
                       <Send className="w-3.5 h-3.5 text-[#0D84FF]" />
                       <span>
@@ -492,7 +492,7 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
 
                   <form onSubmit={handleVerifySubmit} className="space-y-3 pt-1">
                     <div>
-                      <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                      <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                         6 Haneli Doğrulama Kodu *
                       </label>
                       <input
@@ -502,14 +502,14 @@ export const AccountSecurityModal: React.FC<AccountSecurityModalProps> = ({
                         value={verifyCode}
                         onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                         placeholder="Örn: 482910"
-                        className="w-full px-4 py-3 text-center text-lg font-extrabold tracking-[0.35em] soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:tracking-normal placeholder:text-sm focus:border-[#0D84FF] focus:outline-none tabular-nums"
+                        className="w-full px-4 py-3 text-center text-lg font-extrabold tracking-[0.35em] soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 placeholder:tracking-normal placeholder:text-sm focus:border-[#0D84FF] focus:outline-none tabular-nums"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={verifyLoading || verifyCode.length !== 6}
-                      className="w-full py-3.5 px-5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md"
+                      className="w-full py-3.5 px-5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-none"
                     >
                       <MailCheck className="w-4 h-4" />
                       <span>{verifyLoading ? 'Doğrulanıyor...' : 'E-postamı Doğrula'}</span>

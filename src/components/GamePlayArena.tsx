@@ -63,7 +63,7 @@ export function VisualLabStage({ challenge }: { challenge: VisualLabChallenge })
   const { visualKind, paramA, paramB, paramC, tagLabel } = challenge;
 
   return (
-    <div className="rounded-[28px] soft-glass-card text-slate-900 dark:text-white p-4 space-y-2.5">
+    <div className="rounded-[28px] soft-glass-card text-[#0D1B2A] dark:text-white p-4 space-y-2.5">
       <div className="flex items-center justify-between text-[11px] font-bold text-[#0D84FF] dark:text-sky-400">
         <span>Görsel Laboratuvar Sahnesi</span>
         {tagLabel && <span className="text-indigo-600 dark:text-indigo-400 font-bold">{tagLabel}</span>}
@@ -930,7 +930,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
         <button
           type="button"
           onClick={onBackToHub}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#26354E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Oyunlara Dön</span>
@@ -964,7 +964,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
             type="button"
             onClick={() => setMuted((m) => !m)}
             aria-label={muted ? 'Sesi Aç' : 'Sesi Kapat'}
-            className="p-2.5 rounded-full soft-glass-sub text-slate-500 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#26354E] transition-colors cursor-pointer"
+            className="p-2.5 rounded-full soft-glass-sub text-[#5A6D88] dark:text-[#B4C8E6] hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] transition-colors cursor-pointer"
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
@@ -983,16 +983,16 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
               <span className={`text-xs px-3.5 py-1 rounded-full font-bold border inline-block ${style.bgLight} ${style.textAccent} ${style.borderAccent}`}>
                 {gradeLabel || game.grade || '7. Sınıf'} {game.subject} · {game.mechanicLabel}
               </span>
-              <h1 className="hyper-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight pt-1">
+              <h1 className="hyper-title text-2xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white tracking-tight pt-1">
                 {game.gameTitle}
               </h1>
-              <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                 Konu: {game.topicName}
               </p>
             </div>
           </div>
 
-          <div className="max-w-lg mx-auto rounded-3xl soft-glass-sub p-4 sm:p-5 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium space-y-2">
+          <div className="max-w-lg mx-auto rounded-3xl soft-glass-sub p-4 sm:p-5 text-xs sm:text-sm text-[#283B54] dark:text-[#E2EBFA] font-medium space-y-2">
             <p>{game.description}</p>
             <p className="text-[#0D84FF] dark:text-sky-400 font-bold">
               Nasıl Oynanır: {game.howToPlay}
@@ -1019,7 +1019,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
             <button
               type="button"
               onClick={handleStart}
-              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-sm font-bold tracking-wide cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-sm font-bold tracking-wide cursor-pointer transition-colors"
             >
               <Play className="w-4 h-4 fill-white" />
               <span>Oyunu Başlat</span>
@@ -1033,7 +1033,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
         <div className="soft-glass-card rounded-[30px] p-5 sm:p-7 space-y-6">
           {/* Sub-header & Soft Progress Bar */}
           <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+            <div className="flex items-center justify-between text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
               <span>{game.gameTitle}</span>
               <span className="tabular-nums text-[#0D84FF] dark:text-sky-400">
                 {game.mechanic === 'memory_match'
@@ -1055,7 +1055,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
               <button
                 type="button"
                 onClick={() => setMascotChoice(mascotChoice === 'kupi' ? 'kurbi' : 'kupi')}
-                className="flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#1D2A42] border border-slate-200 dark:border-[#2D4060] text-xs font-bold cursor-pointer"
+                className="flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#2D4060] text-xs font-bold cursor-pointer"
                 title="Maskot Değiştir"
               >
                 <div className="w-7 h-7 overflow-hidden rounded-full flex items-center justify-center shrink-0">
@@ -1069,11 +1069,11 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                     className="w-6 h-6 object-contain"
                   />
                 </div>
-                <span className="text-slate-900 dark:text-white">
+                <span className="text-[#0D1B2A] dark:text-white">
                   {mascotChoice === 'kupi' ? 'Kupi (Kırmızı)' : 'Kurbi (Yeşil)'}
                 </span>
               </button>
-              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 · Sorularda takıldığında maskotundan ipucu iste!
               </span>
             </div>
@@ -1129,8 +1129,8 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                       isMatched
                         ? 'bg-emerald-100 dark:bg-[#133227] border-emerald-400 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
                         : isFlipped
-                        ? 'bg-sky-100 dark:bg-[#1D2A42] border-sky-400 dark:border-[#2D4060] text-slate-900 dark:text-white'
-                        : 'bg-[#0D84FF] hover:bg-[#006EE6] border-[#006EE6] text-white shadow-md'
+                        ? 'bg-sky-100 dark:bg-[#1D2A42] border-sky-400 dark:border-[#2D4060] text-[#0D1B2A] dark:text-white'
+                        : 'bg-[#0D84FF] hover:bg-[#006EE6] border-[#006EE6] text-white shadow-none'
                     }`}
                   >
                     {isFlipped ? (
@@ -1157,7 +1157,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
             <div className="space-y-5">
               <VisualLabStage challenge={currentVisual} />
 
-              <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+              <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white leading-snug">
                 {currentVisual.prompt}
               </h3>
 
@@ -1185,7 +1185,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                             : isPicked
                             ? 'bg-rose-100 dark:bg-[#3A1624] border-rose-400 dark:border-rose-700 text-rose-600 dark:text-rose-300'
                             : 'soft-glass-sub text-slate-400 dark:text-slate-500'
-                          : 'soft-glass-sub text-slate-800 dark:text-white hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42]'
+                          : 'soft-glass-sub text-[#16263D] dark:text-white hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42]'
                       }`}
                     >
                       {opt}
@@ -1215,7 +1215,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                   <span className="text-[11px] text-[#0D84FF] dark:text-sky-400 font-bold uppercase tracking-wider">
                     Sınıflandırılacak Kart
                   </span>
-                  <p className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+                  <p className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white">
                     {currentBuilderItem.label}
                   </p>
                 </div>
@@ -1237,7 +1237,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                               : isPicked
                               ? 'bg-rose-100 dark:bg-[#3A1624] border-rose-400 dark:border-rose-700 text-rose-600 dark:text-rose-300'
                               : 'soft-glass-sub text-slate-400 dark:text-slate-500'
-                            : 'soft-glass-sub text-slate-800 dark:text-white hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42]'
+                            : 'soft-glass-sub text-[#16263D] dark:text-white hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42]'
                         }`}
                       >
                         {cat}
@@ -1264,7 +1264,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                 <span className="text-[11px] text-[#0D84FF] dark:text-sky-400 font-bold uppercase tracking-wider">
                   Kavram İpucu
                 </span>
-                <p className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <p className="text-sm sm:text-base font-bold text-[#0D1B2A] dark:text-white">
                   {currentWordRound.clue}
                 </p>
                 {showExtraHint && (
@@ -1283,7 +1283,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                       key={idx}
                       className={`w-10 h-11 sm:w-12 sm:h-12 rounded-2xl border flex items-center justify-center text-base sm:text-lg font-bold ${
                         placed
-                          ? 'bg-[#0D84FF] text-white border-[#006EE6] shadow-md'
+                          ? 'bg-[#0D84FF] text-white border-[#006EE6] shadow-none'
                           : 'soft-glass-sub text-slate-400'
                       }`}
                     >
@@ -1305,8 +1305,8 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                       onClick={() => handleTileClick(tile.idx, tile.letter)}
                       className={`w-10 h-11 sm:w-11 sm:h-12 rounded-2xl border text-sm sm:text-base font-bold transition-colors ${
                         used
-                          ? 'bg-slate-200 dark:bg-[#0F172A] border-slate-300 dark:border-[#24324B] text-slate-400 dark:text-slate-400 cursor-default'
-                          : 'soft-glass-sub hover:border-[#0D84FF] hover:bg-sky-100 dark:hover:bg-[#26354E] text-slate-900 dark:text-white shadow-sm cursor-pointer'
+                          ? 'bg-[#DCE7FA] dark:bg-[#0F172A] border-[#A8BBD6] dark:border-[#24324B] text-slate-400 dark:text-[#9FB0CC] cursor-default'
+                          : 'soft-glass-sub hover:border-[#0D84FF] hover:bg-sky-100 dark:hover:bg-[#26354E] text-[#0D1B2A] dark:text-white shadow-sm cursor-pointer'
                       }`}
                     >
                       {tile.letter}
@@ -1342,7 +1342,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                   <button
                     type="button"
                     onClick={() => setWordGuess([])}
-                    className="px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-100 dark:hover:bg-[#26354E] text-slate-600 dark:text-slate-300 text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-full soft-glass-sub hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] text-[#445369] dark:text-[#B4C8E6] text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                   >
                     <RotateCcw className="w-3.5 h-3.5" />
                     <span>Temizle</span>
@@ -1365,7 +1365,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
           {game.mechanic === 'true_false_sprint' && currentSprint && game.sprintStatements && (
             <div className="space-y-5">
               <div className="rounded-3xl soft-glass-sub p-6 text-center">
-                <p className="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
+                <p className="text-base sm:text-xl font-bold text-[#0D1B2A] dark:text-white leading-relaxed">
                   {currentSprint.statement}
                 </p>
               </div>
@@ -1377,9 +1377,9 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                   onClick={() => handleSprintPick(true)}
                   className={`py-4 px-5 rounded-full border text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     feedback && currentSprint.isTrue
-                      ? 'bg-emerald-600 border-emerald-500 text-white shadow-md'
+                      ? 'bg-emerald-600 border-emerald-500 text-white shadow-none'
                       : feedback && selectedOption === 'true' && !currentSprint.isTrue
-                      ? 'bg-rose-600 border-rose-500 text-white shadow-md'
+                      ? 'bg-rose-600 border-rose-500 text-white shadow-none'
                       : 'bg-emerald-100 hover:bg-emerald-600 hover:text-white dark:bg-[#133227] dark:hover:bg-emerald-600 border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-300'
                   }`}
                 >
@@ -1393,9 +1393,9 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                   onClick={() => handleSprintPick(false)}
                   className={`py-4 px-5 rounded-full border text-sm sm:text-base font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer ${
                     feedback && !currentSprint.isTrue
-                      ? 'bg-emerald-600 border-emerald-500 text-white shadow-md'
+                      ? 'bg-emerald-600 border-emerald-500 text-white shadow-none'
                       : feedback && selectedOption === 'false' && currentSprint.isTrue
-                      ? 'bg-rose-600 border-rose-500 text-white shadow-md'
+                      ? 'bg-rose-600 border-rose-500 text-white shadow-none'
                       : 'bg-rose-100 hover:bg-rose-600 hover:text-white dark:bg-[#3A1624] dark:hover:bg-rose-600 border-rose-300 dark:border-rose-700 text-rose-600 dark:text-rose-300'
                   }`}
                 >
@@ -1419,7 +1419,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
           {game.mechanic === 'boss_quiz' && currentQuiz && game.quizQuestions && (
             <div className="space-y-5">
               <div className="rounded-3xl soft-glass-sub p-5 sm:p-6">
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white leading-snug">
                   {currentQuiz.question}
                 </h3>
               </div>
@@ -1448,7 +1448,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                             : isPicked
                             ? 'bg-rose-100 dark:bg-[#3A1624] border-rose-400 dark:border-rose-700 text-rose-600 dark:text-rose-300'
                             : 'soft-glass-sub text-slate-400 dark:text-slate-500'
-                          : 'soft-glass-sub text-slate-800 dark:text-white hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42]'
+                          : 'soft-glass-sub text-[#16263D] dark:text-white hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42]'
                       }`}
                     >
                       {opt}
@@ -1488,14 +1488,14 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                 />
               ))}
             </div>
-            <h2 className="hyper-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="hyper-title text-2xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white">
               {earnedStars === 3
                 ? 'Harika! Konuyu Tamamladın!'
                 : earnedStars === 2
                 ? 'Tebrikler! Çok İyi İlerledin'
                 : 'Güzel Başlangıç! Tekrar Deneyebilirsin'}
             </h2>
-            <p className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
               {game.subject} · {game.topicName}
             </p>
           </div>
@@ -1503,17 +1503,17 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
           <div className="grid grid-cols-3 gap-3 max-w-md mx-auto">
             <div className="rounded-3xl bg-amber-100 dark:bg-[#2B2010] p-3.5 border border-amber-200 dark:border-amber-700">
               <span className="text-[11px] font-bold text-amber-700 dark:text-amber-300 uppercase block">Toplam Puan</span>
-              <span className="hyper-num text-lg font-bold text-slate-900 dark:text-white tabular-nums">{score} XP</span>
+              <span className="hyper-num text-lg font-bold text-[#0D1B2A] dark:text-white tabular-nums">{score} XP</span>
             </div>
             <div className="rounded-3xl bg-emerald-100 dark:bg-[#133227] p-3.5 border border-emerald-200 dark:border-emerald-700">
               <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase block">Doğru</span>
-              <span className="hyper-num text-lg font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="hyper-num text-lg font-bold text-[#0D1B2A] dark:text-white tabular-nums">
                 {correctCount}/{totalAttempts || correctCount}
               </span>
             </div>
             <div className="rounded-3xl bg-sky-100 dark:bg-[#1D2A42] p-3.5 border border-sky-200 dark:border-[#2D4060]">
               <span className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-400 uppercase block">Başarı</span>
-              <span className="hyper-num text-lg font-bold text-slate-900 dark:text-white tabular-nums">%{accuracyPercent}</span>
+              <span className="hyper-num text-lg font-bold text-[#0D1B2A] dark:text-white tabular-nums">%{accuracyPercent}</span>
             </div>
           </div>
 
@@ -1535,7 +1535,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
                     setExportingPdf(false);
                   }
                 }}
-                className="px-5 py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+                className="px-5 py-3 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-none text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <FileText className="w-4 h-4" />
                 <span>{exportingPdf ? 'Hazırlanıyor...' : 'Oyun Raporunu İndir (PDF)'}</span>
@@ -1546,7 +1546,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
               <button
                 type="button"
                 onClick={onOpenMistakeBox}
-                className="px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-700 shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+                className="px-5 py-3 rounded-full bg-rose-600 hover:bg-rose-700 shadow-none text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Hata Kutusunda Tekrar Et ({sessionMistakesCount})</span>
@@ -1556,7 +1556,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
             <button
               type="button"
               onClick={handleStart}
-              className="px-5 py-3 rounded-full soft-glass-sub hover:bg-slate-100 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-5 py-3 rounded-full soft-glass-sub hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Tekrar Oyna</span>
@@ -1566,7 +1566,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
               <button
                 type="button"
                 onClick={onNextGame}
-                className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+                className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <span>Sonraki Konu Oyunu</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1576,7 +1576,7 @@ export const GamePlayArena: React.FC<GamePlayArenaProps> = ({
             <button
               type="button"
               onClick={onBackToHub}
-              className="px-5 py-3 rounded-full soft-glass-sub hover:bg-slate-100 dark:hover:bg-[#26354E] text-slate-600 dark:text-slate-300 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+              className="px-5 py-3 rounded-full soft-glass-sub hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] text-[#445369] dark:text-[#B4C8E6] text-xs sm:text-sm font-bold transition-colors cursor-pointer"
             >
               Oyun Listesine Dön
             </button>
@@ -1618,7 +1618,7 @@ function FeedbackBanner({
       <button
         type="button"
         onClick={onNext}
-        className={`px-5 py-2.5 rounded-full shadow-md text-white text-xs font-bold tracking-wide inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-end sm:self-auto transition-colors ${
+        className={`px-5 py-2.5 rounded-full shadow-none text-white text-xs font-bold tracking-wide inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-end sm:self-auto transition-colors ${
           isCorrect
             ? 'bg-emerald-600 hover:bg-emerald-700'
             : 'bg-rose-600 hover:bg-rose-700'

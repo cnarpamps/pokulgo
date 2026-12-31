@@ -737,7 +737,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-10 h-10 rounded-full soft-glass-sub flex items-center justify-center hover:bg-slate-200 dark:hover:bg-[#26354E] transition-colors cursor-pointer shrink-0"
+              className="w-10 h-10 rounded-full soft-glass-sub flex items-center justify-center hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] transition-colors cursor-pointer shrink-0"
               aria-label="Profili Kapat"
             >
               <ArrowLeft className="w-5 h-5" />
@@ -750,7 +750,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                   ? 'Öğretmen Profili'
                   : 'Öğrenci Profili'}
               </p>
-              <h1 className="text-base sm:text-lg font-extrabold truncate text-slate-900 dark:text-white">
+              <h1 className="text-base sm:text-lg font-extrabold truncate text-[#0D1B2A] dark:text-white">
                 {profile?.username ? `@${profile.username}` : profile?.name || 'Yükleniyor...'}
               </h1>
             </div>
@@ -765,7 +765,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                   disabled={Boolean(followBusyMap[profile.id])}
                   className={`px-4 h-10 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-sm ${
                     profile.isFollowing
-                      ? 'soft-glass-sub text-slate-900 dark:text-white border border-emerald-400/50 hover:border-rose-400/60'
+                      ? 'soft-glass-sub text-[#0D1B2A] dark:text-white border border-emerald-400/50 hover:border-rose-400/60'
                       : 'bg-[#0D84FF] hover:bg-[#006EE6] text-white shadow-sky-500/25'
                   }`}
                 >
@@ -793,7 +793,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                       onClose();
                       onOpenDmWithUser(profile);
                     }}
-                    className="px-3.5 h-10 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                    className="px-3.5 h-10 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                     title="Direkt Mesaj Gönder"
                   >
                     <MessageCircle className="w-4 h-4 text-[#0D84FF]" />
@@ -820,7 +820,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-10 h-10 rounded-full soft-glass-sub flex items-center justify-center hover:bg-slate-200 dark:hover:bg-[#26354E] transition-colors cursor-pointer"
+              className="w-10 h-10 rounded-full soft-glass-sub flex items-center justify-center hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] transition-colors cursor-pointer"
               aria-label="Kapat"
             >
               <X className="w-5 h-5" />
@@ -854,7 +854,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
             <div className="w-12 h-12 rounded-2xl bg-[#0D84FF]/15 text-[#0D84FF] mx-auto flex items-center justify-center animate-pulse">
               <Sparkles className="w-6 h-6" />
             </div>
-            <p className="text-sm font-bold text-slate-600 dark:text-slate-300">
+            <p className="text-sm font-bold text-[#445369] dark:text-[#B4C8E6]">
               Tam ekran profil yükleniyor...
             </p>
           </div>
@@ -874,13 +874,13 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
         ) : (
           <>
             {/* HERO PROFILE CARD */}
-            <section className="soft-glass-card rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 relative overflow-hidden border border-white/80 dark:border-white/10 shadow-xl">
+            <section className="soft-glass-card rounded-[28px] sm:rounded-[32px] p-6 sm:p-8 relative overflow-hidden border border-white/80 dark:border-white/10 shadow-none">
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-5 min-w-0">
                   <div className="relative shrink-0">
                     <RobiUserAvatar
                       avatarConfig={profile.avatarConfig}
-                      sizeClass="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl shadow-lg"
+                      sizeClass="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl shadow-none"
                     />
                     {profile.isOnline && (
                       <span
@@ -892,7 +892,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
 
                   <div className="min-w-0 space-y-1.5">
                     <div className="flex flex-wrap items-center gap-2">
-                      <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                      <h2 className="text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight">
                         {profile.name}
                       </h2>
                       {profile.role === 'admin' && (
@@ -916,13 +916,13 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                         </span>
                       )}
                       {!isOwnProfile && !profile.isMutual && profile.isFollower && (
-                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-500/15 text-slate-700 dark:text-slate-300">
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-500/15 text-[#283B54] dark:text-[#B4C8E6]">
                           Seni Takip Ediyor
                         </span>
                       )}
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs sm:text-sm font-bold text-[#445369] dark:text-[#B4C8E6]">
                       {profile.username && (
                         <span className="text-[#0D84FF] dark:text-sky-300">@{profile.username}</span>
                       )}
@@ -932,7 +932,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                         {profile.section ? ` · ${profile.section}` : ''}
                       </span>
                       {profile.school && (
-                        <span className="text-slate-500 dark:text-slate-400 truncate max-w-[260px]">
+                        <span className="text-[#5A6D88] dark:text-[#9FB0CC] truncate max-w-[260px]">
                           {profile.school}
                         </span>
                       )}
@@ -958,7 +958,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                           }}
                           maxLength={140}
                           placeholder="Hedefini veya çalışma sözünü yaz..."
-                          className="flex-1 px-3.5 py-2 rounded-2xl soft-glass-input text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                          className="flex-1 px-3.5 py-2 rounded-2xl soft-glass-input text-xs sm:text-sm font-semibold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                         />
                         <div className="flex items-center gap-1.5">
                           <button
@@ -983,7 +983,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                       </div>
                     ) : (
                       <div className="pt-1 flex items-center gap-2">
-                        <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+                        <p className="text-xs sm:text-sm font-medium text-[#445369] dark:text-[#B4C8E6]">
                           {profile.bio
                             ? profile.bio
                             : isOwnProfile
@@ -997,7 +997,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                               setBioDraft(profile.bio || '');
                               setEditingBio(true);
                             }}
-                            className="p-1.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-500 dark:text-slate-300 cursor-pointer shrink-0"
+                            className="p-1.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#5A6D88] dark:text-[#B4C8E6] cursor-pointer shrink-0"
                             title="Biyografiyi Düzenle"
                           >
                             <Pencil className="w-3.5 h-3.5" />
@@ -1016,10 +1016,10 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                         }}
                         className="px-3.5 py-1.5 rounded-2xl soft-glass-sub hover:border-[#0D84FF]/50 transition-colors cursor-pointer flex items-center gap-1.5"
                       >
-                        <span className="text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">
+                        <span className="text-sm font-extrabold tabular-nums text-[#0D1B2A] dark:text-white">
                           {profile.followersCount}
                         </span>
-                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                        <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                           Takipçi
                         </span>
                       </button>
@@ -1032,10 +1032,10 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                         }}
                         className="px-3.5 py-1.5 rounded-2xl soft-glass-sub hover:border-[#0D84FF]/50 transition-colors cursor-pointer flex items-center gap-1.5"
                       >
-                        <span className="text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">
+                        <span className="text-sm font-extrabold tabular-nums text-[#0D1B2A] dark:text-white">
                           {profile.followingCount}
                         </span>
-                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                        <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                           Takip Edilen
                         </span>
                       </button>
@@ -1045,10 +1045,10 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                         onClick={() => setActiveTab('posts')}
                         className="px-3.5 py-1.5 rounded-2xl soft-glass-sub hover:border-[#0D84FF]/50 transition-colors cursor-pointer flex items-center gap-1.5"
                       >
-                        <span className="text-sm font-extrabold tabular-nums text-slate-900 dark:text-white">
+                        <span className="text-sm font-extrabold tabular-nums text-[#0D1B2A] dark:text-white">
                           {profile.postsCount}
                         </span>
-                        <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                        <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                           Paylaşım
                         </span>
                       </button>
@@ -1067,7 +1067,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                             onClose();
                             onOpenAvatarStudio();
                           }}
-                          className="px-4 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-md"
+                          className="px-4 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-none"
                         >
                           <Palette className="w-4 h-4" />
                           <span>Robi Avatarı Süsle</span>
@@ -1083,7 +1083,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                             statHighlight: `${formatStudyDuration(profile.totalStudyMinutes)} Çalışma`,
                           })
                         }
-                        className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                        className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
                       >
                         <Share2 className="w-4 h-4 text-[#0D84FF]" />
                         <span>Süremi Paylaş</span>
@@ -1095,9 +1095,9 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                         type="button"
                         onClick={() => handleToggleFollow(profile.id)}
                         disabled={Boolean(followBusyMap[profile.id])}
-                        className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer shadow-md ${
+                        className={`px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-all cursor-pointer shadow-none ${
                           profile.isFollowing
-                            ? 'soft-glass-sub border border-emerald-400/50 text-slate-900 dark:text-white hover:border-rose-400/60'
+                            ? 'soft-glass-sub border border-emerald-400/50 text-[#0D1B2A] dark:text-white hover:border-rose-400/60'
                             : 'bg-[#0D84FF] hover:bg-[#006EE6] text-white'
                         }`}
                       >
@@ -1125,7 +1125,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                             onClose();
                             onOpenDmWithUser(profile);
                           }}
-                          className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                          className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
                         >
                           <MessageCircle className="w-4 h-4 text-[#0D84FF]" />
                           <span>DM Gönder</span>
@@ -1142,17 +1142,17 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
               {/* Total Study Hours */}
               <div className="soft-glass-card rounded-3xl p-4 sm:p-5 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                     Toplam Çalışma
                   </span>
                   <div className="w-9 h-9 rounded-2xl bg-[#0D84FF]/15 text-[#0D84FF] flex items-center justify-center">
                     <Clock className="w-4 h-4" />
                   </div>
                 </div>
-                <p className="text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+                <p className="text-2xl font-extrabold tabular-nums text-[#0D1B2A] dark:text-white">
                   {formatStudyDuration(profile.totalStudyMinutes)}
                 </p>
-                <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+                <p className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                   {profile.pomodoroCount} Pomodoro · {profile.testsCompletedCount} Test ·{' '}
                   {profile.gamesPlayedCount} Oyun
                 </p>
@@ -1161,13 +1161,13 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
               {/* Points & League */}
               <div className="soft-glass-card rounded-3xl p-4 sm:p-5 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                     Lig &amp; Puan
                   </span>
                   <LeagueShieldIcon tier={leagueInfo.id} className="w-9 h-9" />
                 </div>
                 <div className="flex items-baseline gap-2">
-                  <p className="text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+                  <p className="text-2xl font-extrabold tabular-nums text-[#0D1B2A] dark:text-white">
                     {profile.totalScore.toLocaleString('tr-TR')}
                   </p>
                   <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-300 tabular-nums">
@@ -1178,14 +1178,14 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                   <div className="flex items-center justify-between text-[11px] font-bold">
                     <span className={leagueInfo.textClass}>{leagueInfo.name}</span>
                     {nextLeagueProgress.next ? (
-                      <span className="text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span className="text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                         +{nextLeagueProgress.pointsToNext} p → {nextLeagueProgress.next.shortName}
                       </span>
                     ) : (
-                      <span className="text-violet-600 dark:text-violet-300">Zirve Ligi</span>
+                      <span className="text-[#0B57D0] dark:text-violet-300">Zirve Ligi</span>
                     )}
                   </div>
-                  <div className="h-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800 overflow-hidden">
+                  <div className="h-1.5 rounded-full bg-[#DCE7FA]/80 dark:bg-[#1D2A44] overflow-hidden">
                     <div
                       className={`h-full rounded-full ${leagueInfo.progressBarClass}`}
                       style={{ width: `${nextLeagueProgress.percent}%` }}
@@ -1197,17 +1197,17 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
               {/* Daily Streak */}
               <div className="soft-glass-card rounded-3xl p-4 sm:p-5 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                     Çalışma Serisi
                   </span>
                   <div className="w-9 h-9 rounded-2xl bg-orange-500/15 text-orange-500 flex items-center justify-center">
                     <Flame className="w-4 h-4" />
                   </div>
                 </div>
-                <p className="text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+                <p className="text-2xl font-extrabold tabular-nums text-[#0D1B2A] dark:text-white">
                   {profile.currentStreak} Gün
                 </p>
-                <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+                <p className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                   En Uzun: {profile.longestStreak} Gün · {profile.totalQuestionsSolved} Soru
                 </p>
               </div>
@@ -1215,17 +1215,17 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
               {/* Achievements Count */}
               <div className="soft-glass-card rounded-3xl p-4 sm:p-5 space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                     Başarımlar
                   </span>
                   <div className="w-9 h-9 rounded-2xl bg-amber-500/15 text-amber-500 flex items-center justify-center">
                     <Trophy className="w-4 h-4" />
                   </div>
                 </div>
-                <p className="text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white">
+                <p className="text-2xl font-extrabold tabular-nums text-[#0D1B2A] dark:text-white">
                   {unlockedCount} / {profile.achievements.length}
                 </p>
-                <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                   {unlockedCount === profile.achievements.length
                     ? 'Tüm rozetlerin kilidi açık!'
                     : 'Yeni rozetleri Tünelde paylaş'}
@@ -1248,10 +1248,10 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                       <p className="text-xs font-bold text-[#0D84FF] dark:text-sky-300">
                         Sosyal Tünele Başarım Paylaş
                       </p>
-                      <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                      <h3 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white">
                         {sharingBadge.title}
                       </h3>
-                      <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                      <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
                         {sharingBadge.description}
                       </p>
                     </div>
@@ -1275,7 +1275,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                     onChange={(e) => setShareCaption(e.target.value)}
                     maxLength={280}
                     placeholder="Arkadaşlarına bu başarınla ilgili bir mesaj ekle (isteğe bağlı)..."
-                    className="flex-1 px-4 py-2.5 rounded-2xl soft-glass-input text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                    className="flex-1 px-4 py-2.5 rounded-2xl soft-glass-input text-xs sm:text-sm font-semibold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                   />
                   <button
                     type="submit"
@@ -1294,10 +1294,10 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
               <section className="soft-glass-card rounded-3xl p-4 sm:p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                       Hesap &amp; Sınıf Yönetimi
                     </h3>
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                       Sınıfını değiştir, hesabını güvene al veya temayı düzenle
                     </p>
                   </div>
@@ -1321,7 +1321,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                             className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1 transition-colors cursor-pointer ${
                               isSelected
                                 ? 'bg-[#0D84FF] text-white shadow-sm'
-                                : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                                : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                             }`}
                           >
                             <span>{gradeOption}</span>
@@ -1341,7 +1341,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                         onClose();
                         onOpenSubscription();
                       }}
-                      className="px-3.5 py-2.5 rounded-2xl soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs font-bold flex items-center justify-between gap-2 cursor-pointer"
+                      className="px-3.5 py-2.5 rounded-2xl soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs font-bold flex items-center justify-between gap-2 cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2 truncate">
                         <Sparkles className="w-4 h-4 text-[#0D84FF] shrink-0" />
@@ -1365,7 +1365,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                       className={`px-3.5 py-2.5 rounded-2xl text-xs font-bold flex items-center justify-between gap-2 cursor-pointer ${
                         currentUser.emailVerified === false
                           ? 'bg-amber-500/15 border border-amber-400/40 text-amber-800 dark:text-amber-200'
-                          : 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                          : 'soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                       }`}
                     >
                       <span className="inline-flex items-center gap-2 min-w-0">
@@ -1397,7 +1397,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                         onClose();
                         onOpenAccountSecurity('password');
                       }}
-                      className="px-3.5 py-2.5 rounded-2xl soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs font-bold flex items-center justify-between gap-2 cursor-pointer"
+                      className="px-3.5 py-2.5 rounded-2xl soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs font-bold flex items-center justify-between gap-2 cursor-pointer"
                     >
                       <span className="inline-flex items-center gap-2">
                         <KeyRound className="w-4 h-4 text-[#0D84FF]" />
@@ -1410,7 +1410,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                   <button
                     type="button"
                     onClick={onToggleDarkMode}
-                    className="px-3.5 py-2.5 rounded-2xl soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs font-bold flex items-center justify-between gap-2 cursor-pointer"
+                    className="px-3.5 py-2.5 rounded-2xl soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs font-bold flex items-center justify-between gap-2 cursor-pointer"
                   >
                     <span className="inline-flex items-center gap-2">
                       {isDarkMode ? (
@@ -1447,8 +1447,8 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                 onClick={() => setActiveTab('achievements')}
                 className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
                   activeTab === 'achievements'
-                    ? 'bg-[#0D84FF] text-white shadow-md'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                    ? 'bg-[#0D84FF] text-white shadow-none'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                 }`}
               >
                 <Award className="w-4 h-4" />
@@ -1460,8 +1460,8 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                 onClick={() => setActiveTab('posts')}
                 className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
                   activeTab === 'posts'
-                    ? 'bg-[#0D84FF] text-white shadow-md'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                    ? 'bg-[#0D84FF] text-white shadow-none'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                 }`}
               >
                 <Sparkles className="w-4 h-4" />
@@ -1473,8 +1473,8 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                 onClick={() => setActiveTab('connections')}
                 className={`px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
                   activeTab === 'connections'
-                    ? 'bg-[#0D84FF] text-white shadow-md'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                    ? 'bg-[#0D84FF] text-white shadow-none'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                 }`}
               >
                 <Users className="w-4 h-4" />
@@ -1489,7 +1489,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
               <section className="space-y-3">
                 {isOwnProfile && (
                   <div className="soft-glass-sub rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-                    <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                    <p className="text-xs font-bold text-[#445369] dark:text-[#B4C8E6]">
                       Kilidini açtığın başarımları veya puan/seri durumunu Sosyal Tünele gönderi olarak paylaşabilirsin.
                     </p>
                     <div className="flex flex-wrap items-center gap-2">
@@ -1544,7 +1544,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                             className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 shadow-sm ${
                               badge.unlocked
                                 ? cat.iconBg
-                                : 'bg-slate-200 dark:bg-slate-800 text-slate-400'
+                                : 'bg-[#DCE7FA] dark:bg-[#1D2A44] text-slate-400'
                             }`}
                           >
                             {badge.unlocked ? (
@@ -1556,7 +1556,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
 
                           <div className="min-w-0 space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                              <h4 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                              <h4 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                                 {badge.title}
                               </h4>
                               <span
@@ -1565,10 +1565,10 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                                 {cat.label}
                               </span>
                             </div>
-                            <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                            <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
                               {badge.description}
                             </p>
-                            <p className="text-[11px] font-bold tabular-nums text-slate-500 dark:text-slate-400">
+                            <p className="text-[11px] font-bold tabular-nums text-[#5A6D88] dark:text-[#9FB0CC]">
                               İlerleme: {badge.progressText}
                             </p>
                           </div>
@@ -1604,10 +1604,10 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                 {posts.length === 0 ? (
                   <div className="soft-glass-card rounded-3xl p-8 text-center space-y-2">
                     <Sparkles className="w-8 h-8 text-[#0D84FF] mx-auto" />
-                    <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                       Henüz Sosyal Tünel paylaşımı yok
                     </p>
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                       {isOwnProfile
                         ? 'Başarımlar sekmesinden kilidini açtığın bir rozeti gönderi olarak paylaşabilirsin.'
                         : 'Bu kullanıcı henüz Sosyal Tünele başarım göndermedi.'}
@@ -1634,10 +1634,10 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                                   sizeClass="w-10 h-10 rounded-2xl shrink-0"
                                 />
                                 <div className="min-w-0">
-                                  <p className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                                  <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white truncate">
                                     {post.author.name}
                                   </p>
-                                  <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate">
+                                  <p className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                                     {post.author.username ? `@${post.author.username} · ` : ''}
                                     {formatRelativeTime(post.createdAt)}
                                   </p>
@@ -1657,7 +1657,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                             </div>
 
                             {post.caption && (
-                              <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
+                              <p className="text-sm font-semibold text-[#16263D] dark:text-[#E2EBFA] leading-relaxed">
                                 {post.caption}
                               </p>
                             )}
@@ -1670,10 +1670,10 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                                   <Trophy className="w-5 h-5" />
                                 </div>
                                 <div className="min-w-0">
-                                  <p className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                                  <p className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white truncate">
                                     {post.achievementTitle}
                                   </p>
-                                  <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300 line-clamp-2">
+                                  <p className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] line-clamp-2">
                                     {post.achievementDescription}
                                   </p>
                                 </div>
@@ -1694,7 +1694,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                                   post.isLikedByMe
                                     ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-400/40'
-                                    : 'soft-glass-sub text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                                    : 'soft-glass-sub text-[#283B54] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                                 }`}
                               >
                                 <Heart
@@ -1714,7 +1714,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                                     [post.id]: !prev[post.id],
                                   }))
                                 }
-                                className="px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs font-bold text-slate-700 dark:text-slate-300 inline-flex items-center gap-1.5 cursor-pointer"
+                                className="px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] inline-flex items-center gap-1.5 cursor-pointer"
                               >
                                 <MessageSquare className="w-3.5 h-3.5 text-[#0D84FF]" />
                                 <span className="tabular-nums">{post.commentsCount}</span>
@@ -1723,9 +1723,9 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                             </div>
 
                             {isCommentsOpen && (
-                              <div className="pt-2 space-y-2.5 border-t border-slate-200/60 dark:border-white/10">
+                              <div className="pt-2 space-y-2.5 border-t border-[#C4D1E6]/60 dark:border-white/10">
                                 {post.comments.length === 0 ? (
-                                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                                  <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                                     İlk tebrik yorumunu sen yaz.
                                   </p>
                                 ) : (
@@ -1741,7 +1741,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                                         />
                                         <div className="min-w-0 flex-1">
                                           <div className="flex items-center gap-1.5 text-[11px] font-bold">
-                                            <span className="text-slate-900 dark:text-white">
+                                            <span className="text-[#0D1B2A] dark:text-white">
                                               {c.authorName}
                                             </span>
                                             {c.authorUsername && (
@@ -1753,7 +1753,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                                               · {formatRelativeTime(c.createdAt)}
                                             </span>
                                           </div>
-                                          <p className="text-xs font-medium text-slate-700 dark:text-slate-200 mt-0.5">
+                                          <p className="text-xs font-medium text-[#283B54] dark:text-[#E2EBFA] mt-0.5">
                                             {c.text}
                                           </p>
                                         </div>
@@ -1781,7 +1781,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                                       }}
                                       maxLength={220}
                                       placeholder="Tebrik veya yorum yaz..."
-                                      className="flex-1 px-3.5 py-2 rounded-full soft-glass-input text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                                      className="flex-1 px-3.5 py-2 rounded-full soft-glass-input text-xs font-semibold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                                     />
                                     <button
                                       type="button"
@@ -1815,7 +1815,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                       className={`px-4 py-2 rounded-full text-xs font-bold cursor-pointer transition-colors ${
                         connectionType === 'followers'
                           ? 'bg-[#0D84FF] text-white shadow-sm'
-                          : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                          : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                       }`}
                     >
                       Takipçiler ({profile.followersCount})
@@ -1826,7 +1826,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                       className={`px-4 py-2 rounded-full text-xs font-bold cursor-pointer transition-colors ${
                         connectionType === 'following'
                           ? 'bg-[#0D84FF] text-white shadow-sm'
-                          : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                          : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                       }`}
                     >
                       Takip Edilenler ({profile.followingCount})
@@ -1841,7 +1841,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                         value={userQuery}
                         onChange={(e) => setUserQuery(e.target.value)}
                         placeholder="@kullanıcı_adı ile arkadaş bul..."
-                        className="w-full pl-9 pr-4 py-2 rounded-full soft-glass-input text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                        className="w-full pl-9 pr-4 py-2 rounded-full soft-glass-input text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                       />
                     </div>
                   )}
@@ -1854,11 +1854,11 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                       @Kullanıcı Adı Arama Sonuçları
                     </p>
                     {searchLoading ? (
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                         Aranıyor...
                       </p>
                     ) : searchResults.length === 0 ? (
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                         Bu kullanıcı adıyla eşleşen üye bulunamadı.
                       </p>
                     ) : (
@@ -1878,7 +1878,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                                 sizeClass="w-10 h-10 rounded-2xl shrink-0"
                               />
                               <div className="min-w-0">
-                                <p className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                                <p className="text-xs font-extrabold text-[#0D1B2A] dark:text-white truncate">
                                   {u.name}
                                 </p>
                                 <p className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-300 truncate">
@@ -1907,18 +1907,18 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
 
                 {/* Follower / Following Cards */}
                 {connectionsLoading ? (
-                  <div className="soft-glass-card rounded-3xl p-8 text-center text-xs font-bold text-slate-500">
+                  <div className="soft-glass-card rounded-3xl p-8 text-center text-xs font-bold text-[#5A6D88]">
                     Liste yükleniyor...
                   </div>
                 ) : connections.length === 0 ? (
                   <div className="soft-glass-card rounded-3xl p-8 text-center space-y-1.5">
                     <ShieldCheck className="w-7 h-7 text-[#0D84FF] mx-auto" />
-                    <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                    <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                       {connectionType === 'followers'
                         ? 'Henüz takipçi yok'
                         : 'Henüz takip edilen kimse yok'}
                     </p>
-                    <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                       Yukarıdaki @kullanıcı_adı kutusundan arkadaşlarını arayıp takip edebilirsin.
                     </p>
                   </div>
@@ -1940,7 +1940,7 @@ export const FullScreenProfileModal: React.FC<FullScreenProfileModalProps> = ({
                           />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <p className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                              <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white truncate">
                                 {u.name}
                               </p>
                               {u.isMutual && (

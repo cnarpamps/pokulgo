@@ -62,11 +62,11 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
         'Sonsuz Pro, öğretmen & üye yetkilendirme ve okul kaynak arşivi tek merkezde.',
       tabLabel: 'SUPER MERKEZ',
       surfaceClass:
-        'bg-[#0D84FF] text-white border border-[#005ECA] shadow-lg',
+        'bg-[#0D84FF] text-white border border-[#005ECA] shadow-none',
       titleClass: 'text-white',
       footnoteClass: 'text-sky-50',
       kickerBgClass: 'bg-[#005ECA] text-white border border-blue-400',
-      ctaBgClass: 'bg-white text-[#005ECA] hover:bg-sky-50 shadow-md',
+      ctaBgClass: 'bg-white text-[#005ECA] hover:bg-sky-50 shadow-none',
       ctaArrowBgClass: 'bg-[#0D84FF] text-white',
       target: isPro ? 'upload' : 'unlock',
     },
@@ -80,11 +80,11 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
         'Öğrencilere veya öğretmenlere e-posta ile ya da listeden anında Sonsuz Pro, Plus ve Super okulGO tanımla.',
       tabLabel: 'YETKİ VER',
       surfaceClass:
-        'soft-glass-card text-slate-900 dark:text-white',
-      titleClass: 'text-slate-900 dark:text-white',
-      footnoteClass: 'text-slate-600 dark:text-slate-300',
+        'soft-glass-card text-[#0D1B2A] dark:text-white',
+      titleClass: 'text-[#0D1B2A] dark:text-white',
+      footnoteClass: 'text-[#445369] dark:text-[#B4C8E6]',
       kickerBgClass: 'bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 border border-sky-200 dark:border-[#2D4060]',
-      ctaBgClass: 'bg-[#0D84FF] text-white hover:bg-[#006EE6] shadow-md',
+      ctaBgClass: 'bg-[#0D84FF] text-white hover:bg-[#006EE6] shadow-none',
       ctaArrowBgClass: 'bg-white text-[#0D84FF]',
       target: isAdmin ? 'users' : 'unlock',
     },
@@ -99,12 +99,12 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
         : 'Siteye giriş yapan üyeleri ve canlı misafir oturumlarını Super okulGO ile anlık takip et.',
       tabLabel: 'OTURUMLAR',
       surfaceClass:
-        'bg-indigo-600 text-white border border-indigo-500 shadow-lg',
+        'bg-[#0842A0] text-white border border-[#062E6F]',
       titleClass: 'text-white',
-      footnoteClass: 'text-indigo-50',
-      kickerBgClass: 'bg-indigo-700 text-white border border-indigo-400',
-      ctaBgClass: 'bg-white text-indigo-700 hover:bg-indigo-50 shadow-md',
-      ctaArrowBgClass: 'bg-indigo-600 text-white',
+      footnoteClass: 'text-[#D3E3FD]',
+      kickerBgClass: 'bg-[#062E6F] text-white border border-[#2E5EA8]',
+      ctaBgClass: 'bg-white text-[#0842A0] hover:bg-[#E8F0FE]',
+      ctaArrowBgClass: 'bg-[#0842A0] text-white',
       target: isAdmin ? 'users' : 'unlock',
     },
     {
@@ -116,11 +116,11 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
       footnote: `Şu an arşivde ${fileCount} ders kaynağı bulunuyor; öğrenciler doğrudan AI programında kullanabilir.`,
       tabLabel: 'KAYNAKLAR',
       surfaceClass:
-        'soft-glass-card text-slate-900 dark:text-white',
-      titleClass: 'text-slate-900 dark:text-white',
-      footnoteClass: 'text-slate-600 dark:text-slate-300',
+        'soft-glass-card text-[#0D1B2A] dark:text-white',
+      titleClass: 'text-[#0D1B2A] dark:text-white',
+      footnoteClass: 'text-[#445369] dark:text-[#B4C8E6]',
       kickerBgClass: 'bg-orange-100 dark:bg-[#2E1E12] text-orange-600 dark:text-orange-400 border border-orange-300 dark:border-orange-700',
-      ctaBgClass: 'bg-orange-500 text-white hover:bg-orange-600 shadow-md',
+      ctaBgClass: 'bg-orange-500 text-white hover:bg-orange-600 shadow-none',
       ctaArrowBgClass: 'bg-white text-orange-600',
       target: 'files',
     },
@@ -134,12 +134,12 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
         'Yüklediğin ders programları ve notlar öğrenciler tarafından tek tıkla AI çalışma planına aktarılır.',
       tabLabel: 'AI ENTEGRE',
       surfaceClass:
-        'bg-violet-600 text-white border border-violet-500 shadow-lg',
+        'bg-[#0B57D0] text-white border border-violet-500 shadow-none',
       titleClass: 'text-white',
       footnoteClass: 'text-purple-100',
       kickerBgClass: 'bg-violet-700 text-white border border-violet-400',
-      ctaBgClass: 'bg-white text-violet-700 hover:bg-violet-50 shadow-md',
-      ctaArrowBgClass: 'bg-violet-600 text-white',
+      ctaBgClass: 'bg-white text-violet-700 hover:bg-violet-50 shadow-none',
+      ctaArrowBgClass: 'bg-[#0B57D0] text-white',
       target: isPro ? 'upload' : 'files',
     },
   ];
@@ -179,7 +179,7 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
           <div className="w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-[#005ECA] border border-blue-400 absolute" />
           <HyperIconTile
             shape="squircle"
-            bgClass="bg-white text-[#0D84FF] rounded-3xl shadow-lg"
+            bgClass="bg-white text-[#0D84FF] rounded-3xl shadow-none"
             sizeClass="w-24 h-24 sm:w-32 sm:h-32"
           >
             <div className="flex flex-col items-center leading-tight text-center px-1">
@@ -188,7 +188,7 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
                 <br />
                 okulGO
               </span>
-              <span className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-slate-500">
+              <span className="mt-1 text-[9px] sm:text-[10px] font-bold uppercase tracking-widest text-[#5A6D88]">
                 {isAdmin ? 'AKTİF' : 'YÖNETİM'}
               </span>
             </div>
@@ -223,7 +223,7 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
         <div className="relative flex flex-col items-center justify-center w-full max-w-[270px] h-[145px] sm:h-[205px] select-none">
           <HyperIconTile
             shape="squircle"
-            bgClass="bg-white text-indigo-700 rounded-3xl shadow-lg"
+            bgClass="bg-white text-indigo-700 rounded-3xl shadow-none"
             sizeClass="w-24 h-24 sm:w-32 sm:h-32"
           >
             <Users className="w-11 h-11 sm:w-16 sm:h-16" />
@@ -255,9 +255,9 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
     return (
       <div className="relative flex items-center justify-center w-full max-w-[260px] sm:max-w-[300px] h-[145px] sm:h-[205px] select-none">
         <div className="w-32 h-32 sm:w-44 sm:h-44 rounded-full bg-violet-700 border border-violet-400 absolute" />
-        <div className="absolute left-1 top-1 sm:top-2 z-20 bg-white dark:bg-[#151F32] text-slate-900 dark:text-white border border-slate-200 dark:border-[#26354E] shadow-lg px-3 sm:px-4 py-2 rounded-3xl rounded-br-md text-[11px] sm:text-xs leading-tight">
+        <div className="absolute left-1 top-1 sm:top-2 z-20 bg-white dark:bg-[#151F32] text-[#0D1B2A] dark:text-white border border-[#C4D1E6] dark:border-[#26354E] shadow-none px-3 sm:px-4 py-2 rounded-3xl rounded-br-md text-[11px] sm:text-xs leading-tight">
           <span className="block font-extrabold text-[#0D84FF] dark:text-sky-400">Super okulGO + Robi!</span>
-          <span className="block text-[9.5px] sm:text-[10px] font-medium text-slate-500 dark:text-slate-400">
+          <span className="block text-[9.5px] sm:text-[10px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
             Föyler anında programa dönüşür
           </span>
         </div>
@@ -341,8 +341,8 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
                 onClick={() => setActiveIndex(idx)}
                 className={`px-3.5 py-1.5 rounded-full text-[10.5px] sm:text-[11px] font-bold tracking-wide transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
                   isActive
-                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-md'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                    ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-none'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                 }`}
               >
                 {slide.tabLabel}
@@ -356,7 +356,7 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
             type="button"
             onClick={handlePrev}
             aria-label="Önceki Super okulGO Banner"
-            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E] cursor-pointer"
+            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] cursor-pointer"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -364,7 +364,7 @@ export const NeoBanners: React.FC<NeoBannersProps> = ({
             type="button"
             onClick={handleNext}
             aria-label="Sonraki Super okulGO Banner"
-            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E] cursor-pointer"
+            className="w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] cursor-pointer"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

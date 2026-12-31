@@ -879,10 +879,10 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
             <Disc3 className={`w-5 h-5 ${autoPlay ? 'animate-spin' : ''}`} style={{ animationDuration: '6s' }} />
           </span>
           <div className="min-w-0">
-            <h1 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight truncate">
+            <h1 className="text-lg sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight truncate">
               okulGO 2026 Wrapped
             </h1>
-            <p className="text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300 truncate">
+            <p className="text-[11px] sm:text-xs font-medium text-[#445369] dark:text-[#B4C8E6] truncate">
               Kartlar sırayla akar · Tıkla, kaydır veya oklara bas
             </p>
           </div>
@@ -892,7 +892,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
           <button
             type="button"
             onClick={() => setAutoPlay((prev) => !prev)}
-            className="px-3.5 py-2 rounded-full soft-glass-sub border text-xs font-bold text-slate-800 dark:text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="px-3.5 py-2 rounded-full soft-glass-sub border text-xs font-bold text-[#16263D] dark:text-white inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             {autoPlay ? <Pause className="w-3.5 h-3.5 text-[#0D84FF]" /> : <Play className="w-3.5 h-3.5 text-[#1DB954]" />}
             <span>{autoPlay ? 'Akışı Duraklat' : 'Otomatik Oynat'}</span>
@@ -1031,7 +1031,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                 <button
                   type="button"
                   onClick={nextSlide}
-                  className="px-6 py-3 rounded-full bg-white text-slate-900 hover:bg-white/90 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg"
+                  className="px-6 py-3 rounded-full bg-white text-[#0D1B2A] hover:bg-white/90 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-none"
                 >
                   <span>Sonraki Karta Geç</span>
                   <ArrowRight className="w-4 h-4" />
@@ -1158,7 +1158,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                     <button
                       type="button"
                       onClick={onOpenAuth}
-                      className="px-6 py-3 rounded-full bg-white text-slate-900 hover:bg-white/90 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg"
+                      className="px-6 py-3 rounded-full bg-white text-[#0D1B2A] hover:bg-white/90 text-xs sm:text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-none"
                     >
                       <UserPlus className="w-4 h-4" />
                       <span>Hemen Giriş Yap</span>
@@ -1282,7 +1282,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                 <button
                   type="button"
                   onClick={() => catalogRef.current?.scrollIntoView({ behavior: 'smooth' })}
-                  className="px-4 py-2 rounded-full bg-white text-slate-900 hover:bg-white/90 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-md"
+                  className="px-4 py-2 rounded-full bg-white text-[#0D1B2A] hover:bg-white/90 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-none"
                 >
                   <span>Tam Listeye İn</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -1384,7 +1384,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="px-5 py-2.5 rounded-full bg-white text-slate-900 hover:bg-white/90 text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-lg"
+                    className="px-5 py-2.5 rounded-full bg-white text-[#0D1B2A] hover:bg-white/90 text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer shadow-none"
                   >
                     {copiedSummary ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
                     <span>{copiedSummary ? 'Özeti Kopyalandı!' : 'Özetimi Kopyala'}</span>
@@ -1439,7 +1439,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                     onClick={() => goToSlide(idx)}
                     className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                       active
-                        ? 'bg-white text-slate-900 shadow-sm'
+                        ? 'bg-white text-[#0D1B2A] shadow-sm'
                         : 'bg-white/15 hover:bg-white/25 text-white border border-white/20'
                     }`}
                   >
@@ -1462,7 +1462,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                 type="button"
                 onClick={nextSlide}
                 aria-label="Sonraki kart"
-                className="px-4 h-9 rounded-full bg-white text-slate-900 hover:bg-white/90 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+                className="px-4 h-9 rounded-full bg-white text-[#0D1B2A] hover:bg-white/90 text-xs font-extrabold inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <span>İleri</span>
                 <ChevronRight className="w-4 h-4" />
@@ -1477,10 +1477,10 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
         <div className="lg:col-span-5 soft-glass-card rounded-[28px] border p-5 sm:p-6 space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              <h2 className="text-lg font-extrabold text-[#0D1B2A] dark:text-white">
                 Üye &amp; Sınıf Dağılımı
               </h2>
-              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+              <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
                 Anlık sunucu verisi · {recap?.members.onlineNow ?? 0} kişi çevrimiçi
               </p>
             </div>
@@ -1489,19 +1489,19 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
 
           <div className="grid grid-cols-3 gap-2.5">
             <div className="rounded-2xl soft-glass-sub border p-3">
-              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Öğrenci</div>
-              <div className="hyper-num text-2xl text-slate-900 dark:text-white tabular-nums">
+              <div className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">Öğrenci</div>
+              <div className="hyper-num text-2xl text-[#0D1B2A] dark:text-white tabular-nums">
                 {recap?.members.byRole.student ?? 0}
               </div>
             </div>
             <div className="rounded-2xl soft-glass-sub border p-3">
-              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Öğretmen</div>
+              <div className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">Öğretmen</div>
               <div className="hyper-num text-2xl text-emerald-600 dark:text-emerald-400 tabular-nums">
                 {recap?.members.byRole.teacher ?? 0}
               </div>
             </div>
             <div className="rounded-2xl soft-glass-sub border p-3">
-              <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Pro / Plus</div>
+              <div className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">Pro / Plus</div>
               <div className="hyper-num text-2xl text-[#0D84FF] dark:text-sky-300 tabular-nums">
                 {(recap?.members.byTier.pro ?? 0) + (recap?.members.byTier.plus ?? 0)}
               </div>
@@ -1511,10 +1511,10 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
             {(recap?.members.byGrade || []).map((g) => (
               <div key={g.grade} className="rounded-2xl soft-glass-sub border px-3 py-2">
-                <div className="text-[11px] font-bold text-slate-600 dark:text-slate-300 truncate">
+                <div className="text-[11px] font-bold text-[#445369] dark:text-[#B4C8E6] truncate">
                   {g.grade.replace(' (LGS)', '')}
                 </div>
-                <div className="hyper-num text-lg text-slate-900 dark:text-white tabular-nums">
+                <div className="hyper-num text-lg text-[#0D1B2A] dark:text-white tabular-nums">
                   {g.count}
                 </div>
               </div>
@@ -1526,10 +1526,10 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                <h2 className="text-lg font-extrabold text-[#0D1B2A] dark:text-white">
                   Son Katılan Üyeler
                 </h2>
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
                   Gizlilik için soyadlar kısaltılarak listelenir.
                 </p>
               </div>
@@ -1547,7 +1547,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                   <div className="flex items-center gap-3 min-w-0">
                     <RobiUserAvatar avatarConfig={m.avatarConfig} sizeClass="w-9 h-9 shrink-0" />
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                      <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white truncate">
                         <span className="text-slate-400 text-[11px] tabular-nums">
                           #{idx + 1}
                         </span>
@@ -1563,17 +1563,17 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                           </span>
                         )}
                       </div>
-                      <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300 truncate">
+                      <div className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] truncate">
                         {ROLE_LABELS[m.role]} · {m.grade} · {TIER_LABELS[m.tier]}
                       </div>
                     </div>
                   </div>
 
                   <div className="text-right shrink-0">
-                    <div className="text-[11px] font-bold text-slate-700 dark:text-slate-200 tabular-nums">
+                    <div className="text-[11px] font-bold text-[#283B54] dark:text-[#E2EBFA] tabular-nums">
                       {formatJoinDate(m.joinedAt)}
                     </div>
-                    <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+                    <div className="text-[10px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
                       {m.isOnline ? 'Çevrimiçi' : m.authProvider === 'google' ? 'Google' : 'Kayıt'}
                     </div>
                   </div>
@@ -1583,7 +1583,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
           </div>
 
           {(recap?.members.newJoinedNonSeed ?? 0) === 0 && (
-            <div className="rounded-2xl bg-sky-50 dark:bg-[#172B47] border px-3.5 py-2.5 text-xs font-semibold text-slate-700 dark:text-slate-200">
+            <div className="rounded-2xl bg-sky-50 dark:bg-[#172B47] border px-3.5 py-2.5 text-xs font-semibold text-[#283B54] dark:text-[#E2EBFA]">
               Yeni öğrenciler veya öğretmenler kayıt oldukça bu sayaç ve liste anlık olarak güncellenir.
             </div>
           )}
@@ -1594,10 +1594,10 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
       <section ref={catalogRef} className="rounded-[32px] soft-glass-card border p-5 sm:p-7 space-y-5">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white">
               Sitede Aktif Kalan Tüm Özellikler ({ACTIVE_RECAP_FEATURES.length} Özellik)
             </h2>
-            <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+            <p className="text-xs sm:text-sm font-medium text-[#445369] dark:text-[#B4C8E6]">
               İstediğin modüle tıklayıp doğrudan açabilirsin.
             </p>
           </div>
@@ -1609,7 +1609,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
               value={featureQuery}
               onChange={(e) => setFeatureQuery(e.target.value)}
               placeholder="Özellik ara..."
-              className="w-full pl-9 pr-3.5 py-2.5 rounded-full text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 border"
+              className="w-full pl-9 pr-3.5 py-2.5 rounded-full text-xs sm:text-sm text-[#0D1B2A] dark:text-white placeholder:text-slate-400 border"
             />
           </div>
         </div>
@@ -1632,7 +1632,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                 className={`px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer whitespace-nowrap ${
                   active
                     ? 'bg-[#0D84FF] text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {tab.label}
@@ -1643,7 +1643,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
 
         {/* Feature Cards Grid */}
         {filteredFeatures.length === 0 ? (
-          <div className="rounded-3xl soft-glass-sub border p-8 text-center text-sm font-bold text-slate-600 dark:text-slate-300">
+          <div className="rounded-3xl soft-glass-sub border p-8 text-center text-sm font-bold text-[#445369] dark:text-[#B4C8E6]">
             Aramana uygun özellik bulunamadı.
           </div>
         ) : (
@@ -1662,22 +1662,22 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
                           <Icon className="w-5 h-5" />
                         </span>
                         <div className="min-w-0">
-                          <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                          <div className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                             {feat.number} · {feat.categoryLabel}
                           </div>
-                          <h3 className="text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+                          <h3 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white leading-snug">
                             {feat.title}
                           </h3>
                         </div>
                       </div>
                     </div>
 
-                    <p className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+                    <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] leading-relaxed">
                       {feat.summary}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-[#26354E]">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#C4D1E6] dark:border-[#26354E]">
                     <span className="inline-flex items-center gap-1.5 text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Yayında</span>

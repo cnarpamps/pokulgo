@@ -517,7 +517,7 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
       onClick={closeModal}
     >
       <div
-        className="relative w-full max-w-md rounded-[34px] ultra-solid-panel border overflow-hidden shadow-2xl"
+        className="relative w-full max-w-md rounded-[34px] ultra-solid-panel border overflow-hidden shadow-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close button */}

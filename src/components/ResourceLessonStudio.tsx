@@ -565,12 +565,12 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
       <div className="relative overflow-hidden rounded-[30px] soft-glass-card p-4 sm:p-5 space-y-4">
         <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 rounded-2xl bg-[#0D84FF] shadow-lg text-white flex items-center justify-center shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-[#0D84FF] shadow-none text-white flex items-center justify-center shrink-0">
               <FileUp className="w-6 h-6" />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="hyper-title text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
+                <h1 className="hyper-title text-xl sm:text-2xl font-black text-[#0D1B2A] dark:text-white tracking-tight">
                   Robi STL
                 </h1>
                 <span className="px-3 py-1 rounded-full bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-xs font-extrabold text-[#0D84FF] dark:text-sky-300 inline-flex items-center gap-1.5">
@@ -578,7 +578,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                   <span>Source to Lesson</span>
                 </span>
               </div>
-              <p className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
+              <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] mt-0.5">
                 PDF föyü, fotoğraf veya not yükle — Robi STL derse çevirip 2 ayrı PDF (Konu PDF ve Çalışma PDF) oluştursun.
               </p>
             </div>
@@ -588,7 +588,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             <button
               type="button"
               onClick={() => setShowIntakePanel((prev) => !prev)}
-              className={`min-h-[42px] px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shadow-md ${
+              className={`min-h-[42px] px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap shadow-none ${
                 showIntakePanel
                   ? 'bg-slate-800 hover:bg-slate-700 text-white border border-slate-600'
                   : 'bg-[#0D84FF] hover:bg-[#006EE6] text-white'
@@ -611,7 +611,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
               <button
                 type="button"
                 onClick={onOpenRobiChat}
-                className="min-h-[42px] px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                className="min-h-[42px] px-4 py-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
               >
                 <Bot className="w-4 h-4 text-[#0D84FF] dark:text-sky-400" />
                 <span>Robi&apos;ye Sor</span>
@@ -624,7 +624,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
         <div
           role="tablist"
           aria-label="Sınıf Düzeyi Seçimi"
-          className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-200 dark:border-[#26354E]"
+          className="relative z-10 grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#C4D1E6] dark:border-[#26354E]"
         >
           {GRADE_TABS.map((tab) => {
             const isSelected = selectedGrade === tab.key;
@@ -638,15 +638,15 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                 onClick={() => setSelectedGrade(tab.key)}
                 className={`px-4 py-2.5 rounded-2xl text-left flex items-center justify-between gap-2 transition-all cursor-pointer border whitespace-nowrap ${
                   isSelected
-                    ? 'bg-[#0D84FF] hover:bg-[#006EE6] text-white border-[#0D84FF] shadow-md'
-                    : 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-slate-100'
+                    ? 'bg-[#0D84FF] hover:bg-[#006EE6] text-white border-[#0D84FF] shadow-none'
+                    : 'soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-[#E2EBFA]'
                 }`}
               >
                 <div className="min-w-0">
                   <div className="text-sm font-bold leading-tight">{tab.label}</div>
                   <div
                     className={`text-[10.5px] font-medium truncate ${
-                      isSelected ? 'text-sky-100' : 'text-slate-600 dark:text-slate-400'
+                      isSelected ? 'text-sky-100' : 'text-[#445369] dark:text-[#9FB0CC]'
                     }`}
                   >
                     {gradeCount > 0 ? `${gradeCount} Analizli Ders` : tab.subtitle}
@@ -677,11 +677,11 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <h2 className="text-base sm:text-lg font-extrabold text-[#0D1B2A] dark:text-white flex items-center gap-2">
                 <Upload className="w-5 h-5 text-[#0D84FF]" />
                 <span>Kaynak Yükle &amp; Ders Arayüzüne Çevir ({selectedGrade})</span>
               </h2>
-              <p className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
+              <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] mt-0.5">
                 PDF föyü, defter/kitap sayfası fotoğrafı, metin dosyası veya platformdaki kaynaklardan birini seç.
               </p>
             </div>
@@ -706,7 +706,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                     className={`min-h-[40px] px-3.5 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer border transition-colors whitespace-nowrap ${
                       active
                         ? 'bg-[#0D84FF] text-white border-[#0D84FF] shadow-sm'
-                        : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                        : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5" />
@@ -735,7 +735,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                 className={`rounded-3xl border-2 border-dashed p-5 sm:p-7 text-center transition-colors ${
                   isDragging
                     ? 'border-[#0D84FF] bg-sky-50 dark:bg-[#1D2A42]'
-                    : 'border-slate-300 dark:border-[#2D4060] bg-slate-50 dark:bg-[#0F172A]'
+                    : 'border-[#A8BBD6] dark:border-[#2D4060] bg-[#EFF4FF] dark:bg-[#0F172A]'
                 }`}
               >
                 {selectedFile ? (
@@ -745,7 +745,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                         <img
                           src={filePreviewUrl}
                           alt="Yüklenen kaynak önizlemesi"
-                          className="w-16 h-16 rounded-2xl object-cover border border-slate-300 dark:border-[#2D4060] shrink-0"
+                          className="w-16 h-16 rounded-2xl object-cover border border-[#A8BBD6] dark:border-[#2D4060] shrink-0"
                         />
                       ) : (
                         <div className="w-14 h-14 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0">
@@ -753,10 +753,10 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                         </div>
                       )}
                       <div className="min-w-0">
-                        <div className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                        <div className="text-sm font-extrabold text-[#0D1B2A] dark:text-white truncate">
                           {selectedFile.name}
                         </div>
-                        <div className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                        <div className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                           {(selectedFile.size / 1024 / 1024 >= 0.1
                             ? `${(selectedFile.size / 1024 / 1024).toFixed(2)} MB`
                             : `${Math.max(1, Math.round(selectedFile.size / 1024))} KB`)}{' '}
@@ -783,10 +783,10 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                       <FileUp className="w-7 h-7" />
                     </div>
                     <div className="space-y-1">
-                      <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+                      <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                         PDF Föyü, Ders Kitabı Fotoğrafı veya Not Dosyası Bırak
                       </p>
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                      <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                         PDF, JPG, PNG, WebP, TXT, MD (En fazla 12 MB) · Ekran görüntüsünü Ctrl+V ile de yapıştırabilirsin
                       </p>
                     </div>
@@ -803,7 +803,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                       <button
                         type="button"
                         onClick={() => cameraInputRef.current?.click()}
-                        className="min-h-[44px] px-5 py-2.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
+                        className="min-h-[44px] px-5 py-2.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
                       >
                         <Camera className="w-4 h-4 text-[#0D84FF]" />
                         <span>Kamera ile Çek</span>
@@ -844,7 +844,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             <div className="space-y-2">
               <label
                 htmlFor="resource-lesson-raw-text"
-                className="block text-xs font-bold text-slate-700 dark:text-slate-200"
+                className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA]"
               >
                 Ders Notunu veya Konu Metnini Yapıştır
               </label>
@@ -854,9 +854,9 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                 value={rawText}
                 onChange={(e) => setRawText(e.target.value)}
                 placeholder="Örneğin: Defterindeki notları, kitap özetini veya çalışmak istediğin konunun metnini buraya yapıştır..."
-                className="w-full p-4 rounded-3xl soft-glass-sub text-xs sm:text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0D84FF]"
+                className="w-full p-4 rounded-3xl soft-glass-sub text-xs sm:text-sm font-medium text-[#0D1B2A] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0D84FF]"
               />
-              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+              <div className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                 {rawText.trim().length} / 24000 karakter
               </div>
             </div>
@@ -866,16 +866,16 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
           {intakeTab === 'platform' && (
             <div className="space-y-3">
               {loadingPlatform ? (
-                <div className="p-6 rounded-3xl soft-glass-sub flex items-center justify-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300">
+                <div className="p-6 rounded-3xl soft-glass-sub flex items-center justify-center gap-2 text-xs font-bold text-[#445369] dark:text-[#B4C8E6]">
                   <Loader2 className="w-4 h-4 animate-spin text-[#0D84FF]" />
                   <span>okulGO kaynakları yükleniyor...</span>
                 </div>
               ) : platformFiles.length === 0 && teacherResources.length === 0 ? (
                 <div className="p-6 rounded-3xl soft-glass-sub text-center space-y-2">
-                  <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                  <p className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA]">
                     Platform kütüphanesinde henüz seçilebilir dosya bulunamadı.
                   </p>
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                     Kendi cihazından PDF/fotoğraf yükleyebilir veya Öğretmen Merkezi / Dosyalar bölümünü kontrol edebilirsin.
                   </p>
                 </div>
@@ -894,17 +894,17 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                         className={`p-3.5 rounded-2xl text-left border flex items-start gap-3 cursor-pointer transition-colors ${
                           active
                             ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF]'
-                            : 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                            : 'soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                         }`}
                       >
                         <div className="w-9 h-9 rounded-xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0">
                           <FileText className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                          <div className="text-xs font-extrabold text-[#0D1B2A] dark:text-white truncate">
                             {f.title}
                           </div>
-                          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                          <div className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                             {f.grade} · {f.category} · {f.originalName}
                           </div>
                         </div>
@@ -926,17 +926,17 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                         className={`p-3.5 rounded-2xl text-left border flex items-start gap-3 cursor-pointer transition-colors ${
                           active
                             ? 'bg-emerald-50 dark:bg-[#133227] border-emerald-500'
-                            : 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                            : 'soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                         }`}
                       >
                         <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
                           <BookOpen className="w-4 h-4" />
                         </div>
                         <div className="min-w-0 flex-1">
-                          <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                          <div className="text-xs font-extrabold text-[#0D1B2A] dark:text-white truncate">
                             {tr.title}
                           </div>
-                          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                          <div className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                             Öğretmen: {tr.authorName} · {tr.subject} · {tr.grade}
                           </div>
                         </div>
@@ -954,7 +954,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             <div className="md:col-span-4 space-y-1.5">
               <label
                 htmlFor="resource-subject-hint"
-                className="block text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                className="block text-[11px] font-bold uppercase tracking-wide text-[#5A6D88] dark:text-[#9FB0CC]"
               >
                 Ders Seçimi (İsteğe Bağlı)
               </label>
@@ -962,7 +962,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                 id="resource-subject-hint"
                 value={subjectHint}
                 onChange={(e) => setSubjectHint(e.target.value)}
-                className="w-full min-h-[44px] px-4 rounded-2xl soft-glass-sub text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full min-h-[44px] px-4 rounded-2xl soft-glass-sub text-xs sm:text-sm font-semibold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               >
                 {SUBJECT_HINTS.map((s) => (
                   <option key={s} value={s} className="bg-white dark:bg-[#151F32]">
@@ -975,7 +975,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             <div className="md:col-span-8 space-y-1.5">
               <label
                 htmlFor="resource-focus-note"
-                className="block text-[11px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400"
+                className="block text-[11px] font-bold uppercase tracking-wide text-[#5A6D88] dark:text-[#9FB0CC]"
               >
                 Özellikle Ne Anlatsın? (İsteğe Bağlı)
               </label>
@@ -985,7 +985,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                 value={focusNote}
                 onChange={(e) => setFocusNote(e.target.value)}
                 placeholder="Örn: Formülleri örneklerle sade anlat, yazılıda çıkabilecek sorulardan quiz yap"
-                className="w-full min-h-[44px] px-4 rounded-2xl soft-glass-sub text-xs sm:text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0D84FF]"
+                className="w-full min-h-[44px] px-4 rounded-2xl soft-glass-sub text-xs sm:text-sm font-medium text-[#0D1B2A] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
           </div>
@@ -999,14 +999,14 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             </div>
           )}
 
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-[#26354E]">
-            <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-[#C4D1E6] dark:border-[#26354E]">
+            <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
               AI yanıtı <strong>{selectedGrade}</strong> düzeyine göre hazırlanır; dersle birlikte <strong>Konu PDF</strong> ve <strong>Çalışma PDF</strong> indirmeye hazır olur.
             </p>
             <button
               type="submit"
               disabled={isAnalyzing}
-              className="min-h-[46px] px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-600 disabled:text-slate-300 text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer shadow-md whitespace-nowrap transition-colors"
+              className="min-h-[46px] px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-600 disabled:text-slate-300 text-white text-xs sm:text-sm font-extrabold inline-flex items-center justify-center gap-2 cursor-pointer shadow-none whitespace-nowrap transition-colors"
             >
               {isAnalyzing ? (
                 <>
@@ -1030,7 +1030,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
           {/* Left 8 Cols: Dark Cinema Interactive Stage + Lesson Metadata & Tips + Notes */}
           <div className="xl:col-span-8 space-y-4">
             {/* Dark Cinema Lesson Stage Frame */}
-            <div className="rounded-[30px] overflow-hidden bg-[#0F172A] border border-slate-700 shadow-xl">
+            <div className="rounded-[30px] overflow-hidden bg-[#0F172A] border border-slate-700 shadow-none">
               <div className="p-5 sm:p-7 min-h-[360px] flex flex-col justify-between space-y-5">
                 {/* Stage Top Header */}
                 <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
@@ -1470,10 +1470,10 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             {/* Lesson Title, Metadata, Actions & Exam Tips Accordion */}
             <div className="rounded-[28px] soft-glass-card p-4 sm:p-5 space-y-4">
               <div className="space-y-1.5">
-                <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug text-balance">
+                <h2 className="text-lg sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white leading-snug text-balance">
                   {activeLesson.title}
                 </h2>
-                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-600 dark:text-slate-300 font-medium">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#445369] dark:text-[#B4C8E6] font-medium">
                   <span className="font-bold text-[#0D84FF] dark:text-sky-400">
                     {activeLesson.grade}
                   </span>
@@ -1488,13 +1488,13 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                 </div>
               </div>
 
-              <div className="p-3 rounded-2xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-xs font-medium text-slate-700 dark:text-sky-100">
+              <div className="p-3 rounded-2xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-xs font-medium text-[#283B54] dark:text-sky-100">
                 <strong className="text-[#0D84FF] dark:text-sky-300">Sınıf Düzeyi Uyumu: </strong>
                 {activeLesson.gradeFitNote}
               </div>
 
               {/* Action Strip */}
-              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-slate-200 dark:border-[#26354E]">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-[#C4D1E6] dark:border-[#26354E]">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
@@ -1502,7 +1502,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                     className={`min-h-[40px] px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors border whitespace-nowrap ${
                       completedSet.has(activeChapterIdx)
                         ? 'bg-emerald-100 dark:bg-[#133227] text-emerald-700 dark:text-emerald-300 border-emerald-400 dark:border-emerald-700'
-                        : 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-slate-100'
+                        : 'soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-[#E2EBFA]'
                     }`}
                   >
                     <CheckCircle2 className="w-4 h-4" />
@@ -1518,7 +1518,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                     onClick={handleExportTopicPdf}
                     disabled={exportingTopicPdf}
                     title="Tam konu anlatımı, altın kurallar ve çözümlü örnekleri içeren PDF"
-                    className="min-h-[40px] px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] disabled:opacity-60 text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                    className="min-h-[40px] px-4 py-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] disabled:opacity-60 text-[#16263D] dark:text-[#E2EBFA] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
                   >
                     <Download className="w-4 h-4 text-[#0B69E3] dark:text-[#82BFFF]" />
                     <span>{exportingTopicPdf ? 'Hazırlanıyor...' : 'Konu PDF İndir'}</span>
@@ -1529,7 +1529,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                     onClick={handleExportStudyPdf}
                     disabled={exportingStudyPdf}
                     title="Kontrol listesi, boşluklu kavram kartları, alıştırma testi ve cevap anahtarı PDF"
-                    className="min-h-[40px] px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] disabled:opacity-60 text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
+                    className="min-h-[40px] px-4 py-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] disabled:opacity-60 text-[#16263D] dark:text-[#E2EBFA] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors whitespace-nowrap"
                   >
                     <Download className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                     <span>{exportingStudyPdf ? 'Hazırlanıyor...' : 'Çalışma PDF İndir'}</span>
@@ -1550,7 +1550,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
 
               {/* Overview & Exam Tips Accordion */}
               <div className="rounded-3xl soft-glass-sub p-4 space-y-3">
-                <p className="text-xs sm:text-sm font-normal text-slate-700 dark:text-slate-200 leading-relaxed">
+                <p className="text-xs sm:text-sm font-normal text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
                   {activeLesson.overviewSummary}
                 </p>
 
@@ -1577,7 +1577,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                     <button
                       type="button"
                       onClick={() => setTipsExpanded((prev) => !prev)}
-                      className="text-xs font-bold text-slate-800 dark:text-white inline-flex items-center gap-1 cursor-pointer pt-1"
+                      className="text-xs font-bold text-[#16263D] dark:text-white inline-flex items-center gap-1 cursor-pointer pt-1"
                     >
                       {tipsExpanded ? (
                         <>
@@ -1595,17 +1595,17 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                     </button>
 
                     {tipsExpanded && (
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-slate-200 dark:border-[#26354E]">
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t border-[#C4D1E6] dark:border-[#26354E]">
                         {activeLesson.examTips.map((tip, tIdx) => (
                           <div
                             key={`${tip.term}-${tIdx}`}
-                            className="p-3 rounded-2xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] space-y-1"
+                            className="p-3 rounded-2xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] space-y-1"
                           >
                             <div className="text-xs font-bold text-[#0D84FF] dark:text-sky-400 flex items-center gap-1.5">
                               <Sparkles className="w-3.5 h-3.5 shrink-0" />
                               <span>{tip.term}</span>
                             </div>
-                            <p className="text-[11.5px] font-normal text-slate-600 dark:text-slate-300 leading-relaxed">
+                            <p className="text-[11.5px] font-normal text-[#445369] dark:text-[#B4C8E6] leading-relaxed">
                               {tip.detail}
                             </p>
                           </div>
@@ -1620,11 +1620,11 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             {/* Chapter-Linked Student Notes (matching VideoLessonsPanel) */}
             <div className="rounded-[28px] soft-glass-card p-4 sm:p-5 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm sm:text-base font-bold text-[#0D1B2A] dark:text-white flex items-center gap-2">
                   <MessageSquarePlus className="w-4 h-4 text-[#0D84FF]" />
                   <span>Ders Notlarım ({activeLessonNotes.length})</span>
                 </h3>
-                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Aktif bölüm ({activeChapter.timeLabel}) ile eşleşen not al, tıkla o bölüme dön
                 </span>
               </div>
@@ -1635,19 +1635,19 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                   value={noteInput}
                   onChange={(e) => setNoteInput(e.target.value)}
                   placeholder={`${activeChapter.chapterNumber}. bölüm için kendi kısa notunu yaz...`}
-                  className="flex-1 min-h-[42px] px-4 py-2 rounded-full soft-glass-sub text-xs sm:text-sm font-medium text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0D84FF]"
+                  className="flex-1 min-h-[42px] px-4 py-2 rounded-full soft-glass-sub text-xs sm:text-sm font-medium text-[#0D1B2A] dark:text-white placeholder-slate-400 focus:outline-none focus:border-[#0D84FF]"
                 />
                 <button
                   type="submit"
                   disabled={!noteInput.trim()}
-                  className="min-h-[42px] px-5 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 text-white text-xs font-bold cursor-pointer shrink-0 whitespace-nowrap transition-all"
+                  className="min-h-[42px] px-5 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 text-white text-xs font-bold cursor-pointer shrink-0 whitespace-nowrap transition-all"
                 >
                   Not Ekle
                 </button>
               </form>
 
               {activeLessonNotes.length === 0 ? (
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-300 py-1">
+                <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] py-1">
                   Henüz bu kaynağa ait not eklemedin. Önemli gördüğün kuralları buraya kaydedebilirsin.
                 </p>
               ) : (
@@ -1658,8 +1658,8 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                       className="p-3 rounded-2xl soft-glass-sub flex items-start justify-between gap-3"
                     >
                       <div className="space-y-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                          <span className="font-bold text-slate-800 dark:text-white">
+                        <div className="flex items-center gap-2 flex-wrap text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
+                          <span className="font-bold text-[#16263D] dark:text-white">
                             {n.author}
                           </span>
                           <span>·</span>
@@ -1672,7 +1672,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                             {n.chapterTimeLabel} · {n.chapterTitle}
                           </button>
                         </div>
-                        <p className="text-xs sm:text-sm font-normal text-slate-800 dark:text-slate-200 leading-relaxed">
+                        <p className="text-xs sm:text-sm font-normal text-[#16263D] dark:text-[#E2EBFA] leading-relaxed">
                           {n.text}
                         </p>
                       </div>
@@ -1696,7 +1696,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             {/* Chapters Queue */}
             <div className="rounded-[28px] soft-glass-card p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-[#0D1B2A] dark:text-white flex items-center gap-2">
                   <ListChecks className="w-4 h-4 text-[#0D84FF]" />
                   <span>Ders Bölümleri</span>
                 </h3>
@@ -1706,7 +1706,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
               </div>
 
               {/* Solid Progress Bar */}
-              <div className="w-full h-2 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden">
+              <div className="w-full h-2 rounded-full bg-[#DCE7FA] dark:bg-[#1D2A42] overflow-hidden">
                 <div
                   className="h-full bg-[#0D84FF] transition-all duration-300"
                   style={{ width: `${completionPercent}%` }}
@@ -1723,7 +1723,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                       className={`p-2.5 rounded-2xl flex items-start gap-2.5 transition-all border ${
                         isCurrent
                           ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF]'
-                          : 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                          : 'soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                       }`}
                     >
                       <button
@@ -1735,7 +1735,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                           className={`px-2.5 py-0.5 rounded-full text-[11px] font-bold shrink-0 mt-0.5 tabular-nums ${
                             isCurrent
                               ? 'bg-[#0D84FF] text-white'
-                              : 'bg-white dark:bg-[#151F32] text-slate-700 dark:text-slate-200'
+                              : 'bg-white dark:bg-[#151F32] text-[#283B54] dark:text-[#E2EBFA]'
                           }`}
                         >
                           {ch.timeLabel}
@@ -1745,12 +1745,12 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                             className={`text-xs font-bold leading-snug ${
                               isCurrent
                                 ? 'text-[#0D84FF] dark:text-sky-400'
-                                : 'text-slate-800 dark:text-white'
+                                : 'text-[#16263D] dark:text-white'
                             }`}
                           >
                             {ch.chapterNumber}. {ch.title}
                           </div>
-                          <div className="text-[11px] font-normal text-slate-600 dark:text-slate-400 line-clamp-2 mt-0.5">
+                          <div className="text-[11px] font-normal text-[#445369] dark:text-[#9FB0CC] line-clamp-2 mt-0.5">
                             {ch.summary}
                           </div>
                         </div>
@@ -1763,7 +1763,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                         className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 cursor-pointer transition-colors ${
                           isDone
                             ? 'bg-emerald-600 text-white'
-                            : 'bg-slate-200 dark:bg-[#151F32] text-slate-400 hover:text-emerald-500'
+                            : 'bg-[#DCE7FA] dark:bg-[#151F32] text-slate-400 hover:text-emerald-500'
                         }`}
                       >
                         <CheckCircle2 className="w-4 h-4" />
@@ -1777,11 +1777,11 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
             {/* Saved Analyzed Resources Library */}
             <div className="rounded-[28px] soft-glass-card p-4 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-sm font-bold text-[#0D1B2A] dark:text-white flex items-center gap-2">
                   <Award className="w-4 h-4 text-amber-500" />
                   <span>Analiz Edilen Kaynaklarım</span>
                 </h3>
-                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                   {savedLessons.length} Ders
                 </span>
               </div>
@@ -1795,7 +1795,7 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                       className={`p-2.5 rounded-2xl flex items-start justify-between gap-2 border transition-colors ${
                         isActive
                           ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF]'
-                          : 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                          : 'soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                       }`}
                     >
                       <button
@@ -1803,13 +1803,13 @@ export const ResourceLessonStudio: React.FC<ResourceLessonStudioProps> = ({
                         onClick={() => handleSelectLesson(lesson.id)}
                         className="flex-1 min-w-0 text-left cursor-pointer space-y-0.5"
                       >
-                        <div className="text-xs font-extrabold text-slate-900 dark:text-white line-clamp-2 leading-snug">
+                        <div className="text-xs font-extrabold text-[#0D1B2A] dark:text-white line-clamp-2 leading-snug">
                           {lesson.title}
                         </div>
                         <div className="text-[10.5px] font-semibold text-[#0D84FF] dark:text-sky-400 truncate">
                           {lesson.grade} · {lesson.detectedSubject} · {lesson.chapters.length} Bölüm
                         </div>
-                        <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                        <div className="text-[10px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                           {lesson.sourceLabel}
                         </div>
                       </button>

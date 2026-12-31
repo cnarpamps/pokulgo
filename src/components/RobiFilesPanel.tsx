@@ -326,7 +326,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
   ];
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6 text-slate-900 dark:text-slate-100">
+    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-6 text-[#0D1B2A] dark:text-[#E2EBFA]">
       {/* Header Section */}
       <div className="soft-glass-card rounded-[30px] p-5 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
         <div className="flex items-start sm:items-center gap-4">
@@ -334,17 +334,17 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
             <RobiMascotIcon useUserAvatar={false} className="w-10 h-11" />
           </div>
           <div className="space-y-1">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
               <span>Dosya &amp; Kaynak Merkezi</span>
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">{files.length} Kayıtlı Dosya</span>
               <span aria-hidden="true">·</span>
               <span>4 Hazır PDF</span>
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight">
               Robi Files
             </h1>
-            <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 max-w-2xl">
+            <p className="text-xs sm:text-sm font-medium text-[#445369] dark:text-[#B4C8E6] max-w-2xl">
               Ders föylerin, Robi 2027 Takvimi, optik formlar ve çalışma dosyaların tek arşivde. İndir, önizle veya doğrudan AI programına aktar.
             </p>
           </div>
@@ -354,7 +354,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('resourceLesson')}
-            className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-2 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
             <BookOpen className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
             <span>Robi STL</span>
@@ -380,12 +380,12 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
       {/* Collapsible Upload Panel */}
       {showUploadDrawer && (
         <div className="soft-glass-card rounded-[28px] p-5 sm:p-7 space-y-5">
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#26354E] pb-3.5">
+          <div className="flex items-center justify-between border-b border-[#C4D1E6] dark:border-[#26354E] pb-3.5">
             <div>
-              <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+              <h2 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white">
                 Robi Files’a Dosya Ekle
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+              <p className="text-xs text-[#5A6D88] dark:text-[#9FB0CC] font-medium mt-0.5">
                 PDF, görsel (PNG/JPG), TXT, Markdown veya ders föylerini yükleyebilirsin (Maks. 20 MB).
               </p>
             </div>
@@ -411,7 +411,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
           <form onSubmit={handleUploadSubmit} className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                   Dosya Başlığı (Opsiyonel)
                 </label>
                 <input
@@ -419,18 +419,18 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Örn: 8. Sınıf Fen Özeti veya Haftalık Program"
-                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                   Kategori
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white cursor-pointer"
+                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white cursor-pointer"
                 >
                   {CATEGORIES.filter((c) => c !== 'Tümü').map((cat) => (
                     <option key={cat} value={cat}>
@@ -441,13 +441,13 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                   Sınıf
                 </label>
                 <select
                   value={grade}
                   onChange={(e) => setGrade(e.target.value)}
-                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white cursor-pointer"
+                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white cursor-pointer"
                 >
                   {GRADES.filter((g) => g !== 'Tümü').map((g) => (
                     <option key={g} value={g}>
@@ -459,7 +459,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+              <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                 Kısa Açıklama (Opsiyonel)
               </label>
               <input
@@ -467,7 +467,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Dosya hakkında kısa bir not ekleyebilirsin..."
-                className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+                className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400"
               />
             </div>
 
@@ -486,7 +486,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
               className={`p-6 rounded-3xl border-2 border-dashed text-center cursor-pointer transition-colors ${
                 isDragging
                   ? 'border-[#0D84FF] bg-sky-50/70 dark:bg-[#172C4B]'
-                  : 'border-slate-300 dark:border-[#2E4263] hover:border-[#0D84FF] soft-glass-sub'
+                  : 'border-[#A8BBD6] dark:border-[#2E4263] hover:border-[#0D84FF] soft-glass-sub'
               }`}
             >
               <input
@@ -499,19 +499,19 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
               <Upload className="w-7 h-7 text-[#0D84FF] mx-auto mb-2" />
               {selectedFiles.length > 0 ? (
                 <div className="space-y-1">
-                  <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                  <p className="text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white">
                     {selectedFiles.length} dosya seçildi
                   </p>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-md mx-auto">
+                  <p className="text-xs text-[#5A6D88] dark:text-[#9FB0CC] truncate max-w-md mx-auto">
                     {selectedFiles.map((f) => `${f.name} (${formatSize(f.size)})`).join(', ')}
                   </p>
                 </div>
               ) : (
                 <div className="space-y-1">
-                  <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100">
+                  <p className="text-xs sm:text-sm font-bold text-[#16263D] dark:text-[#E2EBFA]">
                     Dosyaları buraya sürükle ya da seçmek için tıkla
                   </p>
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                     PDF, PNG, JPG, TXT, MD ve ders materyalleri desteklenir
                   </p>
                 </div>
@@ -525,7 +525,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                   setShowUploadDrawer(false);
                   setSelectedFiles([]);
                 }}
-                className="px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] cursor-pointer"
               >
                 İptal
               </button>
@@ -544,10 +544,10 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
       {/* Featured Ready okulGO PDFs Strip */}
       <section className="space-y-3">
         <div className="flex items-center justify-between px-1">
-          <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white tracking-tight">
             Robi Hazır PDF &amp; Çalışma Şablonları
           </h2>
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
             Soft Glass · Yazıcı uyumlu
           </span>
         </div>
@@ -568,10 +568,10 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                     <Icon className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
-                    <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+                    <h3 className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white leading-snug">
                       {item.title}
                     </h3>
-                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] mt-1">
                       {item.meta}
                     </p>
                   </div>
@@ -594,12 +594,12 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
 
       {/* Shared & Personal Files Archive */}
       <section className="soft-glass-card rounded-[30px] p-5 sm:p-7 space-y-5">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-[#26354E] pb-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#C4D1E6] dark:border-[#26354E] pb-4">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0D1B2A] dark:text-white tracking-tight">
               Kayıtlı Dosyalar ({filteredFiles.length})
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+            <p className="text-xs sm:text-sm text-[#5A6D88] dark:text-[#9FB0CC] font-medium mt-0.5">
               Yüklediğin çalışma notları, ders programları, PDF föyleri ve öğretmen paylaşımları burada listelenir.
             </p>
           </div>
@@ -611,7 +611,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Dosya veya konu ara..."
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -627,7 +627,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                 className={`px-3.5 py-2 text-xs font-bold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   filterCategory === cat
                     ? 'bg-[#0D84FF] text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#26354E]'
+                    : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white hover:bg-[#DCE7FA] dark:hover:bg-[#26354E]'
                 }`}
               >
                 {cat}
@@ -639,7 +639,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
             value={filterGrade}
             onChange={(e) => setFilterGrade(e.target.value)}
             aria-label="Sınıf Filtresi"
-            className="px-4 py-2.5 text-xs font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white cursor-pointer"
+            className="px-4 py-2.5 text-xs font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white cursor-pointer"
           >
             {GRADES.map((g) => (
               <option key={g} value={g}>
@@ -651,7 +651,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
 
         {/* File Rows */}
         {loadingFiles ? (
-          <div className="py-12 text-center text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+          <div className="py-12 text-center text-xs sm:text-sm font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
             Dosyalar yükleniyor...
           </div>
         ) : filteredFiles.length === 0 ? (
@@ -659,12 +659,12 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
             <div className="w-14 h-14 rounded-full bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 flex items-center justify-center mx-auto">
               <FolderOpen className="w-6 h-6" />
             </div>
-            <p className="text-sm font-bold text-slate-900 dark:text-white">
+            <p className="text-sm font-bold text-[#0D1B2A] dark:text-white">
               {searchQuery || filterCategory !== 'Tümü' || filterGrade !== 'Tümü'
                 ? 'Arama veya filtreye uygun dosya bulunamadı.'
                 : 'Henüz kayıtlı bir dosya bulunmuyor.'}
             </p>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+            <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] max-w-md mx-auto">
               Yukarıdaki Dosya Yükle butonundan kendi çalışma föylerini ve notlarını ekleyebilir veya hazır PDF şablonlarını indirebilirsin.
             </p>
             <div>
@@ -703,20 +703,20 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
               return (
                 <div
                   key={file.id}
-                  className="p-4 sm:p-5 hover:bg-slate-100/80 dark:hover:bg-[#223149] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="p-4 sm:p-5 hover:bg-[#DCE7FA]/80 dark:hover:bg-[#223149] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="w-12 h-12 rounded-full bg-[#0D84FF] flex items-center justify-center shrink-0 mt-0.5">
                       {getFileIcon(file.mimeType, file.originalName)}
                     </div>
                     <div className="space-y-1 min-w-0">
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                      <h3 className="text-sm font-bold text-[#0D1B2A] dark:text-white truncate">
                         {file.title}
                       </h3>
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400 line-clamp-1">
+                      <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] line-clamp-1">
                         {file.description}
                       </p>
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                         <span className="font-bold text-[#0D84FF] dark:text-sky-300">
                           {file.grade}
                         </span>
@@ -752,7 +752,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => setPreviewFile(file)}
-                        className="px-4 py-2 soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs font-bold rounded-full transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                        className="px-4 py-2 soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs font-bold rounded-full transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5 text-[#0D84FF]" />
                         <span>Önizle</span>
@@ -770,7 +770,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                         <span>İndir</span>
                       </a>
                     ) : (
-                      <span className="px-4 py-2 bg-slate-200 dark:bg-[#1D2A42] text-slate-500 dark:text-slate-400 text-xs font-bold rounded-full flex items-center gap-1.5 whitespace-nowrap">
+                      <span className="px-4 py-2 bg-[#DCE7FA] dark:bg-[#1D2A42] text-[#5A6D88] dark:text-[#9FB0CC] text-xs font-bold rounded-full flex items-center gap-1.5 whitespace-nowrap">
                         <Download className="w-3.5 h-3.5" />
                         <span>Yerel Kayıt Yok</span>
                       </span>
@@ -781,7 +781,7 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                         type="button"
                         onClick={() => handleDeleteFile(file.id)}
                         title="Dosyayı Sil"
-                        className="p-2 soft-glass-sub hover:bg-rose-100 dark:hover:bg-[#3A1624] hover:border-rose-400 text-slate-500 hover:text-rose-600 rounded-full transition-colors cursor-pointer"
+                        className="p-2 soft-glass-sub hover:bg-rose-100 dark:hover:bg-[#3A1624] hover:border-rose-400 text-[#5A6D88] hover:text-rose-600 rounded-full transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -797,13 +797,13 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
       {/* Preview Modal */}
       {previewFile && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040E24]/80">
-          <div className="w-full max-w-4xl ultra-solid-panel rounded-[34px] border shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+          <div className="w-full max-w-4xl ultra-solid-panel rounded-[34px] border shadow-none overflow-hidden flex flex-col max-h-[90vh]">
             <div className="px-6 py-4 border-b border-[#C2D5EE] dark:border-[#255299] bg-[#EDF4FF] dark:bg-[#0B224A] flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                <h3 className="text-sm sm:text-base font-bold text-[#0D1B2A] dark:text-white truncate">
                   {previewFile.title}
                 </h3>
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   {previewFile.originalName} · {formatSize(previewFile.size)}
                 </span>
               </div>
@@ -822,32 +822,32 @@ export const RobiFilesPanel: React.FC<RobiFilesPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setPreviewFile(null)}
-                  className="p-2 rounded-full soft-glass-sub text-slate-500 dark:text-slate-300 hover:text-rose-500 transition-colors cursor-pointer"
+                  className="p-2 rounded-full soft-glass-sub text-[#5A6D88] dark:text-[#B4C8E6] hover:text-rose-500 transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <div className="flex-1 overflow-auto p-6 bg-slate-50 dark:bg-[#0B1220]">
+            <div className="flex-1 overflow-auto p-6 bg-[#EFF4FF] dark:bg-[#0B1220]">
               {previewFile.mimeType.startsWith('image/') && previewFile.dataUrl ? (
                 <img
                   src={previewFile.dataUrl}
                   alt={previewFile.title}
-                  className="max-w-full max-h-[70vh] mx-auto rounded-3xl border border-slate-200 dark:border-[#26354E]"
+                  className="max-w-full max-h-[70vh] mx-auto rounded-3xl border border-[#C4D1E6] dark:border-[#26354E]"
                 />
               ) : previewFile.mimeType.includes('pdf') && previewFile.dataUrl ? (
                 <iframe
                   src={previewFile.dataUrl}
                   title={previewFile.title}
-                  className="w-full h-[70vh] rounded-3xl border border-slate-200 dark:border-[#26354E] bg-white"
+                  className="w-full h-[70vh] rounded-3xl border border-[#C4D1E6] dark:border-[#26354E] bg-white"
                 />
               ) : previewFile.textPreview ? (
-                <pre className="p-5 soft-glass-sub rounded-3xl text-xs font-medium text-slate-800 dark:text-slate-200 whitespace-pre-wrap overflow-x-auto">
+                <pre className="p-5 soft-glass-sub rounded-3xl text-xs font-medium text-[#16263D] dark:text-[#E2EBFA] whitespace-pre-wrap overflow-x-auto">
                   {previewFile.textPreview}
                 </pre>
               ) : (
-                <div className="text-center py-12 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <div className="text-center py-12 text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Bu dosya türü veya boyutu için tarayıcı önizlemesi bulunmuyor.
                 </div>
               )}

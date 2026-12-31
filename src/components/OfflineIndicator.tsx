@@ -31,7 +31,7 @@ export const OfflineIndicator: React.FC = () => {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-4 left-4 z-[65] flex items-center gap-2 rounded-full bg-amber-600 border border-amber-500 px-3.5 py-2 text-xs font-bold text-white shadow-lg"
+      className="fixed bottom-4 left-4 z-[65] flex items-center gap-2 rounded-full bg-amber-600 border border-amber-500 px-3.5 py-2 text-xs font-bold text-white shadow-none"
     >
       <WifiOff className="w-3.5 h-3.5 shrink-0" />
       <span>Çevrimdışı Mod — Kayıtlı veriler kullanılıyor.</span>

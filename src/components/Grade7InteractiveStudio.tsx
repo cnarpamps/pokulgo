@@ -144,14 +144,14 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
             <button
               type="button"
               onClick={() => resetAnswer(quizKey)}
-              className="text-[11px] font-semibold text-slate-500 hover:text-[#0D84FF] inline-flex items-center gap-1 cursor-pointer"
+              className="text-[11px] font-semibold text-[#5A6D88] hover:text-[#0D84FF] inline-flex items-center gap-1 cursor-pointer"
             >
               <RotateCcw className="w-3 h-3" />
               <span>Tekrar Çöz</span>
             </button>
           )}
         </div>
-        <p className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white leading-relaxed">
+        <p className="text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white leading-relaxed">
           {prompt}
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -161,7 +161,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
             const showWrong = answered && isPicked && idx !== correctIndex;
 
             let btnStyle =
-              'bg-white dark:bg-[#1D2A42] text-slate-800 dark:text-slate-200 border-slate-200 dark:border-[#2D4060] hover:border-[#0D84FF]';
+              'bg-white dark:bg-[#1D2A42] text-[#16263D] dark:text-[#E2EBFA] border-[#C4D1E6] dark:border-[#2D4060] hover:border-[#0D84FF]';
             if (showRight) {
               btnStyle =
                 'bg-emerald-100 dark:bg-[#133227] text-emerald-800 dark:text-emerald-200 border-emerald-500 ring-1 ring-emerald-500';
@@ -177,7 +177,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 onClick={() => pickAnswer(quizKey, idx)}
                 className={`text-left text-xs font-semibold px-3.5 py-2.5 rounded-xl border transition-all flex items-start gap-2 cursor-pointer ${btnStyle}`}
               >
-                <span className="w-5 h-5 rounded-full bg-slate-200 dark:bg-[#26354E] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
+                <span className="w-5 h-5 rounded-full bg-[#DCE7FA] dark:bg-[#26354E] text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">
                   {String.fromCharCode(65 + idx)}
                 </span>
                 <span className="flex-1 leading-snug">{opt}</span>
@@ -230,7 +230,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                   className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-all ${
                     simSpaceMode === opt.id
                       ? 'bg-emerald-600 text-white shadow-sm'
-                      : 'bg-white dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                      : 'bg-white dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA]'
                   }`}
                 >
                   {opt.label}
@@ -262,17 +262,17 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
               </text>
             </svg>
             <div className="space-y-2 text-xs">
-              <div className="flex justify-between font-bold text-slate-800 dark:text-slate-100">
+              <div className="flex justify-between font-bold text-[#16263D] dark:text-[#E2EBFA]">
                 <span>Derin Uzay Netliği</span>
                 <span>%{clarity}</span>
               </div>
-              <div className="h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+              <div className="h-2.5 rounded-full bg-[#DCE7FA] dark:bg-[#243452] overflow-hidden">
                 <div
                   className="h-full rounded-full bg-emerald-500 transition-all duration-300"
                   style={{ width: `${clarity}%` }}
                 />
               </div>
-              <p className="text-[11px] text-slate-600 dark:text-slate-300">
+              <p className="text-[11px] text-[#445369] dark:text-[#B4C8E6]">
                 Atmosfer dışına çıkıldıkça ışık kırılması ve şehir ışığı bozulması ortadan kalkar.
               </p>
             </div>
@@ -296,7 +296,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div className="space-y-2.5">
-              <label className="block text-xs font-bold text-slate-800 dark:text-slate-200">
+              <label className="block text-xs font-bold text-[#16263D] dark:text-[#E2EBFA]">
                 Bırakılma Yüksekliği (Bağımsız Değişken): {simEnergyHeight} m
                 <input
                   type="range"
@@ -316,7 +316,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                     className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
                       simEnergySurface === surf
                         ? 'bg-emerald-600 text-white'
-                        : 'bg-white dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                        : 'bg-white dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA]'
                     }`}
                   >
                     {surf === 'cam' ? 'Cam Zemin (Az Sürtünme)' : surf === 'ahsap' ? 'Ahşap Zemin' : 'Kum Zemin (Çok Sürtünme)'}
@@ -337,7 +337,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 <span>Sürtünmeyle Isıya Dönüşen:</span>
                 <span>{heatEnergy} J</span>
               </div>
-              <div className="h-3 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden flex">
+              <div className="h-3 rounded-full bg-[#DCE7FA] dark:bg-[#243452] overflow-hidden flex">
                 <div className="bg-emerald-500 h-full transition-all" style={{ width: `${(kineticBottom / 100) * 100}%` }} />
                 <div className="bg-amber-500 h-full transition-all" style={{ width: `${(heatEnergy / 100) * 100}%` }} />
               </div>
@@ -361,7 +361,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 type="button"
                 onClick={() => setSimDivisionMode('mitoz')}
                 className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-                  isMitoz ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                  isMitoz ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 Mitoz (2n → 2n)
@@ -370,7 +370,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 type="button"
                 onClick={() => setSimDivisionMode('mayoz')}
                 className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-                  !isMitoz ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                  !isMitoz ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 Mayoz (2n → n)
@@ -379,16 +379,16 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
             <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D2A42]">
-              <span className="text-[10px] uppercase font-bold text-slate-500 block">Oluşan Hücre</span>
-              <strong className="text-slate-900 dark:text-white">{isMitoz ? '2 Özdeş Vücut Hücresi' : '4 Farklı Üreme Hücresi'}</strong>
+              <span className="text-[10px] uppercase font-bold text-[#5A6D88] block">Oluşan Hücre</span>
+              <strong className="text-[#0D1B2A] dark:text-white">{isMitoz ? '2 Özdeş Vücut Hücresi' : '4 Farklı Üreme Hücresi'}</strong>
             </div>
             <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D2A42]">
-              <span className="text-[10px] uppercase font-bold text-slate-500 block">Kromozom (2n=46)</span>
-              <strong className="text-slate-900 dark:text-white">{isMitoz ? 'Sabit kalır (2n = 46)' : 'Yarıya iner (n = 23)'}</strong>
+              <span className="text-[10px] uppercase font-bold text-[#5A6D88] block">Kromozom (2n=46)</span>
+              <strong className="text-[#0D1B2A] dark:text-white">{isMitoz ? 'Sabit kalır (2n = 46)' : 'Yarıya iner (n = 23)'}</strong>
             </div>
             <div className="p-2.5 rounded-xl bg-white dark:bg-[#1D2A42]">
-              <span className="text-[10px] uppercase font-bold text-slate-500 block">Parça Değişimi</span>
-              <strong className="text-slate-900 dark:text-white">{isMitoz ? 'Yok · Çeşitlilik sağlamaz' : 'Var (Mayoz-1) · Çeşitlilik sağlar'}</strong>
+              <span className="text-[10px] uppercase font-bold text-[#5A6D88] block">Parça Değişimi</span>
+              <strong className="text-[#0D1B2A] dark:text-white">{isMitoz ? 'Yok · Çeşitlilik sağlamaz' : 'Var (Mayoz-1) · Çeşitlilik sağlar'}</strong>
             </div>
           </div>
         </div>
@@ -409,7 +409,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 type="button"
                 onClick={() => setSimLensMode('ince')}
                 className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-                  isInce ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                  isInce ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 İnce Kenarlı (Yakınsak)
@@ -418,7 +418,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 type="button"
                 onClick={() => setSimLensMode('kalin')}
                 className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-                  !isInce ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                  !isInce ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 Kalın Kenarlı (Iraksak)
@@ -478,14 +478,14 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 type="button"
                 onClick={() => setSimMatterMethod(m.id)}
                 className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-                  simMatterMethod === m.id ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                  simMatterMethod === m.id ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {m.label}
               </button>
             ))}
           </div>
-          <p className="text-xs font-semibold text-slate-800 dark:text-slate-100 bg-white dark:bg-[#1D2A42] p-3 rounded-xl">
+          <p className="text-xs font-semibold text-[#16263D] dark:text-[#E2EBFA] bg-white dark:bg-[#1D2A42] p-3 rounded-xl">
             {infoMap[simMatterMethod]}
           </p>
         </div>
@@ -513,7 +513,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                   type="button"
                   onClick={() => setSimElectricRod(b.id)}
                   className={`px-3 py-1 rounded-full text-[11px] font-bold cursor-pointer ${
-                    simElectricRod === b.id ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                    simElectricRod === b.id ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA]'
                   }`}
                 >
                   {b.label}
@@ -529,7 +529,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
               <line x1="55" y1="48" x2={55 - openAngle} y2="75" stroke="#fde047" strokeWidth="3" />
               <line x1="55" y1="48" x2={55 + openAngle} y2="75" stroke="#fde047" strokeWidth="3" />
             </svg>
-            <p className="font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+            <p className="font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
               {simElectricRod === 'cam' &&
                 'Cam çubuk ipek kumaşa elektron verdiği için (+) yüklenir; nötr elektroskobun yaprakları (+) yükle dolarak açılır.'}
               {simElectricRod === 'ebonit' &&
@@ -551,7 +551,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
           <FlaskConical className="w-4 h-4" />
           Deney Simülasyonu: Geri Dönüşüm Oranı & Enerji Tasarrufu
         </span>
-        <label className="block text-xs font-bold text-slate-800 dark:text-slate-200">
+        <label className="block text-xs font-bold text-[#16263D] dark:text-[#E2EBFA]">
           Okul Evsel Atık Ayrıştırma Oranı (Bağımsız Değişken): %{simRecycleRate}
           <input
             type="range"
@@ -638,13 +638,13 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
       className="soft-glass-card rounded-[30px] p-5 sm:p-6 space-y-5 border border-sky-200 dark:border-[#26354E]"
     >
       {/* Header */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-[#26354E] pb-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C4D1E6] dark:border-[#26354E] pb-4">
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full soft-glass-sub text-[11px] font-bold text-[#0D84FF] dark:text-sky-400 uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>7. Sınıf Etkileşimli Öğrenme Stüdyosu</span>
           </div>
-          <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+          <h2 className="text-lg sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white">
             Derslere Özel Pedagojik Atölyeler (6 Ders · Yeni Nesil)
           </h2>
         </div>
@@ -662,8 +662,8 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
               onClick={() => handleSelectSubject(subj.key)}
               className={`p-3 rounded-2xl text-left transition-all cursor-pointer border ${
                 active
-                  ? 'bg-[#0D84FF] text-white border-[#0D84FF] shadow-md'
-                  : 'soft-glass-sub text-slate-800 dark:text-slate-200 border-transparent hover:border-sky-300 dark:hover:border-sky-600'
+                  ? 'bg-[#0D84FF] text-white border-[#0D84FF] shadow-none'
+                  : 'soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] border-transparent hover:border-sky-300 dark:hover:border-sky-600'
               }`}
             >
               <div className="flex items-center gap-1.5 mb-1">
@@ -672,7 +672,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
               </div>
               <span
                 className={`text-[10px] font-semibold block truncate ${
-                  active ? 'text-sky-100' : 'text-slate-500 dark:text-slate-400'
+                  active ? 'text-sky-100' : 'text-[#5A6D88] dark:text-[#9FB0CC]'
                 }`}
               >
                 {subj.badge}
@@ -694,7 +694,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-all ${
                   turIdx === idx
                     ? 'bg-amber-500 text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {m.title}
@@ -703,13 +703,13 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
           </div>
 
           <div className="soft-glass-sub rounded-2xl p-4 space-y-3">
-            <h3 className="text-base font-extrabold text-slate-900 dark:text-white">{turMod.title}</h3>
-            <p className="text-xs text-slate-600 dark:text-slate-300">{turMod.summary}</p>
+            <h3 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">{turMod.title}</h3>
+            <p className="text-xs text-[#445369] dark:text-[#B4C8E6]">{turMod.summary}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               {turMod.rules.map((r) => (
                 <div key={r.label} className="bg-white dark:bg-[#1D2A42] rounded-xl p-3.5 space-y-1.5">
                   <div className="text-xs font-extrabold text-amber-700 dark:text-amber-300">{r.label}</div>
-                  <p className="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">{r.detail}</p>
+                  <p className="text-xs text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">{r.detail}</p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {r.examples.map((ex, eIdx) => (
                       <span
@@ -752,7 +752,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-all ${
                   matIdx === idx
                     ? 'bg-[#0D84FF] text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {m.title}
@@ -763,8 +763,8 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
           <div className="soft-glass-sub rounded-2xl p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-base font-extrabold text-slate-900 dark:text-white">{matMod.title}</h3>
-                <p className="text-xs text-slate-600 dark:text-slate-300">{matMod.subtopics}</p>
+                <h3 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">{matMod.title}</h3>
+                <p className="text-xs text-[#445369] dark:text-[#B4C8E6]">{matMod.subtopics}</p>
               </div>
               <span className="text-[11px] font-bold px-3 py-1 rounded-full bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300">
                 {matMod.nextGenScenario}
@@ -785,7 +785,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                   className={`py-2 px-3 rounded-xl text-xs font-bold cursor-pointer transition-all ${
                     matStep === s.step
                       ? 'bg-[#0D84FF] text-white shadow-sm'
-                      : 'bg-white dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200'
+                      : 'bg-white dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA]'
                   }`}
                 >
                   {s.label}
@@ -798,10 +798,10 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 <div className="text-xs font-extrabold text-[#0D84FF] dark:text-sky-400">
                   {matMod.step1Discovery.title}
                 </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
                   {matMod.step1Discovery.body}
                 </p>
-                <div className="text-xs font-extrabold text-slate-900 dark:text-white bg-sky-100 dark:bg-[#26354E] px-3 py-2 rounded-lg">
+                <div className="text-xs font-extrabold text-[#0D1B2A] dark:text-white bg-sky-100 dark:bg-[#26354E] px-3 py-2 rounded-lg">
                   {matMod.step1Discovery.keyFormula}
                 </div>
               </div>
@@ -812,7 +812,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 <div className="text-xs font-extrabold text-[#0D84FF] dark:text-sky-400">
                   {matMod.step2Modeling.title}
                 </div>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
                   {matMod.step2Modeling.scenario}
                 </p>
                 <div className="text-xs font-bold text-emerald-800 dark:text-emerald-200 bg-emerald-100 dark:bg-[#133227] px-3 py-2 rounded-lg">
@@ -845,7 +845,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                   {matRevealStepCount > 0 && (
                     <ul className="space-y-1.5">
                       {matMod.step3Problem.steps.slice(0, matRevealStepCount).map((st, idx) => (
-                        <li key={idx} className="text-xs font-medium text-slate-700 dark:text-slate-200">
+                        <li key={idx} className="text-xs font-medium text-[#283B54] dark:text-[#E2EBFA]">
                           • {st}
                         </li>
                       ))}
@@ -879,7 +879,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-all ${
                   fenIdx === idx
                     ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {m.title}
@@ -891,7 +891,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
             <div className="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">
               {fenMod.title} · {fenMod.subtopics}
             </div>
-            <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100">
+            <p className="text-xs sm:text-sm font-semibold text-[#16263D] dark:text-[#E2EBFA]">
               {fenMod.hypothesis}
             </p>
           </div>
@@ -903,19 +903,19 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
               <span className="text-[10px] font-bold uppercase text-sky-600 dark:text-sky-400 block">
                 Bağımsız Değişken (Değiştirilen)
               </span>
-              <p className="font-semibold text-slate-800 dark:text-slate-100 mt-1">{fenMod.variables.independent}</p>
+              <p className="font-semibold text-[#16263D] dark:text-[#E2EBFA] mt-1">{fenMod.variables.independent}</p>
             </div>
             <div className="soft-glass-sub rounded-xl p-3">
               <span className="text-[10px] font-bold uppercase text-emerald-600 dark:text-emerald-400 block">
                 Bağımlı Değişken (Ölçülen)
               </span>
-              <p className="font-semibold text-slate-800 dark:text-slate-100 mt-1">{fenMod.variables.dependent}</p>
+              <p className="font-semibold text-[#16263D] dark:text-[#E2EBFA] mt-1">{fenMod.variables.dependent}</p>
             </div>
             <div className="soft-glass-sub rounded-xl p-3">
               <span className="text-[10px] font-bold uppercase text-amber-600 dark:text-amber-400 block">
                 Kontrol Edilen (Sabit Tutulan)
               </span>
-              <p className="font-semibold text-slate-800 dark:text-slate-100 mt-1">{fenMod.variables.controlled}</p>
+              <p className="font-semibold text-[#16263D] dark:text-[#E2EBFA] mt-1">{fenMod.variables.controlled}</p>
             </div>
           </div>
 
@@ -942,7 +942,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-all ${
                   sosIdx === idx
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {m.title}
@@ -955,10 +955,10 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
               <span className="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 dark:text-rose-400">
                 Tarihsel Empati · {sosMod.empathy.eraOrRole}
               </span>
-              <blockquote className="text-xs sm:text-sm font-semibold italic text-slate-800 dark:text-slate-100 bg-white dark:bg-[#1D2A42] p-3 rounded-xl border-l-4 border-rose-500">
+              <blockquote className="text-xs sm:text-sm font-semibold italic text-[#16263D] dark:text-[#E2EBFA] bg-white dark:bg-[#1D2A42] p-3 rounded-xl border-l-4 border-rose-500">
                 {sosMod.empathy.primaryText}
               </blockquote>
-              <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+              <p className="text-xs text-[#445369] dark:text-[#B4C8E6] font-medium">
                 Düşün: {sosMod.empathy.reflectionPrompt}
               </p>
             </div>
@@ -969,7 +969,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 Harita & Veri Okuryazarlığı: {sosMod.mapLiteracy.mapTitle}
               </span>
               {renderSocialSvg(sosMod.mapLiteracy.mapKind)}
-              <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-200 font-medium">
+              <ul className="space-y-1 text-xs text-[#283B54] dark:text-[#E2EBFA] font-medium">
                 {sosMod.mapLiteracy.highlights.map((h, i) => (
                   <li key={i}>• {h}</li>
                 ))}
@@ -999,8 +999,8 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 onClick={() => setEngIdx(idx)}
                 className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer transition-all ${
                   engIdx === idx
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                    ? 'bg-[#0B57D0] text-white shadow-sm'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {m.theme}
@@ -1011,7 +1011,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
           <div className="soft-glass-sub rounded-2xl p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white">
                   {engMod.theme}
                 </h3>
                 <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-300">
@@ -1025,19 +1025,19 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                     engMod.dialogue.lines.map((l) => `${l.speaker} says: ${l.text}`).join(' ')
                   )
                 }
-                className="px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+                className="px-3.5 py-1.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
               >
                 <Volume2 className="w-3.5 h-3.5" />
                 <span>Diyaloğu Dinle (A2.3)</span>
               </button>
             </div>
 
-            <p className="text-xs text-slate-600 dark:text-slate-300 italic">{engMod.dialogue.situation}</p>
+            <p className="text-xs text-[#445369] dark:text-[#B4C8E6] italic">{engMod.dialogue.situation}</p>
             <div className="space-y-2">
               {engMod.dialogue.lines.map((line, i) => (
                 <div
                   key={i}
-                  className="bg-white dark:bg-[#1D2A42] rounded-xl px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-slate-100 flex items-start gap-2"
+                  className="bg-white dark:bg-[#1D2A42] rounded-xl px-3.5 py-2 text-xs font-medium text-[#16263D] dark:text-[#E2EBFA] flex items-start gap-2"
                 >
                   <MessageSquare className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5" />
                   <span>
@@ -1081,7 +1081,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                 className={`px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-all ${
                   dinIdx === idx
                     ? 'bg-teal-600 text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {m.title}
@@ -1100,7 +1100,7 @@ export const Grade7InteractiveStudio: React.FC<Grade7InteractiveStudioProps> = (
                   className="bg-white dark:bg-[#1D2A42] rounded-xl p-3 border border-teal-200 dark:border-teal-700 space-y-1"
                 >
                   <div className="text-xs font-extrabold text-teal-700 dark:text-teal-300">{node.node}</div>
-                  <p className="text-[11.5px] font-medium text-slate-700 dark:text-slate-200 leading-snug">
+                  <p className="text-[11.5px] font-medium text-[#283B54] dark:text-[#E2EBFA] leading-snug">
                     {node.detail}
                   </p>
                 </div>

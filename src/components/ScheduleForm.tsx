@@ -400,7 +400,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
           <button
             type="button"
             onClick={onBackToHome}
-            className="text-xs font-semibold text-slate-500 hover:text-[#0D84FF] dark:text-slate-400 dark:hover:text-sky-400 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="text-xs font-semibold text-[#5A6D88] hover:text-[#0D84FF] dark:text-[#9FB0CC] dark:hover:text-sky-400 inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Ana Sayfaya Dön</span>
@@ -409,10 +409,10 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
         <div className="flex items-center gap-3.5">
           <RobiMascotIcon className="w-12 h-14 shrink-0 robi-float" />
           <div>
-            <h1 className="hyper-title text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight [text-wrap:balance]">
+            <h1 className="hyper-title text-2xl sm:text-3xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight [text-wrap:balance]">
               {user ? `Merhaba ${user.name.split(' ')[0]}, programını planlayalım` : 'Haftalık Çalışma Programı Oluştur'}
             </h1>
-            <p className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+            <p className="text-xs sm:text-sm font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
               Okul ders programını yaz veya hazır şablonlardan seç; Robi sana uygun Türkiye Yüzyılı Maarif Modeli planını hazırlasın.
             </p>
           </div>
@@ -422,7 +422,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
       {/* Quiet Guest Save Hint */}
       {!user && (
         <div className="px-4 py-3 bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] rounded-3xl flex items-center justify-between gap-3 text-xs shadow-sm">
-          <span className="font-medium text-slate-700 dark:text-slate-200">
+          <span className="font-medium text-[#283B54] dark:text-[#E2EBFA]">
             Misafir olarak da program oluşturabilirsin. Hesabına kaydetmek için giriş yap.
           </span>
           <button
@@ -461,7 +461,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
       {/* Quick Launch & Template Bar */}
       <div className="soft-glass-card rounded-[28px] p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+          <span className="text-xs font-semibold text-[#445369] dark:text-[#B4C8E6]">
             Tek tıkla hazır program oluştur veya şablon indir
           </span>
           <div className="flex items-center gap-2 flex-wrap">
@@ -477,7 +477,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
             <button
               type="button"
               onClick={() => setIsTemplateModalOpen(true)}
-              className="px-3.5 py-1.5 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
+              className="px-3.5 py-1.5 soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#283B54] dark:text-[#E2EBFA] rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0 transition-colors"
             >
               <FileSpreadsheet className="w-3.5 h-3.5 text-[#0D84FF]" />
               <span>Şablonu Gör</span>
@@ -486,7 +486,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
               <button
                 type="button"
                 onClick={onOpenAdminPanel}
-                className="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-[#0D84FF] dark:hover:text-sky-400 hover:bg-slate-200 dark:hover:bg-[#26354E] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
+                className="px-3 py-1.5 rounded-full text-xs font-semibold text-[#445369] dark:text-[#B4C8E6] hover:text-[#0D84FF] dark:hover:text-sky-400 hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] inline-flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0"
               >
                 <FolderOpen className="w-3.5 h-3.5" />
                 <span>Kaynaklar</span>
@@ -503,10 +503,10 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
               onClick={() => loadPresetTimetable(preset.grade, preset.sample, preset.weaks)}
               className="px-3.5 py-3 rounded-2xl soft-glass-sub hover:bg-sky-50 dark:hover:bg-[#1D2A42] hover:border-sky-300 dark:hover:border-sky-500 text-left transition-all cursor-pointer group"
             >
-              <span className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#0D84FF] dark:group-hover:text-sky-400 block">
+              <span className="text-xs font-bold text-[#0D1B2A] dark:text-white group-hover:text-[#0D84FF] dark:group-hover:text-sky-400 block">
                 {preset.title}
               </span>
-              <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 flex items-center gap-1 mt-0.5">
+              <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] flex items-center gap-1 mt-0.5">
                 <span>Otomatik Kur</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
               </span>
@@ -515,14 +515,14 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
         </div>
 
         {adminTimetables.length > 0 && (
-          <div className="pt-2.5 border-t border-slate-200 dark:border-[#26354E] flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">Admin Ders Programları:</span>
+          <div className="pt-2.5 border-t border-[#C4D1E6] dark:border-[#26354E] flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">Admin Ders Programları:</span>
             {adminTimetables.slice(0, 4).map((item) => (
               <button
                 type="button"
                 key={item.id}
                 onClick={() => applyAdminFile(item)}
-                className="px-3 py-1 soft-glass-sub rounded-full text-[11px] font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0D84FF] hover:text-[#0D84FF] transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
+                className="px-3 py-1 soft-glass-sub rounded-full text-[11px] font-semibold text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF] hover:text-[#0D84FF] transition-colors cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap"
               >
                 <FileText className="w-3 h-3 text-[#0D84FF]" />
                 <span>{item.title}</span>
@@ -541,7 +541,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
         {/* Grade & Mode Selectors */}
         <div className="space-y-4">
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wide text-[#5A6D88] dark:text-[#9FB0CC] mb-2">
               Sınıf Seviyesi
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -552,8 +552,8 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                   onClick={() => setGrade(g)}
                   className={`py-2.5 px-3 rounded-full text-xs font-bold transition-all text-center cursor-pointer whitespace-nowrap border ${
                     grade === g
-                      ? 'bg-[#0D84FF] hover:bg-[#006EE6] text-white border-[#0D84FF] shadow-md'
-                      : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-sky-300'
+                      ? 'bg-[#0D84FF] hover:bg-[#006EE6] text-white border-[#0D84FF] shadow-none'
+                      : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-sky-300'
                   }`}
                 >
                   {g}
@@ -563,7 +563,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
           </div>
 
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wide text-[#5A6D88] dark:text-[#9FB0CC] mb-2">
               Çalışma Dönemi
             </label>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -576,12 +576,12 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                     onClick={() => setStudyMode(mode.id)}
                     className={`p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
                       isSelected
-                        ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF] text-slate-900 dark:text-white shadow-sm'
-                        : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-sky-300'
+                        ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF] text-[#0D1B2A] dark:text-white shadow-sm'
+                        : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-sky-300'
                     }`}
                   >
                     <span className="text-xs font-bold block">{mode.label}</span>
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block mt-0.5 leading-snug">
+                    <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] block mt-0.5 leading-snug">
                       {mode.desc}
                     </span>
                   </button>
@@ -594,7 +594,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
         {/* Prompt Box for Timetable Input */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
-            <label className="text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+            <label className="text-xs font-bold uppercase tracking-wide text-[#5A6D88] dark:text-[#9FB0CC]">
               Okul Ders Programın
             </label>
             <button
@@ -609,13 +609,13 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
           <div className="rounded-3xl soft-glass-sub focus-within:border-[#0D84FF] transition-all overflow-hidden">
             {timetableImagePreview && (
               <div className="px-3.5 pt-3 flex items-center gap-3">
-                <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-xs font-medium">
+                <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-xs font-medium">
                   <img
                     src={timetableImagePreview}
                     alt="Ders Programı"
                     className="w-7 h-7 rounded-full object-cover"
                   />
-                  <span className="text-slate-900 dark:text-white max-w-[180px] truncate">
+                  <span className="text-[#0D1B2A] dark:text-white max-w-[180px] truncate">
                     {attachedFileName || 'Ders Programı Görseli'}
                   </span>
                   <button
@@ -635,11 +635,11 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
               value={timetableText}
               onChange={(e) => setTimetableText(e.target.value)}
               placeholder="Örn: Pazartesi: Matematik (2s), Türkçe (2s), Fen Bilimleri (2s)..."
-              className="w-full p-4 text-xs sm:text-sm font-normal bg-transparent border-0 focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400 leading-relaxed resize-y"
+              className="w-full p-4 text-xs sm:text-sm font-normal bg-transparent border-0 focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400 leading-relaxed resize-y"
             />
 
             {/* Prompt Box Bottom Action Toolbar */}
-            <div className="px-3.5 py-2.5 border-t border-slate-200 dark:border-[#26354E] bg-slate-50 dark:bg-[#111827] flex flex-wrap items-center justify-between gap-2">
+            <div className="px-3.5 py-2.5 border-t border-[#C4D1E6] dark:border-[#26354E] bg-[#EFF4FF] dark:bg-[#111827] flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <input
                   ref={fileInputRef}
@@ -651,7 +651,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
-                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <Paperclip className="w-3.5 h-3.5 text-[#0D84FF]" />
                   <span>Fotoğraf veya Dosya Ekle</span>
@@ -671,10 +671,10 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
         </div>
 
         {/* Time & Preferences Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3 border-t border-slate-200 dark:border-[#26354E]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-3 border-t border-[#C4D1E6] dark:border-[#26354E]">
           {/* Zaman Dilimi */}
           <div>
-            <label className="block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">
+            <label className="block text-xs font-bold uppercase tracking-wide text-[#5A6D88] dark:text-[#9FB0CC] mb-2">
               Çalışma Zamanı
             </label>
             <div className="grid grid-cols-2 gap-2">
@@ -693,7 +693,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                     className={`px-3 py-2 rounded-full border text-[11px] font-semibold text-left transition-colors cursor-pointer whitespace-nowrap truncate ${
                       isSelected
                         ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF] text-[#0D84FF] dark:text-sky-400'
-                        : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:border-sky-300'
+                        : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:border-sky-300'
                     }`}
                   >
                     {slot.label}
@@ -707,7 +707,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
           <div className="space-y-3">
             <div>
               <div className="flex items-center justify-between text-xs mb-1.5">
-                <label className="font-bold text-slate-500 dark:text-slate-400">Günlük Çalışma Süresi</label>
+                <label className="font-bold text-[#5A6D88] dark:text-[#9FB0CC]">Günlük Çalışma Süresi</label>
                 <span className="text-[#0D84FF] dark:text-sky-400 font-extrabold tabular-nums">
                   {dailyStudyHours} Saat
                 </span>
@@ -724,13 +724,13 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1.5">
+              <label className="block text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] mb-1.5">
                 Pomodoro Düzeni
               </label>
               <select
                 value={pomodoroDuration}
                 onChange={(e) => setPomodoroDuration(e.target.value)}
-                className="w-full px-4 py-2.5 text-xs font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white"
+                className="w-full px-4 py-2.5 text-xs font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white"
               >
                 <option value="25 dk Ders + 5 dk Mola">25 dk Ders + 5 dk Mola</option>
                 <option value="40 dk Ders + 10 dk Mola">40 dk Ders + 10 dk Mola</option>
@@ -741,8 +741,8 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
         </div>
 
         {/* Priority Subjects */}
-        <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-[#26354E]">
-          <label className="block text-xs font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">
+        <div className="space-y-2 pt-3 border-t border-[#C4D1E6] dark:border-[#26354E]">
+          <label className="block text-xs font-bold uppercase tracking-wide text-[#5A6D88] dark:text-[#9FB0CC]">
             Öncelikli / Zorlanılan Dersler
           </label>
           <div className="flex flex-wrap gap-2">
@@ -756,7 +756,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                   className={`px-3.5 py-1.5 rounded-full border text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                     isSelected
                       ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF] text-[#0D84FF] dark:text-sky-400'
-                      : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:border-sky-300'
+                      : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:border-sky-300'
                   }`}
                 >
                   <span>{subj.name}</span>
@@ -768,9 +768,9 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
         </div>
 
         {/* Optional Target & Notes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-slate-200 dark:border-[#26354E]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-[#C4D1E6] dark:border-[#26354E]">
           <div>
-            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">
+            <label className="block text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] mb-1">
               Hedef (Opsiyonel)
             </label>
             <input
@@ -778,11 +778,11 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
               value={lgsTarget}
               onChange={(e) => setLgsTarget(e.target.value)}
               placeholder="Örn: LGS 450+ Puan"
-              className="w-full px-4 py-2.5 text-xs font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white"
+              className="w-full px-4 py-2.5 text-xs font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white"
             />
           </div>
           <div>
-            <label className="block text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">
+            <label className="block text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] mb-1">
               Özel Not (Opsiyonel)
             </label>
             <input
@@ -790,7 +790,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
               value={customNotes}
               onChange={(e) => setCustomNotes(e.target.value)}
               placeholder="Örn: Cumartesi deneme ekle"
-              className="w-full px-4 py-2.5 text-xs font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white"
+              className="w-full px-4 py-2.5 text-xs font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white"
             />
           </div>
         </div>
@@ -799,7 +799,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
         <button
           type="submit"
           disabled={isGenerating}
-          className="w-full py-3.5 px-6 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white font-bold text-sm transition-all flex items-center justify-center gap-2.5 disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 cursor-pointer"
+          className="w-full py-3.5 px-6 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white font-bold text-sm transition-all flex items-center justify-center gap-2.5 disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 cursor-pointer"
         >
           {isGenerating ? (
             <>
@@ -819,15 +819,15 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
       {/* Program Şablonu Modal */}
       {isTemplateModalOpen && (
         <div className="fixed inset-0 z-50 bg-[#070B14] flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#151F32] rounded-[32px] border border-slate-200 dark:border-[#26354E] shadow-2xl max-w-2xl w-full overflow-hidden">
-            <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200 dark:border-[#1F2A3E] bg-slate-50 dark:bg-[#111827]">
+          <div className="bg-white dark:bg-[#151F32] rounded-[32px] border border-[#C4D1E6] dark:border-[#26354E] shadow-none max-w-2xl w-full overflow-hidden">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[#C4D1E6] dark:border-[#1F2A3E] bg-[#EFF4FF] dark:bg-[#111827]">
               <div className="flex items-center gap-2.5">
                 <FileSpreadsheet className="w-4 h-4 text-[#0D84FF]" />
                 <div>
-                  <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-sm font-bold text-[#0D1B2A] dark:text-white">
                     okulGO Ders Programı Şablonu
                   </h3>
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                     PDF olarak indir veya metni forma aktar.
                   </p>
                 </div>
@@ -835,7 +835,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
               <button
                 type="button"
                 onClick={() => setIsTemplateModalOpen(false)}
-                className="p-2 rounded-full soft-glass-sub text-slate-500 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+                className="p-2 rounded-full soft-glass-sub text-[#5A6D88] hover:text-slate-900 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -850,7 +850,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                     className={`px-3.5 py-1.5 text-xs font-semibold rounded-full cursor-pointer ${
                       templateTab === 'txt'
                         ? 'bg-[#0D84FF] text-white shadow-sm'
-                        : 'text-slate-600 dark:text-slate-300'
+                        : 'text-[#445369] dark:text-[#B4C8E6]'
                     }`}
                   >
                     Metin (.txt)
@@ -861,7 +861,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                     className={`px-3.5 py-1.5 text-xs font-semibold rounded-full cursor-pointer ${
                       templateTab === 'csv'
                         ? 'bg-[#0D84FF] text-white shadow-sm'
-                        : 'text-slate-600 dark:text-slate-300'
+                        : 'text-[#445369] dark:text-[#B4C8E6]'
                     }`}
                   >
                     Tablo (.csv)
@@ -876,7 +876,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                         templateTab === 'txt' ? TIMETABLE_TEMPLATE_TEXT : TIMETABLE_TEMPLATE_CSV
                       )
                     }
-                    className="px-3.5 py-1.5 soft-glass-sub hover:bg-sky-50 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    className="px-3.5 py-1.5 soft-glass-sub hover:bg-sky-50 dark:hover:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA] rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
                     {copiedTemplate ? (
                       <>
@@ -893,7 +893,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                   <button
                     type="button"
                     onClick={() => downloadTemplateFile(templateTab)}
-                    className="px-3.5 py-1.5 soft-glass-sub hover:bg-sky-50 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-slate-200 rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    className="px-3.5 py-1.5 soft-glass-sub hover:bg-sky-50 dark:hover:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA] rounded-full text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                   >
                     <Download className="w-3.5 h-3.5" />
                     <span>.{templateTab}</span>
@@ -910,7 +910,7 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                 </div>
               </div>
 
-              <pre className="p-4 rounded-3xl soft-glass-sub text-slate-800 dark:text-slate-200 text-xs overflow-x-auto leading-relaxed whitespace-pre-wrap">
+              <pre className="p-4 rounded-3xl soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] text-xs overflow-x-auto leading-relaxed whitespace-pre-wrap">
                 {templateTab === 'txt' ? TIMETABLE_TEMPLATE_TEXT : TIMETABLE_TEMPLATE_CSV}
               </pre>
 
@@ -918,14 +918,14 @@ export const ScheduleForm: React.FC<ScheduleFormProps> = ({
                 <button
                   type="button"
                   onClick={() => setIsTemplateModalOpen(false)}
-                  className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] rounded-full cursor-pointer"
+                  className="px-4 py-2 text-xs font-semibold text-[#445369] dark:text-[#B4C8E6] soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] rounded-full cursor-pointer"
                 >
                   Kapat
                 </button>
                 <button
                   type="button"
                   onClick={applyTemplateToForm}
-                  className="px-5 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold rounded-full cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shadow-md transition-all"
+                  className="px-5 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold rounded-full cursor-pointer inline-flex items-center gap-1.5 whitespace-nowrap shadow-none transition-all"
                 >
                   <span>Şablonu Forma Aktar</span>
                   <ArrowRight className="w-3.5 h-3.5" />

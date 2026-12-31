@@ -118,8 +118,8 @@ const HUB_GRADES: MaarifGradeKey[] = ['5. Sınıf', '6. Sınıf', '7. Sınıf', 
 
 const UNIT_BANNER_PALETTE = [
   { bg: 'bg-[#0D84FF]', border: 'border-[#006EE6]', ring: '#0D84FF', ringBorder: '#006EE6' },
-  { bg: 'bg-indigo-600', border: 'border-indigo-700', ring: '#4F46E5', ringBorder: '#4338CA' },
-  { bg: 'bg-violet-600', border: 'border-violet-700', ring: '#7C3AED', ringBorder: '#6D28D9' },
+  { bg: 'bg-[#0B57D0]', border: 'border-indigo-700', ring: '#4F46E5', ringBorder: '#4338CA' },
+  { bg: 'bg-[#0B57D0]', border: 'border-violet-700', ring: '#7C3AED', ringBorder: '#6D28D9' },
   { bg: 'bg-orange-600', border: 'border-orange-700', ring: '#EA580C', ringBorder: '#C2410C' },
 ];
 
@@ -416,7 +416,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
   if (!user || !userGrade) {
     return (
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-        <div className="rounded-[30px] soft-glass-card text-slate-900 dark:text-white p-7 sm:p-10 text-center space-y-6">
+        <div className="rounded-[30px] soft-glass-card text-[#0D1B2A] dark:text-white p-7 sm:p-10 text-center space-y-6">
           <div className="relative inline-flex items-center justify-center mx-auto">
             <HyperIconTile
               shape="squircle"
@@ -438,30 +438,30 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
               <ShieldCheck className="w-4 h-4" />
               <span>Kayıtlı Öğrencilere Özel Bölüm</span>
             </div>
-            <h1 className="hyper-title text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+            <h1 className="hyper-title text-2xl sm:text-4xl font-bold text-[#0D1B2A] dark:text-white">
               Maarif Oyun, Test ve Hata Merkezi
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+            <p className="text-xs sm:text-sm text-[#5A6D88] dark:text-[#9FB0CC] leading-relaxed font-medium">
               5, 6, 7 ve 8. Sınıf Türkiye Yüzyılı Maarif Modeli konularının tamamı için hazırlanan özel oyunlar, testler ve hata kutusu yalnızca kayıtlı öğrencilerimize açıktır. Kayıt olurken seçtiğin sınıfa ait içerikler otomatik tanımlanır.
             </p>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left max-w-xl mx-auto">
-            <div className="p-4 rounded-3xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-slate-900 dark:text-white space-y-1">
+            <div className="p-4 rounded-3xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-[#0D1B2A] dark:text-white space-y-1">
               <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-400 block">Sınıfına Özel</span>
-              <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] leading-relaxed">
                 Örneğin 5. sınıf seçtiğinde sadece 5. sınıf Maarif oyunlarını görürsün.
               </p>
             </div>
-            <div className="p-4 rounded-3xl bg-indigo-50 dark:bg-[#1E1F3A] border border-indigo-200 dark:border-indigo-700 text-slate-900 dark:text-white space-y-1">
+            <div className="p-4 rounded-3xl bg-indigo-50 dark:bg-[#1E1F3A] border border-indigo-200 dark:border-indigo-700 text-[#0D1B2A] dark:text-white space-y-1">
               <span className="text-xs font-bold text-indigo-600 dark:text-indigo-400 block">Her Konuya Ayrı Oyun</span>
-              <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] leading-relaxed">
                 Matematik, Fen, Türkçe, Sosyal/İnkılap, İngilizce ve Din Kültürü konularının tamamı.
               </p>
             </div>
-            <div className="p-4 rounded-3xl bg-orange-50 dark:bg-[#2E1E12] border border-orange-200 dark:border-orange-700 text-slate-900 dark:text-white space-y-1">
+            <div className="p-4 rounded-3xl bg-orange-50 dark:bg-[#2E1E12] border border-orange-200 dark:border-orange-700 text-[#0D1B2A] dark:text-white space-y-1">
               <span className="text-xs font-bold text-orange-600 dark:text-orange-400 block">Yıldız & Hata Kutusu</span>
-              <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+              <p className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] leading-relaxed">
                 Yanlış sorular Hata Kutusuna eklenir, yıldızların İlerleme Paneline yansır.
               </p>
             </div>
@@ -471,7 +471,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="px-7 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer shadow-md transition-colors"
+              className="px-7 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer shadow-none transition-colors"
             >
               <UserPlus className="w-4 h-4" />
               <span>okulGO Plus&apos;lı Ol!</span>
@@ -489,7 +489,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
               type="button"
               onClick={handleDownloadDeneme20Optical}
               disabled={exportingDeneme20}
-              className="px-5 py-3 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 transition-colors"
+              className="px-5 py-3 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white font-bold text-sm inline-flex items-center gap-2 cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 transition-colors"
             >
               <Download className="w-4 h-4" />
               <span>{exportingDeneme20 ? 'Hazırlanıyor...' : '20 Soruluk Deneme Optiği (PDF)'}</span>
@@ -572,7 +572,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5 sm:space-y-7">
       {/* Hero Surface */}
-      <div className="rounded-[30px] soft-glass-card text-slate-900 dark:text-white p-4 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 relative overflow-hidden">
+      <div className="rounded-[30px] soft-glass-card text-[#0D1B2A] dark:text-white p-4 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6 relative overflow-hidden">
         <div className="flex items-start sm:items-center gap-3.5 sm:gap-4 relative z-10">
           <HyperIconTile
             shape="squircle"
@@ -589,15 +589,15 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
               <Gamepad2 className="w-4 h-4 shrink-0" />
               <span>{userGrade} · Türkiye Yüzyılı Maarif Modeli</span>
             </div>
-            <h1 className="hyper-title text-xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h1 className="hyper-title text-xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white">
               {userGrade} Maarif Oyun, Test ve Hata Kutusu
             </h1>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium max-w-xl">
+            <p className="text-xs sm:text-sm text-[#5A6D88] dark:text-[#9FB0CC] font-medium max-w-xl">
               Hoş geldin {user.name.split(' ')[0]}! Seçili sınıfına ({userGrade}) ait {gradeGames.length} Konu Oyunu, {gradeTests.length} Konu Testi ve yanlışlarını tekrar edebileceğin akıllı Hata Kutusu burada.
             </p>
             {onChangeGrade && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
-                <span className="text-[11px] text-slate-500 dark:text-slate-400 mr-1 font-bold">Sınıf Değiştir:</span>
+                <span className="text-[11px] text-[#5A6D88] dark:text-[#9FB0CC] mr-1 font-bold">Sınıf Değiştir:</span>
                 {HUB_GRADES.map((g) => {
                   const active = g === userGrade;
                   return (
@@ -612,8 +612,8 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                       }}
                       className={`px-3.5 py-1 rounded-full text-[11px] font-bold transition-colors cursor-pointer disabled:cursor-default whitespace-nowrap shrink-0 ${
                         active
-                          ? 'bg-[#0D84FF] text-white shadow-md'
-                          : 'soft-glass-sub hover:bg-sky-100 dark:hover:bg-[#1D2A42] text-slate-600 dark:text-slate-300'
+                          ? 'bg-[#0D84FF] text-white shadow-none'
+                          : 'soft-glass-sub hover:bg-sky-100 dark:hover:bg-[#1D2A42] text-[#445369] dark:text-[#B4C8E6]'
                       }`}
                     >
                       {g.replace(' (LGS)', ' LGS')}
@@ -628,21 +628,21 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
         {/* Tabular Progress Strip */}
         <div className="relative z-10 grid grid-cols-3 gap-2 sm:gap-3 soft-glass-sub rounded-3xl p-3.5 sm:p-4 shrink-0 text-center">
           <div>
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block">Oyunlar</span>
+            <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] uppercase block">Oyunlar</span>
             <span className="hyper-num text-lg sm:text-xl font-bold text-[#0D84FF] dark:text-sky-400 tabular-nums">
               {completedGamesCount}/{gradeGames.length}
             </span>
           </div>
-          <div className="border-x border-slate-200 dark:border-[#2D4060] px-3">
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block">Yıldızlar</span>
+          <div className="border-x border-[#C4D1E6] dark:border-[#2D4060] px-3">
+            <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] uppercase block">Yıldızlar</span>
             <span className="hyper-num text-lg sm:text-xl font-bold text-amber-600 dark:text-amber-400 tabular-nums inline-flex items-center justify-center gap-1">
               <Star className="w-4 h-4 fill-amber-400 text-amber-500" />
               {totalStars}/{gradeGames.length * 3}
             </span>
           </div>
           <div>
-            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase block">Hata Kutusu</span>
-            <span className="hyper-num text-lg sm:text-xl font-bold text-slate-900 dark:text-white tabular-nums inline-flex items-center justify-center gap-1">
+            <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] uppercase block">Hata Kutusu</span>
+            <span className="hyper-num text-lg sm:text-xl font-bold text-[#0D1B2A] dark:text-white tabular-nums inline-flex items-center justify-center gap-1">
               <AlertCircle className={`w-4 h-4 ${mistakes.length + photoMistakesCount > 0 ? 'text-rose-500' : 'text-[#0D84FF]'}`} />
               {mistakes.length + photoMistakesCount}
             </span>
@@ -657,8 +657,8 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
           onClick={() => setHubMode('games')}
           className={`px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
             hubMode === 'games'
-              ? 'bg-[#0D84FF] text-white shadow-md'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+              ? 'bg-[#0D84FF] text-white shadow-none'
+              : 'text-[#445369] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
           }`}
         >
           <Gamepad2 className="w-4 h-4 shrink-0" />
@@ -670,8 +670,8 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
           onClick={() => setHubMode('tests')}
           className={`px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
             hubMode === 'tests'
-              ? 'bg-indigo-600 text-white shadow-md'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+              ? 'bg-[#0B57D0] text-white shadow-none'
+              : 'text-[#445369] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
           }`}
         >
           <ClipboardCheck className="w-4 h-4 shrink-0" />
@@ -683,8 +683,8 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
           onClick={() => setHubMode('goal_league')}
           className={`px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
             hubMode === 'goal_league'
-              ? 'bg-emerald-600 text-white shadow-md'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+              ? 'bg-emerald-600 text-white shadow-none'
+              : 'text-[#445369] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
           }`}
         >
           <Sparkles className="w-4 h-4 shrink-0 text-amber-300" />
@@ -696,8 +696,8 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
           onClick={() => setHubMode('volleyball_league')}
           className={`px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
             hubMode === 'volleyball_league'
-              ? 'bg-blue-600 text-white shadow-md'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+              ? 'bg-blue-600 text-white shadow-none'
+              : 'text-[#445369] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
           }`}
         >
           <Sparkles className="w-4 h-4 shrink-0 text-amber-300" />
@@ -709,8 +709,8 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
           onClick={() => setHubMode('duel')}
           className={`px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap ${
             hubMode === 'duel'
-              ? 'bg-violet-600 text-white shadow-md'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+              ? 'bg-[#0B57D0] text-white shadow-none'
+              : 'text-[#445369] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
           }`}
         >
           <Swords className="w-4 h-4 shrink-0" />
@@ -722,8 +722,8 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
           onClick={() => setHubMode('mistakes')}
           className={`px-3 sm:px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap col-span-2 sm:col-span-1 ${
             hubMode === 'mistakes'
-              ? 'bg-orange-500 text-white shadow-md'
-              : 'text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+              ? 'bg-orange-500 text-white shadow-none'
+              : 'text-[#445369] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
           }`}
         >
           <AlertCircle className="w-4 h-4 shrink-0" />
@@ -734,7 +734,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                 ? 'bg-orange-700 text-white'
                 : mistakes.length + photoMistakesCount > 0
                 ? 'bg-rose-50 dark:bg-[#3A1624] text-rose-600 dark:text-rose-300'
-                : 'bg-slate-100 dark:bg-[#1D2A42] text-slate-500 dark:text-slate-400'
+                : 'bg-[#E8F0FE] dark:bg-[#1D2A42] text-[#5A6D88] dark:text-[#9FB0CC]'
             }`}
           >
             {mistakes.length + photoMistakesCount}
@@ -792,12 +792,12 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
       {/* MODE 2: MAARIF TESTS */}
       {hubMode === 'tests' && (
         <div className="space-y-6">
-          <div className="rounded-[28px] soft-glass-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-slate-900 dark:text-white">
+          <div className="rounded-[28px] soft-glass-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[#0D1B2A] dark:text-white">
             <div className="space-y-1">
-              <h2 className="hyper-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+              <h2 className="hyper-display text-lg sm:text-xl font-bold text-[#0D1B2A] dark:text-white">
                 {userGrade} Maarif Konu &amp; Karma Deneme Testleri
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              <p className="text-xs text-[#5A6D88] dark:text-[#9FB0CC] font-medium">
                 Her dersin konularını ölçen çoktan seçmeli testler ve karma deneme sınavı. Günlük çözdüğün testler için tek sayfa, test numaralı ve birbirinden bağımsız iki 15 soruluk (4 şık) optik formunu PDF olarak indirebilirsin.
               </p>
             </div>
@@ -806,7 +806,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                 type="button"
                 onClick={handleDownloadOpticalForm}
                 disabled={exportingOptik}
-                className="px-4 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 shadow-md transition-colors"
+                className="px-4 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 shadow-none transition-colors"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>{exportingOptik ? 'Hazırlanıyor...' : '2×15 Test Optiği (PDF)'}</span>
@@ -820,7 +820,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                 <Download className="w-3.5 h-3.5" />
                 <span>{exportingDeneme20 ? 'Hazırlanıyor...' : '20 Soruluk Deneme Optiği'}</span>
               </button>
-              <span className="text-xs font-bold text-white bg-indigo-600 px-4 py-2 rounded-full tabular-nums shadow-md">
+              <span className="text-xs font-bold text-white bg-[#0B57D0] px-4 py-2 rounded-full tabular-nums shadow-none">
                 {Object.keys(testProgressMap).filter((id) => gradeTests.some((t) => t.id === id)).length}/
                 {gradeTests.length} Test Çözüldü
               </span>
@@ -849,8 +849,8 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                     onClick={() => setTestSubjectFilter(subj)}
                     className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-indigo-600 border border-indigo-600 text-white shadow-md'
-                        : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:border-[#0D84FF]'
+                        ? 'bg-[#0B57D0] border border-indigo-600 text-white shadow-none'
+                        : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:border-[#0D84FF]'
                     }`}
                   >
                     {subj} ({count})
@@ -874,7 +874,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                   key={test.id}
                   className={`rounded-[28px] p-5 flex flex-col justify-between gap-4 transition-colors ${
                     isMixed
-                      ? 'bg-sky-50 dark:bg-[#1D2A42] border border-sky-300 dark:border-[#2D4060] shadow-md'
+                      ? 'bg-sky-50 dark:bg-[#1D2A42] border border-sky-300 dark:border-[#2D4060] shadow-none'
                       : 'soft-glass-card hover:border-[#0D84FF]'
                   }`}
                 >
@@ -897,7 +897,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                         )}
                       </div>
 
-                      <span className="inline-flex items-center gap-1 text-slate-500 dark:text-slate-400 tabular-nums font-bold shrink-0">
+                      <span className="inline-flex items-center gap-1 text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums font-bold shrink-0">
                         <Clock className="w-3.5 h-3.5" />
                         <span>
                           {test.questions.length} Soru · ~{test.estimatedMinutes} dk
@@ -905,17 +905,17 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                       </span>
                     </div>
 
-                    <h3 className="hyper-display text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+                    <h3 className="hyper-display text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white leading-snug">
                       {test.title}
                     </h3>
 
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+                    <p className="text-xs text-[#5A6D88] dark:text-[#9FB0CC] leading-relaxed font-medium">
                       {test.description}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-200 dark:border-[#26354E] flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+                  <div className="pt-3 border-t border-[#C4D1E6] dark:border-[#26354E] flex items-center justify-between gap-2">
+                    <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                       {tProg
                         ? `En iyi: %${tProg.bestPercent} (${tProg.bestScore} XP)`
                         : 'Henüz çözülmedi'}
@@ -924,7 +924,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                     <button
                       type="button"
                       onClick={() => setActiveTestId(test.id)}
-                      className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+                      className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-none transition-colors"
                     >
                       <Play className="w-3.5 h-3.5 fill-current" />
                       <span>{tProg ? 'Tekrar Çöz' : 'Testi Başlat'}</span>
@@ -978,8 +978,8 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                     onClick={() => setSelectedSubject(subj)}
                     className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                       isActive
-                        ? 'bg-[#0D84FF] border border-[#0D84FF] text-white shadow-md'
-                        : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:border-[#0D84FF]'
+                        ? 'bg-[#0D84FF] border border-[#0D84FF] text-white shadow-none'
+                        : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:border-[#0D84FF]'
                     }`}
                   >
                     {subj} ({count})
@@ -1012,16 +1012,16 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                   return (
                     <section key={subj} className="space-y-6">
                       {/* Subject Divider */}
-                      <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#26354E] pb-3">
+                      <div className="flex items-center justify-between border-b border-[#C4D1E6] dark:border-[#26354E] pb-3">
                         <div className="flex items-center gap-3">
                           <div className={`w-11 h-11 rounded-2xl border ${style.bgLight} ${style.textAccent} ${style.borderAccent} flex items-center justify-center`}>
                             <SubjectIcon subject={subj} className="w-5 h-5" />
                           </div>
                           <div>
-                            <h2 className="hyper-display text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+                            <h2 className="hyper-display text-lg sm:text-xl font-bold text-[#0D1B2A] dark:text-white">
                               {subj}
                             </h2>
-                            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                            <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                               {userGrade} · {topicGroups.length} Konu · {games.length} Oyun
                             </span>
                           </div>
@@ -1063,12 +1063,12 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                                   type="button"
                                   onClick={() => setActiveGameId(game.id)}
                                   title={`${game.gameTitle} (${game.mechanicLabel})`}
-                                  className={`w-[72px] h-[72px] sm:w-[78px] sm:h-[78px] rounded-3xl border shadow-md transition-all flex items-center justify-center cursor-pointer relative ${
+                                  className={`w-[72px] h-[72px] sm:w-[78px] sm:h-[78px] rounded-3xl border shadow-none transition-all flex items-center justify-center cursor-pointer relative ${
                                     isCurrentActive
                                       ? 'bg-[#0D84FF] hover:bg-[#006EE6] border-sky-300 dark:border-sky-400 text-white ring-4 ring-sky-200 dark:ring-[#1D2A42]'
                                       : isCompleted
                                       ? 'bg-amber-400 hover:bg-amber-500 border-amber-300 text-amber-950'
-                                      : 'soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-500 dark:text-slate-300'
+                                      : 'soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#5A6D88] dark:text-[#B4C8E6]'
                                   }`}
                                 >
                                   <NodeIcon className="w-7 h-7 sm:w-8 sm:h-8" />
@@ -1092,11 +1092,11 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setActiveGameId(game.id)}
-                                  className="mt-1.5 text-[11px] sm:text-xs font-bold text-slate-900 dark:text-white hover:text-[#0D84FF] dark:hover:text-sky-400 leading-tight line-clamp-2 cursor-pointer transition-colors"
+                                  className="mt-1.5 text-[11px] sm:text-xs font-bold text-[#0D1B2A] dark:text-white hover:text-[#0D84FF] dark:hover:text-sky-400 leading-tight line-clamp-2 cursor-pointer transition-colors"
                                 >
                                   {game.gameTitle}
                                 </button>
-                                <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                                <span className="text-[10px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] mt-0.5">
                                   {game.mechanicLabel}
                                 </span>
                               </div>
@@ -1107,7 +1107,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                             <div key={group.topicName} className="space-y-4">
                               {/* Soft Glass Topic Unit Header Banner */}
                               <div
-                                className={`${palette.bg} border ${palette.border} shadow-md rounded-[28px] text-white px-5 py-4 flex items-center justify-between gap-4`}
+                                className={`${palette.bg} border ${palette.border} shadow-none rounded-[28px] text-white px-5 py-4 flex items-center justify-between gap-4`}
                               >
                                 <div className="min-w-0 space-y-0.5">
                                   <div className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-100">
@@ -1166,7 +1166,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                                         }
                                       }}
                                       title={`${group.topicName} Testini Çöz`}
-                                      className="w-[70px] h-[70px] rounded-3xl border border-sky-400 bg-[#0D84FF] hover:bg-[#006EE6] text-white flex items-center justify-center shadow-md transition-colors cursor-pointer"
+                                      className="w-[70px] h-[70px] rounded-3xl border border-sky-400 bg-[#0D84FF] hover:bg-[#006EE6] text-white flex items-center justify-center shadow-none transition-colors cursor-pointer"
                                     >
                                       <BookOpenCheck className="w-7 h-7" />
                                     </button>
@@ -1189,7 +1189,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
               <aside className="lg:col-span-4 space-y-5 lg:sticky lg:top-24">
                 {/* LİGLER Card */}
                 <div className="soft-glass-card rounded-[28px] p-5 space-y-4">
-                  <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <div className="flex items-center justify-between gap-2 text-xs font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
                     <span>HAFTALIK LİG</span>
                     <span className="text-[10.5px] font-bold normal-case tracking-normal text-[#0D84FF] dark:text-sky-300 tabular-nums">
                       {leagueCountdown} kaldı
@@ -1198,10 +1198,10 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
 
                   <div className="flex items-center justify-between gap-4">
                     <div className="space-y-1 min-w-0">
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-lg font-bold text-[#0D1B2A] dark:text-white">
                         {leagueTransition.currentTier.name}
                       </h3>
-                      <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium leading-snug">
+                      <p className="text-xs sm:text-sm text-[#5A6D88] dark:text-[#9FB0CC] font-medium leading-snug">
                         {leagueTransition.status === 'promote'
                           ? `Hafta sonu ${leagueTransition.targetTier.name}'ne geçeceksin!`
                           : leagueTransition.status === 'demote'
@@ -1215,7 +1215,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                   </div>
 
                   <div className="space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+                    <div className="flex items-center justify-between text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                       <span>Bu hafta: {leagueScore} P</span>
                       <span>
                         {leagueTransition.nextPromotionTier
@@ -1223,7 +1223,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                           : `Koruma: ${leagueTransition.currentTier.minScore}`}
                       </span>
                     </div>
-                    <div className="h-3 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden">
+                    <div className="h-3 rounded-full bg-[#DCE7FA] dark:bg-[#1D2A42] overflow-hidden">
                       <div
                         className={`h-full rounded-full transition-all duration-500 ${leagueTransition.currentTier.progressBarClass}`}
                         style={{ width: `${leagueTransition.progressPercent}%` }}
@@ -1234,7 +1234,7 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                   <button
                     type="button"
                     onClick={() => onNavigate?.('leaderboard')}
-                    className="w-full py-2.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-[#0D84FF] dark:text-sky-400 font-bold text-xs tracking-wider uppercase cursor-pointer transition-colors"
+                    className="w-full py-2.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#0D84FF] dark:text-sky-400 font-bold text-xs tracking-wider uppercase cursor-pointer transition-colors"
                   >
                     LİGLERE GİT
                   </button>
@@ -1244,10 +1244,10 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                 <div className="soft-glass-card rounded-[28px] p-5 space-y-4">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                      <h3 className="text-base font-bold text-[#0D1B2A] dark:text-white">
                         Günlük Görevler ({completedTodayQuestCount}/{todayQuests.length})
                       </h3>
-                      <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                      <p className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
                         Her gün 00:00&apos;da yenilenir · {dailyResetLabel}
                       </p>
                     </div>
@@ -1291,17 +1291,17 @@ export const Grade7GamesHub: React.FC<MaarifGamesHubProps> = ({
                             )}
                           </div>
                           <div className="flex-1 min-w-0 space-y-1.5">
-                            <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white flex items-center justify-between gap-2">
+                            <div className="text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white flex items-center justify-between gap-2">
                               <span className={quest.completed ? 'line-through opacity-75' : ''}>
                                 {quest.title}
                               </span>
                             </div>
-                            <div className="relative h-4 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden flex items-center justify-center">
+                            <div className="relative h-4 rounded-full bg-[#DCE7FA] dark:bg-[#1D2A42] overflow-hidden flex items-center justify-center">
                               <div
                                 className={`absolute left-0 top-0 bottom-0 rounded-full transition-all duration-500 ${fillClass}`}
                                 style={{ width: `${pct}%` }}
                               />
-                              <span className="relative z-10 text-[10px] font-bold text-slate-800 dark:text-white tabular-nums">
+                              <span className="relative z-10 text-[10px] font-bold text-[#16263D] dark:text-white tabular-nums">
                                 {quest.current} / {quest.target}
                               </span>
                             </div>

@@ -266,10 +266,10 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
             <Target className="w-4 h-4" />
             <span>{activeGrade} · Günlük Soru Sayacı &amp; Deneme Net Grafiği</span>
           </div>
-          <h1 className="hyper-title text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+          <h1 className="hyper-title text-2xl sm:text-4xl font-bold text-[#0D1B2A] dark:text-white">
             Günlük Soru &amp; Net Takibi
           </h1>
-          <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm font-medium text-[#445369] dark:text-[#B4C8E6] leading-relaxed">
             Her gün ders ders çözdüğün soru ve doğru/yanlış sayılarını gir. Optik AI analiz sonuçların da bu grafiğe otomatik eklenir!
           </p>
         </div>
@@ -279,7 +279,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
             <button
               type="button"
               onClick={onOpenOptical}
-              className="px-5 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs sm:text-sm font-bold uppercase tracking-wide inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+              className="px-5 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs sm:text-sm font-bold uppercase tracking-wide inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
             >
               <ScanLine className="w-4 h-4" />
               <span>Optik AI Analiz Ekle</span>
@@ -291,20 +291,20 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
       {/* KPI Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4">
         <div className="rounded-[26px] soft-glass-card p-3.5 sm:p-5 space-y-2">
-          <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between gap-1 text-[11px] sm:text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
             <span>Bugün Çözülen</span>
             <span className="font-bold text-[#0D84FF] dark:text-sky-400 tabular-nums">Hedef: {dailyTarget}</span>
           </div>
-          <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+          <div className="text-xl sm:text-2xl font-bold text-[#0D1B2A] dark:text-white tabular-nums">
             {todaySolved} Soru
           </div>
-          <div className="h-2.5 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden">
+          <div className="h-2.5 rounded-full bg-[#DCE7FA] dark:bg-[#1D2A42] overflow-hidden">
             <div
               className="h-full rounded-full bg-[#0D84FF] transition-all"
               style={{ width: `${dailyProgressPct}%` }}
             />
           </div>
-          <div className="flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
             <span>Tamamlanma: %{dailyProgressPct}</span>
             <select
               aria-label="Günlük Soru Hedefi"
@@ -313,7 +313,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
               className="bg-transparent font-bold text-[#0D84FF] dark:text-sky-400 cursor-pointer focus:outline-none"
             >
               {[30, 50, 60, 80, 100, 120, 150, 200].map((v) => (
-                <option key={v} value={v} className="bg-white dark:bg-slate-900">
+                <option key={v} value={v} className="bg-white dark:bg-[#111A2C]">
                   Hedef: {v}
                 </option>
               ))}
@@ -322,8 +322,8 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
         </div>
 
         <div className="rounded-[26px] soft-glass-card p-3.5 sm:p-5 space-y-1.5">
-          <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 block">Toplam Çözülen</span>
-          <div className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+          <span className="text-[11px] sm:text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] block">Toplam Çözülen</span>
+          <div className="text-xl sm:text-2xl font-bold text-[#0D1B2A] dark:text-white tabular-nums">
             {totalSolvedAll} Soru
           </div>
           <span className="text-[11px] text-[#0D84FF] dark:text-sky-400 font-bold block">
@@ -332,21 +332,21 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
         </div>
 
         <div className="rounded-[26px] soft-glass-card p-3.5 sm:p-5 space-y-1.5">
-          <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 block">Optik AI</span>
+          <span className="text-[11px] sm:text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] block">Optik AI</span>
           <div className="text-xl sm:text-2xl font-bold text-[#0D84FF] dark:text-sky-400 tabular-nums">
             {opticalReports.length} Analiz
           </div>
-          <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">
+          <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block">
             Otomatik senkronize
           </span>
         </div>
 
         <div className="rounded-[26px] soft-glass-card p-3.5 sm:p-5 space-y-1.5">
-          <span className="text-[11px] sm:text-xs font-bold text-slate-500 dark:text-slate-400 block">Son Deneme Neti</span>
+          <span className="text-[11px] sm:text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] block">Son Deneme Neti</span>
           <div className="text-xl sm:text-2xl font-bold text-orange-500 dark:text-orange-400 tabular-nums">
             {mergedLogs[0] ? `${mergedLogs[0].netScore} Net` : '—'}
           </div>
-          <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 truncate block">
+          <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] truncate block">
             {mergedLogs[0] ? `${mergedLogs[0].subject} · ${mergedLogs[0].dateKey}` : 'İlk kaydını ekle'}
           </span>
         </div>
@@ -360,7 +360,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
           className="lg:col-span-5 rounded-[30px] soft-glass-card p-4 sm:p-6 space-y-4"
         >
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h2 className="text-lg font-bold text-[#0D1B2A] dark:text-white flex items-center gap-2">
               <Plus className="w-5 h-5 text-[#0D84FF]" />
               <span>Yeni Soru / Deneme Ekle</span>
             </h2>
@@ -373,7 +373,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
               className={`py-2 rounded-full text-xs font-bold cursor-pointer transition-colors ${
                 entryMode === 'manual'
                   ? 'bg-[#0D84FF] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300'
+                  : 'text-[#445369] dark:text-[#B4C8E6]'
               }`}
             >
               Günlük Ders Sorusu
@@ -384,7 +384,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
               className={`py-2 rounded-full text-xs font-bold cursor-pointer transition-colors ${
                 entryMode === 'deneme'
                   ? 'bg-orange-500 text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300'
+                  : 'text-[#445369] dark:text-[#B4C8E6]'
               }`}
             >
               Deneme Sınavı Neti
@@ -393,13 +393,13 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
+              <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                 Ders Seçimi
               </label>
               <select
                 value={subject}
                 onChange={(e) => setSubject(e.target.value)}
-                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               >
                 {gradeSubjects.map((s) => (
                   <option key={s} value={s}>
@@ -411,21 +411,21 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
             </div>
 
             <div>
-              <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
+              <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                 Tarih
               </label>
               <input
                 type="date"
                 value={dateKey}
                 onChange={(e) => setDateKey(e.target.value)}
-                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
           </div>
 
           {entryMode === 'deneme' && (
             <div>
-              <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
+              <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                 Deneme Adı (ör. Türkiye Geneli LGS 2)
               </label>
               <input
@@ -433,14 +433,14 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
                 value={denemeLabel}
                 onChange={(e) => setDenemeLabel(e.target.value)}
                 placeholder="Ör. Okul Denemesi #3"
-                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
           )}
 
           <div className="grid grid-cols-3 gap-2.5">
             <div>
-              <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
+              <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                 Toplam Soru
               </label>
               <input
@@ -453,7 +453,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
                   setSolvedCount(val);
                   if (correctCount > val) setCorrectCount(val);
                 }}
-                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-sm font-bold tabular-nums text-slate-900 dark:text-white"
+                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-sm font-bold tabular-nums text-[#0D1B2A] dark:text-white"
               />
             </div>
 
@@ -507,7 +507,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
           <button
             type="submit"
             disabled={saving}
-            className="w-full py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-sm font-bold uppercase tracking-wide inline-flex items-center justify-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-colors"
+            className="w-full py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-sm font-bold uppercase tracking-wide inline-flex items-center justify-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-colors"
           >
             <Sparkles className="w-4 h-4" />
             <span>{saving ? 'Kaydediliyor...' : 'Günlük Kayda Ekle'}</span>
@@ -520,11 +520,11 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
           <div className="rounded-[30px] soft-glass-card p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white flex items-center gap-2">
                   <TrendingUp className="w-5 h-5 text-[#0D84FF]" />
                   <span>Deneme &amp; Optik AI Net Gelişim Grafiği</span>
                 </h3>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Optik AI okumaların ve deneme kayıtların tek grafikte birleşir.
                 </p>
               </div>
@@ -566,7 +566,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="h-48 rounded-3xl soft-glass-sub flex flex-col items-center justify-center text-center p-4 text-xs font-medium text-slate-500 dark:text-slate-400">
+              <div className="h-48 rounded-3xl soft-glass-sub flex flex-col items-center justify-center text-center p-4 text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 <TrendingUp className="w-7 h-7 text-[#0D84FF] mb-2" />
                 <span>Soldan ilk soru/deneme kaydını eklediğinde veya Optik AI analizi yaptığında net grafiğin burada canlı çizilecek.</span>
               </div>
@@ -575,7 +575,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
 
           {/* Subject Breakdown Bar Chart */}
           <div className="rounded-[30px] soft-glass-card p-6 space-y-4">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white flex items-center gap-2">
               <BookOpen className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               <span>Ders Bazlı Soru Dağılımı</span>
             </h3>
@@ -600,7 +600,7 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="h-36 rounded-3xl soft-glass-sub flex items-center justify-center text-xs font-medium text-slate-500 dark:text-slate-400">
+              <div className="h-36 rounded-3xl soft-glass-sub flex items-center justify-center text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 Henüz ders bazlı soru kaydı yok.
               </div>
             )}
@@ -611,16 +611,16 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
       {/* Unified Logs Table */}
       <div className="rounded-[30px] soft-glass-card p-6 space-y-4">
         <div className="flex items-center justify-between gap-2">
-          <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
+          <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white">
             Son Soru &amp; Optik Kayıtları
           </h3>
-          <span className="text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+          <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
             {mergedLogs.length} Kayıt
           </span>
         </div>
 
         {mergedLogs.length === 0 ? (
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400 py-4 text-center">
+          <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] py-4 text-center">
             Henüz soru kaydı eklenmemiş.
           </p>
         ) : (
@@ -643,10 +643,10 @@ export const QuestionTrackerPanel: React.FC<QuestionTrackerPanelProps> = ({
                     {item.source === 'optik' ? 'Optik AI' : item.source === 'deneme' ? 'Deneme' : 'Günlük'}
                   </span>
                   <div className="min-w-0">
-                    <span className="font-bold text-slate-900 dark:text-white truncate block">
+                    <span className="font-bold text-[#0D1B2A] dark:text-white truncate block">
                       {item.subject} {item.label ? `· ${item.label}` : ''}
                     </span>
-                    <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                    <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                       {item.dateKey} · {item.solvedCount} Soru ({item.correctCount}D / {item.wrongCount}Y / {item.blankCount}B)
                     </span>
                   </div>

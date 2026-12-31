@@ -161,10 +161,10 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
             <Layers className="w-4 h-4" />
             <span>{selectedGrade} · Çevirmeli Bilgi Kartları (Flashcard)</span>
           </div>
-          <h1 className="hyper-title text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white">
+          <h1 className="hyper-title text-2xl sm:text-4xl font-bold text-[#0D1B2A] dark:text-white">
             Hızlı Tekrar Kartları
           </h1>
-          <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p className="text-xs sm:text-sm font-medium text-[#445369] dark:text-[#B4C8E6] leading-relaxed">
             İngilizce kelimeler, Fen kavramları ve İnkılap/Sosyal tarihlerini kartı çevirerek ezberle. Bildiklerini işaretle, zorlandıklarını &ldquo;Tekrar Et&rdquo; kuyruğuna al!
           </p>
         </div>
@@ -173,7 +173,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
           <button
             type="button"
             onClick={() => setShowAddForm((v) => !v)}
-            className="px-5 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+            className="px-5 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
           >
             <Plus className="w-4 h-4" />
             <span>Kendi Kartını Ekle</span>
@@ -195,8 +195,8 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
                 }}
                 className={`px-4 py-2 rounded-full text-xs font-bold cursor-pointer transition-all whitespace-nowrap shrink-0 ${
                   selectedGrade === g
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-[#0D84FF]'
+                    ? 'bg-[#0B57D0] text-white shadow-sm'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
                 }`}
               >
                 {g.replace(' (LGS)', ' LGS')}
@@ -217,7 +217,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
               className={`px-4 py-1.5 rounded-full font-bold cursor-pointer border transition-all ${
                 reviewOnly
                   ? 'bg-orange-500 text-white border-orange-500 shadow-sm'
-                  : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-orange-500'
+                  : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-orange-500'
               }`}
             >
               {reviewOnly ? 'Tüm Kartları Göster' : 'Sadece Bilmediklerim'}
@@ -225,14 +225,14 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 overflow-x-auto pt-2.5 border-t border-slate-200 dark:border-[#26354E]">
+        <div className="flex items-center gap-1.5 overflow-x-auto pt-2.5 border-t border-[#C4D1E6] dark:border-[#26354E]">
           <button
             type="button"
             onClick={() => setSelectedSubject('Tümü')}
             className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer border transition-colors ${
               selectedSubject === 'Tümü'
                 ? 'bg-sky-50 dark:bg-[#1D2A42] border-[#0D84FF] text-[#0D84FF] dark:text-sky-300'
-                : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1D2A42]'
+                : 'border-transparent text-[#445369] dark:text-[#B4C8E6] hover:bg-[#DCE7FA] dark:hover:bg-[#1D2A42]'
             }`}
           >
             Tümü ({allGradeCards.length})
@@ -245,7 +245,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
               className={`px-4 py-1.5 rounded-full text-xs font-bold whitespace-nowrap cursor-pointer border transition-colors ${
                 selectedSubject === subj
                   ? 'bg-sky-50 dark:bg-[#1D2A42] border-[#0D84FF] text-[#0D84FF] dark:text-sky-300'
-                  : 'border-transparent text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1D2A42]'
+                  : 'border-transparent text-[#445369] dark:text-[#B4C8E6] hover:bg-[#DCE7FA] dark:hover:bg-[#1D2A42]'
               }`}
             >
               {subj}
@@ -258,17 +258,17 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
       {showAddForm && (
         <form
           onSubmit={handleAddCustomCard}
-          className="rounded-[28px] bg-sky-50 dark:bg-[#151F32] border border-sky-200 dark:border-[#26354E] shadow-lg p-5 sm:p-6 space-y-3.5"
+          className="rounded-[28px] bg-sky-50 dark:bg-[#151F32] border border-sky-200 dark:border-[#26354E] shadow-none p-5 sm:p-6 space-y-3.5"
         >
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <h3 className="text-sm font-bold text-[#0D1B2A] dark:text-white flex items-center gap-2">
               <Sparkles className="w-4 h-4 text-[#0D84FF]" />
               <span>Yeni Bilgi Kartı Oluştur ({selectedGrade})</span>
             </h3>
             <button
               type="button"
               onClick={() => setShowAddForm(false)}
-              className="px-3 py-1 rounded-full soft-glass-sub text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+              className="px-3 py-1 rounded-full soft-glass-sub text-xs font-bold text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white cursor-pointer"
             >
               Kapat
             </button>
@@ -278,7 +278,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
             <select
               value={newSubject}
               onChange={(e) => setNewSubject(e.target.value)}
-              className="soft-glass-sub rounded-full px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+              className="soft-glass-sub rounded-full px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
             >
               {['İngilizce', 'Fen Bilimleri', 'Sosyal Bilgiler', 'T.C. İnkılap Tarihi', 'Matematik', 'Türkçe', 'Din Kültürü ve A.B.'].map((s) => (
                 <option key={s} value={s}>{s}</option>
@@ -289,7 +289,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
               value={newTopic}
               onChange={(e) => setNewTopic(e.target.value)}
               placeholder="Konu / Ünite (ör. Unit 3 Vocabulary)"
-              className="soft-glass-sub rounded-full px-4 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+              className="soft-glass-sub rounded-full px-4 py-2.5 text-xs font-medium text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
             />
           </div>
 
@@ -300,7 +300,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
               value={newFront}
               onChange={(e) => setNewFront(e.target.value)}
               placeholder="Ön Yüz (Soru / İngilizce Kelime / Tarih)"
-              className="soft-glass-sub rounded-full px-4 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+              className="soft-glass-sub rounded-full px-4 py-2.5 text-xs font-medium text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
             />
             <input
               type="text"
@@ -308,7 +308,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
               value={newBack}
               onChange={(e) => setNewBack(e.target.value)}
               placeholder="Arka Yüz (Türkçe Anlam / Cevap / Formül)"
-              className="soft-glass-sub rounded-full px-4 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+              className="soft-glass-sub rounded-full px-4 py-2.5 text-xs font-medium text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
             />
           </div>
 
@@ -318,11 +318,11 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
               value={newExample}
               onChange={(e) => setNewExample(e.target.value)}
               placeholder="Örnek cümle veya ipucu (isteğe bağlı)"
-              className="flex-1 soft-glass-sub rounded-full px-4 py-2.5 text-xs font-medium text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+              className="flex-1 soft-glass-sub rounded-full px-4 py-2.5 text-xs font-medium text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
             />
             <button
               type="submit"
-              className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs font-bold cursor-pointer shrink-0 transition-colors"
+              className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs font-bold cursor-pointer shrink-0 transition-colors"
             >
               Kartı Kaydet
             </button>
@@ -333,7 +333,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
       {/* Interactive Flip Card Stage */}
       {activeCard ? (
         <div className="space-y-5">
-          <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
             <span className="tabular-nums">
               Kart {safeIndex + 1} / {deck.length}
             </span>
@@ -354,8 +354,8 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
             aria-label="Kartı çevirmek için tıkla"
             className={`w-full min-h-[280px] sm:min-h-[320px] rounded-[32px] p-7 sm:p-10 text-center flex flex-col items-center justify-between gap-5 transition-all duration-200 cursor-pointer ${
               isFlipped
-                ? 'bg-[#0D84FF] border border-sky-400 shadow-xl text-white'
-                : 'soft-glass-card hover:border-[#0D84FF] text-slate-900 dark:text-white'
+                ? 'bg-[#0D84FF] border border-sky-400 shadow-none text-white'
+                : 'soft-glass-card hover:border-[#0D84FF] text-[#0D1B2A] dark:text-white'
             }`}
           >
             <div className="w-full flex items-center justify-between gap-2 text-xs">
@@ -371,7 +371,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
 
               <span
                 className={`inline-flex items-center gap-1 font-bold ${
-                  isFlipped ? 'text-white' : 'text-slate-500 dark:text-slate-400'
+                  isFlipped ? 'text-white' : 'text-[#5A6D88] dark:text-[#9FB0CC]'
                 }`}
               >
                 <RotateCw className="w-3.5 h-3.5" />
@@ -389,14 +389,14 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
                 </p>
               )}
               {!isFlipped && (
-                <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                   Cevabı görmek için karta tıkla
                 </p>
               )}
             </div>
 
             <div className="w-full flex items-center justify-between text-[11px] font-bold">
-              <span className={isFlipped ? 'text-sky-100' : 'text-slate-500 dark:text-slate-400'}>
+              <span className={isFlipped ? 'text-sky-100' : 'text-[#5A6D88] dark:text-[#9FB0CC]'}>
                 {statusMap[activeCard.id] === 'known'
                   ? 'Durum: Biliyorum'
                   : statusMap[activeCard.id] === 'review'
@@ -427,7 +427,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
                   setIsFlipped(false);
                   setCardIndex((prev) => (prev - 1 < 0 ? deck.length - 1 : prev - 1));
                 }}
-                className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-xs font-bold text-slate-800 dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-xs font-bold text-[#16263D] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>Önceki</span>
@@ -446,7 +446,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
                   setIsFlipped(false);
                   setCardIndex((prev) => (prev + 1 >= deck.length ? 0 : prev + 1));
                 }}
-                className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-xs font-bold text-slate-800 dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-xs font-bold text-[#16263D] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <span>Sonraki</span>
                 <ArrowRight className="w-4 h-4" />
@@ -457,7 +457,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
               <button
                 type="button"
                 onClick={() => markCard('review')}
-                className="px-5 py-3 rounded-full bg-orange-500 hover:bg-orange-600 shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                className="px-5 py-3 rounded-full bg-orange-500 hover:bg-orange-600 shadow-none text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
               >
                 <Repeat className="w-4 h-4" />
                 <span>Tekrar Et</span>
@@ -465,7 +465,7 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
               <button
                 type="button"
                 onClick={() => markCard('known')}
-                className="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
+                className="px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 shadow-none text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors whitespace-nowrap shrink-0"
               >
                 <Check className="w-4 h-4" />
                 <span>Biliyorum</span>
@@ -476,16 +476,16 @@ export const FlashcardsPanel: React.FC<FlashcardsPanelProps> = ({ user, onStreak
       ) : (
         <div className="soft-glass-card rounded-[30px] p-10 text-center space-y-4">
           <Check className="w-10 h-10 text-emerald-500 mx-auto" />
-          <h3 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h3 className="text-xl font-bold text-[#0D1B2A] dark:text-white">
             Bu Destede Tekrar Edilecek Kart Kalmadı!
           </h3>
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
             Tüm kartları &ldquo;Biliyorum&rdquo; olarak işaretledin. İstersen tüm kartları yeniden görebilir veya kendi kartını ekleyebilirsin.
           </p>
           <button
             type="button"
             onClick={() => setReviewOnly(false)}
-            className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs font-bold cursor-pointer transition-colors"
+            className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs font-bold cursor-pointer transition-colors"
           >
             Tüm Kartları Göster
           </button>

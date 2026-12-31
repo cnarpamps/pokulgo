@@ -163,7 +163,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
           </M3ScallopedIcon>
 
           <div className="min-w-0 space-y-1">
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 font-medium">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] sm:text-xs text-[#5A6D88] dark:text-[#9FB0CC] font-medium">
               <span className="font-bold text-orange-500 uppercase tracking-wide">
                 okulGO Streak
               </span>
@@ -174,10 +174,10 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
             </div>
 
             <div className="flex flex-wrap items-baseline gap-2">
-              <h2 className="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight tabular-nums">
+              <h2 className="text-lg sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight tabular-nums">
                 {effective.currentStreak} Günlük okulGO Streak
               </h2>
-              <span className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+              <span className="text-[11px] sm:text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 {isCompletedToday
                   ? 'Bugünkü hedefin güvende'
                   : 'Bugün giriş yaparak serini sürdür'}
@@ -212,7 +212,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
               type="button"
               onClick={handleCheckInToday}
               disabled={checkingIn}
-              className="px-4 sm:px-5 py-2 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-colors shadow-md"
+              className="px-4 sm:px-5 py-2 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-colors shadow-none"
             >
               <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
               <span>{checkingIn ? 'Kaydediliyor...' : 'Bugünü İşaretle'}</span>
@@ -234,7 +234,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('pomodoro')}
-            className="px-3.5 sm:px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3.5 sm:px-4 py-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#283B54] dark:text-[#E2EBFA] text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <Clock className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
             <span>Pomodoro</span>
@@ -243,7 +243,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('games')}
-            className="px-3.5 sm:px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            className="px-3.5 sm:px-4 py-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#283B54] dark:text-[#E2EBFA] text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
             <Gamepad2 className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
             <span>Oyun &amp; Test</span>
@@ -259,7 +259,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
       )}
 
       {/* 7-Day Week Calendar Strip */}
-      <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-7 gap-2 pt-3.5 sm:pt-4 border-t border-slate-200 dark:border-[#1F2A3E]">
+      <div className="flex overflow-x-auto no-scrollbar sm:grid sm:grid-cols-7 gap-2 pt-3.5 sm:pt-4 border-t border-[#C4D1E6] dark:border-[#1F2A3E]">
         {weekDays.map((day) => {
           const stateText = day.completed
             ? 'Tamamlandı'
@@ -282,7 +282,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
                   ? 'bg-[#D3E3FD]/70 dark:bg-[#0842A0]/50 border-[#A8C7FA] text-[#041E49] dark:text-[#D3E3FD]'
                   : day.isToday
                   ? 'bg-[#D3E3FD]/70 dark:bg-[#0842A0]/50 border-[#0B57D0] text-[#0B57D0] dark:text-[#A8C7FA]'
-                  : 'soft-glass-sub text-slate-500 dark:text-slate-400'
+                  : 'soft-glass-sub text-[#5A6D88] dark:text-[#9FB0CC]'
               }`}
             >
               <span className="text-[11px] font-bold">{day.shortDay}</span>
@@ -294,7 +294,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
                     ? 'bg-[#0B57D0] text-white'
                     : day.isToday
                     ? 'bg-[#0B57D0] text-white'
-                    : 'soft-glass-card text-slate-700 dark:text-slate-200'
+                    : 'soft-glass-card text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {day.completed ? (
@@ -314,12 +314,12 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
       </div>
 
       {/* Başarım Rozetleri (Achievements) Section */}
-      <div className="pt-4 border-t border-slate-200 dark:border-[#1F2A3E] space-y-3">
+      <div className="pt-4 border-t border-[#C4D1E6] dark:border-[#1F2A3E] space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-bold text-slate-900 dark:text-white">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-bold text-[#0D1B2A] dark:text-white">
             <Trophy className="w-4 h-4 text-amber-500 shrink-0" />
             <span>Başarım Rozetleri</span>
-            <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+            <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
               ({unlockedCount}/{badges.length} Açıldı)
             </span>
           </div>
@@ -355,11 +355,11 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
 
               <div className="min-w-0 space-y-0.5">
                 <div className="flex items-start justify-between gap-1">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
+                  <span className="text-xs font-bold text-[#0D1B2A] dark:text-white leading-tight">
                     {badge.title}
                   </span>
                 </div>
-                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-snug line-clamp-2">
+                <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] leading-snug line-clamp-2">
                   {badge.description}
                 </p>
                 <div className="flex items-center justify-between gap-2 pt-0.5">
@@ -367,7 +367,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
                     className={`inline-block text-[10px] font-bold tabular-nums ${
                       badge.unlocked
                         ? 'text-amber-600 dark:text-amber-400'
-                        : 'text-slate-500 dark:text-slate-400'
+                        : 'text-[#5A6D88] dark:text-[#9FB0CC]'
                     }`}
                   >
                     {badge.unlocked ? 'Kazanıldı!' : badge.progressText}
@@ -390,12 +390,12 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
       </div>
 
       {/* Footer note */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
         <span className="inline-flex items-center gap-1.5">
           <Calendar className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
           <span>Pomodoro, test, oyun, soru veya optik analiz eklediğinde serin otomatik uzar.</span>
         </span>
-        <span className="inline-flex items-center gap-1 font-bold text-slate-700 dark:text-slate-200 tabular-nums">
+        <span className="inline-flex items-center gap-1 font-bold text-[#283B54] dark:text-[#E2EBFA] tabular-nums">
           <Snowflake className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
           <span>Her 7 günlük seride +1 Buz Hakkı kazanırsın</span>
         </span>

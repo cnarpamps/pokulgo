@@ -230,21 +230,21 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
       }}
       className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0B1220]/80 overflow-y-auto"
     >
-      <div className="relative w-full max-w-3xl my-auto max-h-[94dvh] ultra-solid-panel rounded-[32px] border shadow-2xl flex flex-col overflow-hidden">
+      <div className="relative w-full max-w-3xl my-auto max-h-[94dvh] ultra-solid-panel rounded-[32px] border shadow-none flex flex-col overflow-hidden">
         {/* Studio Header */}
-        <div className="px-5 sm:px-7 py-4 border-b border-slate-200/70 dark:border-[#1F2A3E]/80 flex items-center justify-between gap-3 bg-white/40 dark:bg-slate-900/40 shrink-0">
+        <div className="px-5 sm:px-7 py-4 border-b border-[#C4D1E6]/70 dark:border-[#1F2A3E]/80 flex items-center justify-between gap-3 bg-white/40 dark:bg-[#111A2C]/40 shrink-0">
           <div className="flex items-center gap-3 min-w-0">
-            <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shadow-md shrink-0">
+            <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shadow-none shrink-0">
               <Palette className="w-5 h-5" />
             </div>
             <div className="min-w-0">
               <h2
                 id="robi-studio-title"
-                className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white truncate"
+                className="text-base sm:text-lg font-extrabold text-[#0D1B2A] dark:text-white truncate"
               >
                 Robi Avatar &amp; Kullanıcı Adı Stüdyosu
               </h2>
-              <p className="text-xs font-medium text-slate-600 dark:text-slate-300 truncate">
+              <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] truncate">
                 @kullanıcıadını belirle, Robi&apos;nin rengini değiştir ve aksesuarlarla süsle!
               </p>
             </div>
@@ -255,7 +255,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
             onClick={onClose}
             disabled={saving}
             aria-label="Kapat"
-            className="p-2 rounded-full soft-glass-sub text-slate-500 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white cursor-pointer"
+            className="p-2 rounded-full soft-glass-sub text-[#5A6D88] hover:text-slate-900 dark:text-[#B4C8E6] dark:hover:text-white cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -287,7 +287,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-12 gap-5 items-stretch">
             {/* Live Preview Stage */}
             <div className="md:col-span-5 rounded-[28px] soft-glass-sub border p-5 flex flex-col items-center justify-between gap-4 text-center relative overflow-hidden">
-              <div className="w-full flex items-center justify-between text-[11px] font-bold text-slate-500 dark:text-slate-400">
+              <div className="w-full flex items-center justify-between text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                 <span className="inline-flex items-center gap-1 text-[#0D84FF] dark:text-sky-300">
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>Canlı Önizleme</span>
@@ -309,7 +309,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                 />
 
                 <div className="space-y-1 max-w-full">
-                  <div className="text-base font-extrabold text-slate-900 dark:text-white truncate">
+                  <div className="text-base font-extrabold text-[#0D1B2A] dark:text-white truncate">
                     {displayName.trim() || user.name}
                   </div>
                   <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#0D84FF]/12 dark:bg-sky-500/20 border border-[#0D84FF]/25 text-[#0D84FF] dark:text-sky-300 text-xs font-extrabold max-w-full truncate">
@@ -321,7 +321,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
               <button
                 type="button"
                 onClick={handleRandomize}
-                className="w-full py-2.5 px-4 rounded-full soft-glass-card border hover:border-[#0D84FF] text-xs font-bold text-slate-800 dark:text-white inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                className="w-full py-2.5 px-4 rounded-full soft-glass-card border hover:border-[#0D84FF] text-xs font-bold text-[#16263D] dark:text-white inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
               >
                 <Dices className="w-4 h-4 text-[#0D84FF]" />
                 <span>Rastgele Kombin Yap</span>
@@ -335,7 +335,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                   <div className="flex items-center justify-between gap-2 mb-1.5">
                     <label
                       htmlFor="robi-username-input"
-                      className="text-xs font-extrabold text-slate-800 dark:text-white"
+                      className="text-xs font-extrabold text-[#16263D] dark:text-white"
                     >
                       Kullanıcı Adın (@) *
                     </label>
@@ -361,12 +361,12 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                       onChange={(e) => setUsername(normalizeUsername(e.target.value))}
                       maxLength={24}
                       placeholder="orn: cinar_lgs26"
-                      className="w-full pl-10 pr-4 py-2.5 text-sm font-bold soft-glass-card rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                      className="w-full pl-10 pr-4 py-2.5 text-sm font-bold soft-glass-card rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                     />
                   </div>
                   <div className="mt-1.5 min-h-[18px] text-[11px] font-semibold">
                     {availability.checking ? (
-                      <span className="text-slate-500 dark:text-slate-400">
+                      <span className="text-[#5A6D88] dark:text-[#9FB0CC]">
                         Kullanıcı adı kontrol ediliyor...
                       </span>
                     ) : availability.message ? (
@@ -380,7 +380,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                         {availability.message}
                       </span>
                     ) : (
-                      <span className="text-slate-500 dark:text-slate-400">
+                      <span className="text-[#5A6D88] dark:text-[#9FB0CC]">
                         3–24 karakter: küçük harf, rakam, nokta (.) veya alt çizgi (_)
                       </span>
                     )}
@@ -390,7 +390,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                 <div>
                   <label
                     htmlFor="robi-displayname-input"
-                    className="block text-xs font-extrabold text-slate-800 dark:text-white mb-1.5"
+                    className="block text-xs font-extrabold text-[#16263D] dark:text-white mb-1.5"
                   >
                     Görünen Ad Soyad
                   </label>
@@ -403,13 +403,13 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                       onChange={(e) => setDisplayName(e.target.value)}
                       maxLength={80}
                       placeholder="Ad Soyad"
-                      className="w-full pl-10 pr-4 py-2.5 text-sm font-bold soft-glass-card rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                      className="w-full pl-10 pr-4 py-2.5 text-sm font-bold soft-glass-card rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                     />
                   </div>
                 </div>
               </div>
 
-              <div className="p-3 rounded-2xl bg-sky-50/85 dark:bg-[#172B47]/75 border border-sky-200/80 dark:border-sky-800/60 text-[11px] font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+              <div className="p-3 rounded-2xl bg-sky-50/85 dark:bg-[#172B47]/75 border border-sky-200/80 dark:border-sky-800/60 text-[11px] font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
                 Kullanıcı adınla giriş yapabilir, <strong>Ligler</strong> sıralamasında ve <strong>2026 Recap</strong> profil kartında özel Robi avatarınla görünebilirsin.
               </div>
             </div>
@@ -418,7 +418,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
           {/* 1. Robi Color Picker */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wide">
+              <h3 className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white uppercase tracking-wide">
                 1. Robi&apos;nin Rengini Seç
               </h3>
               <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-300">
@@ -454,7 +454,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                         className="inline-block w-2.5 h-2.5 rounded-full mr-1.5 align-middle"
                         style={{ backgroundColor: preset.swatchHex }}
                       />
-                      <span className="text-xs font-bold text-slate-900 dark:text-white truncate align-middle">
+                      <span className="text-xs font-bold text-[#0D1B2A] dark:text-white truncate align-middle">
                         {preset.label}
                       </span>
                     </div>
@@ -467,7 +467,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
           {/* 2. Robi Accessories (Süsleme) */}
           <div className="space-y-2.5">
             <div className="flex items-center justify-between">
-              <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wide">
+              <h3 className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white uppercase tracking-wide">
                 2. Robi&apos;yi Süsle (Aksesuar)
               </h3>
               <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-300">
@@ -495,10 +495,10 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                       className="w-11 h-11"
                     />
                     <div className="min-w-0 w-full">
-                      <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                      <div className="text-xs font-extrabold text-[#0D1B2A] dark:text-white truncate">
                         {acc.label}
                       </div>
-                      <div className="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                      <div className="text-[10px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                         {acc.hint}
                       </div>
                     </div>
@@ -511,7 +511,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
           {/* 3. Aura & Glass Frame */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wide">
+              <h3 className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white uppercase tracking-wide">
                 3. Parıltı &amp; Aura Efekti
               </h3>
               <div className="flex flex-wrap gap-2">
@@ -525,7 +525,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                       className={`px-3.5 py-2 rounded-full text-xs font-bold border transition-colors cursor-pointer ${
                         selected
                           ? 'bg-[#0D84FF] border-[#0D84FF] text-white shadow-sm'
-                          : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-[#0D84FF]'
+                          : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
                       }`}
                     >
                       {auraOpt.label}
@@ -536,7 +536,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white uppercase tracking-wide">
+              <h3 className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white uppercase tracking-wide">
                 4. Soft Glass Avatar Çerçevesi
               </h3>
               <div className="grid grid-cols-2 gap-2">
@@ -550,7 +550,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
                       className={`px-3 py-2 rounded-2xl text-xs font-bold border flex items-center gap-2 transition-all cursor-pointer ${
                         selected
                           ? 'bg-[#0D84FF]/12 dark:bg-[#0D84FF]/25 border-[#0D84FF] text-[#0D84FF] dark:text-sky-300 ring-2 ring-[#0D84FF]/30'
-                          : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-[#0D84FF]'
+                          : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
                       }`}
                     >
                       <span className={`w-5 h-5 rounded-lg shrink-0 ${frameOpt.frameClass}`} />
@@ -563,19 +563,19 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
           </div>
 
           {/* Footer Save Bar */}
-          <div className="pt-3 border-t border-slate-200/70 dark:border-[#1F2A3E]/80 flex flex-wrap items-center justify-end gap-2.5">
+          <div className="pt-3 border-t border-[#C4D1E6]/70 dark:border-[#1F2A3E]/80 flex flex-wrap items-center justify-end gap-2.5">
             <button
               type="button"
               onClick={onClose}
               disabled={saving}
-              className="px-5 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="px-5 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] cursor-pointer"
             >
               Vazgeç
             </button>
             <button
               type="submit"
               disabled={saving || !availability.valid || (!availability.available && !availability.checking)}
-              className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-md transition-colors"
+              className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-none transition-colors"
             >
               <Save className="w-4 h-4" />
               <span>{saving ? 'Kaydediliyor...' : 'Kaydet ve Robi Avatarımı Uygula'}</span>

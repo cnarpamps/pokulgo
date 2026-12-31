@@ -55,10 +55,10 @@ export const AndroidSplashScreen: React.FC<AndroidSplashScreenProps> = ({
           {/* Outer frosted Soft Glass squircle rim */}
           <div
             aria-hidden="true"
-            className="absolute -inset-3 rounded-[30%] bg-white/45 dark:bg-sky-300/15 border border-white/85 dark:border-sky-300/25 shadow-lg"
+            className="absolute -inset-3 rounded-[30%] bg-white/45 dark:bg-sky-300/15 border border-white/85 dark:border-sky-300/25 shadow-none"
           />
           {/* Primary okulGO Azure squircle badge */}
-          <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[28%] bg-[#0B69E3] border border-white/45 shadow-md flex items-center justify-center">
+          <div className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-[28%] bg-[#0B69E3] border border-white/45 shadow-none flex items-center justify-center">
             <RobiMascotIcon useUserAvatar={false} className="w-20 h-20 sm:w-22 sm:h-22" />
           </div>
         </div>

@@ -131,7 +131,7 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
         <button
           type="button"
           onClick={onBackToTests}
-          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full soft-glass-sub text-xs sm:text-sm font-semibold text-slate-700 dark:text-slate-200 hover:border-[#0D84FF] hover:text-[#0D84FF] cursor-pointer transition-colors"
+          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full soft-glass-sub text-xs sm:text-sm font-semibold text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF] hover:text-[#0D84FF] cursor-pointer transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Testlere Dön</span>
@@ -141,14 +141,14 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
           <span className="px-3.5 py-1 rounded-full bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-[#0D84FF] dark:text-sky-400 font-semibold">
             {gradeLabel} · {test.subject}
           </span>
-          <span className="text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">
+          <span className="text-[#5A6D88] dark:text-[#9FB0CC] font-medium hidden sm:inline">
             {test.title}
           </span>
           <button
             type="button"
             onClick={() => setMuted((m) => !m)}
             aria-label={muted ? 'Sesi Aç' : 'Sesi Kapat'}
-            className="p-2 rounded-full soft-glass-sub text-slate-500 dark:text-slate-400 hover:border-[#0D84FF] cursor-pointer"
+            className="p-2 rounded-full soft-glass-sub text-[#5A6D88] dark:text-[#9FB0CC] hover:border-[#0D84FF] cursor-pointer"
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
@@ -183,7 +183,7 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
               </div>
             </div>
 
-            <div className="w-full h-2.5 bg-slate-200 dark:bg-[#1D2A42] rounded-full overflow-hidden">
+            <div className="w-full h-2.5 bg-[#DCE7FA] dark:bg-[#1D2A42] rounded-full overflow-hidden">
               <div
                 className="h-full bg-[#0D84FF] rounded-full transition-all duration-300"
                 style={{ width: `${progressWidth}%` }}
@@ -202,7 +202,7 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
             >
               {currentQuestion.subject}
             </span>
-            <span className="text-slate-500 dark:text-slate-400 font-medium">
+            <span className="text-[#5A6D88] dark:text-[#9FB0CC] font-medium">
               Konu: {currentQuestion.topicName}
             </span>
           </div>
@@ -214,7 +214,7 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
 
           {/* Question Card */}
           <div className="rounded-3xl soft-glass-sub p-5">
-            <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+            <h2 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white leading-relaxed">
               {currentQuestion.prompt}
             </h2>
           </div>
@@ -238,7 +238,7 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
                         : isPicked
                         ? 'bg-rose-100 dark:bg-[#3A1624] border-rose-400 dark:border-rose-600 text-rose-800 dark:text-rose-300'
                         : 'soft-glass-sub text-slate-400 dark:text-slate-500'
-                      : 'soft-glass-sub text-slate-800 dark:text-slate-100 hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42]'
+                      : 'soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] hover:border-[#0D84FF] hover:bg-sky-50 dark:hover:bg-[#1D2A42]'
                   }`}
                 >
                   <span
@@ -248,7 +248,7 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
                           ? 'bg-emerald-500 border-emerald-600 text-white'
                           : isPicked
                           ? 'bg-rose-500 border-rose-600 text-white'
-                          : 'bg-slate-200 dark:bg-[#1D2A42] border-slate-300 dark:border-[#2D4060] text-slate-500'
+                          : 'bg-[#DCE7FA] dark:bg-[#1D2A42] border-[#A8BBD6] dark:border-[#2D4060] text-[#5A6D88]'
                         : 'bg-sky-100 dark:bg-[#1D2A42] border-sky-200 dark:border-[#2D4060] text-[#0D84FF] dark:text-sky-400'
                     }`}
                   >
@@ -312,14 +312,14 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
               <ClipboardCheck className="w-4 h-4" />
               <span>Test Tamamlandı!</span>
             </span>
-            <h2 className="hyper-title text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            <h2 className="hyper-title text-2xl sm:text-3xl font-extrabold text-[#0D1B2A] dark:text-white">
               {accuracyPercent >= 80
                 ? 'Süper Başarı! Konulara Hakimsin!'
                 : accuracyPercent >= 50
                 ? 'İyi Gidiyorsun! Hatalarını Tekrar Et'
                 : 'Başlangıç Tamam! Hata Kutusuyla Güçlen'}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+            <p className="text-xs sm:text-sm text-[#5A6D88] dark:text-[#9FB0CC] font-medium">
               {test.title}
               {savedProgress ? ` · Önceki En İyi: %${savedProgress.bestPercent}` : ''}
             </p>
@@ -328,13 +328,13 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto">
             <div className="rounded-3xl bg-sky-100 dark:bg-[#1D2A42] p-3.5 border border-sky-200 dark:border-[#2D4060]">
               <span className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-400 uppercase block">Başarı</span>
-              <span className="hyper-num text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">
+              <span className="hyper-num text-2xl font-extrabold text-[#0D1B2A] dark:text-white tabular-nums">
                 %{accuracyPercent}
               </span>
             </div>
             <div className="rounded-3xl bg-emerald-100 dark:bg-[#133227] p-3.5 border border-emerald-200 dark:border-emerald-700">
               <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-400 uppercase block">Doğru</span>
-              <span className="hyper-num text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{correctCount}</span>
+              <span className="hyper-num text-2xl font-extrabold text-[#0D1B2A] dark:text-white tabular-nums">{correctCount}</span>
             </div>
             <div className="rounded-3xl bg-rose-100 dark:bg-[#3A1624] p-3.5 border border-rose-200 dark:border-rose-700">
               <span className="text-[11px] font-bold text-rose-700 dark:text-rose-400 uppercase block">Yanlış</span>
@@ -342,7 +342,7 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
             </div>
             <div className="rounded-3xl bg-amber-100 dark:bg-[#2B2010] p-3.5 border border-amber-200 dark:border-amber-700">
               <span className="text-[11px] font-bold text-amber-700 dark:text-amber-400 uppercase block">Puan</span>
-              <span className="hyper-num text-2xl font-extrabold text-slate-900 dark:text-white tabular-nums">{score} XP</span>
+              <span className="hyper-num text-2xl font-extrabold text-[#0D1B2A] dark:text-white tabular-nums">{score} XP</span>
             </div>
           </div>
 
@@ -368,7 +368,7 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
             <button
               type="button"
               onClick={resetTest}
-              className="px-5 py-3 rounded-full soft-glass-sub hover:bg-slate-100 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-all"
+              className="px-5 py-3 rounded-full soft-glass-sub hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 cursor-pointer transition-all"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Testi Tekrar Çöz</span>
@@ -377,7 +377,7 @@ export const TestPlayArena: React.FC<TestPlayArenaProps> = ({
             <button
               type="button"
               onClick={onBackToTests}
-              className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs sm:text-sm font-semibold cursor-pointer transition-all"
+              className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs sm:text-sm font-semibold cursor-pointer transition-all"
             >
               Test Listesine Dön
             </button>

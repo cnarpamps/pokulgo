@@ -204,7 +204,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
       case 'plus':
         return 'text-orange-600 dark:text-orange-300 border-orange-200 dark:border-orange-700/60';
       default:
-        return 'text-slate-600 dark:text-slate-300 border-slate-200 dark:border-[#26354E]';
+        return 'text-[#445369] dark:text-[#B4C8E6] border-[#C4D1E6] dark:border-[#26354E]';
     }
   };
 
@@ -254,10 +254,10 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
               : 'soft-glass-sub hover:border-[#0D84FF]/40'
           }`}
         >
-          <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          <div className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
             Toplam Kayıtlı Üye
           </div>
-          <div className="text-2xl font-extrabold text-slate-900 dark:text-white mt-0.5">
+          <div className="text-2xl font-extrabold text-[#0D1B2A] dark:text-white mt-0.5">
             {stats.total}
           </div>
         </button>
@@ -271,7 +271,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
               : 'soft-glass-sub hover:border-emerald-500/40'
           }`}
         >
-          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          <div className="flex items-center justify-between gap-2 text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
             <span>Şu An Çevrimiçi</span>
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
           </div>
@@ -280,7 +280,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
               {stats.online}
             </span>
             {guestCount > 0 && (
-              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+              <span className="text-xs font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
                 +{guestCount} misafir
               </span>
             )}
@@ -296,7 +296,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
               : 'soft-glass-sub hover:border-[#0D84FF]/40'
           }`}
         >
-          <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          <div className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
             Son 24 Saat Yeni Kayıt
           </div>
           <div className="text-2xl font-extrabold text-[#0D84FF] dark:text-sky-400 mt-0.5">
@@ -313,14 +313,14 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
               : 'soft-glass-sub hover:border-amber-500/40'
           }`}
         >
-          <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+          <div className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
             Doğrulama Bekleyen
           </div>
           <div
             className={`text-2xl font-extrabold mt-0.5 ${
               stats.unverified > 0
                 ? 'text-amber-600 dark:text-amber-400'
-                : 'text-slate-800 dark:text-slate-200'
+                : 'text-[#16263D] dark:text-[#E2EBFA]'
             }`}
           >
             {stats.unverified}
@@ -341,7 +341,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active
                     ? 'bg-[#0D84FF] text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                    : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -365,7 +365,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                 prev === 'newest' ? 'online' : prev === 'online' ? 'name' : 'newest'
               )
             }
-            className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+            className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] inline-flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
           >
             <ArrowUpDown className="w-3.5 h-3.5 text-[#0D84FF]" />
             <span>
@@ -384,7 +384,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="İsim, @kullanıcı, e-posta, sınıf..."
-              className="w-full pl-9 pr-4 py-2 text-xs font-medium soft-glass-sub rounded-2xl focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+              className="w-full pl-9 pr-4 py-2 text-xs font-medium soft-glass-sub rounded-2xl focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400"
             />
           </div>
         </div>
@@ -398,20 +398,20 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
       )}
 
       {/* Member Directory Container */}
-      <div className="rounded-3xl overflow-hidden border border-slate-200/80 dark:border-[#26354E] soft-glass-sub shadow-sm">
+      <div className="rounded-3xl overflow-hidden border border-[#C4D1E6]/80 dark:border-[#26354E] soft-glass-sub shadow-sm">
         {loading && users.length === 0 ? (
           <div className="p-6 space-y-3">
             {[0, 1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="h-14 rounded-2xl bg-slate-200/60 dark:bg-[#1B2740]/70 animate-pulse"
+                className="h-14 rounded-2xl bg-[#DCE7FA]/60 dark:bg-[#1B2740]/70 animate-pulse"
               />
             ))}
           </div>
         ) : filteredAndSortedUsers.length === 0 ? (
           <div className="py-12 px-4 text-center space-y-2.5">
             <UserCheck className="w-8 h-8 text-slate-400 mx-auto" />
-            <p className="text-sm font-bold text-slate-800 dark:text-slate-100">
+            <p className="text-sm font-bold text-[#16263D] dark:text-[#E2EBFA]">
               {users.length === 0
                 ? 'Henüz kayıtlı üye bulunmuyor.'
                 : 'Arama veya filtre kriterine uyan üye yok.'}
@@ -444,7 +444,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
             <div className="hidden md:block max-h-[560px] overflow-y-auto">
               <table className="w-full text-left border-collapse table-fixed">
                 <thead className="sticky top-0 z-10 bg-[#E8F0FE] dark:bg-[#162136] border-b border-[#C4D1E6] dark:border-[#445369]">
-                  <tr className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <tr className="text-[11px] font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
                     <th className="py-3 px-4 w-[38%]">Üye &amp; İletişim</th>
                     <th className="py-3 px-4 w-[20%]">Sınıf / Okul</th>
                     <th className="py-3 px-4 w-[18%]">Yetki &amp; Paket</th>
@@ -470,7 +470,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                         className={`transition-colors ${
                           isFresh
                             ? 'bg-sky-50/90 dark:bg-[#192C4A]/80'
-                            : 'hover:bg-slate-100/70 dark:hover:bg-[#17233B]/70'
+                            : 'hover:bg-[#DCE7FA]/70 dark:hover:bg-[#17233B]/70'
                         }`}
                       >
                         {/* Column 1: Clean Member Identity + Unboxed Metadata */}
@@ -495,7 +495,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setInspectedUserId(target.id)}
-                                  className="text-sm font-bold text-slate-900 dark:text-white hover:text-[#0D84FF] dark:hover:text-sky-400 truncate text-left cursor-pointer"
+                                  className="text-sm font-bold text-[#0D1B2A] dark:text-white hover:text-[#0D84FF] dark:hover:text-sky-400 truncate text-left cursor-pointer"
                                 >
                                   {target.name}
                                 </button>
@@ -511,7 +511,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                                   </span>
                                 )}
                               </div>
-                              <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate mt-0.5">
+                              <div className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate mt-0.5">
                                 <span>{maskEmail(target.email)}</span>
                                 <span aria-hidden="true"> · </span>
                                 <span>{target.authProvider === 'google' ? 'Google' : 'E-posta'}</span>
@@ -532,11 +532,11 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
 
                         {/* Column 2: Sınıf / Okul */}
                         <td className="py-3 px-4 align-middle">
-                          <div className="font-bold text-slate-800 dark:text-slate-100 truncate">
+                          <div className="font-bold text-[#16263D] dark:text-[#E2EBFA] truncate">
                             {target.grade || '7. Sınıf'}
                             {target.section ? ` · ${target.section}` : ''}
                           </div>
-                          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                          <div className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                             {target.school || (isTeacherUser && target.branch ? target.branch : '—')}
                           </div>
                         </td>
@@ -571,7 +571,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                         <td className="py-3 px-4 align-middle text-right">
                           <div className="inline-flex items-center justify-end gap-1.5">
                             <span
-                              className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums mr-1.5 hidden lg:inline"
+                              className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums mr-1.5 hidden lg:inline"
                               title={`Kayıt: ${target.createdAt || ''}`}
                             >
                               {formatDateTime(target.createdAt || target.lastLoginAt)}
@@ -605,7 +605,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                                   setResetError(null);
                                 }}
                                 title="Şifre değiştir"
-                                className="p-1.5 rounded-xl soft-glass-sub hover:border-[#0D84FF] text-slate-600 dark:text-slate-300 hover:text-[#0D84FF] transition-colors cursor-pointer"
+                                className="p-1.5 rounded-xl soft-glass-sub hover:border-[#0D84FF] text-[#445369] dark:text-[#B4C8E6] hover:text-[#0D84FF] transition-colors cursor-pointer"
                               >
                                 <KeyRound className="w-3.5 h-3.5" />
                               </button>
@@ -614,7 +614,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                             <button
                               type="button"
                               onClick={() => setInspectedUserId(target.id)}
-                              className="px-3 py-1.5 rounded-xl soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                              className="px-3 py-1.5 rounded-xl soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer transition-colors"
                             >
                               <SlidersHorizontal className="w-3 h-3 text-[#0D84FF]" />
                               <span>Yönet</span>
@@ -661,7 +661,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                         </div>
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">
-                            <span className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                            <span className="text-sm font-bold text-[#0D1B2A] dark:text-white truncate">
                               {target.name}
                             </span>
                             {target.username && (
@@ -675,7 +675,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                               </span>
                             )}
                           </div>
-                          <div className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                          <div className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                             {maskEmail(target.email)} · {isVerified ? 'Onaylı' : 'Onay bekliyor'}
                           </div>
                         </div>
@@ -684,14 +684,14 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                       <button
                         type="button"
                         onClick={() => setInspectedUserId(target.id)}
-                        className="px-3 py-1.5 rounded-xl soft-glass-sub text-xs font-bold text-slate-800 dark:text-white shrink-0 cursor-pointer"
+                        className="px-3 py-1.5 rounded-xl soft-glass-sub text-xs font-bold text-[#16263D] dark:text-white shrink-0 cursor-pointer"
                       >
                         Yönet
                       </button>
                     </div>
 
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-semibold text-slate-600 dark:text-slate-300 truncate">
+                      <span className="font-semibold text-[#445369] dark:text-[#B4C8E6] truncate">
                         {target.grade || '7. Sınıf'}
                         {target.school ? ` · ${target.school}` : ''}
                       </span>
@@ -754,17 +754,17 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
           }}
           className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/80"
         >
-          <div className="w-full max-w-md ultra-solid-panel rounded-[28px] border shadow-2xl p-6 space-y-4">
+          <div className="w-full max-w-md ultra-solid-panel rounded-[28px] border shadow-none p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-10 h-10 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0">
                   <KeyRound className="w-5 h-5" />
                 </div>
                 <div className="min-w-0">
-                  <h3 className="text-base font-extrabold text-slate-900 dark:text-white truncate">
+                  <h3 className="text-base font-extrabold text-[#0D1B2A] dark:text-white truncate">
                     Üye Şifresini Değiştir
                   </h3>
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+                  <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                     {resetTarget.name} · {maskEmail(resetTarget.email)}
                   </p>
                 </div>
@@ -774,7 +774,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                 onClick={() => setResetTarget(null)}
                 disabled={resetBusy}
                 aria-label="Kapat"
-                className="p-2 rounded-full soft-glass-sub text-slate-500 hover:text-slate-800 dark:text-slate-300 cursor-pointer"
+                className="p-2 rounded-full soft-glass-sub text-[#5A6D88] hover:text-slate-800 dark:text-[#B4C8E6] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -789,7 +789,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
 
             <form onSubmit={handleSubmitAdminPasswordReset} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                   Yeni Şifre (En az 6 karakter) *
                 </label>
                 <div className="relative">
@@ -802,7 +802,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                     value={resetPasswordValue}
                     onChange={(e) => setResetPasswordValue(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                    className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                   />
                 </div>
               </div>
@@ -812,14 +812,14 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
                   type="button"
                   onClick={() => setResetTarget(null)}
                   disabled={resetBusy}
-                  className="px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+                  className="px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] cursor-pointer"
                 >
                   Vazgeç
                 </button>
                 <button
                   type="submit"
                   disabled={resetBusy || resetPasswordValue.length < 6}
-                  className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-xs font-bold cursor-pointer shadow-md"
+                  className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-xs font-bold cursor-pointer shadow-none"
                 >
                   {resetBusy ? 'Kaydediliyor...' : 'Şifreyi Kaydet'}
                 </button>

@@ -270,10 +270,10 @@ export const NAV_CATEGORIES: NavCategory[] = [
       },
       {
         id: 'beta',
-        label: 'Beta Tester',
-        description: 'Beta kodu girişi, erken erişim ve hata bildir',
+        label: 'Beta Tester & 3D Oyunlar',
+        description: 'Sadece 7. sınıf müfredatına özel 3D oyunlar, erken erişim ve hata bildir',
         icon: FlaskConical,
-        iconTint: M3_TERTIARY_TINT,
+        iconTint: M3_PRIMARY_TINT,
       },
     ],
   },

@@ -664,10 +664,10 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
             <Sparkles className="w-3.5 h-3.5" />
             <span>okulGO Sosyal Tünel</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl sm:text-3xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight">
             Başarılarını Paylaş, Arkadaşlarını Takip Et
           </h1>
-          <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300">
+          <p className="text-xs sm:text-sm font-medium text-[#445369] dark:text-[#B4C8E6]">
             Kilidini açtığın rozetleri, çalışma sürelerini ve lig sıçramalarını gönderi olarak paylaş; arkadaşlarının başarılarını alkışla.
           </p>
         </div>
@@ -678,7 +678,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setComposerOpen((prev) => !prev)}
-                className="px-4 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-md"
+                className="px-4 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-none"
               >
                 <Plus className="w-4 h-4" />
                 <span>Başarım Paylaş</span>
@@ -686,7 +686,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenProfile(user.id)}
-                className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
+                className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer"
               >
                 <RobiUserAvatar user={user} sizeClass="w-5 h-5 rounded-lg" />
                 <span>Profilim</span>
@@ -701,7 +701,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-md"
+              className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-none"
             >
               <Sparkles className="w-4 h-4" />
               <span>Paylaşmak İçin Giriş Yap</span>
@@ -741,10 +741,10 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                 <Share2 className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                <h2 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white">
                   Yeni Başarım Gönderisi Oluştur
                 </h2>
-                <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                   Açtığın rozetlerden veya çalışma kilometre taşlarından birini seç
                 </p>
               </div>
@@ -760,7 +760,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
           </div>
 
           {shareableOptions.length === 0 ? (
-            <div className="soft-glass-sub rounded-2xl p-4 text-xs font-bold text-slate-600 dark:text-slate-300">
+            <div className="soft-glass-sub rounded-2xl p-4 text-xs font-bold text-[#445369] dark:text-[#B4C8E6]">
               Henüz kilidini açtığın bir rozet veya 5 dakikalık çalışma kaydın yok. Bir Pomodoro, oyun ya da test tamamlayıp ilk başarımını paylaşabilirsin!
             </div>
           ) : (
@@ -781,7 +781,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2 mb-1">
-                        <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                        <span className="text-xs font-extrabold text-[#0D1B2A] dark:text-white truncate">
                           {opt.title}
                         </span>
                         <span
@@ -790,7 +790,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                           {cat.label}
                         </span>
                       </div>
-                      <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300 line-clamp-2">
+                      <p className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] line-clamp-2">
                         {opt.description}
                       </p>
                       {opt.statHighlight && (
@@ -811,7 +811,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                     onChange={(e) => setCaption(e.target.value)}
                     maxLength={280}
                     placeholder="Başarımınla ilgili arkadaşlarına bir not bırak..."
-                    className="flex-1 px-4 py-2.5 rounded-2xl soft-glass-input text-xs sm:text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                    className="flex-1 px-4 py-2.5 rounded-2xl soft-glass-input text-xs sm:text-sm font-semibold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                   />
                   <button
                     type="submit"
@@ -837,10 +837,10 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                 <BellRing className="w-4 h-4" />
               </div>
               <div>
-                <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                <h2 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                   Arkadaş Çalışma Bildirimleri
                 </h2>
-                <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Pomodoro, günlük seri ve anlık masa başı çalışma bildirimleri
                 </p>
               </div>
@@ -849,7 +849,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
             <button
               type="button"
               onClick={() => void fetchActivities(false)}
-              className="min-h-[40px] px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
+              className="min-h-[40px] px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] inline-flex items-center gap-1.5 self-start sm:self-auto cursor-pointer"
             >
               <RefreshCw className={`w-3.5 h-3.5 ${activitiesLoading ? 'animate-spin' : ''}`} />
               <span>Yenile</span>
@@ -863,7 +863,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
               onChange={(e) => setCheckinNote(e.target.value)}
               maxLength={180}
               placeholder="Arkadaşlarına kısa çalışma notu bırak (örn: LGS Matematik denemesi çözüyorum)..."
-              className="flex-1 min-h-[44px] px-4 py-2 rounded-full soft-glass-input text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+              className="flex-1 min-h-[44px] px-4 py-2 rounded-full soft-glass-input text-xs font-semibold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
             />
             <button
               type="submit"
@@ -876,7 +876,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
           </form>
 
           {friendActivities.length === 0 ? (
-            <div className="soft-glass-sub rounded-2xl px-4 py-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <div className="soft-glass-sub rounded-2xl px-4 py-3 text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
               Henüz arkadaş çalışma bildirimi yok. Yukarıdan ilk çalışma bildirimini paylaşabilir veya @Arkadaş Bul’dan arkadaş ekleyebilirsin!
             </div>
           ) : (
@@ -894,7 +894,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                   />
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                      <span className="text-xs font-extrabold text-[#0D1B2A] dark:text-white truncate">
                         {act.userName}
                       </span>
                       <span className="text-[10px] font-bold text-slate-400 shrink-0">
@@ -905,7 +905,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                       {act.title}
                       {act.statBadge ? ` · ${act.statBadge}` : ''}
                     </p>
-                    <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300 line-clamp-2">
+                    <p className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] line-clamp-2">
                       {act.detail}
                     </p>
                   </div>
@@ -924,8 +924,8 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
             onClick={() => setFilterMode('all')}
             className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               filterMode === 'all'
-                ? 'bg-[#0D84FF] text-white shadow-md'
-                : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                ? 'bg-[#0D84FF] text-white shadow-none'
+                : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
             }`}
           >
             <Sparkles className="w-4 h-4" />
@@ -937,8 +937,8 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
             onClick={() => setFilterMode('following')}
             className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               filterMode === 'following'
-                ? 'bg-[#0D84FF] text-white shadow-md'
-                : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                ? 'bg-[#0D84FF] text-white shadow-none'
+                : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
             }`}
           >
             <Users className="w-4 h-4" />
@@ -950,8 +950,8 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
             onClick={() => setFilterMode('challenges')}
             className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               filterMode === 'challenges'
-                ? 'bg-[#0D84FF] text-white shadow-md'
-                : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                ? 'bg-[#0D84FF] text-white shadow-none'
+                : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
             }`}
           >
             <Swords className="w-4 h-4" />
@@ -963,8 +963,8 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
             onClick={() => setFilterMode('discover')}
             className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors ${
               filterMode === 'discover'
-                ? 'bg-[#0D84FF] text-white shadow-md'
-                : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                ? 'bg-[#0D84FF] text-white shadow-none'
+                : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
             }`}
           >
             <Search className="w-4 h-4" />
@@ -973,7 +973,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
         </div>
 
         {user && (
-          <div className="flex items-center gap-3 text-xs font-bold text-slate-600 dark:text-slate-300 tabular-nums">
+          <div className="flex items-center gap-3 text-xs font-bold text-[#445369] dark:text-[#B4C8E6] tabular-nums">
             <span className="inline-flex items-center gap-1">
               <Clock className="w-3.5 h-3.5 text-[#0D84FF]" />
               {formatStudyDuration(computeUserStudyMinutes(user))}
@@ -992,7 +992,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
           {!token || !user ? (
             <div className="soft-glass-card rounded-3xl p-8 text-center space-y-3">
               <Swords className="w-10 h-10 text-[#0D84FF] mx-auto" />
-              <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                 Arkadaşlarınla haftalık düello başlatmak için giriş yapmalısın
               </p>
               <button
@@ -1016,10 +1016,10 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                       <Swords className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                      <h3 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white">
                         Haftalık Arkadaş Meydan Okuması Başlat
                       </h3>
-                      <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                         7 günlük hedef seç ve takip ettiğin bir arkadaşına düello daveti gönder
                       </p>
                     </div>
@@ -1028,7 +1028,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
 
                 {followingUsers.length === 0 ? (
                   <div className="soft-glass-sub rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <p className="text-xs font-bold text-slate-600 dark:text-slate-300">
+                    <p className="text-xs font-bold text-[#445369] dark:text-[#B4C8E6]">
                       Meydan okumak için önce en az bir arkadaşını takip etmelisin.
                     </p>
                     <button
@@ -1042,13 +1042,13 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-4 gap-3 items-end">
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">
+                      <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block">
                         Rakip Arkadaş
                       </label>
                       <select
                         value={challengeOpponentId}
                         onChange={(e) => setChallengeOpponentId(e.target.value)}
-                        className="w-full min-h-[44px] px-3.5 py-2 rounded-2xl soft-glass-input text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                        className="w-full min-h-[44px] px-3.5 py-2 rounded-2xl soft-glass-input text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                       >
                         {followingUsers.map((f) => (
                           <option key={f.id} value={f.id}>
@@ -1059,7 +1059,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">
+                      <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block">
                         Yarışma Alanı
                       </label>
                       <select
@@ -1069,7 +1069,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                           setChallengeMetric(next);
                           setChallengeTarget(next === 'score' ? 150 : 5);
                         }}
-                        className="w-full min-h-[44px] px-3.5 py-2 rounded-2xl soft-glass-input text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                        className="w-full min-h-[44px] px-3.5 py-2 rounded-2xl soft-glass-input text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                       >
                         <option value="pomodoro">Pomodoro Oturumu</option>
                         <option value="score">Lig Puanı</option>
@@ -1078,7 +1078,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                     </div>
 
                     <div className="space-y-1">
-                      <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">
+                      <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block">
                         Haftalık Hedef
                       </label>
                       <input
@@ -1087,7 +1087,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                         max={50000}
                         value={challengeTarget}
                         onChange={(e) => setChallengeTarget(Math.max(1, Number(e.target.value) || 1))}
-                        className="w-full min-h-[44px] px-3.5 py-2 rounded-2xl soft-glass-input text-xs font-bold tabular-nums text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                        className="w-full min-h-[44px] px-3.5 py-2 rounded-2xl soft-glass-input text-xs font-bold tabular-nums text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                       />
                     </div>
 
@@ -1106,7 +1106,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
               {/* Active & Pending Challenges */}
               <div className="soft-glass-card rounded-3xl p-5 sm:p-6 space-y-4">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                  <h3 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white">
                     Haftalık Düellolarım ({challenges.filter((c) => c.status !== 'declined').length})
                   </h3>
                   <button
@@ -1120,11 +1120,11 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                 </div>
 
                 {challengesLoading ? (
-                  <p className="text-xs font-bold text-slate-500 dark:text-slate-400 py-4 text-center">
+                  <p className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] py-4 text-center">
                     Haftalık meydan okumalar yükleniyor...
                   </p>
                 ) : challenges.filter((c) => c.status !== 'declined').length === 0 ? (
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 py-4 text-center">
+                  <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] py-4 text-center">
                     Henüz aktif veya bekleyen bir haftalık meydan okuman yok. Yukarıdan arkadaşını düelloya davet edebilirsin!
                   </p>
                 ) : (
@@ -1148,10 +1148,10 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                         return (
                           <div
                             key={ch.id}
-                            className="soft-glass-sub rounded-3xl p-4 space-y-3 border border-slate-200/70 dark:border-white/10"
+                            className="soft-glass-sub rounded-3xl p-4 space-y-3 border border-[#C4D1E6]/70 dark:border-white/10"
                           >
                             <div className="flex items-center justify-between gap-2">
-                              <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                              <span className="text-xs font-extrabold text-[#0D1B2A] dark:text-white">
                                 Hedef: {ch.targetAmount} {unitLabel}
                               </span>
                               <span
@@ -1178,7 +1178,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => onOpenProfile(ch.challengerId)}
-                                    className="inline-flex items-center gap-1.5 text-slate-900 dark:text-white hover:text-[#0D84FF] cursor-pointer truncate"
+                                    className="inline-flex items-center gap-1.5 text-[#0D1B2A] dark:text-white hover:text-[#0D84FF] cursor-pointer truncate"
                                   >
                                     <RobiUserAvatar
                                       avatarConfig={ch.challengerAvatarConfig}
@@ -1190,7 +1190,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                                     {cGain} / {ch.targetAmount}
                                   </span>
                                 </div>
-                                <div className="h-2.5 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden">
+                                <div className="h-2.5 rounded-full bg-[#DCE7FA] dark:bg-[#1D2A42] overflow-hidden">
                                   <div
                                     className="h-full rounded-full bg-[#0D84FF] transition-all duration-500"
                                     style={{ width: `${cPct}%` }}
@@ -1204,7 +1204,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => onOpenProfile(ch.opponentId)}
-                                    className="inline-flex items-center gap-1.5 text-slate-900 dark:text-white hover:text-indigo-500 cursor-pointer truncate"
+                                    className="inline-flex items-center gap-1.5 text-[#0D1B2A] dark:text-white hover:text-indigo-500 cursor-pointer truncate"
                                   >
                                     <RobiUserAvatar
                                       avatarConfig={ch.opponentAvatarConfig}
@@ -1216,7 +1216,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                                     {oGain} / {ch.targetAmount}
                                   </span>
                                 </div>
-                                <div className="h-2.5 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden">
+                                <div className="h-2.5 rounded-full bg-[#DCE7FA] dark:bg-[#1D2A42] overflow-hidden">
                                   <div
                                     className="h-full rounded-full bg-indigo-500 transition-all duration-500"
                                     style={{ width: `${oPct}%` }}
@@ -1240,7 +1240,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                                   type="button"
                                   disabled={Boolean(challengeBusyMap[ch.id])}
                                   onClick={() => void handleRespondChallenge(ch.id, 'decline')}
-                                  className="flex-1 min-h-[40px] px-3 py-1.5 rounded-full soft-glass-card text-slate-600 dark:text-slate-300 text-xs font-bold cursor-pointer"
+                                  className="flex-1 min-h-[40px] px-3 py-1.5 rounded-full soft-glass-card text-[#445369] dark:text-[#B4C8E6] text-xs font-bold cursor-pointer"
                                 >
                                   Reddet
                                 </button>
@@ -1258,17 +1258,17 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Trophy className="w-5 h-5 text-amber-500" />
-                    <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white">
                       Arkadaşlar Arası Puan Sıralaması ({friendRanking.length})
                     </h3>
                   </div>
-                  <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                     Takip edilen arkadaşlar & sen
                   </span>
                 </div>
 
                 {friendRanking.length === 0 ? (
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400 py-4 text-center">
+                  <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] py-4 text-center">
                     Henüz sıralamada gösterilecek arkadaş yok.
                   </p>
                 ) : (
@@ -1283,15 +1283,15 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                           className={`w-full p-3.5 flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
                             isMe
                               ? 'bg-sky-100/80 dark:bg-[#1A2D4A]'
-                              : 'hover:bg-slate-100 dark:hover:bg-[#1D2A42]'
+                              : 'hover:bg-[#DCE7FA] dark:hover:bg-[#1D2A42]'
                           }`}
                         >
                           <div className="flex items-center gap-3 min-w-0">
                             <span
                               className={`w-8 h-8 rounded-xl flex items-center justify-center text-xs font-extrabold tabular-nums shrink-0 ${
                                 entry.rank === 1
-                                  ? 'bg-amber-400 text-slate-900'
-                                  : 'bg-white dark:bg-[#151F32] text-slate-700 dark:text-slate-200'
+                                  ? 'bg-amber-400 text-[#0D1B2A]'
+                                  : 'bg-white dark:bg-[#151F32] text-[#283B54] dark:text-[#E2EBFA]'
                               }`}
                             >
                               #{entry.rank}
@@ -1301,10 +1301,10 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                               sizeClass="w-9 h-9 rounded-xl shrink-0"
                             />
                             <div className="min-w-0">
-                              <p className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                              <p className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white truncate">
                                 {entry.name} {isMe ? '(Sen)' : ''}
                               </p>
-                              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                              <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                                 {entry.username ? `@${entry.username} · ` : ''}
                                 {entry.grade}
                                 {entry.section ? ` · ${entry.section}` : ''}
@@ -1313,7 +1313,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                           </div>
 
                           <div className="flex items-center gap-3 shrink-0 tabular-nums">
-                            <span className="hidden sm:inline text-[11px] font-bold text-slate-500 dark:text-slate-400">
+                            <span className="hidden sm:inline text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                               {entry.pomodoroCount} Pomodoro · {entry.testsCompletedCount} Test
                             </span>
                             <span className="px-3 py-1 rounded-full bg-[#0D84FF] text-white text-xs font-bold">
@@ -1336,7 +1336,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
         <section className="soft-glass-card rounded-3xl p-5 sm:p-6 space-y-4">
           {!token || !user ? (
             <div className="text-center space-y-3 py-4">
-              <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                 Arkadaş aramak için giriş yapmalısın
               </p>
               <button
@@ -1350,10 +1350,10 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
           ) : (
             <>
               <div className="space-y-1">
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white">
                   @Kullanıcı Adı ile Arkadaş Bul
                 </h3>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Gizlilik gereği tüm üyeler listelenmez; arkadaşının tam veya kısmi @kullanıcı_adını yazarak profiline ulaşabilirsin.
                 </p>
               </div>
@@ -1365,20 +1365,20 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Örn: @cinar veya okulgo..."
-                  className="w-full pl-10 pr-4 py-2.5 rounded-full soft-glass-input text-xs sm:text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-full soft-glass-input text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                 />
               </div>
 
               {searchQuery.trim().replace(/^@+/, '').length < 2 ? (
-                <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                   Aramaya başlamak için en az 2 karakter yaz.
                 </p>
               ) : searchLoading ? (
-                <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                   Kullanıcı aranıyor...
                 </p>
               ) : searchResults.length === 0 ? (
-                <p className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                   Bu kullanıcı adıyla eşleşen üye bulunamadı.
                 </p>
               ) : (
@@ -1399,7 +1399,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                         />
                         <div className="min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <p className="text-sm font-extrabold text-slate-900 dark:text-white truncate">
+                            <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white truncate">
                               {u.name}
                             </p>
                             {u.isMutual && (
@@ -1411,7 +1411,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                           <p className="text-xs font-bold text-[#0D84FF] dark:text-sky-300 truncate">
                             @{u.username} · {u.grade}
                           </p>
-                          <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+                          <p className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                             {formatStudyDuration(u.totalStudyMinutes)} · {u.totalScore} Puan
                           </p>
                         </div>
@@ -1454,19 +1454,19 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
       {(filterMode === 'all' || filterMode === 'following') && (
         <section className="space-y-4">
           {loading ? (
-            <div className="soft-glass-card rounded-3xl p-10 text-center text-sm font-bold text-slate-500 dark:text-slate-400">
+            <div className="soft-glass-card rounded-3xl p-10 text-center text-sm font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
               Sosyal Tünel akışı yükleniyor...
             </div>
           ) : posts.length === 0 ? (
             <div className="soft-glass-card rounded-3xl p-10 text-center space-y-3">
               <Award className="w-10 h-10 text-[#0D84FF] mx-auto" />
               <div className="space-y-1">
-                <p className="text-base font-extrabold text-slate-900 dark:text-white">
+                <p className="text-base font-extrabold text-[#0D1B2A] dark:text-white">
                   {filterMode === 'following'
                     ? 'Takip ettiklerinden henüz paylaşım yok'
                     : 'Sosyal Tünelde ilk paylaşımı sen yap!'}
                 </p>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   {filterMode === 'following'
                     ? '@Arkadaş Bul sekmesinden arkadaşlarını takip ederek paylaşımlarını burada görebilirsin.'
                     : 'Yukarıdaki "Başarım Paylaş" düğmesinden kazandığın rozeti toplulukla paylaş.'}
@@ -1513,7 +1513,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                       </div>
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-1.5">
-                          <span className="text-sm font-extrabold text-slate-900 dark:text-white group-hover:text-[#0D84FF] transition-colors truncate">
+                          <span className="text-sm font-extrabold text-[#0D1B2A] dark:text-white group-hover:text-[#0D84FF] transition-colors truncate">
                             {post.author.name}
                           </span>
                           {post.author.isMutual && (
@@ -1522,7 +1522,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                             </span>
                           )}
                         </div>
-                        <p className="text-xs font-bold text-slate-500 dark:text-slate-400 truncate">
+                        <p className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                           {post.author.username ? `@${post.author.username} · ` : ''}
                           {post.author.grade} · {formatRelativeTime(post.createdAt)}
                         </p>
@@ -1569,7 +1569,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
 
                   {/* Caption */}
                   {post.caption && (
-                    <p className="text-sm font-semibold text-slate-800 dark:text-slate-100 leading-relaxed">
+                    <p className="text-sm font-semibold text-[#16263D] dark:text-[#E2EBFA] leading-relaxed">
                       {post.caption}
                     </p>
                   )}
@@ -1584,7 +1584,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                       </div>
                       <div className="min-w-0 space-y-0.5">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                          <h3 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                             {post.achievementTitle}
                           </h3>
                           <span
@@ -1593,7 +1593,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                             {cat.label}
                           </span>
                         </div>
-                        <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                        <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
                           {post.achievementDescription}
                         </p>
                       </div>
@@ -1615,7 +1615,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                         className={`px-3.5 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                           post.isLikedByMe
                             ? 'bg-rose-500/15 text-rose-600 dark:text-rose-300 border border-rose-400/40'
-                            : 'soft-glass-sub text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                            : 'soft-glass-sub text-[#283B54] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                         }`}
                       >
                         <Heart
@@ -1635,7 +1635,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                             [post.id]: !prev[post.id],
                           }))
                         }
-                        className="px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs font-bold text-slate-700 dark:text-slate-300 inline-flex items-center gap-1.5 cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] inline-flex items-center gap-1.5 cursor-pointer"
                       >
                         <MessageSquare className="w-3.5 h-3.5 text-[#0D84FF]" />
                         <span className="tabular-nums">{post.commentsCount}</span>
@@ -1654,9 +1654,9 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
 
                   {/* Comments Drawer */}
                   {isCommentsOpen && (
-                    <div className="pt-3 space-y-2.5 border-t border-slate-200/60 dark:border-white/10">
+                    <div className="pt-3 space-y-2.5 border-t border-[#C4D1E6]/60 dark:border-white/10">
                       {post.comments.length === 0 ? (
-                        <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                        <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                           Henüz yorum yok. İlk tebrik yorumunu sen yaz!
                         </p>
                       ) : (
@@ -1681,7 +1681,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => onOpenProfile(c.authorId)}
-                                    className="text-slate-900 dark:text-white hover:text-[#0D84FF] cursor-pointer"
+                                    className="text-[#0D1B2A] dark:text-white hover:text-[#0D84FF] cursor-pointer"
                                   >
                                     {c.authorName}
                                   </button>
@@ -1694,7 +1694,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                                     · {formatRelativeTime(c.createdAt)}
                                   </span>
                                 </div>
-                                <p className="text-xs font-medium text-slate-700 dark:text-slate-200 mt-0.5">
+                                <p className="text-xs font-medium text-[#283B54] dark:text-[#E2EBFA] mt-0.5">
                                   {c.text}
                                 </p>
                               </div>
@@ -1722,7 +1722,7 @@ export const SocialTunnelPanel: React.FC<SocialTunnelPanelProps> = ({
                             }}
                             maxLength={220}
                             placeholder="Tebrik veya yorum yaz..."
-                            className="flex-1 px-3.5 py-2 rounded-full soft-glass-input text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
+                            className="flex-1 px-3.5 py-2 rounded-full soft-glass-input text-xs font-semibold text-[#0D1B2A] dark:text-white focus:outline-none focus:ring-2 focus:ring-[#0D84FF]"
                           />
                           <button
                             type="button"

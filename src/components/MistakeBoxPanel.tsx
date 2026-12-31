@@ -435,12 +435,12 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
               <Sparkles className="w-3.5 h-3.5" />
               <span>Hata Tekrarı Tamamlandı</span>
             </span>
-            <h2 className="hyper-title text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+            <h2 className="hyper-title text-2xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white">
               {resolvedInSession > 0
                 ? `${resolvedInSession} Hatayı Başarıyla Temizledin!`
                 : 'Tekrar Oturumu Tamamlandı'}
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-md font-medium">
+            <p className="text-xs sm:text-sm text-[#5A6D88] dark:text-[#9FB0CC] max-w-md font-medium">
               Doğru yanıtladığın sorular Hata Kutusundan otomatik kaldırıldı. Yanlış yaptıkların ise tekrar edebilmen için kutuda kaldı.
             </p>
           </div>
@@ -450,7 +450,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
               <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 uppercase block">
                 Öğrenilen (Silinen)
               </span>
-              <span className="hyper-num text-2xl font-bold text-slate-900 dark:text-white tabular-nums">
+              <span className="hyper-num text-2xl font-bold text-[#0D1B2A] dark:text-white tabular-nums">
                 {resolvedInSession}
               </span>
             </div>
@@ -480,7 +480,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                   setExportingPdf(false);
                 }
               }}
-              className="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-sm transition-colors"
+              className="px-5 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-sm transition-colors"
             >
               <FileText className="w-4 h-4" />
               <span>{exportingPdf ? 'Hazırlanıyor...' : 'Hata Kutusu Raporu (PDF)'}</span>
@@ -498,7 +498,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
             <button
               type="button"
               onClick={exitDrill}
-              className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold cursor-pointer shadow-md transition-colors"
+              className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold cursor-pointer shadow-none transition-colors"
             >
               Hata Kutusuna Dön
             </button>
@@ -538,7 +538,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
           <button
             type="button"
             onClick={exitDrill}
-            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-[#0D84FF] dark:hover:text-sky-400 cursor-pointer transition-colors"
+            className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#445369] dark:text-[#B4C8E6] hover:text-[#0D84FF] dark:hover:text-sky-400 cursor-pointer transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>Hata Kutusuna Dön</span>
@@ -560,12 +560,12 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
               >
                 {activeEntry.subject}
               </span>
-              <span className="text-slate-500 dark:text-slate-400 font-bold">
+              <span className="text-[#5A6D88] dark:text-[#9FB0CC] font-bold">
                 {activeEntry.topicName}
               </span>
             </div>
 
-            <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full soft-glass-sub text-slate-600 dark:text-slate-300 text-[11px] font-bold">
+            <span className="inline-flex items-center gap-1 px-3.5 py-1 rounded-full soft-glass-sub text-[#445369] dark:text-[#B4C8E6] text-[11px] font-bold">
               {activeEntry.sourceType === 'game' ? (
                 <Gamepad2 className="w-3.5 h-3.5 text-[#0D84FF]" />
               ) : (
@@ -580,7 +580,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
           )}
 
           <div className="rounded-3xl soft-glass-sub p-5 space-y-2">
-            <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-relaxed">
+            <h3 className="text-base sm:text-lg font-bold text-[#0D1B2A] dark:text-white leading-relaxed">
               {activeEntry.prompt}
             </h3>
             <p className="text-[11px] font-bold text-rose-600 dark:text-rose-400">
@@ -606,7 +606,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                         : isPicked
                         ? 'bg-rose-50 dark:bg-[#3A1624] border-rose-500 text-rose-600 dark:text-rose-300'
                         : 'soft-glass-sub text-slate-400 dark:text-slate-500'
-                      : 'soft-glass-sub text-slate-800 dark:text-slate-100 hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-[#2E1E12]'
+                      : 'soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] hover:border-orange-500 hover:bg-orange-50 dark:hover:bg-[#2E1E12]'
                   }`}
                 >
                   <span
@@ -616,7 +616,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                           ? 'bg-emerald-600 border-emerald-600 text-white'
                           : isPicked
                           ? 'bg-rose-600 border-rose-600 text-white'
-                          : 'bg-slate-200 dark:bg-[#26354E] border-slate-300 dark:border-[#2D4060] text-slate-500 dark:text-slate-400'
+                          : 'bg-[#DCE7FA] dark:bg-[#26354E] border-[#A8BBD6] dark:border-[#2D4060] text-[#5A6D88] dark:text-[#9FB0CC]'
                         : 'bg-orange-50 dark:bg-[#2E1E12] border-orange-200 dark:border-orange-700 text-orange-600 dark:text-orange-300'
                     }`}
                   >
@@ -683,10 +683,10 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                 <Camera className="w-3.5 h-3.5" />
                 <span>{gradeLabel} Fotoğraflı Hata Kutusu</span>
               </div>
-              <h2 className="hyper-title text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+              <h2 className="hyper-title text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white">
                 Çözemediğin Soruyu Çek, Hata Kutusuna Ekle
               </h2>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
+              <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium">
                 Takıldığın sorunun fotoğrafını ekle; çektiğin soru burada saklansın ve altında{' '}
                 <strong className="text-[#0D84FF] dark:text-sky-400">Robi Analizi</strong> ile sana özel çözüm önerileri çıksın.
               </p>
@@ -698,13 +698,13 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
               className={`px-3 py-1.5 rounded-full text-[11px] font-bold inline-flex items-center gap-1.5 border ${
                 cloudSynced || auth.currentUser
                   ? 'bg-emerald-50 dark:bg-[#133227] text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-700'
-                  : 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                  : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6]'
               }`}
             >
               <Cloud className="w-3.5 h-3.5" />
               <span>{cloudSynced || auth.currentUser ? 'Bulut Senkronize' : 'Yerel Kayıt'}</span>
             </span>
-            <span className="px-3.5 py-1.5 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 tabular-nums">
+            <span className="px-3.5 py-1.5 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] tabular-nums">
               {photoMistakes.length} Fotoğraflı Soru
             </span>
           </div>
@@ -733,7 +733,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
               )}
             </div>
             <div className="space-y-0.5">
-              <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white flex flex-wrap items-center gap-2">
+              <div className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white flex flex-wrap items-center gap-2">
                 <span>Haftalık Otomatik Tekrar Hatırlatıcı</span>
                 {totalDueCount > 0 && (
                   <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-white text-[11px] font-extrabold tabular-nums">
@@ -741,7 +741,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-[11px] sm:text-xs font-medium text-slate-600 dark:text-slate-300">
+              <p className="text-[11px] sm:text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
                 {totalDueCount > 0
                   ? `Belirlediğin ${reviewIntervalDays} günlük tekrar süresi dolan ${duePhotosCount} fotoğraflı, ${dueGameMistakes.length} oyun/test sorusu seni bekliyor.`
                   : `Eklenen sorular her ${reviewIntervalDays} günde bir otomatik olarak tekrar hatırlatılır.`}
@@ -750,7 +750,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/80 dark:bg-[#101929] border border-slate-200 dark:border-[#26354E]">
+            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-white/80 dark:bg-[#101929] border border-[#C4D1E6] dark:border-[#26354E]">
               {[
                 { days: 3, label: '3 Gün' },
                 { days: 7, label: 'Haftalık (7g)' },
@@ -763,7 +763,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                   className={`px-2.5 py-1 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                     reviewIntervalDays === opt.days
                       ? 'bg-[#0D84FF] text-white'
-                      : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-[#1D2A42]'
+                      : 'text-[#445369] dark:text-[#B4C8E6] hover:bg-[#DCE7FA] dark:hover:bg-[#1D2A42]'
                   }`}
                 >
                   {opt.label}
@@ -831,7 +831,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
             className={`rounded-[24px] border-2 border-dashed p-6 sm:p-8 text-center transition-colors ${
               isDragging
                 ? 'border-[#0D84FF] bg-sky-50/80 dark:bg-sky-900/25'
-                : 'border-slate-300 dark:border-[#2D4060] bg-white/55 dark:bg-[#101929]/55'
+                : 'border-[#A8BBD6] dark:border-[#2D4060] bg-white/55 dark:bg-[#101929]/55'
             }`}
           >
             <div className="max-w-lg mx-auto space-y-4">
@@ -839,7 +839,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => cameraInputRef.current?.click()}
-                  className="px-5 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-md transition-colors"
+                  className="px-5 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-none transition-colors"
                 >
                   <Camera className="w-4 h-4" />
                   <span>Fotoğraf Çek (Kamera)</span>
@@ -847,13 +847,13 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => galleryInputRef.current?.click()}
-                  className="px-5 py-3 rounded-full soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white border text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+                  className="px-5 py-3 rounded-full soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white border text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
                 >
                   <Upload className="w-4 h-4 text-[#0D84FF]" />
                   <span>Galeriden / Dosyadan Seç</span>
                 </button>
               </div>
-              <p className="text-[11px] sm:text-xs font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-[11px] sm:text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 Kitap, yaprak test veya deneme sorusunun fotoğrafını net şekilde çekebilir ya da sürükleyip bırakabilirsin.
               </p>
             </div>
@@ -861,7 +861,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
         ) : (
           <div className="rounded-[24px] soft-glass-sub border border-sky-200 dark:border-sky-500/30 p-4 sm:p-5 space-y-4">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
-              <div className="md:col-span-5 relative rounded-2xl overflow-hidden border border-slate-200 dark:border-[#26354E] bg-slate-900/5 dark:bg-black/30">
+              <div className="md:col-span-5 relative rounded-2xl overflow-hidden border border-[#C4D1E6] dark:border-[#26354E] bg-slate-900/5 dark:bg-black/30">
                 <img
                   src={draftImageDataUrl}
                   alt="Seçilen soru fotoğrafı"
@@ -882,7 +882,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
 
               <div className="md:col-span-7 space-y-3.5">
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                     Ders Seçimi
                   </label>
                   <div className="flex flex-wrap gap-1.5">
@@ -894,7 +894,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                         className={`px-3 py-1.5 rounded-full text-[11px] font-bold cursor-pointer transition-colors ${
                           draftSubject === subj
                             ? 'bg-[#0D84FF] text-white shadow-xs'
-                            : 'bg-white/80 dark:bg-[#172338] text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-[#26354E]'
+                            : 'bg-white/80 dark:bg-[#172338] text-[#283B54] dark:text-[#B4C8E6] border border-[#C4D1E6] dark:border-[#26354E]'
                         }`}
                       >
                         {subj}
@@ -904,7 +904,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                  <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                     Nerede Takıldın? (İsteğe bağlı)
                   </label>
                   <textarea
@@ -912,7 +912,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                     value={draftNote}
                     onChange={(e) => setDraftNote(e.target.value)}
                     placeholder="Örn: İşlemin 2. adımında kaldım, hangi formülü kullanacağım?"
-                    className="w-full rounded-2xl border border-slate-200 dark:border-[#26354E] bg-white/90 dark:bg-[#101929] px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0D84FF]"
+                    className="w-full rounded-2xl border border-[#C4D1E6] dark:border-[#26354E] bg-white/90 dark:bg-[#101929] px-3.5 py-2.5 text-xs sm:text-sm text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0D84FF]"
                   />
                 </div>
 
@@ -920,7 +920,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => void handleAddPhotoToBox()}
-                    className="px-5 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-md transition-colors"
+                    className="px-5 py-2.5 rounded-full bg-orange-500 hover:bg-orange-600 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-none transition-colors"
                   >
                     <Sparkles className="w-4 h-4" />
                     <span>Hata Kutusuna Ekle &amp; Robi Analiz Etsin</span>
@@ -928,7 +928,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => cameraInputRef.current?.click()}
-                    className="px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+                    className="px-4 py-2.5 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] cursor-pointer"
                   >
                     Yeniden Çek
                   </button>
@@ -958,13 +958,13 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
         <div className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
             <div>
-              <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              <h3 className="text-lg sm:text-xl font-extrabold text-[#0D1B2A] dark:text-white flex items-center gap-2">
                 <span>Çektiğim Çözemediğim Sorular</span>
                 <span className="px-2.5 py-0.5 rounded-full bg-orange-100 dark:bg-[#2E1E12] text-orange-700 dark:text-orange-300 text-xs font-bold tabular-nums">
                   {unsolvedPhotoCount} bekliyor
                 </span>
               </h3>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 Her soru fotoğrafının altında Robi&apos;nin sana özel önerileri ve çözüm ipuçları yer alır.
               </p>
             </div>
@@ -990,7 +990,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                       ? tab.id === 'due'
                         ? 'bg-amber-500 text-white shadow-xs'
                         : 'bg-[#0D84FF] text-white shadow-xs'
-                      : 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                      : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6]'
                   }`}
                 >
                   {tab.label}
@@ -1020,7 +1020,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                       ? 'border-emerald-300/80 dark:border-emerald-700/60'
                       : isDue
                       ? 'border-amber-400/90 dark:border-amber-500/70'
-                      : 'border-slate-200/80 dark:border-[#26354E]'
+                      : 'border-[#C4D1E6]/80 dark:border-[#26354E]'
                   }`}
                 >
                   {/* Top Bar */}
@@ -1030,7 +1030,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                         {item.analysis?.detectedSubject || item.subject}
                       </span>
                       {item.analysis?.detectedTopic && (
-                        <span className="px-3 py-1 rounded-full soft-glass-sub text-slate-700 dark:text-slate-200 font-bold">
+                        <span className="px-3 py-1 rounded-full soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] font-bold">
                           {item.analysis.detectedTopic}
                         </span>
                       )}
@@ -1039,7 +1039,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                           className={`px-2.5 py-0.5 rounded-full font-bold inline-flex items-center gap-1 ${
                             isDue
                               ? 'bg-amber-100 dark:bg-[#2B2010] text-amber-800 dark:text-amber-300'
-                              : 'bg-slate-100 dark:bg-[#172338] text-slate-500 dark:text-slate-400'
+                              : 'bg-[#E8F0FE] dark:bg-[#172338] text-[#5A6D88] dark:text-[#9FB0CC]'
                           }`}
                         >
                           <CalendarClock className="w-3 h-3" />
@@ -1091,7 +1091,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                   </div>
 
                   {/* Captured Question Photo */}
-                  <div className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-[#26354E] bg-slate-100/70 dark:bg-[#0E1626]">
+                  <div className="relative rounded-2xl overflow-hidden border border-[#C4D1E6] dark:border-[#26354E] bg-[#E8F0FE]/70 dark:bg-[#0E1626]">
                     <button
                       type="button"
                       onClick={() => setZoomedPhoto(item)}
@@ -1123,11 +1123,11 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                       <div className="flex items-center gap-2.5">
                         <RobiMascotIcon useUserAvatar={false} className="w-8 h-9 shrink-0" />
                         <div>
-                          <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                          <div className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white flex items-center gap-1.5">
                             <span>Robi Analizi</span>
                             <Sparkles className="w-3.5 h-3.5 text-[#0D84FF]" />
                           </div>
-                          <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                          <div className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
                             {item.grade} seviyesine özel öneriler &amp; ipuçları
                           </div>
                         </div>
@@ -1149,7 +1149,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                     {isAnalyzing ? (
                       <div className="py-5 flex flex-col items-center justify-center gap-2 text-center">
                         <Loader2 className="w-6 h-6 text-[#0D84FF] animate-spin" />
-                        <p className="text-xs font-bold text-slate-700 dark:text-slate-200">
+                        <p className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA]">
                           Robi soruyu inceliyor ve sana özel öneriler hazırlıyor...
                         </p>
                       </div>
@@ -1171,10 +1171,10 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                       <div className="space-y-3 text-xs">
                         {/* Summary + Encouragement */}
                         <div className="rounded-2xl bg-white/85 dark:bg-[#0E182A] p-3 space-y-1.5 border border-sky-100 dark:border-[#243756]">
-                          <p className="font-bold text-slate-800 dark:text-slate-100 leading-relaxed">
+                          <p className="font-bold text-[#16263D] dark:text-[#E2EBFA] leading-relaxed">
                             {item.analysis.questionSummary}
                           </p>
-                          <p className="text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                          <p className="text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
                             {item.analysis.robiAdvice}
                           </p>
                         </div>
@@ -1190,7 +1190,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                               {item.analysis.recommendations.map((rec, rIdx) => (
                                 <li
                                   key={rIdx}
-                                  className="flex items-start gap-2 text-slate-700 dark:text-slate-200 font-medium leading-snug"
+                                  className="flex items-start gap-2 text-[#283B54] dark:text-[#E2EBFA] font-medium leading-snug"
                                 >
                                   <span className="w-4 h-4 rounded-full bg-[#0D84FF]/15 text-[#0D84FF] dark:text-sky-300 text-[10px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">
                                     {rIdx + 1}
@@ -1213,7 +1213,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                               {item.analysis.hintSteps.map((step, sIdx) => (
                                 <div
                                   key={sIdx}
-                                  className="rounded-xl bg-white/70 dark:bg-[#0E182A]/80 px-3 py-2 text-slate-700 dark:text-slate-200 font-medium leading-snug border border-slate-200/60 dark:border-[#243756]"
+                                  className="rounded-xl bg-white/70 dark:bg-[#0E182A]/80 px-3 py-2 text-[#283B54] dark:text-[#E2EBFA] font-medium leading-snug border border-[#C4D1E6]/60 dark:border-[#243756]"
                                 >
                                   <span className="font-bold text-indigo-600 dark:text-indigo-300 mr-1.5">
                                     Adım {sIdx + 1}:
@@ -1282,7 +1282,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                       </div>
                     ) : (
                       <div className="py-2 flex items-center justify-between gap-2">
-                        <span className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+                        <span className="text-xs text-[#445369] dark:text-[#B4C8E6] font-medium">
                           Bu soru için henüz Robi Analizi oluşturulmadı.
                         </span>
                         <button
@@ -1310,10 +1310,10 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Oyun &amp; Test Hataların Tertemiz</span>
             </span>
-            <h3 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white">
+            <h3 className="text-lg sm:text-xl font-bold text-[#0D1B2A] dark:text-white">
               Oyun ve Testlerden Otomatik Kayıtlı Hata Yok
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed font-medium">
+            <p className="text-xs text-[#5A6D88] dark:text-[#9FB0CC] leading-relaxed font-medium">
               Yukarıdan kitap/test sorularının fotoğrafını eklemenin yanı sıra, Konu Oyunlarında veya Testlerde yanlış yaptığın her soru otomatik olarak buraya düşer.
             </p>
           </div>
@@ -1322,7 +1322,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
             <button
               type="button"
               onClick={onGoToGames}
-              className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white font-bold text-xs inline-flex items-center gap-2 cursor-pointer shadow-md transition-colors"
+              className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white font-bold text-xs inline-flex items-center gap-2 cursor-pointer shadow-none transition-colors"
             >
               <Gamepad2 className="w-4 h-4" />
               <span>Oyunlara Git</span>
@@ -1330,7 +1330,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
             <button
               type="button"
               onClick={onGoToTests}
-              className="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs inline-flex items-center gap-2 cursor-pointer shadow-sm transition-colors"
+              className="px-5 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white font-bold text-xs inline-flex items-center gap-2 cursor-pointer shadow-sm transition-colors"
             >
               <ClipboardCheck className="w-4 h-4" />
               <span>Testlere Git</span>
@@ -1340,7 +1340,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
       ) : (
         <div className="space-y-5">
           {/* Summary & Primary Replay CTA */}
-          <div className="rounded-[30px] bg-orange-600 border border-orange-500 shadow-lg text-white p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="rounded-[30px] bg-orange-600 border border-orange-500 shadow-none text-white p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-orange-100">
                 <AlertCircle className="w-4 h-4" />
@@ -1432,7 +1432,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                 className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                   subjectFilter === 'Tümü'
                     ? 'bg-[#0D84FF] text-white shadow-sm'
-                    : 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                    : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6]'
                 }`}
               >
                 Tüm Dersler ({mistakes.length})
@@ -1447,7 +1447,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                     className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                       subjectFilter === subj
                         ? 'bg-[#0D84FF] text-white shadow-sm'
-                        : 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                        : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6]'
                     }`}
                   >
                     {subj} ({count})
@@ -1471,7 +1471,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                   className={`px-3.5 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                     sourceFilter === src.id
                       ? 'bg-[#0D84FF] text-white shadow-sm'
-                      : 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                      : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6]'
                   }`}
                 >
                   {src.label}
@@ -1482,7 +1482,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
 
           {/* Mistake Cards Grid */}
           {filteredMistakes.length === 0 ? (
-            <div className="rounded-[28px] soft-glass-card p-8 text-center text-sm font-bold text-slate-500 dark:text-slate-400">
+            <div className="rounded-[28px] soft-glass-card p-8 text-center text-sm font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
               Seçili filtreye uygun hata bulunamadı.
             </div>
           ) : (
@@ -1503,7 +1503,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                           >
                             {entry.subject}
                           </span>
-                          <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full soft-glass-sub font-bold text-slate-600 dark:text-slate-300">
+                          <span className="inline-flex items-center gap-1 px-3 py-0.5 rounded-full soft-glass-sub font-bold text-[#445369] dark:text-[#B4C8E6]">
                             {entry.sourceType === 'game' ? (
                               <Gamepad2 className="w-3 h-3 text-[#0D84FF]" />
                             ) : (
@@ -1519,10 +1519,10 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                       </div>
 
                       <div>
-                        <p className="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                        <p className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] mb-1">
                           {entry.sourceTitle} · {entry.topicName}
                         </p>
-                        <h3 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                        <h3 className="text-sm font-bold text-[#0D1B2A] dark:text-white leading-snug">
                           {entry.prompt}
                         </h3>
                       </div>
@@ -1542,12 +1542,12 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
                         </div>
                       </div>
 
-                      <p className="text-xs font-medium text-slate-600 dark:text-slate-300 soft-glass-sub rounded-2xl p-3 leading-relaxed">
+                      <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] soft-glass-sub rounded-2xl p-3 leading-relaxed">
                         {entry.explanation}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-slate-200 dark:border-[#26354E] flex items-center justify-between gap-2">
+                    <div className="pt-3 border-t border-[#C4D1E6] dark:border-[#26354E] flex items-center justify-between gap-2">
                       <button
                         type="button"
                         onClick={() => onResolveMistake(entry.id)}
@@ -1581,23 +1581,23 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
           onClick={() => setZoomedPhoto(null)}
         >
           <div
-            className="relative max-w-4xl w-full max-h-[90vh] bg-white dark:bg-[#101929] rounded-3xl p-3 sm:p-4 shadow-2xl flex flex-col gap-3"
+            className="relative max-w-4xl w-full max-h-[90vh] bg-white dark:bg-[#101929] rounded-3xl p-3 sm:p-4 shadow-none flex flex-col gap-3"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between px-1">
-              <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+              <div className="text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white">
                 {zoomedPhoto.analysis?.detectedSubject || zoomedPhoto.subject}
                 {zoomedPhoto.analysis?.detectedTopic ? ` · ${zoomedPhoto.analysis.detectedTopic}` : ''}
               </div>
               <button
                 type="button"
                 onClick={() => setZoomedPhoto(null)}
-                className="p-2 rounded-full bg-slate-100 dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200 cursor-pointer"
+                className="p-2 rounded-full bg-[#E8F0FE] dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA] cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="overflow-auto rounded-2xl bg-slate-50 dark:bg-[#0A111D] flex items-center justify-center">
+            <div className="overflow-auto rounded-2xl bg-[#EFF4FF] dark:bg-[#0A111D] flex items-center justify-center">
               <img
                 src={zoomedPhoto.imageDataUrl}
                 alt="Büyütülmüş soru fotoğrafı"
@@ -1700,7 +1700,7 @@ export const StandaloneMistakeBoxPage: React.FC<StandaloneMistakeBoxPageProps> =
         <button
           type="button"
           onClick={onBackHome}
-          className="px-4 py-2 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 hover:text-[#0D84FF] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+          className="px-4 py-2 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] hover:text-[#0D84FF] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Ana Sayfaya Dön</span>

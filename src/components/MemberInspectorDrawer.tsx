@@ -169,9 +169,9 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
       }}
       className="fixed inset-0 z-50 flex justify-end bg-[#0B1220]/75"
     >
-      <div className="w-full max-w-md h-full ultra-solid-panel border-l border-slate-200/80 dark:border-[#26354E] shadow-2xl flex flex-col">
+      <div className="w-full max-w-md h-full ultra-solid-panel border-l border-[#C4D1E6]/80 dark:border-[#26354E] shadow-none flex flex-col">
         {/* Drawer Header */}
-        <div className="px-6 py-4 border-b border-slate-200/80 dark:border-[#26354E] flex items-center justify-between gap-3">
+        <div className="px-6 py-4 border-b border-[#C4D1E6]/80 dark:border-[#26354E] flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 min-w-0">
             <div className="relative shrink-0">
               <RobiUserAvatar
@@ -188,7 +188,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-1.5 flex-wrap">
-                <h3 className="text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <h3 className="text-base font-extrabold text-[#0D1B2A] dark:text-white truncate">
                   {member.name}
                 </h3>
                 {member.username && (
@@ -197,7 +197,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">
+              <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                 {maskEmail(member.email)} · {member.authProvider === 'google' ? 'Google' : 'E-posta'}
               </p>
             </div>
@@ -206,7 +206,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Paneli kapat"
-            className="p-2 rounded-full soft-glass-sub text-slate-500 hover:text-slate-800 dark:text-slate-300 cursor-pointer"
+            className="p-2 rounded-full soft-glass-sub text-[#5A6D88] hover:text-slate-800 dark:text-[#B4C8E6] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
@@ -217,17 +217,17 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
           {/* Quick Status Metrics */}
           <div className="grid grid-cols-3 gap-2.5 text-center tabular-nums">
             <div className="p-3 rounded-2xl soft-glass-sub">
-              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Durum</div>
+              <div className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">Durum</div>
               <div
                 className={`text-xs font-bold mt-0.5 ${
-                  member.isOnline ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-200'
+                  member.isOnline ? 'text-emerald-600 dark:text-emerald-400' : 'text-[#283B54] dark:text-[#E2EBFA]'
                 }`}
               >
                 {member.isOnline ? 'Çevrimiçi' : 'Çevrimdışı'}
               </div>
             </div>
             <div className="p-3 rounded-2xl soft-glass-sub">
-              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Doğrulama</div>
+              <div className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">Doğrulama</div>
               <div
                 className={`text-xs font-bold mt-0.5 ${
                   isVerified ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'
@@ -237,8 +237,8 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
               </div>
             </div>
             <div className="p-3 rounded-2xl soft-glass-sub">
-              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Seri / Aktivite</div>
-              <div className="text-xs font-bold text-slate-800 dark:text-white mt-0.5 inline-flex items-center gap-1 justify-center">
+              <div className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">Seri / Aktivite</div>
+              <div className="text-xs font-bold text-[#16263D] dark:text-white mt-0.5 inline-flex items-center gap-1 justify-center">
                 <Flame className="w-3.5 h-3.5 text-amber-500" />
                 <span>
                   {member.currentStreak || 0}g · {(member.testsCompletedCount || 0) + (member.gamesPlayedCount || 0)}
@@ -249,7 +249,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
 
           {/* 1. Tier & Role Management */}
           <div className="space-y-2.5">
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
               Yetki &amp; Abonelik Seviyesi
             </h4>
             <div className="grid grid-cols-2 gap-2">
@@ -260,7 +260,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                 className={`px-3 py-2.5 rounded-2xl text-xs font-bold border text-left flex items-center gap-2 transition-colors cursor-pointer ${
                   isUltra
                     ? 'bg-[#0D84FF] border-[#0D84FF] text-white'
-                    : 'soft-glass-sub text-slate-800 dark:text-slate-200 hover:border-[#0D84FF]'
+                    : 'soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
                 }`}
               >
                 <Crown className="w-4 h-4 shrink-0" />
@@ -274,7 +274,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                 className={`px-3 py-2.5 rounded-2xl text-xs font-bold border text-left flex items-center gap-2 transition-colors cursor-pointer ${
                   isPro
                     ? 'bg-[#0D84FF] border-[#0D84FF] text-white'
-                    : 'soft-glass-sub text-slate-800 dark:text-slate-200 hover:border-[#0D84FF]'
+                    : 'soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
                 }`}
               >
                 <Sparkles className="w-4 h-4 shrink-0" />
@@ -287,8 +287,8 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                 onClick={() => onGrantTier({ userId: member.id, tier: 'teacher' })}
                 className={`px-3 py-2.5 rounded-2xl text-xs font-bold border text-left flex items-center gap-2 transition-colors cursor-pointer ${
                   isTeacher
-                    ? 'bg-indigo-600 border-indigo-600 text-white'
-                    : 'soft-glass-sub text-slate-800 dark:text-slate-200 hover:border-indigo-500'
+                    ? 'bg-[#0B57D0] border-indigo-600 text-white'
+                    : 'soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] hover:border-indigo-500'
                 }`}
               >
                 <GraduationCap className="w-4 h-4 shrink-0" />
@@ -302,7 +302,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                 className={`px-3 py-2.5 rounded-2xl text-xs font-bold border text-left flex items-center gap-2 transition-colors cursor-pointer ${
                   isPlus
                     ? 'bg-orange-500 border-orange-500 text-white'
-                    : 'soft-glass-sub text-slate-800 dark:text-slate-200 hover:border-orange-500'
+                    : 'soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] hover:border-orange-500'
                 }`}
               >
                 <Sparkles className="w-4 h-4 shrink-0" />
@@ -315,7 +315,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                 type="button"
                 disabled={busy}
                 onClick={() => onGrantTier({ userId: member.id, tier: 'free' })}
-                className="w-full px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-rose-400 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-rose-600 transition-colors cursor-pointer"
+                className="w-full px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-rose-400 text-xs font-bold text-[#445369] dark:text-[#B4C8E6] hover:text-rose-600 transition-colors cursor-pointer"
               >
                 Standart (Free) Pakete Çek
               </button>
@@ -323,9 +323,9 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
           </div>
 
           {/* 2. Email Verification & Password Control */}
-          <div className="space-y-3 pt-4 border-t border-slate-200/80 dark:border-[#26354E]">
+          <div className="space-y-3 pt-4 border-t border-[#C4D1E6]/80 dark:border-[#26354E]">
             <div className="flex items-center justify-between gap-2">
-              <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
                 E-posta &amp; Şifre Güvenliği
               </h4>
               <button
@@ -370,7 +370,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
                   placeholder="Yeni şifre belirle (min 6)..."
-                  className="w-full pl-9 pr-3.5 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full pl-9 pr-3.5 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                 />
               </div>
               <button
@@ -386,14 +386,14 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
           {/* 3. Edit Profile Metadata */}
           <form
             onSubmit={handleSaveProfile}
-            className="space-y-3 pt-4 border-t border-slate-200/80 dark:border-[#26354E]"
+            className="space-y-3 pt-4 border-t border-[#C4D1E6]/80 dark:border-[#26354E]"
           >
-            <h4 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+            <h4 className="text-xs font-extrabold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
               Profil Bilgilerini Düzenle
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-[11px] font-bold text-[#445369] dark:text-[#B4C8E6] mb-1">
                   Ad Soyad
                 </label>
                 <input
@@ -401,12 +401,12 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  className="w-full px-3.5 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full px-3.5 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-[11px] font-bold text-[#445369] dark:text-[#B4C8E6] mb-1">
                   Kullanıcı Adı (@)
                 </label>
                 <div className="relative">
@@ -416,7 +416,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                     value={username}
                     onChange={(e) => setUsername(normalizeUsername(e.target.value))}
                     placeholder="kullanici_adi"
-                    className="w-full pl-7 pr-3 py-2 text-xs font-semibold soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                    className="w-full pl-7 pr-3 py-2 text-xs font-semibold soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
                   />
                 </div>
               </div>
@@ -424,13 +424,13 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
 
             <div className="grid grid-cols-2 gap-2.5">
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-[11px] font-bold text-[#445369] dark:text-[#B4C8E6] mb-1">
                   Sınıf
                 </label>
                 <select
                   value={grade}
                   onChange={(e) => setGrade(e.target.value)}
-                  className="w-full px-3 py-2 text-xs font-semibold soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer"
+                  className="w-full px-3 py-2 text-xs font-semibold soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none cursor-pointer"
                 >
                   {GRADES.map((g) => (
                     <option key={g} value={g}>
@@ -440,7 +440,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                 </select>
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+                <label className="block text-[11px] font-bold text-[#445369] dark:text-[#B4C8E6] mb-1">
                   {isTeacher ? 'Branş' : 'Şube'}
                 </label>
                 {isTeacher ? (
@@ -449,7 +449,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                     value={branch}
                     onChange={(e) => setBranch(e.target.value)}
                     placeholder="Örn: Fen Bilimleri"
-                    className="w-full px-3 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
                   />
                 ) : (
                   <input
@@ -457,14 +457,14 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                     value={section}
                     onChange={(e) => setSection(e.target.value)}
                     placeholder="Örn: A Şubesi"
-                    className="w-full px-3 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                    className="w-full px-3 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
                   />
                 )}
               </div>
             </div>
 
             <div>
-              <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+              <label className="block text-[11px] font-bold text-[#445369] dark:text-[#B4C8E6] mb-1">
                 Okul
               </label>
               <input
@@ -472,14 +472,14 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                 value={school}
                 onChange={(e) => setSchool(e.target.value)}
                 placeholder="Okul belirtilmemiş"
-                className="w-full px-3.5 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                className="w-full px-3.5 py-2 text-xs font-medium soft-glass-sub rounded-2xl text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingProfile || name.trim().length < 2}
-              className="w-full px-4 py-2.5 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+              className="w-full px-4 py-2.5 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
             >
               <Save className="w-3.5 h-3.5 text-[#0D84FF]" />
               <span>{savingProfile ? 'Kaydediliyor...' : 'Profil Bilgilerini Kaydet'}</span>
@@ -487,16 +487,16 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
           </form>
 
           {/* 4. Timestamps & Safe Delete */}
-          <div className="space-y-3 pt-4 border-t border-slate-200/80 dark:border-[#26354E] text-xs">
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 tabular-nums">
+          <div className="space-y-3 pt-4 border-t border-[#C4D1E6]/80 dark:border-[#26354E] text-xs">
+            <div className="flex items-center justify-between text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
               <span>Kayıt Tarihi</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200">
+              <span className="font-semibold text-[#16263D] dark:text-[#E2EBFA]">
                 {formatDate(member.createdAt)}
               </span>
             </div>
-            <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 tabular-nums">
+            <div className="flex items-center justify-between text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
               <span>Son Görülme</span>
-              <span className="font-semibold text-slate-800 dark:text-slate-200">
+              <span className="font-semibold text-[#16263D] dark:text-[#E2EBFA]">
                 {member.isOnline ? 'Şu an aktif' : formatDate(member.lastSeenAt || member.lastLoginAt)}
               </span>
             </div>
@@ -522,7 +522,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
                         type="button"
                         disabled={deleting}
                         onClick={() => setConfirmDelete(false)}
-                        className="flex-1 py-1.5 rounded-xl bg-white dark:bg-[#151F32] text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                        className="flex-1 py-1.5 rounded-xl bg-white dark:bg-[#151F32] text-[#283B54] dark:text-[#E2EBFA] text-xs font-bold cursor-pointer"
                       >
                         Vazgeç
                       </button>

@@ -123,7 +123,7 @@ export const IntroModal: React.FC<IntroModalProps> = ({ isOpen, onClose }) => {
       className="fixed inset-0 z-[100] bg-[#070B14] flex items-center justify-center p-4 sm:p-6 print:hidden"
     >
       <div
-        className="relative rounded-[32px] bg-white dark:bg-[#151F32] shadow-2xl border border-slate-200 dark:border-[#26354E] overflow-visible flex flex-col"
+        className="relative rounded-[32px] bg-white dark:bg-[#151F32] shadow-none border border-[#C4D1E6] dark:border-[#26354E] overflow-visible flex flex-col"
         style={{
           width: 'min(92vw, 900px)',
         }}
@@ -133,7 +133,7 @@ export const IntroModal: React.FC<IntroModalProps> = ({ isOpen, onClose }) => {
           onClick={onClose}
           aria-label="Tanıtımı kapat"
           title="Tanıtımı kapat (Esc)"
-          className="absolute -top-3.5 -right-3.5 sm:-top-4 sm:-right-4 z-[110] w-10 h-10 sm:w-11 sm:h-11 rounded-full soft-glass-card hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-700 dark:text-white shadow-xl flex items-center justify-center transition-colors cursor-pointer"
+          className="absolute -top-3.5 -right-3.5 sm:-top-4 sm:-right-4 z-[110] w-10 h-10 sm:w-11 sm:h-11 rounded-full soft-glass-card hover:bg-[#DCE7FA] dark:hover:bg-[#1D2A42] text-[#283B54] dark:text-white shadow-none flex items-center justify-center transition-colors cursor-pointer"
         >
           <X className="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.2]" />
         </button>
@@ -170,7 +170,7 @@ export const IntroModal: React.FC<IntroModalProps> = ({ isOpen, onClose }) => {
                     if (vid.paused) vid.play().catch(() => {});
                   }
                 }}
-                className="absolute top-4 left-4 px-4 py-2 rounded-full soft-glass-card text-slate-900 dark:text-white text-xs font-bold inline-flex items-center gap-2 shadow-lg transition-colors cursor-pointer"
+                className="absolute top-4 left-4 px-4 py-2 rounded-full soft-glass-card text-[#0D1B2A] dark:text-white text-xs font-bold inline-flex items-center gap-2 shadow-none transition-colors cursor-pointer"
               >
                 <Volume2 className="w-4 h-4 text-[#0D84FF]" />
                 <span>Sesi Aç</span>
@@ -178,12 +178,12 @@ export const IntroModal: React.FC<IntroModalProps> = ({ isOpen, onClose }) => {
             )}
           </div>
 
-          <div className="px-4 sm:px-6 py-3.5 bg-slate-50 dark:bg-[#111827] border-t border-slate-200 dark:border-[#1F2A3E] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3.5 bg-[#EFF4FF] dark:bg-[#111827] border-t border-[#C4D1E6] dark:border-[#1F2A3E] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2">
               <button
                 type="button"
                 onClick={handleTogglePlay}
-                className="px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5 text-[#0D84FF]" /> : <Play className="w-3.5 h-3.5 text-[#0D84FF]" />}
                 <span>{isPlaying ? 'Duraklat' : 'Oynat'}</span>
@@ -192,7 +192,7 @@ export const IntroModal: React.FC<IntroModalProps> = ({ isOpen, onClose }) => {
               <button
                 type="button"
                 onClick={handleToggleMute}
-                className="px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 {isMuted ? (
                   <VolumeX className="w-3.5 h-3.5 text-slate-400" />
@@ -217,7 +217,7 @@ export const IntroModal: React.FC<IntroModalProps> = ({ isOpen, onClose }) => {
             <button
               type="button"
               onClick={onClose}
-              className="px-5 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-md"
+              className="px-5 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shadow-none"
             >
               <span>{hasEnded ? "okulGO'ya Başla" : 'Tanıtımı Geç'}</span>
               <ArrowRight className="w-3.5 h-3.5" />

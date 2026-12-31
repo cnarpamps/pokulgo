@@ -261,19 +261,19 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
         <div className="flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#0D84FF] dark:text-sky-400">
           <span>okulGO Blog &amp; Rehber</span>
           <span aria-hidden="true" className="text-slate-400">·</span>
-          <span className="text-slate-500 dark:text-slate-400">Üyelik Sistemleri</span>
+          <span className="text-[#5A6D88] dark:text-[#9FB0CC]">Üyelik Sistemleri</span>
           <span aria-hidden="true" className="text-slate-400">·</span>
-          <span className="text-slate-500 dark:text-slate-400">Okuma Süresi: 3 dk</span>
+          <span className="text-[#5A6D88] dark:text-[#9FB0CC]">Okuma Süresi: 3 dk</span>
         </div>
 
-        <h1 className="hyper-title text-2xl sm:text-5xl font-bold text-slate-900 dark:text-white tracking-tight">
+        <h1 className="hyper-title text-2xl sm:text-5xl font-bold text-[#0D1B2A] dark:text-white tracking-tight">
           Pro ve Plus Planları
         </h1>
 
-        <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 font-medium max-w-3xl leading-relaxed">
+        <p className="text-sm sm:text-base text-[#445369] dark:text-[#B4C8E6] font-medium max-w-3xl leading-relaxed">
           okulGO&apos;nun ücretsiz eğitim ekosistemi nasıl çalışır? Sonsuz{' '}
-          <strong className="text-slate-900 dark:text-white">okulGO Plus</strong> erişimini dakikalar içinde açmanın adımları, Ligler şampiyonluğu ile{' '}
-          <strong className="text-slate-900 dark:text-white">1 aylık okulGO Pro</strong> kazanma kuralları ve Pro dosya yükleme ayrıcalıklarının tamamı bu rehberde.
+          <strong className="text-[#0D1B2A] dark:text-white">okulGO Plus</strong> erişimini dakikalar içinde açmanın adımları, Ligler şampiyonluğu ile{' '}
+          <strong className="text-[#0D1B2A] dark:text-white">1 aylık okulGO Pro</strong> kazanma kuralları ve Pro dosya yükleme ayrıcalıklarının tamamı bu rehberde.
         </p>
       </header>
 
@@ -305,7 +305,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                     if (vid.paused) vid.play().catch(() => {});
                   }
                 }}
-                className="absolute top-4 right-4 px-4 py-2 rounded-full bg-white dark:bg-[#151F32] hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-900 dark:text-white border border-slate-200 dark:border-[#26354E] shadow-md text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+                className="absolute top-4 right-4 px-4 py-2 rounded-full bg-white dark:bg-[#151F32] hover:bg-[#DCE7FA] dark:hover:bg-[#1D2A42] text-[#0D1B2A] dark:text-white border border-[#C4D1E6] dark:border-[#26354E] shadow-none text-xs font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
               >
                 <Volume2 className="w-4 h-4 text-[#0D84FF]" />
                 <span>Sesi Aç (1. Döngü)</span>
@@ -314,12 +314,12 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
           </div>
 
           {/* Minimal Clean Video Control Strip */}
-          <div className="px-4 sm:px-6 py-3.5 bg-slate-50 dark:bg-[#111827] border-t border-slate-200 dark:border-[#26354E] flex flex-wrap items-center justify-between gap-3">
+          <div className="px-4 sm:px-6 py-3.5 bg-[#EFF4FF] dark:bg-[#111827] border-t border-[#C4D1E6] dark:border-[#26354E] flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-2.5 text-xs">
               <span
                 className={`inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border font-bold ${
                   isMuted
-                    ? 'soft-glass-sub text-slate-600 dark:text-slate-300'
+                    ? 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6]'
                     : 'bg-sky-100 dark:bg-[#1D2A42] border-sky-200 dark:border-[#2D4060] text-[#0D84FF] dark:text-sky-300'
                 }`}
               >
@@ -332,7 +332,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                     : '1. Döngü · Sesli Oynatılıyor'}
                 </span>
               </span>
-              <span className="hidden sm:inline text-slate-600 dark:text-slate-300 font-medium">
+              <span className="hidden sm:inline text-[#445369] dark:text-[#B4C8E6] font-medium">
                 İlk döngü tamamlandıktan sonra bu videonun sesi otomatik kısılır.
               </span>
             </div>
@@ -341,7 +341,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
               <button
                 type="button"
                 onClick={handleTogglePlay}
-                className="px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                 <span>{isPlaying ? 'Duraklat' : 'Oynat'}</span>
@@ -350,7 +350,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
               <button
                 type="button"
                 onClick={handleToggleMute}
-                className="px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3.5 py-1.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 {isMuted ? <Volume2 className="w-3.5 h-3.5 text-[#0D84FF]" /> : <VolumeX className="w-3.5 h-3.5" />}
                 <span>{isMuted ? 'Sesi Aç' : 'Sesi Kıs'}</span>
@@ -377,10 +377,10 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
           <div className="soft-glass-card rounded-[28px] p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-5">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Aktif Hesabın:
                 </span>
-                <span className="text-sm font-bold text-slate-900 dark:text-white">
+                <span className="text-sm font-bold text-[#0D1B2A] dark:text-white">
                   {user.name} ({user.grade})
                 </span>
                 {isPro ? (
@@ -389,19 +389,19 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                     okulGO Pro
                   </span>
                 ) : isPlus ? (
-                  <span className="px-3 py-0.5 rounded-full bg-indigo-600 text-white text-xs font-bold inline-flex items-center gap-1 shadow-sm">
+                  <span className="px-3 py-0.5 rounded-full bg-[#0B57D0] text-white text-xs font-bold inline-flex items-center gap-1 shadow-sm">
                     <Sparkles className="w-3.5 h-3.5" />
                     okulGO Plus (Sonsuz)
                   </span>
                 ) : (
-                  <span className="px-3 py-0.5 rounded-full soft-glass-sub text-slate-600 dark:text-slate-300 text-xs font-bold">
+                  <span className="px-3 py-0.5 rounded-full soft-glass-sub text-[#445369] dark:text-[#B4C8E6] text-xs font-bold">
                     Standart Üye
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 font-medium tabular-nums">
+              <p className="text-xs text-[#445369] dark:text-[#B4C8E6] font-medium tabular-nums">
                 YouTube Doğrulama:{' '}
-                <strong className="text-slate-900 dark:text-white">
+                <strong className="text-[#0D1B2A] dark:text-white">
                   {ytSubbed ? 'Tamamlandı' : 'Bekliyor'}
                 </strong>
                 {' · '}Lig Puanın:{' '}
@@ -421,7 +421,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('leaderboard')}
-                className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
+                className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors"
               >
                 <Trophy className="w-3.5 h-3.5 text-amber-500" />
                 <span>Ligler</span>
@@ -434,7 +434,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
               <span className="text-xs font-bold text-[#0D84FF] dark:text-sky-400 block">
                 Henüz Giriş Yapmadın
               </span>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
+              <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium">
                 Kayıt olup YouTube kanalımıza abone olarak sonsuz okulGO Plus&apos;ı ücretsiz aktif edebilirsin.
               </p>
             </div>
@@ -457,11 +457,11 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
             <span className="text-xs font-bold uppercase tracking-widest text-[#0D84FF] dark:text-sky-400 block">
               01 / Planlara Genel Bakış
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight mt-1">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white tracking-tight mt-1">
               Hangi Plan Sana Ne Sunar?
             </h2>
           </div>
-          <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <span className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
             Tüm planlar çalışma emeğiyle ücretsiz açılır
           </span>
         </div>
@@ -471,25 +471,25 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
           <article className="soft-glass-card rounded-[30px] p-6 flex flex-col justify-between gap-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <div className="w-11 h-11 rounded-2xl soft-glass-sub text-slate-600 dark:text-slate-300 flex items-center justify-center">
+                <div className="w-11 h-11 rounded-2xl soft-glass-sub text-[#445369] dark:text-[#B4C8E6] flex items-center justify-center">
                   <BookOpen className="w-5 h-5" />
                 </div>
-                <span className="text-xs font-bold text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                   Başlangıç Paketi
                 </span>
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">Standart</h3>
-                <div className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
+                <h3 className="text-xl font-bold text-[#0D1B2A] dark:text-white">Standart</h3>
+                <div className="text-2xl font-bold text-[#0D1B2A] dark:text-white mt-1">
                   Ücretsiz
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium mt-2 leading-relaxed">
+                <p className="text-xs text-[#445369] dark:text-[#B4C8E6] font-medium mt-2 leading-relaxed">
                   Kayıt olan veya platformu keşfeden tüm ortaokul öğrencileri için temel çalışma araçları.
                 </p>
               </div>
 
-              <ul className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-[#26354E] text-xs font-medium text-slate-700 dark:text-slate-300">
+              <ul className="space-y-2.5 pt-3 border-t border-[#C4D1E6] dark:border-[#26354E] text-xs font-medium text-[#283B54] dark:text-[#B4C8E6]">
                 <li className="flex items-start gap-2.5">
                   <Check className="w-4 h-4 text-[#0D84FF] shrink-0 mt-0.5" />
                   <span>Haftalık Maarif ders programı oluşturucu</span>
@@ -512,7 +512,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
             <button
               type="button"
               onClick={() => onNavigate('creator')}
-              className="w-full py-3 px-4 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-900 dark:text-white text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full py-3 px-4 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#0D1B2A] dark:text-white text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               <span>Program Oluşturmaya Başla</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -526,22 +526,22 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                 <div className="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-[#1E1F3A] border border-indigo-200 dark:border-indigo-700 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
                   <Sparkles className="w-5 h-5" />
                 </div>
-                <span className="px-3 py-1 rounded-full bg-indigo-600 text-white text-[11px] font-bold shadow-sm">
+                <span className="px-3 py-1 rounded-full bg-[#0B57D0] text-white text-[11px] font-bold shadow-sm">
                   Sonsuz Erişim
                 </span>
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">okulGO Plus</h3>
+                <h3 className="text-xl font-bold text-[#0D1B2A] dark:text-white">okulGO Plus</h3>
                 <div className="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mt-1">
                   Ücretsiz · Kalıcı
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium mt-2 leading-relaxed">
+                <p className="text-xs text-[#445369] dark:text-[#B4C8E6] font-medium mt-2 leading-relaxed">
                   Kayıt ol ve YouTube kanalımıza abone olup yorum yap; sonsuz okulGO Plus&apos;ı hemen aç.
                 </p>
               </div>
 
-              <ul className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-[#26354E] text-xs font-medium text-slate-700 dark:text-slate-300">
+              <ul className="space-y-2.5 pt-3 border-t border-[#C4D1E6] dark:border-[#26354E] text-xs font-medium text-[#283B54] dark:text-[#B4C8E6]">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-indigo-600 dark:text-indigo-400 shrink-0 mt-0.5" />
                   <span>Standart plandaki tüm özellikler sınırsız</span>
@@ -564,7 +564,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
             <button
               type="button"
               onClick={user ? onOpenSubscription : onOpenAuth}
-              className="w-full py-3 px-4 rounded-full bg-indigo-600 hover:bg-indigo-700 shadow-sm text-white text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors"
+              className="w-full py-3 px-4 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] shadow-sm text-white text-xs font-bold cursor-pointer inline-flex items-center justify-center gap-1.5 transition-colors"
             >
               <Sparkles className="w-3.5 h-3.5" />
               <span>{isPlus ? 'Plus Üyeliğin Aktif' : "okulGO Plus'lı Ol!"}</span>
@@ -584,16 +584,16 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
               </div>
 
               <div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white">okulGO Pro</h3>
+                <h3 className="text-xl font-bold text-[#0D1B2A] dark:text-white">okulGO Pro</h3>
                 <div className="text-2xl font-bold text-[#0D84FF] dark:text-sky-400 mt-1">
                   Ligler 1.&apos;si (1 Ay)
                 </div>
-                <p className="text-xs text-slate-600 dark:text-slate-300 font-medium mt-2 leading-relaxed">
+                <p className="text-xs text-[#445369] dark:text-[#B4C8E6] font-medium mt-2 leading-relaxed">
                   Ligler genel sıralamasında 1. olan öğrenciye 1 ay hediye edilir; Super okulGO yetkilileri kalıcı Pro ayrıcalığına sahiptir.
                 </p>
               </div>
 
-              <ul className="space-y-2.5 pt-3 border-t border-slate-200 dark:border-[#26354E] text-xs font-medium text-slate-700 dark:text-slate-300">
+              <ul className="space-y-2.5 pt-3 border-t border-[#C4D1E6] dark:border-[#26354E] text-xs font-medium text-[#283B54] dark:text-[#B4C8E6]">
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="w-4 h-4 text-[#0D84FF] shrink-0 mt-0.5" />
                   <span>okulGO Plus&apos;taki tüm ayrıcalıklar dahil</span>
@@ -630,14 +630,14 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
       {/* Section 02: Editorial Blog Story - How to Get okulGO Plus */}
       <section aria-label="Adım Adım okulGO Plus Rehberi" className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
         <div className="lg:col-span-8 soft-glass-card rounded-[30px] p-6 sm:p-8 space-y-6">
-          <div className="space-y-2 border-b border-slate-200 dark:border-[#26354E] pb-5">
+          <div className="space-y-2 border-b border-[#C4D1E6] dark:border-[#26354E] pb-5">
             <span className="text-xs font-bold uppercase tracking-widest text-indigo-600 dark:text-indigo-400">
               02 / Adım Adım Blog Rehberi
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white tracking-tight">
               2 Adımda Sonsuz okulGO Plus Nasıl Kazanılır?
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
               okulGO Plus üyeliğini açmak için hiçbir ödeme veya oyun şartı yoktur. Yalnızca topluluğumuza katılman ve aboneliğini doğrulaman yeterlidir:
             </p>
           </div>
@@ -650,7 +650,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                   <span className="w-8 h-8 rounded-full bg-rose-600 text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">
                     1
                   </span>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-base font-bold text-[#0D1B2A] dark:text-white">
                     YouTube Kanalına Abone Ol &amp; Yorum Yap
                   </h3>
                 </div>
@@ -660,8 +660,8 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
-                Resmî <strong className="text-slate-900 dark:text-white">okulGO YouTube</strong> kanalımıza abone ol ve güncel videolarımızdan birine görüşünü veya sınıfını belirten kısa bir yorum bırak.
+              <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
+                Resmî <strong className="text-[#0D1B2A] dark:text-white">okulGO YouTube</strong> kanalımıza abone ol ve güncel videolarımızdan birine görüşünü veya sınıfını belirten kısa bir yorum bırak.
               </p>
               <a
                 href="https://www.youtube.com/channel/@okulgo"
@@ -678,10 +678,10 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
             <div className="p-5 rounded-3xl soft-glass-sub space-y-3">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3">
-                  <span className="w-8 h-8 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">
+                  <span className="w-8 h-8 rounded-full bg-[#0B57D0] text-white text-xs font-bold flex items-center justify-center shrink-0 shadow-sm">
                     2
                   </span>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-base font-bold text-[#0D1B2A] dark:text-white">
                     okulGO&apos;ya Üye Ol &amp; Üyelik Durumundan Doğrula
                   </h3>
                 </div>
@@ -691,7 +691,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+              <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
                 &ldquo;okulGO Plus&apos;lı Ol!&rdquo; butonundan sınıfını (5, 6, 7 veya 8. Sınıf LGS) seçerek hesabını oluştur. Ardından Üyelik Durumu penceresindeki &ldquo;Abone Oldum Doğrula&rdquo; butonuna basarak sonsuz okulGO Plus&apos;ını anında aktif et.
               </p>
               <div className="flex flex-wrap items-center gap-2">
@@ -708,7 +708,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                 <button
                   type="button"
                   onClick={user ? onOpenSubscription : onOpenAuth}
-                  className="px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 shadow-sm text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                  className="px-4 py-2 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] shadow-sm text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                 >
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>Üyelik Penceresinden Doğrula</span>
@@ -724,11 +724,11 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
             <span className="text-[11px] font-bold uppercase tracking-widest text-[#0D84FF] dark:text-sky-400 block">
               Hızlı Kontrol Listesi
             </span>
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h3 className="text-lg font-bold text-[#0D1B2A] dark:text-white">
               Plus Kazandın mı?
             </h3>
-            <ul className="space-y-3 text-xs font-medium text-slate-600 dark:text-slate-300">
-              <li className="flex items-center justify-between py-2 border-b border-slate-200 dark:border-[#26354E]">
+            <ul className="space-y-3 text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
+              <li className="flex items-center justify-between py-2 border-b border-[#C4D1E6] dark:border-[#26354E]">
                 <span>1. okulGO Hesabı</span>
                 <span className={`font-bold ${user ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-400'}`}>
                   {user ? 'Tamam' : 'Bekliyor'}
@@ -756,7 +756,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
               <Award className="w-4 h-4 text-amber-500" />
               <span>Editör İpucu</span>
             </div>
-            <p className="text-xs text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+            <p className="text-xs text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
               Pomodoro sayacı tek oturumda <strong>+30 puan</strong> kazandırır. Günde sadece 2 Pomodoro ve 1 konu testi çözerek Bronzdan Obsidyen Ligi&apos;ne hızla yükselebilirsin.
             </p>
           </div>
@@ -765,12 +765,12 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
 
       {/* Section 03: okulGO Pro & Ligler Champion Guide */}
       <section aria-label="okulGO Pro ve Ligler Yarışı" className="soft-glass-card rounded-[30px] p-6 sm:p-8 space-y-6">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-[#26354E] pb-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#C4D1E6] dark:border-[#26354E] pb-5">
           <div className="space-y-1.5">
             <span className="text-xs font-bold uppercase tracking-widest text-[#0D84FF] dark:text-sky-400 block">
               03 / Şampiyonluk &amp; Super okulGO Ayrıcalığı
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white tracking-tight">
               Liglerde 1. Ol, 1 Aylık okulGO Pro Kazan!
             </h2>
           </div>
@@ -778,14 +778,14 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('leaderboard')}
-            className="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-500 shadow-sm text-slate-900 text-xs font-bold inline-flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap transition-colors"
+            className="px-5 py-2.5 rounded-full bg-amber-400 hover:bg-amber-500 shadow-sm text-[#0D1B2A] text-xs font-bold inline-flex items-center gap-2 shrink-0 cursor-pointer whitespace-nowrap transition-colors"
           >
             <Trophy className="w-4 h-4" />
             <span>Ligleri Canlı Gör</span>
           </button>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed max-w-4xl">
+        <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed max-w-4xl">
           okulGO Ligler sistemi (Bronz, Altın, Elmas ve Obsidyen) <strong>1 haftalık sezonlar</strong> halinde işler. Her Pazartesi 00:00&apos;da haftalık puanlar sıfırlanır ve yeni lige geçmeye hak kazananlar <strong>hafta sonunda</strong> lig değiştirir. Tüm aktivitelerin haftalık puan katkısı şöyledir:
         </p>
 
@@ -797,7 +797,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">
                   Pomodoro Tamamla
                 </span>
                 <span className="text-sm font-bold text-[#0D84FF] dark:text-sky-400 tabular-nums">
@@ -816,11 +816,11 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
 
           <div className="p-5 rounded-3xl soft-glass-sub flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+              <div className="w-11 h-11 rounded-2xl bg-[#0B57D0] text-white flex items-center justify-center shrink-0 shadow-sm">
                 <ClipboardCheck className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">
                   Konu Testi Çöz
                 </span>
                 <span className="text-sm font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">
@@ -843,7 +843,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                 <Gamepad2 className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">
                   Maarif Oyunu Oyna
                 </span>
                 <span className="text-sm font-bold text-orange-600 dark:text-orange-400 tabular-nums">
@@ -868,7 +868,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
               <FileText className="w-4 h-4" />
               <span>okulGO Pro · Dosya Yükleme &amp; Super okulGO Yetkisi</span>
             </div>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#283B54] dark:text-[#E2EBFA] font-medium leading-relaxed">
               okulGO Pro statüsüne sahip şampiyonlar ve sağ üstteki Super okulGO butonundan doğrulanan Super okulGO üyeleri; Dosyalar merkezinden çalışma föyleri, deneme sınavları ve PDF ders programları yükleyebilir.
             </p>
           </div>
@@ -890,7 +890,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
           <span className="text-xs font-bold uppercase tracking-widest text-[#0D84FF] dark:text-sky-400 block">
             04 / Özellik Matrisi
           </span>
-          <h2 className="text-xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight mt-1">
+          <h2 className="text-xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white tracking-tight mt-1">
             Plan Karşılaştırma Tablosu
           </h2>
         </div>
@@ -898,9 +898,9 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
         <div className="overflow-x-auto rounded-3xl soft-glass-sub">
           <table className="w-full min-w-[520px] text-left border-collapse text-xs sm:text-sm">
             <thead>
-              <tr className="bg-slate-50 dark:bg-[#111827] border-b border-slate-200 dark:border-[#26354E]">
-                <th className="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-slate-900 dark:text-white">Özellik</th>
-                <th className="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-slate-500 dark:text-slate-400">Standart</th>
+              <tr className="bg-[#EFF4FF] dark:bg-[#111827] border-b border-[#C4D1E6] dark:border-[#26354E]">
+                <th className="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-[#0D1B2A] dark:text-white">Özellik</th>
+                <th className="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-[#5A6D88] dark:text-[#9FB0CC]">Standart</th>
                 <th className="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-indigo-600 dark:text-indigo-400">okulGO Plus</th>
                 <th className="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-[#0D84FF] dark:text-sky-400">okulGO Pro</th>
               </tr>
@@ -909,12 +909,12 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
               {COMPARISON_ROWS.map((row) => (
                 <tr
                   key={row.feature}
-                  className="hover:bg-slate-100 dark:hover:bg-[#26354E] transition-colors"
+                  className="hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] transition-colors"
                 >
-                  <td className="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-slate-900 dark:text-white">
+                  <td className="py-3 px-3 sm:py-3.5 sm:px-4 font-bold text-[#0D1B2A] dark:text-white">
                     {row.feature}
                   </td>
-                  <td className="py-3 px-3 sm:py-3.5 sm:px-4 text-slate-600 dark:text-slate-400 font-medium">
+                  <td className="py-3 px-3 sm:py-3.5 sm:px-4 text-[#445369] dark:text-[#9FB0CC] font-medium">
                     {row.standard}
                   </td>
                   <td className="py-3 px-3 sm:py-3.5 sm:px-4 text-indigo-600 dark:text-indigo-400 font-bold">
@@ -936,7 +936,7 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
           <span className="text-xs font-bold uppercase tracking-widest text-[#0D84FF] dark:text-sky-400 block">
             05 / Sıkça Sorulan Sorular
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight mt-1">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white tracking-tight mt-1">
             Abonelikler Hakkında Merak Edilenler
           </h2>
         </div>
@@ -949,19 +949,19 @@ export const PlansBlogPage: React.FC<PlansBlogPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-slate-200 dark:hover:bg-[#26354E] transition-colors cursor-pointer"
+                  className="w-full px-5 py-4 text-left flex items-center justify-between gap-4 hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] transition-colors cursor-pointer"
                 >
-                  <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                  <span className="text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white">
                     {item.question}
                   </span>
                   <ChevronDown
-                    className={`w-4 h-4 text-slate-500 shrink-0 transition-transform ${
+                    className={`w-4 h-4 text-[#5A6D88] shrink-0 transition-transform ${
                       isOpen ? 'rotate-180 text-[#0D84FF]' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+                  <div className="px-5 pb-4 text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
                     {item.answer}
                   </div>
                 )}

@@ -93,21 +93,21 @@ function SubjectTimeTooltip({
       : 0;
 
   return (
-    <div className="rounded-3xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-slate-900 dark:text-white px-4 py-3 text-xs shadow-xl space-y-1.5 min-w-[190px]">
+    <div className="rounded-3xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-[#0D1B2A] dark:text-white px-4 py-3 text-xs shadow-none space-y-1.5 min-w-[190px]">
       <div className="font-bold text-[#0D84FF] dark:text-sky-400">{item.subject}</div>
       <div className="flex items-center justify-between gap-4 tabular-nums">
-        <span className="font-medium text-slate-500 dark:text-slate-400">Planlanan Süre:</span>
-        <span className="font-bold text-slate-900 dark:text-white">
+        <span className="font-medium text-[#5A6D88] dark:text-[#9FB0CC]">Planlanan Süre:</span>
+        <span className="font-bold text-[#0D1B2A] dark:text-white">
           {unit === 'hours' ? `${item.plannedHours} sa` : `${item.plannedMinutes} dk`}
         </span>
       </div>
       <div className="flex items-center justify-between gap-4 tabular-nums">
-        <span className="font-medium text-slate-500 dark:text-slate-400">Tamamlanan:</span>
+        <span className="font-medium text-[#5A6D88] dark:text-[#9FB0CC]">Tamamlanan:</span>
         <span className="font-bold text-emerald-600 dark:text-emerald-400">
           {unit === 'hours' ? `${item.completedHours} sa` : `${item.completedMinutes} dk`} (%{completionPct})
         </span>
       </div>
-      <div className="flex items-center justify-between gap-4 tabular-nums pt-1 border-t border-slate-200 dark:border-slate-800 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+      <div className="flex items-center justify-between gap-4 tabular-nums pt-1 border-t border-[#C4D1E6] dark:border-[#2E4163] text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
         <span>Oturum Sayısı:</span>
         <span>
           {item.completedSessions}/{item.sessionCount}
@@ -218,7 +218,7 @@ export const ScheduleSubjectChart: React.FC<ScheduleSubjectChartProps> = ({
             <BarChart3 className="w-4 h-4" />
             <span>Programım · Ders Dağılımı Analizi</span>
           </div>
-          <h2 className="hyper-title text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <h2 className="hyper-title text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight">
             Derslere Göre Çalışma Süresi
           </h2>
         </div>
@@ -230,7 +230,7 @@ export const ScheduleSubjectChart: React.FC<ScheduleSubjectChartProps> = ({
             className={`px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
               unit === 'hours'
                 ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Saat (sa)
@@ -241,7 +241,7 @@ export const ScheduleSubjectChart: React.FC<ScheduleSubjectChartProps> = ({
             className={`px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer transition-colors ${
               unit === 'minutes'
                 ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             Dakika (dk)
@@ -256,7 +256,7 @@ export const ScheduleSubjectChart: React.FC<ScheduleSubjectChartProps> = ({
             <Clock className="w-3.5 h-3.5" />
             <span>Toplam Planlanan</span>
           </div>
-          <span className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white block hyper-num">
+          <span className="text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white block hyper-num">
             {unit === 'hours' ? `${totalPlannedHours} sa` : `${totalPlannedMinutes} dk`}
           </span>
         </div>
@@ -266,7 +266,7 @@ export const ScheduleSubjectChart: React.FC<ScheduleSubjectChartProps> = ({
             <CheckCircle2 className="w-3.5 h-3.5" />
             <span>Tamamlanan Süre</span>
           </div>
-          <span className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white block hyper-num">
+          <span className="text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white block hyper-num">
             {unit === 'hours' ? `${totalCompletedHours} sa` : `${totalCompletedMinutes} dk`}
           </span>
         </div>
@@ -276,7 +276,7 @@ export const ScheduleSubjectChart: React.FC<ScheduleSubjectChartProps> = ({
             <Award className="w-3.5 h-3.5" />
             <span>En Yoğun Ders</span>
           </div>
-          <span className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white block truncate">
+          <span className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white block truncate">
             {topSubject.subject}
           </span>
         </div>
@@ -286,7 +286,7 @@ export const ScheduleSubjectChart: React.FC<ScheduleSubjectChartProps> = ({
             <Layers className="w-3.5 h-3.5" />
             <span>Programdaki Ders</span>
           </div>
-          <span className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white block hyper-num">
+          <span className="text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white block hyper-num">
             {chartData.length} Ders
           </span>
         </div>

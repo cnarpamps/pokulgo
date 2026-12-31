@@ -215,7 +215,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
       {/* Header & Search */}
       <section className="soft-glass-card rounded-[30px] p-6 sm:p-8 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
             <span className="font-bold text-[#0D84FF] dark:text-sky-400 inline-flex items-center gap-1.5 uppercase tracking-wider">
               <HelpCircle className="w-4 h-4" />
               <span>Sıkça Sorulan Sorular (SSS)</span>
@@ -228,10 +228,10 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
         </div>
 
         <div className="space-y-2 max-w-3xl">
-          <h1 className="hyper-title text-2xl sm:text-[34px] text-slate-900 dark:text-white tracking-tight leading-tight">
+          <h1 className="hyper-title text-2xl sm:text-[34px] text-[#0D1B2A] dark:text-white tracking-tight leading-tight">
             okulGO Hakkında Merak Edilenler
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
             Çalışma programları, konu oyunları, Ligler, Optik AI analizi ve üyelik
             seçenekleriyle ilgili tüm yanıtları burada bulabilirsin.
           </p>
@@ -247,14 +247,14 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Soru veya konu ara... (örn: Optik AI, Ligler, Pomodoro, PDF)"
               aria-label="SSS içinde ara"
-              className="w-full bg-transparent text-xs sm:text-sm font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
+              className="w-full bg-transparent text-xs sm:text-sm font-semibold text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:outline-none"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
                 aria-label="Aramayı temizle"
-                className="p-1.5 rounded-full hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-500 dark:text-slate-400 cursor-pointer shrink-0 transition-colors"
+                className="p-1.5 rounded-full hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#5A6D88] dark:text-[#9FB0CC] cursor-pointer shrink-0 transition-colors"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -274,7 +274,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
                 className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer border transition-all ${
                   isActive
                     ? 'bg-[#0D84FF] text-white border-[#0D84FF] shadow-sm'
-                    : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E] hover:text-slate-900 dark:hover:text-white'
+                    : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
                 {cat.label}
@@ -287,14 +287,14 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
       {/* Accordion Toolbar & Questions */}
       <section aria-label="Soru Listesi" className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2 px-1">
-          <span className="text-xs font-bold text-slate-600 dark:text-slate-300 tabular-nums">
+          <span className="text-xs font-bold text-[#445369] dark:text-[#B4C8E6] tabular-nums">
             {filteredFaqs.length} soru gösteriliyor
           </span>
           {filteredFaqs.length > 0 && (
             <button
               type="button"
               onClick={handleToggleAll}
-              className="px-3 py-1 rounded-full soft-glass-sub text-xs font-bold text-[#0D84FF] dark:text-sky-400 hover:bg-slate-200 dark:hover:bg-[#26354E] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="px-3 py-1 rounded-full soft-glass-sub text-xs font-bold text-[#0D84FF] dark:text-sky-400 hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
               {allFilteredOpen ? 'Tümünü Kapat' : 'Tümünü Aç'}
             </button>
@@ -310,7 +310,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
                   key={item.id}
                   className={`soft-glass-card rounded-[26px] transition-all ${
                     isOpen
-                      ? 'border-[#0D84FF] dark:border-sky-400 shadow-md'
+                      ? 'border-[#0D84FF] dark:border-sky-400 shadow-none'
                       : 'hover:border-slate-300 dark:hover:border-[#3A527A]'
                   }`}
                 >
@@ -324,7 +324,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
                       <span className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-400 uppercase tracking-wider block">
                         {item.categoryLabel}
                       </span>
-                      <h2 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-snug">
+                      <h2 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white leading-snug">
                         {item.question}
                       </h2>
                     </div>
@@ -332,7 +332,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
                       className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 transition-transform ${
                         isOpen
                           ? 'bg-[#0D84FF] border-[#0D84FF] text-white rotate-180'
-                          : 'soft-glass-sub text-slate-500 dark:text-slate-400'
+                          : 'soft-glass-sub text-[#5A6D88] dark:text-[#9FB0CC]'
                       }`}
                     >
                       <ChevronDown className="w-4 h-4" />
@@ -340,8 +340,8 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
                   </button>
 
                   {isOpen && (
-                    <div className="px-5 pb-5 pt-1 border-t border-slate-200 dark:border-[#26354E] space-y-3">
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed pt-2">
+                    <div className="px-5 pb-5 pt-1 border-t border-[#C4D1E6] dark:border-[#26354E] space-y-3">
+                      <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed pt-2">
                         {item.answer}
                       </p>
                       {item.actionTab && item.actionLabel && (
@@ -364,10 +364,10 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
           </div>
         ) : (
           <div className="soft-glass-card rounded-[30px] p-8 text-center space-y-3">
-            <p className="text-sm font-extrabold text-slate-900 dark:text-white">
+            <p className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
               Aradığın ifadeyle eşleşen soru bulunamadı.
             </p>
-            <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+            <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
               Farklı anahtar kelimeler deneyebilir veya doğrudan Robi AI asistanına sorabilirsin.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
@@ -377,7 +377,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="px-4 py-2 rounded-full soft-glass-sub text-slate-800 dark:text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer hover:bg-slate-200 dark:hover:bg-[#26354E] transition-colors"
+                className="px-4 py-2 rounded-full soft-glass-sub text-[#16263D] dark:text-white text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] transition-colors"
               >
                 Filtreyi Sıfırla
               </button>
@@ -399,10 +399,10 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
       {/* Bottom Support Bar */}
       <section className="soft-glass-card rounded-[28px] p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <h3 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+          <h3 className="text-base sm:text-lg font-extrabold text-[#0D1B2A] dark:text-white">
             Aklında Başka Bir Soru mu Var?
           </h3>
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+          <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
             Anlık ders soruları için Robi&apos;ye yazabilir ya da hata ve önerilerini Beta Tester ekranından iletebilirsin.
           </p>
         </div>
@@ -412,7 +412,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
             <button
               type="button"
               onClick={onOpenRobiChat}
-              className="px-4 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors shadow-sm"
+              className="px-4 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors shadow-sm"
             >
               <Bot className="w-4 h-4" />
               <span>Robi AI&apos;a Sor</span>
@@ -421,7 +421,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onNavigate, onOpenRobiChat }) 
           <button
             type="button"
             onClick={() => onNavigate('beta')}
-            className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+            className="px-4 py-2.5 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
           >
             <FlaskConical className="w-4 h-4 text-violet-500" />
             <span>Hata &amp; Öneri Bildir</span>

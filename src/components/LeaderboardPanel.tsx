@@ -227,7 +227,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
   const renderTierBadge = (entry: LeaderboardEntry) => {
     if (entry.role === 'teacher') {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-indigo-600 text-white text-[10px] font-bold shadow-sm">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0B57D0] text-white text-[10px] font-bold shadow-sm">
           <Sparkles className="w-3 h-3" />
           Öğretmen
         </span>
@@ -243,14 +243,14 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
     }
     if (entry.subscriptionTier === 'plus') {
       return (
-        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-violet-600 text-white text-[10px] font-bold shadow-sm">
+        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#0B57D0] text-white text-[10px] font-bold shadow-sm">
           <Sparkles className="w-3 h-3" />
           okulGO Plus
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full soft-glass-sub text-slate-600 dark:text-slate-300 text-[10px] font-bold">
+      <span className="inline-flex items-center px-2.5 py-0.5 rounded-full soft-glass-sub text-[#445369] dark:text-[#B4C8E6] text-[10px] font-bold">
         Standart
       </span>
     );
@@ -259,7 +259,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
       {/* Hero Banner */}
-      <div className="rounded-[30px] soft-glass-card text-slate-900 dark:text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div className="rounded-[30px] soft-glass-card text-[#0D1B2A] dark:text-white p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
         <div className="flex items-start sm:items-center gap-5">
           <div className="w-20 h-20 rounded-full bg-[#FFD43B] flex items-center justify-center shrink-0">
             <LeagueShieldIcon tier={myActiveLeagueId} className="w-14 h-14" />
@@ -274,10 +274,10 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
               <span aria-hidden="true">·</span>
               <span className="tabular-nums">{countdownLabel} kaldı</span>
             </div>
-            <h1 className="hyper-title text-2xl sm:text-4xl text-slate-900 dark:text-white">
+            <h1 className="hyper-title text-2xl sm:text-4xl text-[#0D1B2A] dark:text-white">
               okulGO Haftalık Ligler
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] max-w-2xl font-medium leading-relaxed">
               Her hafta puanlar sıfırlanır; yeni lige geçişler ise yalnızca <strong>hafta sonunda (Pazartesi 00:00)</strong> gerçekleşir.
               Bu hafta puanlarını topla ve lig yükselme bölgesinde kal!
             </p>
@@ -289,7 +289,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="rounded-full px-6 py-3 bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="rounded-full px-6 py-3 bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <UserPlus className="w-4 h-4" />
               <span>okulGO Plus&apos;lı Ol!</span>
@@ -298,7 +298,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
             <button
               type="button"
               onClick={onOpenSubscription}
-              className="rounded-full px-6 py-3 bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="rounded-full px-6 py-3 bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <Sparkles className="w-4 h-4" />
               <span>Üyelik Durumum</span>
@@ -310,7 +310,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
             onClick={() => fetchLeaderboard(false)}
             disabled={loading}
             title="Ligleri Yenile"
-            className="p-3 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 transition-colors cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500"
+            className="p-3 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#283B54] dark:text-[#E2EBFA] transition-colors cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500"
           >
             <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           </button>
@@ -389,8 +389,8 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                 onClick={() => setScopeFilter(tab.id)}
                 className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#0D84FF] text-white shadow-md'
-                    : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                    ? 'bg-[#0D84FF] text-white shadow-none'
+                    : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                 }`}
               >
                 {tab.label}
@@ -399,7 +399,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
           })}
         </div>
 
-        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums px-2">
+        <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums px-2">
           {scopedEntries.length} Öğrenci Listeleniyor
         </span>
       </div>
@@ -407,7 +407,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
       {/* 4-Tier League Progression Selector Cards (Bronz -> Altın -> Elmas -> Obsidyen) */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+          <h2 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC]">
             Lig Basamakları (Bronzdan Obsidyene)
           </h2>
           <button
@@ -415,8 +415,8 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
             onClick={() => setSelectedLeague('all')}
             className={`min-h-[44px] px-4 py-1.5 rounded-full text-xs font-bold transition-colors cursor-pointer ${
               selectedLeague === 'all'
-                ? 'bg-[#0D84FF] border border-[#0D84FF] text-white shadow-md'
-                : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                ? 'bg-[#0D84FF] border border-[#0D84FF] text-white shadow-none'
+                : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
             }`}
           >
             Tüm Ligler ({scopedEntries.length})
@@ -436,7 +436,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                 key={tier.id}
                 type="button"
                 onClick={() => setSelectedLeague(isSelected ? 'all' : tier.id)}
-                className={`text-left rounded-[28px] p-4 border shadow-md hover:shadow-lg transition-all cursor-pointer relative flex flex-col justify-between gap-3 ${
+                className={`text-left rounded-[28px] p-4 border shadow-none hover:shadow-lg transition-all cursor-pointer relative flex flex-col justify-between gap-3 ${
                   isSelected
                     ? `${tier.cardBgClass} border-[#0D84FF] ring-2 ring-[#0D84FF]`
                     : `${tier.cardBgClass} ${tier.borderClass}`
@@ -448,7 +448,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                       <LeagueShieldIcon tier={tier.id} className="w-12 h-12" />
                     </div>
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-[#5A6D88] dark:text-[#9FB0CC] block">
                         {idx + 1}. Kademe
                       </span>
                       <h3 className={`text-base font-bold ${tier.textClass}`}>{tier.name}</h3>
@@ -462,13 +462,13 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                   )}
                 </div>
 
-                <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300 leading-snug">
+                <p className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6] leading-snug">
                   {tier.tagline}
                 </p>
 
-                <div className="flex items-center justify-between pt-2.5 border-t border-slate-200 dark:border-[#26354E] text-[11px] font-bold">
+                <div className="flex items-center justify-between pt-2.5 border-t border-[#C4D1E6] dark:border-[#26354E] text-[11px] font-bold">
                   <span className={`px-2.5 py-0.5 rounded-full ${tier.badgeBgClass}`}>{rangeText}</span>
-                  <span className="inline-flex items-center gap-1 text-slate-600 dark:text-slate-300 tabular-nums">
+                  <span className="inline-flex items-center gap-1 text-[#445369] dark:text-[#B4C8E6] tabular-nums">
                     <Users className="w-3.5 h-3.5" />
                     {count} Öğrenci
                   </span>
@@ -493,7 +493,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
             </div>
             <div className="space-y-1">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <span className="text-sm sm:text-base font-bold text-[#0D1B2A] dark:text-white">
                   {user.name} · {myTransition.currentTier.name}
                 </span>
                 {user.username && (
@@ -507,8 +507,8 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                   </span>
                 )}
               </div>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400 tabular-nums">
-                Bu hafta: <strong className="text-slate-900 dark:text-white">{myScore} Puan</strong> ·{' '}
+              <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
+                Bu hafta: <strong className="text-[#0D1B2A] dark:text-white">{myScore} Puan</strong> ·{' '}
                 {myTransition.status === 'promote' ? (
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">
                     Hafta sonunda {myTransition.targetTier.name}&apos;ne geçecek!
@@ -518,7 +518,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                     Hafta sonu {myTransition.targetTier.shortName} düşüş riski ({myTransition.pointsToStay} P gerekli)
                   </span>
                 ) : (
-                  <span className="font-semibold text-slate-600 dark:text-slate-300">
+                  <span className="font-semibold text-[#445369] dark:text-[#B4C8E6]">
                     Mevcut lig korunuyor
                   </span>
                 )}
@@ -529,7 +529,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
           <div className="w-full md:w-80 space-y-1.5">
             <div className="flex items-center justify-between text-xs font-bold gap-2">
               <span className={myTransition.currentTier.textClass}>{myTransition.currentTier.shortName} (Aktif)</span>
-              <span className="text-slate-500 dark:text-slate-400 tabular-nums text-right">
+              <span className="text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums text-right">
                 {myTransition.status === 'promote'
                   ? `Hafta sonu: ${myTransition.targetTier.shortName} ✓`
                   : myTransition.nextPromotionTier
@@ -551,7 +551,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
               }
               amplitude={3.5}
             />
-            <p className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+            <p className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
               Lig geçişi ve puan sıfırlama: {countdownLabel} sonra
             </p>
           </div>
@@ -562,11 +562,11 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div className="rounded-[26px] soft-glass-card p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-none">
               <Clock className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-bold text-slate-900 dark:text-white block">
+              <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">
                 Pomodoro Tamamla
               </span>
               <span className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-400">
@@ -577,20 +577,20 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('pomodoro')}
-            className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shadow-md"
+            className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shadow-none"
           >
             <span>Başla</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="rounded-[26px] bg-indigo-50 dark:bg-[#1E1B3A] border border-indigo-200 dark:border-indigo-800 shadow-lg p-4 flex items-center justify-between gap-3">
+        <div className="rounded-[26px] bg-indigo-50 dark:bg-[#1E1B3A] border border-indigo-200 dark:border-indigo-800 shadow-none p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-11 h-11 rounded-2xl bg-[#0B57D0] text-white flex items-center justify-center shrink-0 shadow-none">
               <ClipboardCheck className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-bold text-slate-900 dark:text-white block">
+              <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">
                 Konu Testi Çöz
               </span>
               <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
@@ -601,20 +601,20 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('games')}
-            className="px-4 py-2 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shadow-md"
+            className="px-4 py-2 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shadow-none"
           >
             <span>Test Çöz</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
 
-        <div className="rounded-[26px] bg-orange-50 dark:bg-[#2E1E12] border border-orange-200 dark:border-orange-800 shadow-lg p-4 flex items-center justify-between gap-3">
+        <div className="rounded-[26px] bg-orange-50 dark:bg-[#2E1E12] border border-orange-200 dark:border-orange-800 shadow-none p-4 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-11 h-11 rounded-2xl bg-orange-600 text-white flex items-center justify-center shrink-0 shadow-none">
               <Gamepad2 className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-xs font-bold text-slate-900 dark:text-white block">
+              <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">
                 Maarif Oyunu Oyna
               </span>
               <span className="text-[11px] font-bold text-orange-600 dark:text-orange-400">
@@ -625,7 +625,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('games')}
-            className="px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shadow-md"
+            className="px-4 py-2 rounded-full bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold transition-colors cursor-pointer inline-flex items-center gap-1 whitespace-nowrap shadow-none"
           >
             <span>Oyna</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -645,10 +645,10 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
             return (
               <div
                 key={entry.id}
-                className={`rounded-[28px] p-5 border shadow-lg flex flex-col justify-between gap-4 ${
+                className={`rounded-[28px] p-5 border shadow-none flex flex-col justify-between gap-4 ${
                   isFirst
                     ? 'bg-amber-50 dark:bg-[#2B2010] border-amber-300 dark:border-amber-700 text-amber-950 dark:text-amber-100'
-                    : 'soft-glass-card text-slate-900 dark:text-white'
+                    : 'soft-glass-card text-[#0D1B2A] dark:text-white'
                 }`}
               >
                 <div className="flex items-start justify-between gap-3">
@@ -665,7 +665,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                     <div
                       className={`w-10 h-10 rounded-2xl flex items-center justify-center font-bold text-sm shrink-0 shadow-sm ${
                         isFirst
-                          ? 'bg-amber-400 text-slate-900'
+                          ? 'bg-amber-400 text-[#0D1B2A]'
                           : 'bg-[#0D84FF] text-white'
                       }`}
                     >
@@ -690,22 +690,22 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                   <LeagueShieldIcon tier={entryLeague.id} className="w-9 h-9 shrink-0" />
                 </div>
 
-                <div className="grid grid-cols-3 gap-2 text-center py-2.5 rounded-2xl bg-slate-100 dark:bg-[#1D2A42] text-[11px]">
+                <div className="grid grid-cols-3 gap-2 text-center py-2.5 rounded-2xl bg-[#E8F0FE] dark:bg-[#1D2A42] text-[11px]">
                   <div>
-                    <span className="block font-medium text-slate-500 dark:text-slate-400">Pomodoro</span>
+                    <span className="block font-medium text-[#5A6D88] dark:text-[#9FB0CC]">Pomodoro</span>
                     <strong className="text-sm font-bold tabular-nums">{entry.pomodoroCount}</strong>
                   </div>
                   <div>
-                    <span className="block font-medium text-slate-500 dark:text-slate-400">Oyun</span>
+                    <span className="block font-medium text-[#5A6D88] dark:text-[#9FB0CC]">Oyun</span>
                     <strong className="text-sm font-bold tabular-nums">{entry.gamesPlayedCount}</strong>
                   </div>
                   <div>
-                    <span className="block font-medium text-slate-500 dark:text-slate-400">Test</span>
+                    <span className="block font-medium text-[#5A6D88] dark:text-[#9FB0CC]">Test</span>
                     <strong className="text-sm font-bold tabular-nums">{entry.testsCompletedCount}</strong>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-[#26354E] gap-2">
+                <div className="flex items-center justify-between pt-2 border-t border-[#C4D1E6] dark:border-[#26354E] gap-2">
                   <div className="min-w-0">
                     <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold inline-block ${entryLeague.badgeBgClass}`}>
                       {entryLeague.name}
@@ -728,13 +728,13 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
 
       {/* Full League Rankings Table */}
       <div className="soft-glass-card rounded-[30px] p-4 sm:p-7 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 dark:border-[#26354E] pb-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#C4D1E6] dark:border-[#26354E] pb-3.5">
           <div className="flex items-center gap-2.5">
             <LeagueShieldIcon
               tier={selectedLeague === 'all' ? myActiveLeagueId : selectedLeague}
               className="w-6 h-6"
             />
-            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-bold text-[#0D1B2A] dark:text-white">
               {selectedLeague === 'all'
                 ? `Haftalık Sıralama (${filteredEntries.length})`
                 : `${LEAGUE_TIERS.find((l) => l.id === selectedLeague)?.name} (${filteredEntries.length})`}
@@ -749,7 +749,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={canSeeRealNames ? 'Öğrenci veya sınıf ara...' : 'Sınıf veya kod ara...'}
                 aria-label="Lig sıralamasında ara"
-                className="w-full pl-8 pr-3 py-1.5 rounded-full soft-glass-sub text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0D84FF]"
+                className="w-full pl-8 pr-3 py-1.5 rounded-full soft-glass-sub text-xs font-medium text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
             {!canSeeRealNames && (
@@ -757,19 +757,19 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                 İsimler gizli (Super okulGO açık görür)
               </span>
             )}
-            <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold whitespace-nowrap">
+            <span className="text-xs text-[#5A6D88] dark:text-[#9FB0CC] font-semibold whitespace-nowrap">
               Anlık güncellenir
             </span>
           </div>
         </div>
 
         {loading ? (
-          <div className="py-12 text-center text-xs font-medium text-slate-500 dark:text-slate-400">
+          <div className="py-12 text-center text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
             Lig sıralaması yükleniyor...
           </div>
         ) : filteredEntries.length === 0 ? (
           <div className="py-12 px-4 text-center space-y-2">
-            <p className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200">
+            <p className="text-xs sm:text-sm font-bold text-[#283B54] dark:text-[#E2EBFA]">
               {scopeFilter === 'section' && !user?.section
                 ? 'Şube filtresi için Profil veya Hesap Güvenliği kısmından şube bilgini eklemelisin.'
                 : scopeFilter === 'friends' && followingIds.length === 0
@@ -792,7 +792,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                   className={`p-3.5 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-colors ${
                     isMe
                       ? 'bg-sky-100 dark:bg-[#1A2D4A]'
-                      : 'hover:bg-slate-100 dark:hover:bg-[#1D2A42]'
+                      : 'hover:bg-[#DCE7FA] dark:hover:bg-[#1D2A42]'
                   }`}
                 >
                   <button
@@ -808,10 +808,10 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                     <div
                       className={`w-9 h-9 rounded-2xl flex items-center justify-center text-xs font-bold shrink-0 tabular-nums shadow-sm ${
                         entry.rank === 1
-                          ? 'bg-amber-400 text-slate-900'
+                          ? 'bg-amber-400 text-[#0D1B2A]'
                           : entry.rank <= 3
                           ? 'bg-[#0D84FF] text-white'
-                          : 'bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-slate-600 dark:text-slate-300'
+                          : 'bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-[#445369] dark:text-[#B4C8E6]'
                       }`}
                     >
                       #{selectedLeague === 'all' && scopeFilter === 'all' ? entry.rank : idx + 1}
@@ -821,7 +821,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                     <div className="min-w-0 space-y-0.5">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span
-                          className={`text-sm font-bold text-slate-900 dark:text-white transition-colors truncate ${
+                          className={`text-sm font-bold text-[#0D1B2A] dark:text-white transition-colors truncate ${
                             canOpenEntryProfile ? 'group-hover:text-[#0D84FF]' : ''
                           }`}
                         >
@@ -847,12 +847,12 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                         )}
                         {renderTierBadge(entry)}
                         {entry.isMonthlyProWinner && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold">
+                          <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#0D1B2A] text-[10px] font-bold">
                             Haftalık 1.
                           </span>
                         )}
                       </div>
-                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 block">
+                      <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] block">
                         {entry.grade}
                         {entry.section ? ` · ${entry.section}` : ''}
                       </span>
@@ -861,16 +861,16 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
 
                   <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 sm:gap-5 text-xs tabular-nums shrink-0">
                     <div className="text-center">
-                      <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 block">Pomodoro</span>
-                      <span className="font-bold text-slate-900 dark:text-white">{entry.pomodoroCount}</span>
+                      <span className="text-[10px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] block">Pomodoro</span>
+                      <span className="font-bold text-[#0D1B2A] dark:text-white">{entry.pomodoroCount}</span>
                     </div>
                     <div className="text-center">
-                      <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 block">Oyun</span>
-                      <span className="font-bold text-slate-900 dark:text-white">{entry.gamesPlayedCount}</span>
+                      <span className="text-[10px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] block">Oyun</span>
+                      <span className="font-bold text-[#0D1B2A] dark:text-white">{entry.gamesPlayedCount}</span>
                     </div>
                     <div className="text-center">
-                      <span className="text-[10px] font-medium text-slate-500 dark:text-slate-400 block">Test</span>
-                      <span className="font-bold text-slate-900 dark:text-white">{entry.testsCompletedCount}</span>
+                      <span className="text-[10px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] block">Test</span>
+                      <span className="font-bold text-[#0D1B2A] dark:text-white">{entry.testsCompletedCount}</span>
                     </div>
                     <div className="px-3.5 py-1.5 rounded-full bg-[#0D84FF] text-white font-bold shadow-sm">
                       {entry.totalScore} Puan
@@ -879,7 +879,7 @@ export const LeaderboardPanel: React.FC<LeaderboardPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => onOpenProfile?.(entry.id)}
-                        className="px-3 py-1.5 rounded-full soft-glass-card hover:border-[#0D84FF] text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer transition-colors"
+                        className="px-3 py-1.5 rounded-full soft-glass-card hover:border-[#0D84FF] text-[#283B54] dark:text-[#E2EBFA] text-xs font-bold cursor-pointer transition-colors"
                       >
                         Profil
                       </button>

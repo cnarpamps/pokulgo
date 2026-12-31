@@ -642,7 +642,7 @@ export default function App() {
           onToggleNewYearMode={handleToggleNewYearMode}
         />
       ) : (
-        <div className="soft-glass-app min-h-screen relative text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-200">
+        <div className="soft-glass-app min-h-screen relative text-[#0D1B2A] dark:text-[#E2EBFA] flex flex-col transition-colors duration-200">
       <SoftGlassColorOrbs />
 
       {/* Top Navigation Bar */}
@@ -683,7 +683,7 @@ export default function App() {
         <div className="relative z-30 max-w-[1400px] w-full mx-auto px-3 sm:px-5 pt-2.5 print:hidden">
           {classInviteNotice ? (
             <div
-              className={`rounded-full border px-4 py-2.5 text-xs font-extrabold flex items-center justify-between gap-3 hyper-glass shadow-lg ${
+              className={`rounded-full border px-4 py-2.5 text-xs font-extrabold flex items-center justify-between gap-3 hyper-glass shadow-none ${
                 classInviteNotice.type === 'ok'
                   ? 'border-emerald-400/70 text-emerald-800 dark:text-emerald-200'
                   : 'border-rose-400/70 text-rose-800 dark:text-rose-200'
@@ -700,8 +700,8 @@ export default function App() {
               </button>
             </div>
           ) : pendingClassInviteCode && !user ? (
-            <div className="rounded-full border border-[#0B57D0]/60 px-4 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2.5 hyper-glass shadow-lg">
-              <span className="text-slate-900 dark:text-white">
+            <div className="rounded-full border border-[#0B57D0]/60 px-4 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2.5 hyper-glass shadow-none">
+              <span className="text-[#0D1B2A] dark:text-white">
                 Sınıf Ligi davetin hazır (<strong className="text-[#0B57D0] dark:text-[#A8C7FA]">{pendingClassInviteCode}</strong>). Katılmak için giriş yap!
               </span>
               <button
@@ -725,7 +725,7 @@ export default function App() {
         >
           <aside
             aria-label="Ana Gezinme Çubuğu"
-            className="flex flex-col w-full p-2.5 rounded-[28px] soft-glass-card border border-white/85 dark:border-[#A8C7FA]/22 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_30px_-16px_rgba(11,87,208,0.18)] gap-1 max-h-[calc(100vh-92px)] overflow-y-auto no-scrollbar"
+            className="flex flex-col w-full p-2.5 rounded-[28px] bg-[#EFF4FF] dark:bg-[#111A2C] border border-[#C4D1E6] dark:border-[#2E4163] gap-1 max-h-[calc(100vh-92px)] overflow-y-auto no-scrollbar"
           >
             {/* Calm Sidebar Brand / Collapse Header */}
             <div className={`flex items-center ${navRailCollapsed ? 'justify-center' : 'justify-between px-2'} pb-1.5`}>
@@ -778,7 +778,7 @@ export default function App() {
                         : 'flex items-center gap-3 px-3 py-2 text-left'
                     } ${
                       isActive
-                        ? 'bg-[#D3E3FD] dark:bg-[#0842A0]/70 text-[#041E49] dark:text-[#D3E3FD] font-extrabold shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]'
+                        ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] font-extrabold'
                         : 'hover:bg-[#D3E3FD]/40 dark:hover:bg-white/8 text-[#0D1B2A] dark:text-[#D0DFF7] font-semibold'
                     }`}
                   >
@@ -1272,7 +1272,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setShowIntro(true)}
-              className="px-4 py-1.5 rounded-full bg-[#0B69E3]/90 hover:bg-[#0854BA] border border-white/45 text-white font-bold cursor-pointer transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_4px_12px_-4px_rgba(11,105,227,0.34)]"
+              className="px-4 py-1.5 rounded-2xl bg-[#0B57D0] hover:bg-[#0842A0] text-white font-bold cursor-pointer transition-colors"
             >
               okulGO Tanıtımını İzle
             </button>
@@ -1386,7 +1386,7 @@ export default function App() {
             onClick={() => setMobileSheetOpen(false)}
             className="absolute inset-0 bg-[#0B0E14]/70"
           />
-          <div className="relative z-10 w-full lg:max-w-[780px] rounded-t-[30px] lg:rounded-[30px] ultra-solid-panel border text-[#0F1E36] dark:text-[#EAF2FF] shadow-xl max-h-[86dvh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
+          <div className="relative z-10 w-full lg:max-w-[780px] rounded-t-[30px] lg:rounded-[30px] ultra-solid-panel border text-[#0F1E36] dark:text-[#EAF2FF] shadow-none max-h-[86dvh] flex flex-col overflow-hidden pb-[env(safe-area-inset-bottom)]">
             {/* Sheet Header */}
             <div className="px-4 sm:px-5 pt-2.5 pb-3 shrink-0 space-y-2.5 border-b border-white/60 dark:border-white/10">
               <div className="w-10 h-1 rounded-full bg-[#415572]/35 dark:bg-[#B4C8E6]/40 mx-auto lg:hidden" />
@@ -1550,10 +1550,10 @@ export default function App() {
                       key={action.id}
                       type="button"
                       onClick={action.onClick}
-                      className={`relative rounded-full p-2.5 pr-3.5 flex items-center gap-2.5 text-left cursor-pointer group transition-colors ${
+                      className={`relative rounded-2xl p-2.5 pr-3.5 flex items-center gap-2.5 text-left cursor-pointer group transition-colors active:scale-[0.98] ${
                         action.featured || isCurrent
-                          ? 'bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A] border border-white/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.45)]'
-                          : 'hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF]'
+                          ? 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#D3E3FD] text-white dark:text-[#062E6F]'
+                          : 'hyper-capsule-glass text-[#0D1B2A] dark:text-[#E2EBFA]'
                       }`}
                     >
                       <span
@@ -1816,7 +1816,7 @@ export default function App() {
                       setFabMenuOpen(false);
                       navigateToTab(action.id);
                     }}
-                    className={`rounded-full h-11 px-4 flex items-center gap-2.5 text-xs font-extrabold cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_8px_20px_-6px_rgba(11,87,208,0.22)] border border-white/70 dark:border-[#A8C7FA]/25 ${action.cls}`}
+                    className={`rounded-2xl h-11 px-4 flex items-center gap-2.5 text-xs font-extrabold cursor-pointer border border-[#C4D1E6] dark:border-[#2E4163] ${action.cls}`}
                   >
                     <ActionIcon className="w-4 h-4 shrink-0" />
                     <span>{action.label}</span>
@@ -1833,9 +1833,9 @@ export default function App() {
             aria-haspopup="menu"
             aria-label={fabMenuOpen ? 'Hızlı işlemler menüsünü kapat' : 'Hızlı işlemler menüsünü aç'}
             title="Hızlı İşlemler"
-            className={`w-14 h-14 rounded-full flex items-center justify-center cursor-pointer border border-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.58),0_10px_24px_-6px_rgba(11,87,208,0.34)] transition-all duration-200 ${
+            className={`w-14 h-14 rounded-[20px] flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-[0.94] ${
               fabMenuOpen
-                ? 'bg-[#0842A0] hover:bg-[#3E2973] dark:bg-[#D3E3FD] dark:hover:bg-[#F4EBFF] text-white dark:text-[#041E49]'
+                ? 'bg-[#0842A0] hover:bg-[#062E6F] dark:bg-[#D3E3FD] dark:hover:bg-[#E8F0FE] text-white dark:text-[#041E49]'
                 : 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#D3E3FD] text-white dark:text-[#041E49]'
             }`}
           >

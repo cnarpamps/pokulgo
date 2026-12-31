@@ -235,14 +235,14 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
       {/* Mode Switcher */}
       <div className="rounded-[28px] soft-glass-card p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1">
-          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-600 dark:text-violet-400">
+          <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#0B57D0] dark:text-[#A8C7FA]">
             <Swords className="w-4 h-4" />
             <span>{gradeLabel} · Arkadaşla Bilgi Düellosu</span>
           </div>
-          <h2 className="text-xl font-bold text-slate-900 dark:text-white">
+          <h2 className="text-xl font-bold text-[#0D1B2A] dark:text-white">
             Anlık 5–10 Soruluk Maarif Düellosu
           </h2>
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+          <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
             İster oda koduyla arkadaşını canlı davet et, ister aynı ekranda 2 kişilik yarış! Düello sonunda PDF rapor al.
           </p>
         </div>
@@ -254,7 +254,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
             className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
               duelMode === 'online'
                 ? 'bg-[#0D84FF] text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <Wifi className="w-3.5 h-3.5" />
@@ -266,7 +266,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
             className={`px-4 py-2 rounded-full text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors ${
               duelMode === 'local'
                 ? 'bg-orange-500 text-white shadow-sm'
-                : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
+                : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white'
             }`}
           >
             <Users className="w-3.5 h-3.5" />
@@ -280,13 +280,13 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
         <div className="rounded-[28px] soft-glass-card p-5 space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block mb-1.5">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block mb-1.5">
                 Maarif Ders / Konu Seçimi
               </label>
               <select
                 value={selectedSubject}
                 onChange={(e) => setSelectedSubject(e.target.value as any)}
-                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               >
                 <option value="Karma">Tüm Dersler (Karma Maarif)</option>
                 {availableSubjects.map((s) => (
@@ -296,7 +296,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
             </div>
 
             <div>
-              <label className="text-xs font-bold text-slate-700 dark:text-slate-200 block mb-1.5">
+              <label className="text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] block mb-1.5">
                 Soru Sayısı
               </label>
               <div className="grid grid-cols-2 gap-2">
@@ -308,7 +308,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                     className={`py-2.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
                       questionCount === cnt
                         ? 'bg-[#0D84FF] text-white border-[#0D84FF] shadow-sm'
-                        : 'soft-glass-sub text-slate-600 dark:text-slate-300 hover:border-sky-300'
+                        : 'soft-glass-sub text-[#445369] dark:text-[#B4C8E6] hover:border-sky-300'
                     }`}
                   >
                     {cnt} Soruluk Düello
@@ -334,7 +334,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
               {/* Create Room Card */}
               <div className="rounded-[28px] soft-glass-card p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-lg font-bold text-[#0D1B2A] dark:text-white">
                     Yeni Düello Odası Kur
                   </h3>
                   <span
@@ -349,21 +349,21 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                 </div>
 
                 <div>
-                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
+                  <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                     Yarışmacı Adın
                   </label>
                   <input
                     type="text"
                     value={playerName}
                     onChange={(e) => setPlayerName(e.target.value)}
-                    className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                    className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
                   />
                 </div>
 
                 <button
                   type="button"
                   onClick={handleCreateWsRoom}
-                  className="w-full py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer shadow-md transition-colors"
+                  className="w-full py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center justify-center gap-2 cursor-pointer shadow-none transition-colors"
                 >
                   <Swords className="w-4 h-4" />
                   <span>Oda Oluştur ve Kod Al ({questionCount} Soru)</span>
@@ -373,7 +373,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
               {/* Join Room by Code + Open Lobby */}
               <div className="rounded-[28px] soft-glass-card p-6 space-y-4">
                 <div className="flex items-center justify-between">
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+                  <h3 className="text-lg font-bold text-[#0D1B2A] dark:text-white">
                     Oda Koduyla Katıl
                   </h3>
                   <button
@@ -393,20 +393,20 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                     onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
                     placeholder="6 Haneli Kod (ör. A7K9M2)"
                     maxLength={8}
-                    className="flex-1 rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                    className="flex-1 rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
                   />
                   <button
                     type="button"
                     onClick={() => handleJoinWsRoom(joinCodeInput)}
-                    className="px-5 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold cursor-pointer shrink-0 shadow-sm transition-colors"
+                    className="px-5 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs font-bold cursor-pointer shrink-0 shadow-sm transition-colors"
                   >
                     Katıl
                   </button>
                 </div>
 
                 {openRooms.length > 0 && (
-                  <div className="space-y-2 pt-2 border-t border-slate-200 dark:border-[#26354E]">
-                    <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">
+                  <div className="space-y-2 pt-2 border-t border-[#C4D1E6] dark:border-[#26354E]">
+                    <span className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block">
                       {gradeLabel} Açık Odalar:
                     </span>
                     {openRooms.map((r) => (
@@ -415,10 +415,10 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                         className="rounded-2xl soft-glass-sub px-3.5 py-2.5 flex items-center justify-between text-xs"
                       >
                         <div>
-                          <span className="font-bold text-slate-900 dark:text-white">
+                          <span className="font-bold text-[#0D1B2A] dark:text-white">
                             {r.hostName}
                           </span>{' '}
-                          <span className="text-slate-500 dark:text-slate-400 font-medium">
+                          <span className="text-[#5A6D88] dark:text-[#9FB0CC] font-medium">
                             · {r.subject} ({r.questionCount} Soru)
                           </span>
                         </div>
@@ -470,7 +470,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                       className={`rounded-3xl p-4 border text-xs font-bold ${
                         p
                           ? 'bg-emerald-100 dark:bg-[#133227] border-emerald-300 dark:border-emerald-700 text-emerald-700 dark:text-emerald-400'
-                          : 'soft-glass-sub border-dashed text-slate-500 dark:text-slate-400'
+                          : 'soft-glass-sub border-dashed text-[#5A6D88] dark:text-[#9FB0CC]'
                       }`}
                     >
                       {p ? `${p.name} (Hazır)` : '2. Oyuncu Bekleniyor...'}
@@ -484,7 +484,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                   type="button"
                   disabled={roomState.players.length < 2}
                   onClick={() => sendWs({ type: 'duel:start' })}
-                  className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-md transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-none transition-colors"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>
@@ -497,7 +497,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setRoomState(null)}
-                  className="px-5 py-2.5 rounded-full soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-[#26354E] text-xs font-bold cursor-pointer transition-colors"
+                  className="px-5 py-2.5 rounded-full soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] text-xs font-bold cursor-pointer transition-colors"
                 >
                   Odadan Çık
                 </button>
@@ -519,10 +519,10 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                     }`}
                   >
                     <div>
-                      <span className="font-bold text-slate-900 dark:text-white block">
+                      <span className="font-bold text-[#0D1B2A] dark:text-white block">
                         {p.name} {p.playerId === myPlayerId ? '(Sen)' : ''}
                       </span>
-                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                      <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                         {p.answeredCurrent ? 'Yanıtladı' : 'Düşünüyor...'}
                       </span>
                     </div>
@@ -533,7 +533,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                 ))}
               </div>
 
-              <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-between text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                 <span>
                   {roomState.currentQuestion.subject} · {roomState.currentQuestion.topicName}
                 </span>
@@ -543,7 +543,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                 </span>
               </div>
 
-              <h3 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
+              <h3 className="text-base sm:text-xl font-bold text-[#0D1B2A] dark:text-white leading-relaxed">
                 {roomState.currentQuestion.prompt}
               </h3>
 
@@ -565,7 +565,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                           ? 'bg-rose-100 dark:bg-[#3A1624] border-rose-500 text-rose-600 dark:text-rose-400'
                           : isPicked
                           ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF] text-[#0D84FF] dark:text-sky-400'
-                          : 'soft-glass-sub text-slate-800 dark:text-slate-100 hover:border-[#0D84FF]'
+                          : 'soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
                       }`}
                     >
                       {opt}
@@ -586,7 +586,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
           {roomState && roomState.status === 'FINISHED' && (
             <div className="rounded-[30px] soft-glass-card p-7 text-center space-y-5">
               <Trophy className="w-12 h-12 text-amber-500 mx-auto" />
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-2xl font-bold text-[#0D1B2A] dark:text-white">
                 Bilgi Düellosu Tamamlandı!
               </h3>
 
@@ -602,13 +602,13 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                           : 'soft-glass-sub'
                       }`}
                     >
-                      <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                      <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">
                         {i === 0 ? '1. Kazanan' : `${i + 1}. Sıra`} · {p.name}
                       </span>
                       <span className="text-2xl font-bold text-[#0D84FF] dark:text-sky-400 tabular-nums block mt-1">
                         {p.score} Puan
                       </span>
-                      <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                      <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                         {p.correctCount}/{roomState.totalQuestions} Doğru
                       </span>
                     </div>
@@ -635,7 +635,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                       setExportingPdf(false);
                     }
                   }}
-                  className="px-6 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-sm transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-sm transition-colors"
                 >
                   <FileText className="w-4 h-4" />
                   <span>{exportingPdf ? 'Hazırlanıyor...' : 'Düello Raporu İndir (PDF)'}</span>
@@ -643,7 +643,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setRoomState(null)}
-                  className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold cursor-pointer shadow-md transition-colors"
+                  className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold cursor-pointer shadow-none transition-colors"
                 >
                   Yeni Düello
                 </button>
@@ -658,30 +658,30 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
         <div className="space-y-5">
           {localPhase === 'SETUP' && (
             <div className="rounded-[28px] soft-glass-card p-6 space-y-4">
-              <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+              <h3 className="text-lg font-bold text-[#0D1B2A] dark:text-white">
                 Aynı Ekranda 2 Kişilik Yarışma
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
+                  <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                     1. Oyuncu Adı
                   </label>
                   <input
                     type="text"
                     value={p1Name}
                     onChange={(e) => setP1Name(e.target.value)}
-                    className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                    className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-1">
+                  <label className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] block mb-1">
                     2. Oyuncu Adı
                   </label>
                   <input
                     type="text"
                     value={p2Name}
                     onChange={(e) => setP2Name(e.target.value)}
-                    className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-orange-500"
+                    className="w-full rounded-full soft-glass-sub px-4 py-2.5 text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-orange-500"
                   />
                 </div>
               </div>
@@ -707,7 +707,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                       : 'soft-glass-sub'
                   }`}
                 >
-                  <span className="font-bold text-slate-900 dark:text-white">
+                  <span className="font-bold text-[#0D1B2A] dark:text-white">
                     {p1Name} {localTurn === 1 ? '(Sıra Sende)' : ''}
                   </span>
                   <span className="font-bold text-[#0D84FF] dark:text-sky-400 tabular-nums">{localScores.p1} Puan</span>
@@ -719,14 +719,14 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                       : 'soft-glass-sub'
                   }`}
                 >
-                  <span className="font-bold text-slate-900 dark:text-white">
+                  <span className="font-bold text-[#0D1B2A] dark:text-white">
                     {p2Name} {localTurn === 2 ? '(Sıra Sende)' : ''}
                   </span>
                   <span className="font-bold text-orange-600 dark:text-orange-400 tabular-nums">{localScores.p2} Puan</span>
                 </div>
               </div>
 
-              <div className="flex items-center justify-between text-xs font-bold text-slate-500 dark:text-slate-400">
+              <div className="flex items-center justify-between text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                 <span>
                   {localQuestions[localIdx].subject} · {localQuestions[localIdx].topicName}
                 </span>
@@ -735,7 +735,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                 </span>
               </div>
 
-              <h3 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white leading-relaxed">
+              <h3 className="text-base sm:text-xl font-bold text-[#0D1B2A] dark:text-white leading-relaxed">
                 {localQuestions[localIdx].prompt}
               </h3>
 
@@ -757,7 +757,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                             : isPicked
                             ? 'bg-rose-100 dark:bg-[#3A1624] border-rose-500 text-rose-600 dark:text-rose-400'
                             : 'soft-glass-sub text-slate-400 dark:text-slate-500'
-                          : 'soft-glass-sub text-slate-800 dark:text-slate-100 hover:border-[#0D84FF]'
+                          : 'soft-glass-sub text-[#16263D] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
                       }`}
                     >
                       {opt}
@@ -768,7 +768,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
 
               {localPicked !== null && (
                 <div className="rounded-3xl soft-glass-sub p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div className="flex items-start gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
+                  <div className="flex items-start gap-2 text-xs font-medium text-[#283B54] dark:text-[#E2EBFA]">
                     {localPicked === localQuestions[localIdx].correctIndex ? (
                       <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" />
                     ) : (
@@ -792,7 +792,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
           {localPhase === 'FINISHED' && (
             <div className="rounded-[30px] soft-glass-card p-7 text-center space-y-5">
               <Trophy className="w-12 h-12 text-amber-500 mx-auto" />
-              <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+              <h3 className="text-2xl font-bold text-[#0D1B2A] dark:text-white">
                 {localScores.p1 === localScores.p2
                   ? 'Berabere! İki Şampiyon!'
                   : localScores.p1 > localScores.p2
@@ -802,14 +802,14 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
 
               <div className="grid grid-cols-2 gap-4 max-w-md mx-auto">
                 <div className="rounded-3xl bg-sky-100 dark:bg-[#1D2A42] p-4 border border-sky-200 dark:border-[#2D4060]">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white block">{p1Name}</span>
+                  <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">{p1Name}</span>
                   <span className="text-2xl font-bold text-[#0D84FF] dark:text-sky-400 tabular-nums">{localScores.p1}</span>
-                  <span className="text-[11px] font-medium block text-slate-500 dark:text-slate-400">{localScores.p1Correct} Doğru</span>
+                  <span className="text-[11px] font-medium block text-[#5A6D88] dark:text-[#9FB0CC]">{localScores.p1Correct} Doğru</span>
                 </div>
                 <div className="rounded-3xl bg-orange-100 dark:bg-[#2E1E12] p-4 border border-orange-200 dark:border-orange-700">
-                  <span className="text-xs font-bold text-slate-900 dark:text-white block">{p2Name}</span>
+                  <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">{p2Name}</span>
                   <span className="text-2xl font-bold text-orange-600 dark:text-orange-400 tabular-nums">{localScores.p2}</span>
-                  <span className="text-[11px] font-medium block text-slate-500 dark:text-slate-400">{localScores.p2Correct} Doğru</span>
+                  <span className="text-[11px] font-medium block text-[#5A6D88] dark:text-[#9FB0CC]">{localScores.p2Correct} Doğru</span>
                 </div>
               </div>
 
@@ -839,7 +839,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                       setExportingPdf(false);
                     }
                   }}
-                  className="px-6 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-sm transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer shadow-sm transition-colors"
                 >
                   <FileText className="w-4 h-4" />
                   <span>{exportingPdf ? 'Hazırlanıyor...' : 'Düello Raporu İndir (PDF)'}</span>
@@ -847,7 +847,7 @@ export const DuelArenaPanel: React.FC<DuelArenaPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => setLocalPhase('SETUP')}
-                  className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+                  className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-none transition-colors"
                 >
                   <RotateCcw className="w-4 h-4" />
                   <span>Tekrar Yarış</span>

@@ -8,7 +8,7 @@ interface M3WavyLinearProgressProps {
   activeColor?: string;
   /** Track color for remaining track */
   trackColor?: string;
-  /** Unused legacy prop kept for API compatibility */
+  /** Wave amplitude in SVG units (default 2.6 for genuine M3 Expressive wave) */
   amplitude?: number;
   /** Optional className for wrapper */
   className?: string;
@@ -17,18 +17,49 @@ interface M3WavyLinearProgressProps {
 }
 
 /**
- * Material 3 Expressive Linear Progress Indicator
+ * Material 3 Expressive Wavy Linear Progress Indicator
+ * Smooth sine-wave active stroke + flat tonal track + crisp endpoint stop dot.
  */
 export const M3WavyLinearProgress: React.FC<M3WavyLinearProgressProps> = ({
   percent,
   activeColor,
   trackColor,
+  amplitude = 2.6,
   className = '',
   completed = false,
 }) => {
   const clamped = Math.max(0, Math.min(100, Number.isFinite(percent) ? percent : 0));
-  const fillBg =
+  const strokeActive =
     activeColor || (completed ? '#0B57D0' : 'var(--md-sys-color-primary, #0B57D0)');
+  const strokeTrack = trackColor || 'var(--md-sys-color-surface-container-highest, #D0DFF7)';
+
+  const width = 200;
+  const cy = 6;
+  const activeEnd = (clamped / 100) * width;
+  const gap = clamped > 0 && clamped < 100 ? 6 : 0;
+  const effectiveAmp = clamped >= 100 ? 0 : amplitude;
+
+  // Build smooth sine wave path from 2 to activeEnd
+  let wavePath = '';
+  if (clamped > 0) {
+    const startX = 2;
+    const endX = Math.max(startX, activeEnd - 2);
+    const span = endX - startX;
+    const step = 2;
+    const freq = (Math.PI * 2) / 26;
+    const pts: string[] = [];
+    for (let x = startX; x <= endX; x += step) {
+      const y = cy + effectiveAmp * Math.sin((x - startX) * freq);
+      pts.push(`${x === startX ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(2)}`);
+    }
+    if (span > 0) {
+      const endY = cy + effectiveAmp * Math.sin(span * freq);
+      pts.push(`L ${endX.toFixed(1)} ${endY.toFixed(2)}`);
+    }
+    wavePath = pts.join(' ');
+  }
+
+  const trackStart = Math.min(width - 2, activeEnd + gap);
 
   return (
     <div
@@ -38,18 +69,37 @@ export const M3WavyLinearProgress: React.FC<M3WavyLinearProgressProps> = ({
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div
-        className="w-full h-2.5 rounded-full overflow-hidden bg-[#DCE7FA] dark:bg-[#243452]"
-        style={trackColor ? { backgroundColor: trackColor } : undefined}
+      <svg
+        viewBox={`0 0 ${width} 12`}
+        preserveAspectRatio="none"
+        className="w-full h-3 overflow-visible"
+        aria-hidden="true"
       >
-        <div
-          className="h-full rounded-full transition-[width] duration-300 ease-out"
-          style={{
-            width: `${clamped}%`,
-            backgroundColor: fillBg,
-          }}
-        />
-      </div>
+        {trackStart < width - 2 && (
+          <line
+            x1={trackStart}
+            y1={cy}
+            x2={width - 2}
+            y2={cy}
+            stroke={strokeTrack}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+        )}
+        {wavePath && (
+          <path
+            d={wavePath}
+            fill="none"
+            stroke={strokeActive}
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        )}
+        {clamped < 100 && (
+          <circle cx={width - 2} cy={cy} r="2.2" fill={strokeActive} />
+        )}
+      </svg>
     </div>
   );
 };
@@ -61,15 +111,16 @@ interface M3WavyCircularProgressProps {
   activeColor?: string;
   trackColor?: string;
   strokeWidth?: number;
-  /** Legacy prop kept for API compatibility */
+  /** Wave count around full circumference */
   waves?: number;
-  /** Legacy prop kept for API compatibility */
+  /** Wave amplitude in viewBox units */
   amplitude?: number;
   children?: React.ReactNode;
 }
 
 /**
- * Material 3 Expressive Circular Progress Ring
+ * Material 3 Expressive Wavy Circular Progress Ring
+ * Crisp tonal track with expressive sinusoidal active arc.
  */
 export const M3WavyCircularProgress: React.FC<M3WavyCircularProgressProps> = ({
   percent,
@@ -77,15 +128,31 @@ export const M3WavyCircularProgress: React.FC<M3WavyCircularProgressProps> = ({
   activeColor,
   trackColor,
   strokeWidth = 9,
+  waves = 12,
+  amplitude = 3.2,
   children,
 }) => {
   const clamped = Math.max(0, Math.min(100, Number.isFinite(percent) ? percent : 0));
   const cx = 100;
   const cy = 100;
   const radius = 80;
-  const circumference = 2 * Math.PI * radius;
-  const dashOffset = circumference * (1 - clamped / 100);
   const strokeActive = activeColor || 'var(--md-sys-color-primary, #0B57D0)';
+
+  const arcLen = (clamped / 100) * Math.PI * 2;
+  const effAmp = clamped >= 100 || clamped <= 0 ? 0 : amplitude;
+  let waveArcPath = '';
+  if (clamped > 0) {
+    const steps = Math.max(12, Math.round((clamped / 100) * 180));
+    const parts: string[] = [];
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * arcLen;
+      const r = radius + effAmp * Math.sin(waves * t);
+      const x = cx + r * Math.cos(t);
+      const y = cy + r * Math.sin(t);
+      parts.push(`${i === 0 ? 'M' : 'L'} ${x.toFixed(2)} ${y.toFixed(2)}`);
+    }
+    waveArcPath = parts.join(' ');
+  }
 
   return (
     <div className={`relative inline-flex items-center justify-center ${sizeClass}`}>
@@ -96,21 +163,17 @@ export const M3WavyCircularProgress: React.FC<M3WavyCircularProgressProps> = ({
           r={radius}
           fill="none"
           stroke={trackColor}
-          className={trackColor ? undefined : 'stroke-[#DCE7FA] dark:stroke-[#243452]'}
+          className={trackColor ? undefined : 'stroke-[#D0DFF7] dark:stroke-[#243452]'}
           strokeWidth={strokeWidth}
         />
-        {clamped > 0 && (
-          <circle
-            cx={cx}
-            cy={cy}
-            r={radius}
+        {waveArcPath && (
+          <path
+            d={waveArcPath}
             fill="none"
             stroke={strokeActive}
             strokeWidth={strokeWidth}
             strokeLinecap="round"
-            strokeDasharray={circumference}
-            strokeDashoffset={dashOffset}
-            className="transition-[stroke-dashoffset] duration-300 ease-out"
+            strokeLinejoin="round"
           />
         )}
       </svg>
@@ -223,11 +286,11 @@ export const M3SplitButton: React.FC<M3SplitButtonProps> = ({
 
   return (
     <div ref={wrapRef} className={`relative inline-flex ${className}`}>
-      <div className="inline-flex items-stretch rounded-2xl overflow-hidden">
+      <div className="inline-flex items-stretch gap-[2px] rounded-2xl overflow-hidden">
         <button
           type="button"
           onClick={onPrimaryClick}
-          className={`h-10 pl-4 pr-3 inline-flex items-center gap-1.5 text-xs font-extrabold cursor-pointer transition-colors ${colorClass}`}
+          className={`h-10 pl-4 pr-3.5 rounded-l-2xl rounded-r-md inline-flex items-center gap-1.5 text-xs font-extrabold cursor-pointer transition-[background-color,transform] duration-150 active:scale-[0.97] ${colorClass}`}
         >
           {icon}
           <span>{label}</span>
@@ -239,7 +302,7 @@ export const M3SplitButton: React.FC<M3SplitButtonProps> = ({
           aria-expanded={open}
           aria-label={menuLabel}
           onClick={() => setOpen((prev) => !prev)}
-          className={`w-9 h-10 inline-flex items-center justify-center cursor-pointer border-l border-black/15 dark:border-white/15 transition-colors ${colorClass}`}
+          className={`w-9 h-10 rounded-r-2xl rounded-l-md inline-flex items-center justify-center cursor-pointer transition-[background-color,transform] duration-150 active:scale-[0.95] ${colorClass}`}
         >
           <ChevronDown
             className={`w-4 h-4 transition-transform duration-200 ${open ? 'rotate-180' : ''}`}
@@ -263,7 +326,7 @@ export const M3SplitButton: React.FC<M3SplitButtonProps> = ({
                 setOpen(false);
                 item.onSelect();
               }}
-              className="w-full px-3 py-2.5 rounded-xl text-left flex items-center gap-2.5 hover:bg-[#E3ECFF] dark:hover:bg-[#243452] text-[#0D1B2A] dark:text-[#E2EBFA] cursor-pointer transition-colors"
+              className="w-full px-3 py-2.5 rounded-xl text-left flex items-center gap-2.5 hover:bg-[#DCE7FA] dark:hover:bg-[#243452] text-[#0D1B2A] dark:text-[#E2EBFA] cursor-pointer transition-colors"
             >
               {item.icon && (
                 <span className="w-8 h-8 rounded-xl bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#D3E3FD] flex items-center justify-center shrink-0">
@@ -310,9 +373,9 @@ export const M3ExpressiveLoader: React.FC<M3ExpressiveLoaderProps> = ({
       aria-live="polite"
     >
       <span
-        className={`relative inline-flex items-center justify-center rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] p-1.5 ${outerSize}`}
+        className={`relative inline-flex items-center justify-center rounded-2xl bg-[#D3E3FD] dark:bg-[#0842A0] p-2 ${outerSize}`}
       >
-        <span className="w-full h-full rounded-full border-2 border-[#0B57D0]/25 dark:border-[#A8C7FA]/25 border-t-[#0B57D0] dark:border-t-[#A8C7FA] animate-spin" />
+        <span className="w-full h-full rounded-full border-[3px] border-[#0B57D0]/20 dark:border-[#A8C7FA]/25 border-t-[#0B57D0] dark:border-t-[#A8C7FA] animate-spin" />
       </span>
       {label && (
         <span className="text-xs font-extrabold text-[#445369] dark:text-[#9FB0CC]">

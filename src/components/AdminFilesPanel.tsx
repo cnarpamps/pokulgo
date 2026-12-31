@@ -683,7 +683,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
   });
 
   return (
-    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5 sm:space-y-6 text-slate-900 dark:text-slate-100">
+    <div className="max-w-6xl mx-auto px-3 sm:px-6 py-5 sm:py-8 space-y-5 sm:space-y-6 text-[#0D1B2A] dark:text-[#E2EBFA]">
       {/* Admin Workspace Switcher Bar */}
       {isAdmin ? (
         <div className="soft-glass-card rounded-[28px] p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -693,8 +693,8 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               onClick={() => setAdminTab('members')}
               className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
                 adminTab === 'members'
-                  ? 'bg-[#0D84FF] text-white shadow-md'
-                  : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-[#0D84FF]'
+                  ? 'bg-[#0D84FF] text-white shadow-none'
+                  : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
               }`}
             >
               <Users className="w-4 h-4" />
@@ -715,8 +715,8 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               onClick={() => setAdminTab('files')}
               className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
                 adminTab === 'files'
-                  ? 'bg-[#0D84FF] text-white shadow-md'
-                  : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-[#0D84FF]'
+                  ? 'bg-[#0D84FF] text-white shadow-none'
+                  : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
               }`}
             >
               <FolderOpen className="w-4 h-4" />
@@ -737,8 +737,8 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               onClick={() => setAdminTab('overview')}
               className={`px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center gap-2 transition-colors cursor-pointer ${
                 adminTab === 'overview'
-                  ? 'bg-[#0D84FF] text-white shadow-md'
-                  : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-[#0D84FF]'
+                  ? 'bg-[#0D84FF] text-white shadow-none'
+                  : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
               }`}
             >
               <LayoutGrid className="w-4 h-4" />
@@ -752,7 +752,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenAccountSecurity('password')}
-                  className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs inline-flex items-center gap-1.5 font-bold cursor-pointer transition-colors"
+                  className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs inline-flex items-center gap-1.5 font-bold cursor-pointer transition-colors"
                 >
                   <KeyRound className="w-3.5 h-3.5 text-[#0D84FF]" />
                   <span>Şifrem</span>
@@ -774,7 +774,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               <button
                 type="button"
                 onClick={onToggleDarkMode}
-                className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs inline-flex items-center gap-1.5 font-bold cursor-pointer transition-colors"
+                className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs inline-flex items-center gap-1.5 font-bold cursor-pointer transition-colors"
               >
                 {isDarkMode ? (
                   <Sun className="w-3.5 h-3.5 text-amber-400" />
@@ -801,14 +801,14 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
           <div className="soft-glass-card rounded-[30px] p-5 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-6">
             <div className="space-y-2.5">
               <div className="flex flex-wrap items-center gap-2.5 text-xs font-bold">
-                <div className="px-4 h-9 rounded-full bg-[#0D84FF] shadow-md text-white flex items-center justify-center shrink-0 whitespace-nowrap">
+                <div className="px-4 h-9 rounded-full bg-[#0D84FF] shadow-none text-white flex items-center justify-center shrink-0 whitespace-nowrap">
                   <span className="text-xs sm:text-sm font-bold tracking-tight">Super okulGO</span>
                 </div>
                 <span className="px-3.5 py-1.5 rounded-full bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-[#0D84FF] dark:text-sky-300 inline-flex items-center gap-1.5">
                   <FolderOpen className="w-3.5 h-3.5" />
                   <span>Super okulGO Kaynak Merkezi</span>
                 </span>
-                <span className="text-slate-600 dark:text-slate-300">
+                <span className="text-[#445369] dark:text-[#B4C8E6]">
                   {isTeacher
                     ? 'Öğretmen Yükleme Yetkisi Aktif'
                     : isPro
@@ -816,10 +816,10 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                     : 'Öğrenci Görünümü'}
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-2xl sm:text-3xl font-bold text-[#0D1B2A] dark:text-white tracking-tight">
                 Super okulGO Paneli &amp; Ders Kaynakları
               </h1>
-              <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 max-w-2xl">
+              <p className="text-xs sm:text-sm font-medium text-[#445369] dark:text-[#B4C8E6] max-w-2xl">
                 Öğretmenler, okulGO Pro ve Super okulGO üyeleri okul ders programlarını, PDF çalışma föylerini, ödev ve ders notlarını yükleyebilir; öğrenciler bu kaynakları indirip çalışma programlarında kullanabilir.
               </p>
             </div>
@@ -830,7 +830,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                   <button
                     type="button"
                     onClick={() => onOpenAccountSecurity('password')}
-                    className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs flex items-center gap-2 font-bold cursor-pointer transition-colors"
+                    className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs flex items-center gap-2 font-bold cursor-pointer transition-colors"
                   >
                     <KeyRound className="w-4 h-4 text-[#0D84FF]" />
                     <span>Şifre Değiştir</span>
@@ -851,7 +851,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                 <button
                   type="button"
                   onClick={onToggleDarkMode}
-                  className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs flex items-center gap-2 font-bold cursor-pointer transition-colors"
+                  className="px-4 py-2.5 rounded-full soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs flex items-center gap-2 font-bold cursor-pointer transition-colors"
                 >
                   {isDarkMode ? (
                     <Sun className="w-4 h-4 text-amber-400" />
@@ -885,10 +885,10 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
           ref={usersSectionRef}
           className="scroll-mt-24 soft-glass-card rounded-[30px] p-5 sm:p-7 space-y-5"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-[#26354E] pb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#C4D1E6]/80 dark:border-[#26354E] pb-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2.5">
-                <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                <h1 className="text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight">
                   Üye Yönetim Merkezi
                 </h1>
                 <span
@@ -929,7 +929,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                   </button>
                 )}
               </div>
-              <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+              <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                 Yeni kayıt olan, Google veya e-posta ile giriş yapan tüm üyeler WebSocket + Bulut akışı üzerinden saniyesinde ekrana düşer.
               </p>
             </div>
@@ -939,7 +939,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                 type="button"
                 onClick={() => fetchManagedUsers(false)}
                 disabled={loadingUsers}
-                className="px-3.5 py-2.5 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-3.5 py-2.5 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <RefreshCw
                   className={`w-3.5 h-3.5 text-[#0D84FF] ${loadingUsers ? 'animate-spin' : ''}`}
@@ -950,7 +950,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setShowAddMemberModal(true)}
-                className="px-4 py-2.5 rounded-2xl bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-4 py-2.5 rounded-2xl bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <UserPlus className="w-4 h-4" />
                 <span>Yeni Üye Ekle</span>
@@ -967,7 +967,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setLiveArrivalNotice(null)}
-                className="p-1 text-slate-500 hover:text-slate-800 dark:hover:text-white cursor-pointer"
+                className="p-1 text-[#5A6D88] hover:text-slate-800 dark:hover:text-white cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" />
               </button>
@@ -1015,13 +1015,13 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               value={grantEmail}
               onChange={(e) => setGrantEmail(e.target.value)}
               placeholder="Hızlı yetki ver: Kayıtlı üye e-posta adresi..."
-              className="flex-1 px-4 py-2 text-xs sm:text-sm font-medium soft-glass-sub rounded-2xl focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400 masked-email-input"
+              className="flex-1 px-4 py-2 text-xs sm:text-sm font-medium soft-glass-sub rounded-2xl focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400 masked-email-input"
             />
             <select
               value={grantTierChoice}
               onChange={(e) => setGrantTierChoice(e.target.value as 'pro' | 'plus' | 'ultra' | 'teacher')}
               aria-label="Verilecek paket"
-              className="px-3.5 py-2 text-xs sm:text-sm soft-glass-sub rounded-2xl focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white font-bold cursor-pointer"
+              className="px-3.5 py-2 text-xs sm:text-sm soft-glass-sub rounded-2xl focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white font-bold cursor-pointer"
             >
               <option value="pro">okulGO Pro (Sonsuz)</option>
               <option value="plus">okulGO Plus (Sonsuz)</option>
@@ -1039,7 +1039,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
           </form>
 
           {activeSessions.filter((s) => s.isGuest).length > 0 && (
-            <div className="px-3.5 py-2.5 rounded-2xl soft-glass-sub flex flex-wrap items-center gap-2 text-[11px] text-slate-700 dark:text-slate-200">
+            <div className="px-3.5 py-2.5 rounded-2xl soft-glass-sub flex flex-wrap items-center gap-2 text-[11px] text-[#283B54] dark:text-[#E2EBFA]">
               <span className="font-bold inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-[#0D84FF] animate-pulse" />
                 <span>Aktif Misafir Oturumları:</span>
@@ -1088,16 +1088,16 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
           ref={uploadSectionRef}
           className="scroll-mt-24 soft-glass-card rounded-[30px] p-5 sm:p-8 space-y-5 sm:space-y-6"
         >
-          <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#26354E] pb-4">
+          <div className="flex items-center justify-between border-b border-[#C4D1E6] dark:border-[#26354E] pb-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] shadow-sm text-white flex items-center justify-center shrink-0">
                 <Upload className="w-5 h-5" />
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold text-[#0D1B2A] dark:text-white">
                   Yeni Dosya Yükle ({isTeacher ? 'Öğretmen / Kaynak Paneli' : 'Super okulGO Paneli'})
                 </h2>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   PDF, Görsel (PNG/JPG), Word, Excel, CSV, TXT veya JSON dosyaları yükleyebilirsiniz (Maks. 20 MB).
                 </p>
               </div>
@@ -1124,7 +1124,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
           <form onSubmit={handleUploadSubmit} className="space-y-6">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
               <div className="sm:col-span-2">
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                   Dosya Başlığı (Opsiyonel)
                 </label>
                 <input
@@ -1132,18 +1132,18 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="Örn: 7-A Sınıfı Güncel Haftalık Ders Programı"
-                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                   Kategori
                 </label>
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value)}
-                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white"
+                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white"
                 >
                   {CATEGORIES.filter((c) => c !== 'Tümü').map((cat) => (
                     <option key={cat} value={cat}>
@@ -1154,13 +1154,13 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                   Hedef Sınıf
                 </label>
                 <select
                   value={grade}
                   onChange={(e) => setGrade(e.target.value)}
-                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white"
+                  className="w-full px-4 py-2.5 text-xs sm:text-sm font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white"
                 >
                   {GRADES.filter((g) => g !== 'Tümü').map((g) => (
                     <option key={g} value={g}>
@@ -1172,7 +1172,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1.5">
+              <label className="block text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] mb-1.5">
                 Açıklama / Öğrenci Notu (Opsiyonel)
               </label>
               <input
@@ -1180,7 +1180,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 placeholder="Örn: 2026-2027 eğitim dönemi resmi okul ders programı ve çalışma föyü."
-                className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+                className="w-full px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400"
               />
             </div>
 
@@ -1194,17 +1194,17 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               className={`p-8 rounded-[28px] border-2 border-dashed transition-colors text-center space-y-3 ${
                 isDragging
                   ? 'border-[#0D84FF] bg-sky-100 dark:bg-[#1D2A42]'
-                  : 'border-slate-300 dark:border-[#2D4060] soft-glass-sub hover:border-[#0D84FF]'
+                  : 'border-[#A8BBD6] dark:border-[#2D4060] soft-glass-sub hover:border-[#0D84FF]'
               }`}
             >
               <div className="w-12 h-12 rounded-2xl bg-[#0D84FF] shadow-sm text-white flex items-center justify-center mx-auto">
                 <Upload className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm font-bold text-slate-900 dark:text-white">
+                <p className="text-sm font-bold text-[#0D1B2A] dark:text-white">
                   Dosyaları buraya sürükleyip bırakın veya bilgisayarınızdan seçin
                 </p>
-                <p className="text-xs font-medium text-slate-500 dark:text-slate-400 mt-1">
+                <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] mt-1">
                   Çoklu yükleme desteklenir · PDF, PNG, JPG, DOCX, XLSX, TXT, CSV, JSON (Maks. 20 MB)
                 </p>
               </div>
@@ -1214,13 +1214,13 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                 multiple
                 accept=".pdf,.png,.jpg,.jpeg,.webp,.txt,.csv,.json,.doc,.docx,.xls,.xlsx"
                 onChange={(e) => handleFileSelection(e.target.files)}
-                className="text-xs font-medium text-slate-500 dark:text-slate-400 file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#0D84FF] file:text-white hover:file:bg-[#006EE6] cursor-pointer"
+                className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] file:mr-3 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-[#0D84FF] file:text-white hover:file:bg-[#006EE6] cursor-pointer"
               />
             </div>
 
             {selectedFiles.length > 0 && (
               <div className="space-y-2">
-                <span className="text-xs font-bold text-slate-900 dark:text-white block">
+                <span className="text-xs font-bold text-[#0D1B2A] dark:text-white block">
                   Yüklenmeye Hazır Dosyalar ({selectedFiles.length})
                 </span>
                 <div className="divide-y divide-slate-200 dark:divide-[#26354E] rounded-3xl overflow-hidden soft-glass-sub">
@@ -1233,17 +1233,17 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                         <span className="w-8 h-8 rounded-2xl bg-[#0D84FF] flex items-center justify-center shrink-0">
                           {getFileIcon(f.type, f.name)}
                         </span>
-                        <span className="text-slate-900 dark:text-white font-bold truncate">
+                        <span className="text-[#0D1B2A] dark:text-white font-bold truncate">
                           {f.name}
                         </span>
-                        <span className="text-slate-500 dark:text-slate-400 font-medium shrink-0">
+                        <span className="text-[#5A6D88] dark:text-[#9FB0CC] font-medium shrink-0">
                           · {formatSize(f.size)}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => removeSelectedFile(idx)}
-                        className="p-1.5 rounded-full soft-glass-sub hover:bg-rose-100 dark:hover:bg-[#3A1624] text-slate-500 hover:text-rose-600 transition-colors cursor-pointer"
+                        className="p-1.5 rounded-full soft-glass-sub hover:bg-rose-100 dark:hover:bg-[#3A1624] text-[#5A6D88] hover:text-rose-600 transition-colors cursor-pointer"
                         title="Kaldır"
                       >
                         <X className="w-4 h-4" />
@@ -1258,7 +1258,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               <button
                 type="submit"
                 disabled={uploading || selectedFiles.length === 0}
-                className="rounded-full px-6 py-3 bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-md text-white text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                className="rounded-full px-6 py-3 bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-none text-white text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
                 {uploading ? (
                   <>
@@ -1282,15 +1282,15 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
         >
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-start gap-3.5">
-              <div className="px-4 h-11 rounded-full bg-[#0D84FF] shadow-md text-white flex items-center justify-center shrink-0 whitespace-nowrap">
+              <div className="px-4 h-11 rounded-full bg-[#0D84FF] shadow-none text-white flex items-center justify-center shrink-0 whitespace-nowrap">
                 <span className="text-xs sm:text-sm font-bold tracking-tight">Super okulGO</span>
               </div>
               <div>
-                <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                <h2 className="text-base font-bold text-[#0D1B2A] dark:text-white">
                   Super okulGO &amp; Pro Dosya Yükleme Yetkisi
                 </h2>
-                <p className="text-xs font-medium text-slate-600 dark:text-slate-300 mt-0.5">
-                  Dosya yükleyebilmek için <strong className="text-slate-900 dark:text-white">okulGO Pro</strong> veya <strong className="text-slate-900 dark:text-white">Super okulGO</strong> yetkisine sahip olmalısınız. Sağ üstteki <strong className="text-[#0D84FF] dark:text-sky-400">Super okulGO</strong> butonundan ya da aşağıdan Super okulGO kodunu girin, veya <strong className="text-slate-900 dark:text-white">Ligler sıralamasında 1. olarak</strong> 1 aylık Pro kazanın!
+                <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] mt-0.5">
+                  Dosya yükleyebilmek için <strong className="text-[#0D1B2A] dark:text-white">okulGO Pro</strong> veya <strong className="text-[#0D1B2A] dark:text-white">Super okulGO</strong> yetkisine sahip olmalısınız. Sağ üstteki <strong className="text-[#0D84FF] dark:text-sky-400">Super okulGO</strong> butonundan ya da aşağıdan Super okulGO kodunu girin, veya <strong className="text-[#0D1B2A] dark:text-white">Ligler sıralamasında 1. olarak</strong> 1 aylık Pro kazanın!
                 </p>
               </div>
             </div>
@@ -1298,7 +1298,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="px-5 py-2.5 text-xs font-bold bg-indigo-600 hover:bg-indigo-700 shadow-sm text-white rounded-full whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+                className="px-5 py-2.5 text-xs font-bold bg-[#0B57D0] hover:bg-[#0842A0] shadow-sm text-white rounded-full whitespace-nowrap shrink-0 cursor-pointer transition-colors"
               >
                 okulGO Plus&apos;lı Ol!
               </button>
@@ -1326,12 +1326,12 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               value={passcode}
               onChange={(e) => setPasscode(e.target.value)}
               placeholder="Super okulGO kodunu giriniz"
-              className="flex-1 px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+              className="flex-1 px-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400"
             />
             <button
               type="submit"
               disabled={unlockLoading}
-              className="rounded-full px-6 py-2.5 bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-md text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="rounded-full px-6 py-2.5 bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 shadow-none text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               {unlockLoading ? 'Doğrulanıyor...' : 'Super okulGO Yetkisini Aç'}
             </button>
@@ -1345,12 +1345,12 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
         ref={filesSectionRef}
         className="scroll-mt-24 soft-glass-card rounded-[30px] p-5 sm:p-8 space-y-6"
       >
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 dark:border-[#26354E] pb-4">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-[#C4D1E6] dark:border-[#26354E] pb-4">
           <div>
-            <h2 className="text-lg sm:text-xl font-bold text-slate-900 dark:text-white tracking-tight">
+            <h2 className="text-lg sm:text-xl font-bold text-[#0D1B2A] dark:text-white tracking-tight">
               Yüklenen Dosyalar &amp; Ders Kaynakları ({filteredFiles.length})
             </h2>
-            <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium mt-0.5">
+            <p className="text-xs sm:text-sm text-[#5A6D88] dark:text-[#9FB0CC] font-medium mt-0.5">
               Öğretmenler, Super okulGO yetkilileri ve Pro üyeler tarafından yüklenen tüm ders programları ve çalışma materyalleri.
             </p>
           </div>
@@ -1362,18 +1362,18 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                 <Calendar className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-xs font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                <div className="text-xs font-black text-[#0D1B2A] dark:text-white flex items-center gap-1.5">
                   <span>Robi 2027 Takvimi</span>
                   <span className="text-[9px] px-1.5 py-0.2 rounded-full bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] font-bold">PDF</span>
                 </div>
-                <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                <p className="text-[11px] text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                   Müfredat, Yazılı &amp; LGS Günleri
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => void exportOkulGo2027CalendarToPDF()}
-                className="px-4 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold rounded-xl shadow-md transition-all cursor-pointer hover:scale-105 active:scale-95 inline-flex items-center gap-1.5 shrink-0 ml-1"
+                className="px-4 py-2 bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold rounded-xl shadow-none transition-all cursor-pointer hover:scale-105 active:scale-95 inline-flex items-center gap-1.5 shrink-0 ml-1"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>İndir</span>
@@ -1387,7 +1387,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Dosya veya konu ara..."
-                className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+                className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm font-medium soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white placeholder:text-slate-400"
               />
             </div>
           </div>
@@ -1403,7 +1403,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                 className={`px-4 py-2 text-xs font-bold rounded-full transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   filterCategory === cat
                     ? 'bg-[#0D84FF] text-white shadow-sm'
-                    : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-[#26354E]'
+                    : 'text-[#445369] dark:text-[#B4C8E6] hover:text-slate-900 dark:hover:text-white hover:bg-[#DCE7FA] dark:hover:bg-[#26354E]'
                 }`}
               >
                 {cat}
@@ -1414,7 +1414,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
           <select
             value={filterGrade}
             onChange={(e) => setFilterGrade(e.target.value)}
-            className="px-4 py-2.5 text-xs font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white cursor-pointer"
+            className="px-4 py-2.5 text-xs font-bold soft-glass-sub rounded-full focus:border-[#0D84FF] focus:outline-none text-[#0D1B2A] dark:text-white cursor-pointer"
           >
             {GRADES.map((g) => (
               <option key={g} value={g}>
@@ -1426,7 +1426,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
 
         {/* File List */}
         {loadingFiles ? (
-          <div className="py-12 text-center text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400">
+          <div className="py-12 text-center text-xs sm:text-sm font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
             Dosyalar yükleniyor...
           </div>
         ) : filteredFiles.length === 0 ? (
@@ -1434,10 +1434,10 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
             <div className="w-12 h-12 rounded-2xl bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-[#0D84FF] dark:text-sky-300 flex items-center justify-center mx-auto">
               <FolderOpen className="w-6 h-6" />
             </div>
-            <p className="text-sm font-bold text-slate-900 dark:text-white">
+            <p className="text-sm font-bold text-[#0D1B2A] dark:text-white">
               Henüz yüklenmiş bir dosya bulunmuyor.
             </p>
-            <p className="text-xs font-medium text-slate-500 dark:text-slate-400 max-w-md mx-auto">
+            <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] max-w-md mx-auto">
               {isPro
                 ? 'Yukarıdaki yükleme alanından ders programı, ödev veya çalışma dosyaları yükleyebilirsiniz.'
                 : 'Öğretmenler, Super okulGO veya Pro kullanıcılar tarafından dosya yüklendiğinde burada görüntülenecektir.'}
@@ -1462,20 +1462,20 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
               return (
                 <div
                   key={file.id}
-                  className="p-4 sm:p-5 hover:bg-slate-100 dark:hover:bg-[#26354E] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="p-4 sm:p-5 hover:bg-[#DCE7FA] dark:hover:bg-[#26354E] transition-colors flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="flex items-start gap-3.5 min-w-0">
                     <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] shadow-sm flex items-center justify-center shrink-0 mt-0.5">
                       {getFileIcon(file.mimeType, file.originalName)}
                     </div>
                     <div className="space-y-1 min-w-0">
-                      <h3 className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                      <h3 className="text-sm font-bold text-[#0D1B2A] dark:text-white truncate">
                         {file.title}
                       </h3>
-                      <p className="text-xs font-medium text-slate-500 dark:text-slate-400 line-clamp-1">
+                      <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC] line-clamp-1">
                         {file.description}
                       </p>
-                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400 tabular-nums">
+                      <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] tabular-nums">
                         <span className="px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-300 font-bold">
                           {file.grade}
                         </span>
@@ -1511,7 +1511,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                       <button
                         type="button"
                         onClick={() => setPreviewFile(file)}
-                        className="px-4 py-2 soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-white text-xs font-bold rounded-full transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
+                        className="px-4 py-2 soft-glass-sub hover:border-[#0D84FF] text-[#16263D] dark:text-white text-xs font-bold rounded-full transition-colors flex items-center gap-1.5 whitespace-nowrap cursor-pointer"
                       >
                         <Eye className="w-3.5 h-3.5 text-[#0D84FF]" />
                         <span>Önizle</span>
@@ -1528,7 +1528,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                         <span>İndir</span>
                       </a>
                     ) : (
-                      <span className="px-4 py-2 bg-slate-200 dark:bg-[#1D2A42] text-slate-500 dark:text-slate-400 text-xs font-bold rounded-full flex items-center gap-1.5 whitespace-nowrap">
+                      <span className="px-4 py-2 bg-[#DCE7FA] dark:bg-[#1D2A42] text-[#5A6D88] dark:text-[#9FB0CC] text-xs font-bold rounded-full flex items-center gap-1.5 whitespace-nowrap">
                         <Download className="w-3.5 h-3.5" />
                         <span>Yerel Kayıt Yok</span>
                       </span>
@@ -1539,7 +1539,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                         type="button"
                         onClick={() => handleDeleteFile(file.id)}
                         title="Dosyayı Sil"
-                        className="p-2 soft-glass-sub hover:bg-rose-100 dark:hover:bg-[#3A1624] hover:border-rose-400 text-slate-500 hover:text-rose-600 rounded-full transition-colors cursor-pointer"
+                        className="p-2 soft-glass-sub hover:bg-rose-100 dark:hover:bg-[#3A1624] hover:border-rose-400 text-[#5A6D88] hover:text-rose-600 rounded-full transition-colors cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -1556,13 +1556,13 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
       {/* Preview Modal */}
       {previewFile && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950">
-          <div className="w-full max-w-4xl bg-white dark:bg-[#151F32] rounded-[32px] border border-slate-200 dark:border-[#26354E] shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-            <div className="px-6 py-4 border-b border-slate-200 dark:border-[#26354E] bg-slate-100 dark:bg-[#0F172A] flex items-center justify-between gap-4">
+          <div className="w-full max-w-4xl bg-white dark:bg-[#151F32] rounded-[32px] border border-[#C4D1E6] dark:border-[#26354E] shadow-none overflow-hidden flex flex-col max-h-[90vh]">
+            <div className="px-6 py-4 border-b border-[#C4D1E6] dark:border-[#26354E] bg-[#E8F0FE] dark:bg-[#0F172A] flex items-center justify-between gap-4">
               <div className="min-w-0">
-                <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                <h3 className="text-sm sm:text-base font-bold text-[#0D1B2A] dark:text-white truncate">
                   {previewFile.title}
                 </h3>
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                <span className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   {previewFile.originalName} · {formatSize(previewFile.size)}
                 </span>
               </div>
@@ -1579,32 +1579,32 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
                 )}
                 <button
                   onClick={() => setPreviewFile(null)}
-                  className="p-2 rounded-full soft-glass-sub text-slate-500 dark:text-slate-300 hover:text-rose-500 transition-colors cursor-pointer"
+                  className="p-2 rounded-full soft-glass-sub text-[#5A6D88] dark:text-[#B4C8E6] hover:text-rose-500 transition-colors cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
             </div>
 
-            <div className="flex-1 overflow-auto p-6 bg-slate-50 dark:bg-[#0B1220]">
+            <div className="flex-1 overflow-auto p-6 bg-[#EFF4FF] dark:bg-[#0B1220]">
               {previewFile.mimeType.startsWith('image/') && previewFile.dataUrl ? (
                 <img
                   src={previewFile.dataUrl}
                   alt={previewFile.title}
-                  className="max-w-full max-h-[70vh] mx-auto rounded-3xl border border-slate-200 dark:border-[#26354E]"
+                  className="max-w-full max-h-[70vh] mx-auto rounded-3xl border border-[#C4D1E6] dark:border-[#26354E]"
                 />
               ) : previewFile.mimeType.includes('pdf') && previewFile.dataUrl ? (
                 <iframe
                   src={previewFile.dataUrl}
                   title={previewFile.title}
-                  className="w-full h-[70vh] rounded-3xl border border-slate-200 dark:border-[#26354E] bg-white"
+                  className="w-full h-[70vh] rounded-3xl border border-[#C4D1E6] dark:border-[#26354E] bg-white"
                 />
               ) : previewFile.textPreview ? (
-                <pre className="p-5 soft-glass-sub rounded-3xl text-xs font-medium text-slate-800 dark:text-slate-200 whitespace-pre-wrap overflow-x-auto">
+                <pre className="p-5 soft-glass-sub rounded-3xl text-xs font-medium text-[#16263D] dark:text-[#E2EBFA] whitespace-pre-wrap overflow-x-auto">
                   {previewFile.textPreview}
                 </pre>
               ) : (
-                <div className="text-center py-12 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <div className="text-center py-12 text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Bu dosya türü veya boyutu için tarayıcı önizlemesi bulunmuyor.
                 </div>
               )}

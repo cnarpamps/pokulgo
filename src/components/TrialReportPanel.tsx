@@ -404,7 +404,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
   return (
     <div className="space-y-5">
       {/* Header Banner */}
-      <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 sm:p-6">
+      <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 sm:p-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="flex items-start sm:items-center gap-4">
             <HyperIconTile
@@ -419,10 +419,10 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>AI Deneme Koçu · Rapor, Tavsiye &amp; Kişisel Program</span>
               </div>
-              <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h1 className="text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white tracking-tight">
                 Deneme Raporu
               </h1>
-              <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 max-w-2xl">
+              <p className="text-xs sm:text-sm font-medium text-[#445369] dark:text-[#B4C8E6] max-w-2xl">
                 Deneme sonuçlarını, sınav sırasındaki hissettiklerini ve hedeflerini yaz; yapay zekâ senin için analiz raporu, psikolojik/akademik tavsiye raporu ve haftalık çalışma programı hazırlasın.
               </p>
             </div>
@@ -438,7 +438,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors ${
                 viewMode === 'create'
                   ? 'bg-[#0D84FF] text-white'
-                  : 'bg-slate-100 dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#243452]'
+                  : 'bg-[#E8F0FE] dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#243452]'
               }`}
             >
               <Plus className="w-4 h-4" />
@@ -451,7 +451,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors ${
                 viewMode === 'history'
                   ? 'bg-[#0D84FF] text-white'
-                  : 'bg-slate-100 dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#243452]'
+                  : 'bg-[#E8F0FE] dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#243452]'
               }`}
             >
               <History className="w-4 h-4" />
@@ -512,17 +512,17 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
       {viewMode === 'create' && (
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Exam Meta & Subject Results */}
-          <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 sm:p-6 space-y-5">
+          <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400 flex items-center justify-center font-extrabold text-sm">
                   1
                 </div>
                 <div>
-                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  <h2 className="text-base sm:text-lg font-extrabold text-[#0D1B2A] dark:text-white">
                     Deneme Bilgileri ve Ders Sonuçları
                   </h2>
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                     3 yanlış 1 doğruyu götürecek şekilde netlerin otomatik hesaplanır.
                   </p>
                 </div>
@@ -531,7 +531,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setRows(createDefaultRows(grade))}
-                className="min-h-[40px] px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-[#1D2A42] hover:bg-slate-200 dark:hover:bg-[#243452] text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
+                className="min-h-[40px] px-3.5 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#1D2A42] hover:bg-[#D0DFF7] dark:hover:bg-[#243452] text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Dersleri Sıfırla</span>
@@ -540,7 +540,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                   Deneme Adı
                 </label>
                 <input
@@ -548,30 +548,30 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                   value={examTitle}
                   onChange={(e) => setExamTitle(e.target.value)}
                   placeholder="Örn: 3. LGS Kurumsal Deneme"
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-2xl bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-2xl bg-[#E8F0FE] dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#26354E] text-sm font-medium text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                   Deneme Tarihi
                 </label>
                 <input
                   type="date"
                   value={examDate}
                   onChange={(e) => setExamDate(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-2xl bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] text-sm font-medium text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-2xl bg-[#E8F0FE] dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#26354E] text-sm font-medium text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                   Sınıf Düzeyi
                 </label>
                 <select
                   value={grade}
                   onChange={(e) => handleGradeChange(e.target.value)}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-2xl bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] text-sm font-medium text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-2xl bg-[#E8F0FE] dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#26354E] text-sm font-medium text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
                 >
                   {GRADE_OPTIONS.map((g) => (
                     <option key={g} value={g} className="bg-white dark:bg-[#151F32]">
@@ -582,7 +582,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5">
+                <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5">
                   Hedef Net / Puan (Opsiyonel)
                 </label>
                 <input
@@ -590,7 +590,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                   value={targetScoreOrGoal}
                   onChange={(e) => setTargetScoreOrGoal(e.target.value)}
                   placeholder="Örn: 78 Net / 465 Puan"
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-2xl bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-2xl bg-[#E8F0FE] dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#26354E] text-sm font-medium text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                 />
               </div>
             </div>
@@ -600,23 +600,23 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               {rows.map((row, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E] grid grid-cols-1 lg:grid-cols-12 gap-3 items-center"
+                  className="p-3.5 rounded-2xl bg-[#EFF4FF] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E] grid grid-cols-1 lg:grid-cols-12 gap-3 items-center"
                 >
                   <div className="lg:col-span-3">
-                    <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                    <label className="block text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] mb-1">
                       Ders
                     </label>
                     <input
                       type="text"
                       value={row.subject}
                       onChange={(e) => updateRowField(idx, 'subject', e.target.value)}
-                      className="w-full px-3 py-2 min-h-[44px] rounded-xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-sm font-bold text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                      className="w-full px-3 py-2 min-h-[44px] rounded-xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-sm font-bold text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none"
                     />
                   </div>
 
                   <div className="grid grid-cols-4 gap-2 lg:col-span-5">
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] mb-1">
                         Soru
                       </label>
                       <input
@@ -625,7 +625,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                         max={100}
                         value={row.questionCount}
                         onChange={(e) => updateRowField(idx, 'questionCount', e.target.value)}
-                        className="w-full px-2.5 py-2 min-h-[44px] rounded-xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-sm font-bold text-center text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none tabular-nums"
+                        className="w-full px-2.5 py-2 min-h-[44px] rounded-xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-sm font-bold text-center text-[#0D1B2A] dark:text-white focus:border-[#0D84FF] focus:outline-none tabular-nums"
                       />
                     </div>
                     <div>
@@ -655,7 +655,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                       />
                     </div>
                     <div>
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] mb-1">
                         Boş
                       </label>
                       <input
@@ -664,14 +664,14 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                         max={100}
                         value={row.blank}
                         onChange={(e) => updateRowField(idx, 'blank', e.target.value)}
-                        className="w-full px-2.5 py-2 min-h-[44px] rounded-xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-sm font-bold text-center text-slate-700 dark:text-slate-300 focus:border-[#0D84FF] focus:outline-none tabular-nums"
+                        className="w-full px-2.5 py-2 min-h-[44px] rounded-xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-sm font-bold text-center text-[#283B54] dark:text-[#B4C8E6] focus:border-[#0D84FF] focus:outline-none tabular-nums"
                       />
                     </div>
                   </div>
 
                   <div className="lg:col-span-4 flex items-end gap-2">
                     <div className="flex-1">
-                      <label className="block text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1">
+                      <label className="block text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] mb-1">
                         Hatalı / Eksik Konu Notu (Opsiyonel)
                       </label>
                       <input
@@ -679,12 +679,12 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                         value={row.topicNotes || ''}
                         onChange={(e) => updateRowField(idx, 'topicNotes', e.target.value)}
                         placeholder="Örn: Üslü sayılar, paragraf..."
-                        className="w-full px-3 py-2 min-h-[44px] rounded-xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-xs font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                        className="w-full px-3 py-2 min-h-[44px] rounded-xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-xs font-medium text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
                       />
                     </div>
 
                     <div className="px-3 py-2 min-h-[44px] rounded-xl bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-center min-w-[74px] flex flex-col justify-center shrink-0">
-                      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 leading-none">
+                      <span className="text-[10px] font-bold text-[#5A6D88] dark:text-[#9FB0CC] leading-none">
                         Net
                       </span>
                       <span className="text-sm font-extrabold text-[#0D84FF] dark:text-sky-300 tabular-nums mt-0.5">
@@ -697,7 +697,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                         type="button"
                         onClick={() => handleRemoveSubjectRow(idx)}
                         aria-label={`${row.subject} satırını kaldır`}
-                        className="p-2.5 min-h-[44px] min-w-[44px] rounded-xl bg-white dark:bg-[#151F32] hover:bg-rose-100 dark:hover:bg-[#3A1624] border border-slate-200 dark:border-[#26354E] text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 flex items-center justify-center cursor-pointer"
+                        className="p-2.5 min-h-[44px] min-w-[44px] rounded-xl bg-white dark:bg-[#151F32] hover:bg-rose-100 dark:hover:bg-[#3A1624] border border-[#C4D1E6] dark:border-[#26354E] text-[#5A6D88] hover:text-rose-600 dark:hover:text-rose-400 flex items-center justify-center cursor-pointer"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -711,16 +711,16 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               <button
                 type="button"
                 onClick={handleAddSubjectRow}
-                className="min-h-[44px] px-4 py-2 rounded-full bg-slate-100 dark:bg-[#1D2A42] hover:bg-slate-200 dark:hover:bg-[#243452] text-xs font-bold text-slate-800 dark:text-slate-100 inline-flex items-center gap-1.5 self-start cursor-pointer"
+                className="min-h-[44px] px-4 py-2 rounded-full bg-[#E8F0FE] dark:bg-[#1D2A42] hover:bg-[#D0DFF7] dark:hover:bg-[#243452] text-xs font-bold text-[#16263D] dark:text-[#E2EBFA] inline-flex items-center gap-1.5 self-start cursor-pointer"
               >
                 <Plus className="w-4 h-4 text-[#0D84FF]" />
                 <span>Ders Satırı Ekle</span>
               </button>
 
               {/* Live Totals Summary Bar */}
-              <div className="flex flex-wrap items-center gap-2 sm:gap-3 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E] text-xs font-bold tabular-nums">
-                <span className="text-slate-600 dark:text-slate-300">
-                  Toplam: <strong className="text-slate-900 dark:text-white">{liveTotals.totalQuestions} Soru</strong>
+              <div className="flex flex-wrap items-center gap-2 sm:gap-3 px-4 py-2.5 rounded-2xl bg-[#E8F0FE] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E] text-xs font-bold tabular-nums">
+                <span className="text-[#445369] dark:text-[#B4C8E6]">
+                  Toplam: <strong className="text-[#0D1B2A] dark:text-white">{liveTotals.totalQuestions} Soru</strong>
                 </span>
                 <span className="text-emerald-600 dark:text-emerald-400">
                   {liveTotals.totalCorrect} D
@@ -728,7 +728,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                 <span className="text-rose-600 dark:text-rose-400">
                   {liveTotals.totalWrong} Y
                 </span>
-                <span className="text-slate-500 dark:text-slate-400">
+                <span className="text-[#5A6D88] dark:text-[#9FB0CC]">
                   {liveTotals.totalBlank} B
                 </span>
                 <span className="px-2.5 py-1 rounded-full bg-[#0D84FF] text-white">
@@ -741,16 +741,16 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
           {/* Feelings & Wishes Section */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
             {/* Feelings */}
-            <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 sm:p-6 space-y-4">
+            <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-rose-100 dark:bg-[#3A1624] text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
                   <HeartHandshake className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  <h2 className="text-base sm:text-lg font-extrabold text-[#0D1B2A] dark:text-white">
                     2. Sınavda &amp; Sonrasında Neler Hissettin?
                   </h2>
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                     Stres, süre darlığı, dikkat dağınıklığı ya da sevincini seçip yazabilirsin.
                   </p>
                 </div>
@@ -767,7 +767,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                       className={`min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
                         active
                           ? 'bg-[#0D84FF] border-[#0D84FF] text-white'
-                          : 'bg-slate-100 dark:bg-[#1D2A42] border-slate-200 dark:border-[#26354E] text-slate-700 dark:text-slate-200 hover:border-[#0D84FF]'
+                          : 'bg-[#E8F0FE] dark:bg-[#1D2A42] border-[#C4D1E6] dark:border-[#26354E] text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF]'
                       }`}
                     >
                       {chip}
@@ -779,7 +779,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               <div>
                 <label
                   htmlFor="trial-feelings-text"
-                  className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
+                  className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5"
                 >
                   Hissettiklerini Kendi Cümlelerinle Yaz
                 </label>
@@ -789,22 +789,22 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                   value={feelingsText}
                   onChange={(e) => setFeelingsText(e.target.value)}
                   placeholder="Örn: Matematik bölümüne geçince biraz heyecanlandım, son 5 soruya vaktim yetmedi. Fen sorularında ise iki şık arasında kaldım..."
-                  className="w-full p-3.5 rounded-2xl bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none resize-y"
+                  className="w-full p-3.5 rounded-2xl bg-[#E8F0FE] dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#26354E] text-sm font-medium text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none resize-y"
                 />
               </div>
             </div>
 
             {/* Wishes & AI Instructions */}
-            <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 sm:p-6 space-y-4">
+            <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 sm:p-6 space-y-4">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-amber-100 dark:bg-[#2B2010] text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                   <Target className="w-5 h-5" />
                 </div>
                 <div>
-                  <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                  <h2 className="text-base sm:text-lg font-extrabold text-[#0D1B2A] dark:text-white">
                     3. İsteklerin &amp; AI&apos;dan Beklentilerin
                   </h2>
-                  <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <p className="text-xs font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                     Nasıl bir çalışma programı ve tavsiye istediğini belirt.
                   </p>
                 </div>
@@ -816,7 +816,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                     key={chip}
                     type="button"
                     onClick={() => appendWishChip(chip)}
-                    className="min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] text-slate-700 dark:text-slate-200 hover:border-[#0D84FF] cursor-pointer transition-colors"
+                    className="min-h-[38px] px-3 py-1.5 rounded-full text-xs font-bold bg-[#E8F0FE] dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#26354E] text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF] cursor-pointer transition-colors"
                   >
                     + {chip}
                   </button>
@@ -826,7 +826,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               <div>
                 <label
                   htmlFor="trial-wishes-text"
-                  className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
+                  className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] mb-1.5"
                 >
                   İsteklerini ve Özel Koşullarını Yaz
                 </label>
@@ -836,14 +836,14 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                   value={wishesText}
                   onChange={(e) => setWishesText(e.target.value)}
                   placeholder="Örn: Hafta içi okuldan 16.00'da geliyorum, akşam 17.30–20.00 arası çalışabilirim. Matematik yeni nesil sorulara ağırlık veren ve sınav stresimi azaltan bir program istiyorum..."
-                  className="w-full p-3.5 rounded-2xl bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none resize-y"
+                  className="w-full p-3.5 rounded-2xl bg-[#E8F0FE] dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#26354E] text-sm font-medium text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none resize-y"
                 />
               </div>
             </div>
           </div>
 
           {/* Submit Bar */}
-          <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <label className="flex items-start gap-2.5 cursor-pointer select-none">
               <input
                 type="checkbox"
@@ -852,10 +852,10 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                 className="mt-1 w-4 h-4 rounded accent-[#0D84FF] cursor-pointer"
               />
               <div>
-                <span className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white block">
+                <span className="text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white block">
                   Oluşturulan haftalık programı &quot;Çalışma Programım&quot; listeme otomatik kaydet
                 </span>
-                <span className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                <span className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                   Böylece haftalık programına doğrudan Çalışma Programım sekmesinden de ulaşabilirsin.
                 </span>
               </div>
@@ -864,7 +864,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
             <button
               type="submit"
               disabled={generating}
-              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-sm font-extrabold inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-lg shrink-0"
+              className="min-h-[48px] px-7 py-3.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-sm font-extrabold inline-flex items-center justify-center gap-2.5 cursor-pointer shadow-none shrink-0"
             >
               <Sparkles className="w-4 h-4" />
               <span>
@@ -881,7 +881,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
       {viewMode === 'result' && activeReport && (
         <div className="space-y-5">
           {/* Top Metrics & Actions */}
-          <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 sm:p-6 space-y-4">
+          <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 sm:p-6 space-y-4">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0D84FF] dark:text-sky-400">
@@ -895,7 +895,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                     </>
                   )}
                 </div>
-                <h2 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white">
+                <h2 className="text-xl sm:text-2xl font-extrabold text-[#0D1B2A] dark:text-white">
                   {activeReport.examTitle}
                 </h2>
               </div>
@@ -905,7 +905,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                   type="button"
                   onClick={() => handleExportPdf(activeReport)}
                   disabled={exportingPdf}
-                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-slate-100 dark:bg-[#1D2A42] hover:bg-slate-200 dark:hover:bg-[#243452] border border-slate-200 dark:border-[#26354E] text-slate-900 dark:text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
+                  className="min-h-[44px] px-4 py-2.5 rounded-full bg-[#E8F0FE] dark:bg-[#1D2A42] hover:bg-[#D0DFF7] dark:hover:bg-[#243452] border border-[#C4D1E6] dark:border-[#26354E] text-[#0D1B2A] dark:text-white text-xs font-bold inline-flex items-center gap-2 cursor-pointer"
                 >
                   <FileDown className="w-4 h-4 text-[#0D84FF]" />
                   <span>{exportingPdf ? 'PDF Hazırlanıyor...' : 'Tam Raporu PDF İndir'}</span>
@@ -939,15 +939,15 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E]">
-                <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Toplam Net</div>
+              <div className="p-3.5 rounded-2xl bg-[#EFF4FF] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E]">
+                <div className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">Toplam Net</div>
                 <div className="text-xl font-extrabold text-[#0D84FF] dark:text-sky-400 tabular-nums mt-0.5">
                   {activeReport.totalNet.toFixed(2)}
                 </div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E]">
-                <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">İsabet Oranı</div>
-                <div className="text-xl font-extrabold text-slate-900 dark:text-white tabular-nums mt-0.5">
+              <div className="p-3.5 rounded-2xl bg-[#EFF4FF] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E]">
+                <div className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">İsabet Oranı</div>
+                <div className="text-xl font-extrabold text-[#0D1B2A] dark:text-white tabular-nums mt-0.5">
                   %{activeReport.overallAccuracyPercent}
                 </div>
               </div>
@@ -963,9 +963,9 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                   {activeReport.totalWrong}
                 </div>
               </div>
-              <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E]">
-                <div className="text-[11px] font-bold text-slate-500 dark:text-slate-400">Boş</div>
-                <div className="text-xl font-extrabold text-slate-700 dark:text-slate-200 tabular-nums mt-0.5">
+              <div className="p-3.5 rounded-2xl bg-[#EFF4FF] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E]">
+                <div className="text-[11px] font-bold text-[#5A6D88] dark:text-[#9FB0CC]">Boş</div>
+                <div className="text-xl font-extrabold text-[#283B54] dark:text-[#E2EBFA] tabular-nums mt-0.5">
                   {activeReport.totalBlank}
                 </div>
               </div>
@@ -988,7 +988,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                     className={`min-h-[44px] px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors ${
                       isActive
                         ? 'bg-[#0D84FF] text-white shadow-sm'
-                        : 'bg-slate-100 dark:bg-[#1D2A42] text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#243452]'
+                        : 'bg-[#E8F0FE] dark:bg-[#1D2A42] text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#243452]'
                     }`}
                   >
                     <Icon className="w-4 h-4" />
@@ -1002,11 +1002,11 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
           {/* RESULT TAB 1: ANALIZ RAPORU */}
           {resultTab === 'report' && (
             <div className="space-y-5">
-              <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 sm:p-6 space-y-4">
-                <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+              <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 sm:p-6 space-y-4">
+                <h3 className="text-lg font-extrabold text-[#0D1B2A] dark:text-white">
                   Genel Değerlendirme Özeti
                 </h3>
-                <p className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+                <p className="text-sm font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
                   {activeReport.reportSummary}
                 </p>
 
@@ -1016,7 +1016,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Güçlü Yönlerin</span>
                     </div>
-                    <ul className="space-y-1.5 text-xs font-medium text-slate-800 dark:text-slate-100">
+                    <ul className="space-y-1.5 text-xs font-medium text-[#16263D] dark:text-[#E2EBFA]">
                       {activeReport.strengths.map((item, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <span className="font-bold text-emerald-600 dark:text-emerald-400">•</span>
@@ -1031,7 +1031,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                       <Target className="w-4 h-4" />
                       <span>Öncelikli Gelişim Alanların</span>
                     </div>
-                    <ul className="space-y-1.5 text-xs font-medium text-slate-800 dark:text-slate-100">
+                    <ul className="space-y-1.5 text-xs font-medium text-[#16263D] dark:text-[#E2EBFA]">
                       {activeReport.priorityAreas.map((item, i) => (
                         <li key={i} className="flex items-start gap-2">
                           <span className="font-bold text-amber-600 dark:text-amber-400">•</span>
@@ -1055,20 +1055,20 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                   return (
                     <div
                       key={idx}
-                      className="rounded-[24px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 space-y-3"
+                      className="rounded-[24px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 space-y-3"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
+                        <h4 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">
                           {item.subject}
                         </h4>
                         <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${statusBadge}`}>
                           {item.status} · {item.net.toFixed(2)} Net (%{item.accuracyPercent})
                         </span>
                       </div>
-                      <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+                      <p className="text-xs sm:text-sm font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
                         {item.diagnosis}
                       </p>
-                      <div className="p-3 rounded-xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E] text-xs font-semibold text-[#0D84FF] dark:text-sky-300 flex items-start gap-2">
+                      <div className="p-3 rounded-xl bg-[#EFF4FF] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E] text-xs font-semibold text-[#0D84FF] dark:text-sky-300 flex items-start gap-2">
                         <ArrowRight className="w-4 h-4 shrink-0 mt-0.5" />
                         <span>{item.recommendedAction}</span>
                       </div>
@@ -1083,16 +1083,16 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
           {resultTab === 'advice' && (
             <div className="space-y-5">
               {/* Empathy & Student Echo */}
-              <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 sm:p-6 space-y-4">
+              <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 sm:p-6 space-y-4">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-2xl bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400 flex items-center justify-center shrink-0">
                     <HeartHandshake className="w-5 h-5" />
                   </div>
                   <div className="space-y-1">
-                    <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="text-lg font-extrabold text-[#0D1B2A] dark:text-white">
                       Koçundan Sana Özel Tavsiye Raporu
                     </h3>
-                    <p className="text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+                    <p className="text-sm font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
                       {activeReport.adviceReport.empathyMessage}
                     </p>
                   </div>
@@ -1103,7 +1103,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                     {activeReport.moodTags.map((m) => (
                       <span
                         key={m}
-                        className="px-3 py-1 rounded-full bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] text-[11px] font-bold text-slate-700 dark:text-slate-200"
+                        className="px-3 py-1 rounded-full bg-[#E8F0FE] dark:bg-[#1D2A42] border border-[#C4D1E6] dark:border-[#26354E] text-[11px] font-bold text-[#283B54] dark:text-[#E2EBFA]"
                       >
                         {m}
                       </span>
@@ -1117,7 +1117,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                       <HeartHandshake className="w-4 h-4" />
                       <span>Hissettiklerine Özel Rehberlik</span>
                     </div>
-                    <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-medium text-[#16263D] dark:text-[#E2EBFA] leading-relaxed">
                       {activeReport.adviceReport.responseToFeelings}
                     </p>
                   </div>
@@ -1127,7 +1127,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                       <Compass className="w-4 h-4" />
                       <span>İsteklerine &amp; Hedeflerine Özel Yol Haritası</span>
                     </div>
-                    <p className="text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-100 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-medium text-[#16263D] dark:text-[#E2EBFA] leading-relaxed">
                       {activeReport.adviceReport.responseToWishes}
                     </p>
                   </div>
@@ -1139,15 +1139,15 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                 {activeReport.adviceReport.recommendations.map((rec, idx) => (
                   <div
                     key={idx}
-                    className="rounded-[24px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 space-y-2.5"
+                    className="rounded-[24px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 space-y-2.5"
                   >
                     <span className="inline-block px-3 py-1 rounded-full bg-amber-100 dark:bg-[#2B2010] text-amber-700 dark:text-amber-300 text-[11px] font-bold">
                       {rec.category}
                     </span>
-                    <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
+                    <h4 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">
                       {rec.title}
                     </h4>
-                    <p className="text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-medium text-[#283B54] dark:text-[#E2EBFA] leading-relaxed">
                       {rec.guidance}
                     </p>
                   </div>
@@ -1166,13 +1166,13 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
           {/* RESULT TAB 3: CALISMA PROGRAMI */}
           {resultTab === 'schedule' && (
             <div className="space-y-5">
-              <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 sm:p-6 space-y-4">
+              <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 sm:p-6 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0D1B2A] dark:text-white">
                       {activeReport.studySchedule.programTitle}
                     </h3>
-                    <p className="text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 mt-1">
+                    <p className="text-xs sm:text-sm font-medium text-[#445369] dark:text-[#B4C8E6] mt-1">
                       {activeReport.studySchedule.summaryAdvice}
                     </p>
                   </div>
@@ -1181,7 +1181,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                       <Clock className="w-3.5 h-3.5" />
                       <span>{activeReport.studySchedule.totalWeeklyHours} Saat / Hafta</span>
                     </span>
-                    <span className="px-3 py-1.5 rounded-full bg-slate-100 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E] text-slate-700 dark:text-slate-200 text-xs font-bold">
+                    <span className="px-3 py-1.5 rounded-full bg-[#E8F0FE] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E] text-[#283B54] dark:text-[#E2EBFA] text-xs font-bold">
                       {activeReport.studySchedule.pomodoroPattern}
                     </span>
                   </div>
@@ -1192,17 +1192,17 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                   {activeReport.studySchedule.subjectBreakdown.map((sb, idx) => (
                     <div
                       key={idx}
-                      className="p-3.5 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E] space-y-1.5"
+                      className="p-3.5 rounded-2xl bg-[#EFF4FF] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E] space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                        <span className="text-xs font-extrabold text-[#0D1B2A] dark:text-white">
                           {sb.subjectName}
                         </span>
                         <span className="text-xs font-extrabold text-[#0D84FF] dark:text-sky-400 tabular-nums">
                           {sb.weeklyHours} saat
                         </span>
                       </div>
-                      <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                      <p className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6]">
                         {sb.focusedMebTopics.join(' · ')}
                       </p>
                     </div>
@@ -1215,10 +1215,10 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                 {activeReport.studySchedule.weeklyDays.map((day, dIdx) => (
                   <div
                     key={dIdx}
-                    className="rounded-[24px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 space-y-3"
+                    className="rounded-[24px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 space-y-3"
                   >
-                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-200 dark:border-[#26354E]">
-                      <h4 className="text-base font-extrabold text-slate-900 dark:text-white">
+                    <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#C4D1E6] dark:border-[#26354E]">
+                      <h4 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">
                         {day.dayName}
                       </h4>
                       <span className="text-[11px] font-bold text-[#0D84FF] dark:text-sky-400">
@@ -1230,20 +1230,20 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                       {day.timeSlots.map((slot, sIdx) => (
                         <div
                           key={sIdx}
-                          className="p-3 rounded-xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E] space-y-1"
+                          className="p-3 rounded-xl bg-[#EFF4FF] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E] space-y-1"
                         >
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs font-extrabold text-[#0D84FF] dark:text-sky-400 tabular-nums">
                               {slot.timeRange}
                             </span>
-                            <span className="px-2 py-0.5 rounded-full bg-slate-200 dark:bg-[#1D2A42] text-[10px] font-bold text-slate-700 dark:text-slate-200">
+                            <span className="px-2 py-0.5 rounded-full bg-[#DCE7FA] dark:bg-[#1D2A42] text-[10px] font-bold text-[#283B54] dark:text-[#E2EBFA]">
                               {slot.activityType} · {slot.durationMinutes} dk
                             </span>
                           </div>
-                          <div className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+                          <div className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                             {slot.subject}
                           </div>
-                          <div className="text-xs font-medium text-slate-600 dark:text-slate-300">
+                          <div className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
                             {slot.mebTopic}
                           </div>
                         </div>
@@ -1258,12 +1258,12 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               </div>
 
               {activeReport.studySchedule.lgsOrStudyTips.length > 0 && (
-                <div className="rounded-[24px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 space-y-2.5">
-                  <div className="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <div className="rounded-[24px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 space-y-2.5">
+                  <div className="text-sm font-extrabold text-[#0D1B2A] dark:text-white flex items-center gap-2">
                     <Lightbulb className="w-4 h-4 text-amber-500" />
                     <span>Program Uygulama İpuçları</span>
                   </div>
-                  <ul className="space-y-1.5 text-xs sm:text-sm font-medium text-slate-700 dark:text-slate-200">
+                  <ul className="space-y-1.5 text-xs sm:text-sm font-medium text-[#283B54] dark:text-[#E2EBFA]">
                     {activeReport.studySchedule.lgsOrStudyTips.map((tip, idx) => (
                       <li key={idx} className="flex items-start gap-2">
                         <span className="font-bold text-[#0D84FF]">•</span>
@@ -1280,18 +1280,18 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
 
       {/* HISTORY VIEW */}
       {viewMode === 'history' && (
-        <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] p-5 sm:p-6 space-y-4">
-          <h2 className="text-lg font-extrabold text-slate-900 dark:text-white">
+        <div className="rounded-[28px] bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] p-5 sm:p-6 space-y-4">
+          <h2 className="text-lg font-extrabold text-[#0D1B2A] dark:text-white">
             Kayıtlı Deneme Raporların
           </h2>
 
           {loadingHistory ? (
-            <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
+            <p className="text-sm font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
               Raporların yükleniyor...
             </p>
           ) : savedReports.length === 0 ? (
-            <div className="p-6 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E] text-center space-y-3">
-              <p className="text-sm font-bold text-slate-700 dark:text-slate-200">
+            <div className="p-6 rounded-2xl bg-[#EFF4FF] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E] text-center space-y-3">
+              <p className="text-sm font-bold text-[#283B54] dark:text-[#E2EBFA]">
                 Henüz kayıtlı deneme raporun bulunmuyor.
               </p>
               <button
@@ -1308,7 +1308,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
               {savedReports.map((item) => (
                 <div
                   key={item.id}
-                  className="p-4 rounded-2xl bg-slate-50 dark:bg-[#111827] border border-slate-200 dark:border-[#26354E] flex flex-col justify-between gap-3"
+                  className="p-4 rounded-2xl bg-[#EFF4FF] dark:bg-[#111827] border border-[#C4D1E6] dark:border-[#26354E] flex flex-col justify-between gap-3"
                 >
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
@@ -1319,15 +1319,15 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                         {item.totalNet.toFixed(2)} Net
                       </span>
                     </div>
-                    <h3 className="text-base font-extrabold text-slate-900 dark:text-white">
+                    <h3 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">
                       {item.examTitle}
                     </h3>
-                    <p className="text-xs font-medium text-slate-600 dark:text-slate-300 line-clamp-2">
+                    <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6] line-clamp-2">
                       {item.reportSummary}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-[#26354E]">
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t border-[#C4D1E6] dark:border-[#26354E]">
                     <button
                       type="button"
                       onClick={() => {
@@ -1345,7 +1345,7 @@ export const TrialReportPanel: React.FC<TrialReportPanelProps> = ({
                       type="button"
                       onClick={() => handleDeleteReport(item.id)}
                       aria-label="Raporu sil"
-                      className="min-h-[40px] min-w-[40px] p-2 rounded-full bg-white dark:bg-[#151F32] hover:bg-rose-100 dark:hover:bg-[#3A1624] border border-slate-200 dark:border-[#26354E] text-slate-500 hover:text-rose-600 dark:hover:text-rose-400 flex items-center justify-center cursor-pointer"
+                      className="min-h-[40px] min-w-[40px] p-2 rounded-full bg-white dark:bg-[#151F32] hover:bg-rose-100 dark:hover:bg-[#3A1624] border border-[#C4D1E6] dark:border-[#26354E] text-[#5A6D88] hover:text-rose-600 dark:hover:text-rose-400 flex items-center justify-center cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>

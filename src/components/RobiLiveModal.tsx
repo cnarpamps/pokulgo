@@ -388,7 +388,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
         {/* Top Floating App Bar */}
         <div className="flex items-center justify-between gap-3 pt-2">
           {/* Robi Live Branding with Live Pulse */}
-          <div className="flex items-center gap-2.5 bg-white/14 dark:bg-[#0D1E3E]/72 border border-white/20 px-3.5 py-1.5 rounded-full shadow-lg">
+          <div className="flex items-center gap-2.5 bg-white/14 dark:bg-[#0D1E3E]/72 border border-white/20 px-3.5 py-1.5 rounded-full shadow-none">
             <span className="flex h-2.5 w-2.5 relative">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-80" />
               <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500" />
@@ -406,7 +406,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
             <button
               type="button"
               onClick={() => setIsVoiceModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition-all shadow-md cursor-pointer hover:scale-105 active:scale-95"
+              className="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white text-xs font-extrabold inline-flex items-center gap-1.5 transition-all shadow-none cursor-pointer hover:scale-105 active:scale-95"
             >
               <span className="text-sm">{voiceConfig.emoji}</span>
               <span className="hidden sm:inline">{voiceConfig.label}</span>
@@ -483,7 +483,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
 
               {/* Dynamic Sound Wave Bars Overlay */}
               {liveStatus === 'speaking' && (
-                <div className="absolute -bottom-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/72 border border-white/25 shadow-md">
+                <div className="absolute -bottom-4 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/72 border border-white/25 shadow-none">
                   <span className="w-1 h-3 rounded-full bg-sky-400 animate-bounce" style={{ animationDelay: '0ms' }} />
                   <span className="w-1 h-5 rounded-full bg-sky-300 animate-bounce" style={{ animationDelay: '120ms' }} />
                   <span className="w-1 h-6 rounded-full bg-white animate-bounce" style={{ animationDelay: '240ms' }} />
@@ -582,7 +582,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
               onClick={() => setIsVoiceModalOpen(true)}
               className="flex flex-col items-center gap-1 text-slate-300 hover:text-white transition-colors cursor-pointer group"
             >
-              <div className="w-12 h-12 rounded-full bg-white/10 group-hover:bg-white/20 border border-white/20 flex items-center justify-center shadow-lg transition-transform group-hover:scale-105">
+              <div className="w-12 h-12 rounded-full bg-white/10 group-hover:bg-white/20 border border-white/20 flex items-center justify-center shadow-none transition-transform group-hover:scale-105">
                 <Volume2 className="w-5 h-5 text-sky-400" />
               </div>
               <span className="text-[11px] font-bold">Sesi Değiştir</span>
@@ -592,10 +592,10 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
             <button
               type="button"
               onClick={toggleMute}
-              className={`w-16 h-16 rounded-full flex items-center justify-center shadow-2xl transition-all cursor-pointer hover:scale-105 active:scale-95 ${
+              className={`w-16 h-16 rounded-full flex items-center justify-center shadow-none transition-all cursor-pointer hover:scale-105 active:scale-95 ${
                 isMuted
                   ? 'bg-rose-500 hover:bg-rose-600 text-white shadow-rose-500/50'
-                  : 'bg-white text-slate-900 hover:bg-slate-100 shadow-white/30'
+                  : 'bg-white text-[#0D1B2A] hover:bg-[#DCE7FA] shadow-white/30'
               }`}
             >
               {isMuted ? <MicOff className="w-7 h-7" /> : <Mic className="w-7 h-7 text-[#0D84FF]" />}
@@ -607,7 +607,7 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
               onClick={handleEndLive}
               className="flex flex-col items-center gap-1 text-slate-300 hover:text-rose-400 transition-colors cursor-pointer group"
             >
-              <div className="w-12 h-12 rounded-full bg-rose-500/20 group-hover:bg-rose-500 border border-rose-500/40 flex items-center justify-center shadow-lg transition-all group-hover:scale-105">
+              <div className="w-12 h-12 rounded-full bg-rose-500/20 group-hover:bg-rose-500 border border-rose-500/40 flex items-center justify-center shadow-none transition-all group-hover:scale-105">
                 <PhoneOff className="w-5 h-5 text-rose-400 group-hover:text-white" />
               </div>
               <span className="text-[11px] font-bold">Bitir</span>

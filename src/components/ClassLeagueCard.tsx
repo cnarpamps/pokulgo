@@ -461,7 +461,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">
+              <h2 className="text-base sm:text-lg font-extrabold text-[#0D1B2A] dark:text-white tracking-tight">
                 Sınıf Ligi
               </h2>
               {isSuperOrPro && (
@@ -471,7 +471,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                 </span>
               )}
             </div>
-            <p className="text-[11.5px] font-medium text-slate-600 dark:text-slate-300 truncate">
+            <p className="text-[11.5px] font-medium text-[#445369] dark:text-[#B4C8E6] truncate">
               Ultra (Super okulGO) üyelerin kurduğu özel sınıf sıralaması ve davet merkezi
             </p>
           </div>
@@ -485,7 +485,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                 setJoinCodeOpen((prev) => !prev);
                 setCreateOpen(false);
               }}
-              className="px-3.5 py-2 rounded-full soft-glass-sub hover:border-[#0B57D0] border text-slate-800 dark:text-slate-100 text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="px-3.5 py-2 rounded-full soft-glass-sub hover:border-[#0B57D0] border text-[#16263D] dark:text-[#E2EBFA] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
             >
               <KeyRound className="w-3.5 h-3.5 text-[#0B57D0]" />
               <span>Kodla Katıl</span>
@@ -540,10 +540,10 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
               className="rounded-2xl bg-sky-50 dark:bg-[#192C4A] border border-sky-300 dark:border-sky-700 p-3 flex flex-wrap items-center justify-between gap-2.5"
             >
               <div className="min-w-0">
-                <div className="text-xs font-extrabold text-slate-900 dark:text-white truncate">
+                <div className="text-xs font-extrabold text-[#0D1B2A] dark:text-white truncate">
                   {inv.name} · Sınıf Ligi Daveti
                 </div>
-                <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                <div className="text-[11px] font-medium text-[#445369] dark:text-[#B4C8E6]">
                   {inv.ownerName} seni davet etti ({inv.grade}
                   {inv.section ? ` · ${inv.section}` : ''})
                 </div>
@@ -562,7 +562,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                   type="button"
                   disabled={busyAction[`inv_${inv.id}`]}
                   onClick={() => handleRespondInvite(inv, 'decline')}
-                  className="px-3 py-1.5 rounded-full soft-glass-sub text-slate-700 dark:text-slate-200 text-xs font-bold cursor-pointer"
+                  className="px-3 py-1.5 rounded-full soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] text-xs font-bold cursor-pointer"
                 >
                   Reddet
                 </button>
@@ -584,7 +584,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
             onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
             placeholder="Davet kodu (örnek: SL-AB12CD)"
             maxLength={12}
-            className="flex-1 h-10 px-3.5 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-slate-300 dark:border-[#2D4060] text-xs font-extrabold tracking-wider text-slate-900 dark:text-white focus:outline-none focus:border-[#0B57D0]"
+            className="flex-1 h-10 px-3.5 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-[#A8BBD6] dark:border-[#2D4060] text-xs font-extrabold tracking-wider text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0B57D0]"
           />
           <div className="flex items-center gap-2">
             <button
@@ -599,7 +599,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
               type="button"
               onClick={() => setJoinCodeOpen(false)}
               aria-label="Kapat"
-              className="w-10 h-10 rounded-xl soft-glass-card flex items-center justify-center text-slate-500 cursor-pointer"
+              className="w-10 h-10 rounded-xl soft-glass-card flex items-center justify-center text-[#5A6D88] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -614,14 +614,14 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
           className="rounded-2xl soft-glass-sub border border-[#0B57D0]/40 p-4 space-y-3"
         >
           <div className="flex items-center justify-between gap-2">
-            <h3 className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+            <h3 className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white">
               Yeni Sınıf Ligi Oluştur
             </h3>
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
               aria-label="Formu kapat"
-              className="p-1 rounded-full text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer"
+              className="p-1 rounded-full text-[#5A6D88] hover:bg-[#D0DFF7] dark:hover:bg-[#243452] cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -635,12 +635,12 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
               value={newName}
               onChange={(e) => setNewName(e.target.value)}
               placeholder="Sınıf Ligi Adı (ör. 7-A Şampiyonları)"
-              className="sm:col-span-2 h-10 px-3.5 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-slate-300 dark:border-[#2D4060] text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0B57D0]"
+              className="sm:col-span-2 h-10 px-3.5 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-[#A8BBD6] dark:border-[#2D4060] text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0B57D0]"
             />
             <select
               value={newGrade}
               onChange={(e) => setNewGrade(e.target.value)}
-              className="h-10 px-3 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-slate-300 dark:border-[#2D4060] text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0B57D0]"
+              className="h-10 px-3 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-[#A8BBD6] dark:border-[#2D4060] text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0B57D0]"
             >
               {GRADE_OPTIONS.map((g) => (
                 <option key={g} value={g}>
@@ -657,7 +657,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
               value={newSection}
               onChange={(e) => setNewSection(e.target.value)}
               placeholder="Şube (isteğe bağlı, ör. A Şubesi)"
-              className="h-10 px-3.5 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-slate-300 dark:border-[#2D4060] text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0B57D0]"
+              className="h-10 px-3.5 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-[#A8BBD6] dark:border-[#2D4060] text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0B57D0]"
             />
             <input
               type="text"
@@ -665,7 +665,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
               value={newDesc}
               onChange={(e) => setNewDesc(e.target.value)}
               placeholder="Kısa açıklama veya hedef (isteğe bağlı)"
-              className="sm:col-span-2 h-10 px-3.5 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-slate-300 dark:border-[#2D4060] text-xs font-bold text-slate-900 dark:text-white focus:outline-none focus:border-[#0B57D0]"
+              className="sm:col-span-2 h-10 px-3.5 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-[#A8BBD6] dark:border-[#2D4060] text-xs font-bold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0B57D0]"
             />
           </div>
 
@@ -673,7 +673,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
             <button
               type="button"
               onClick={() => setCreateOpen(false)}
-              className="px-4 py-2 rounded-xl soft-glass-card text-xs font-bold text-slate-700 dark:text-slate-200 cursor-pointer"
+              className="px-4 py-2 rounded-xl soft-glass-card text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] cursor-pointer"
             >
               Vazgeç
             </button>
@@ -691,7 +691,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
 
       {/* Main Content Area */}
       {loading ? (
-        <div className="py-6 flex items-center justify-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+        <div className="py-6 flex items-center justify-center gap-2 text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
           <Loader2 className="w-4 h-4 animate-spin text-[#0B57D0]" />
           <span>Sınıf ligleri yükleniyor...</span>
         </div>
@@ -702,10 +702,10 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
               <Users className="w-5 h-5" />
             </div>
             <div className="space-y-0.5">
-              <p className="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white">
+              <p className="text-xs sm:text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                 Henüz bir Sınıf Liginde değilsin
               </p>
-              <p className="text-[11.5px] font-medium text-slate-600 dark:text-slate-300">
+              <p className="text-[11.5px] font-medium text-[#445369] dark:text-[#B4C8E6]">
                 {isSuperOrPro
                   ? 'Hemen bir Sınıf Ligi oluşturup arkadaşlarını davet koduyla veya @kullanıcıadıyla ekleyebilirsin.'
                   : 'Ultra (Super okulGO) üyelerin paylaştığı davet koduyla sınıfına hemen katılabilirsin.'}
@@ -735,7 +735,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                     className={`px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${
                       selected
                         ? 'bg-[#0B57D0] text-white shadow-sm'
-                        : 'soft-glass-sub text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                        : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                     }`}
                   >
                     {lg.name} ({lg.memberIds.length})
@@ -749,10 +749,10 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
           <div className="rounded-2xl soft-glass-sub p-3.5 flex flex-wrap items-center justify-between gap-3">
             <div className="min-w-0 space-y-0.5">
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white truncate">
+                <h3 className="text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white truncate">
                   {activeLeague.name}
                 </h3>
-                <span className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-[#0F172A] text-[10px] font-bold text-slate-600 dark:text-slate-300">
+                <span className="px-2 py-0.5 rounded-full bg-white/70 dark:bg-[#0F172A] text-[10px] font-bold text-[#445369] dark:text-[#B4C8E6]">
                   {activeLeague.grade}
                   {activeLeague.section ? ` · ${activeLeague.section}` : ''}
                 </span>
@@ -761,12 +761,12 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                 </span>
               </div>
               {activeLeague.description && (
-                <p className="text-[11.5px] font-medium text-slate-600 dark:text-slate-300">
+                <p className="text-[11.5px] font-medium text-[#445369] dark:text-[#B4C8E6]">
                   {activeLeague.description}
                 </p>
               )}
-              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                Kuran: <strong className="text-slate-700 dark:text-slate-200">{activeLeague.ownerName}</strong>
+              <div className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
+                Kuran: <strong className="text-[#283B54] dark:text-[#E2EBFA]">{activeLeague.ownerName}</strong>
                 {activeLeague.inviteCode && (
                   <>
                     {' '}
@@ -784,7 +784,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                 type="button"
                 onClick={handleCopyCode}
                 title="Davet Kodunu Kopyala"
-                className="px-3 py-1.5 rounded-full soft-glass-card border text-xs font-bold text-slate-800 dark:text-white inline-flex items-center gap-1.5 cursor-pointer hover:border-[#0B57D0]"
+                className="px-3 py-1.5 rounded-full soft-glass-card border text-xs font-bold text-[#16263D] dark:text-white inline-flex items-center gap-1.5 cursor-pointer hover:border-[#0B57D0]"
               >
                 {copiedCode ? (
                   <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -899,14 +899,14 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
           {isOwner && inviteOpen && (
             <div className="rounded-2xl soft-glass-sub border border-[#0B57D0]/40 p-3.5 space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-xs font-extrabold text-slate-900 dark:text-white">
+                <span className="text-xs font-extrabold text-[#0D1B2A] dark:text-white">
                   Arkadaşlarını veya Öğrencilerini Davet Et
                 </span>
                 <button
                   type="button"
                   onClick={() => setInviteOpen(false)}
                   aria-label="Davet panelini kapat"
-                  className="p-1 rounded-full text-slate-500 cursor-pointer"
+                  className="p-1 rounded-full text-[#5A6D88] cursor-pointer"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -916,7 +916,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                 <div className="rounded-2xl soft-glass-card border p-2.5 flex flex-wrap items-center gap-2">
                   <div className="flex-1 min-w-[160px] flex items-center gap-2 px-2">
                     <Link2 className="w-3.5 h-3.5 text-[#0B57D0] shrink-0" />
-                    <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200 truncate">
+                    <span className="text-[11px] font-bold text-[#283B54] dark:text-[#E2EBFA] truncate">
                       {getInviteLink(activeLeague.inviteCode)}
                     </span>
                   </div>
@@ -932,7 +932,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                     <button
                       type="button"
                       onClick={handleShareLink}
-                      className="px-2.5 py-1.5 rounded-full soft-glass-sub border text-[11px] font-bold text-slate-800 dark:text-white inline-flex items-center gap-1 cursor-pointer"
+                      className="px-2.5 py-1.5 rounded-full soft-glass-sub border text-[11px] font-bold text-[#16263D] dark:text-white inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Share2 className="w-3 h-3 text-[#0B57D0]" />
                       <span>Paylaş</span>
@@ -941,21 +941,21 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                 </div>
               )}
 
-              <div className="flex items-center gap-2 px-3 h-10 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-slate-300 dark:border-[#2D4060]">
+              <div className="flex items-center gap-2 px-3 h-10 rounded-xl bg-white/80 dark:bg-[#0F172A] border border-[#A8BBD6] dark:border-[#2D4060]">
                 <Search className="w-4 h-4 text-[#0B57D0] shrink-0" />
                 <input
                   type="text"
                   value={inviteSearch}
                   onChange={(e) => setInviteSearch(e.target.value)}
                   placeholder="@kullanıcıadı veya ad ara..."
-                  className="w-full bg-transparent text-xs font-bold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none"
+                  className="w-full bg-transparent text-xs font-bold text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:outline-none"
                 />
                 {inviteSearching && <Loader2 className="w-3.5 h-3.5 animate-spin text-[#0B57D0]" />}
               </div>
 
               <div className="max-h-48 overflow-y-auto space-y-1.5">
                 {inviteCandidates.length === 0 ? (
-                  <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 py-2 text-center">
+                  <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] py-2 text-center">
                     {inviteSearch.trim().length >= 2
                       ? 'Eşleşen üye bulunamadı.'
                       : 'Takip ettiğin arkadaşların burada listelenir; yukarıdan @kullanıcıadı ile de arayabilirsin.'}
@@ -972,10 +972,10 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                         <div className="flex items-center gap-2 min-w-0">
                           <RobiUserAvatar avatarConfig={cand.avatarConfig} sizeClass="w-7 h-7" />
                           <div className="min-w-0">
-                            <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            <div className="text-xs font-bold text-[#0D1B2A] dark:text-white truncate">
                               {cand.name}
                             </div>
-                            <div className="text-[10.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                            <div className="text-[10.5px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                               {cand.username ? `@${cand.username} · ` : ''}
                               {cand.grade}
                             </div>
@@ -1015,7 +1015,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                 leagueTab === 'ranking'
                   ? 'bg-[#0B57D0] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-[#1D2A42]'
+                  : 'text-[#445369] dark:text-[#B4C8E6] hover:bg-white/60 dark:hover:bg-[#1D2A42]'
               }`}
             >
               <Trophy className="w-3.5 h-3.5" />
@@ -1027,7 +1027,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
               className={`flex-1 py-2 px-3 rounded-xl text-xs font-extrabold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors ${
                 leagueTab === 'chat'
                   ? 'bg-[#0B57D0] text-white shadow-sm'
-                  : 'text-slate-600 dark:text-slate-300 hover:bg-white/60 dark:hover:bg-[#1D2A42]'
+                  : 'text-[#445369] dark:text-[#B4C8E6] hover:bg-white/60 dark:hover:bg-[#1D2A42]'
               }`}
             >
               <MessageCircle className="w-3.5 h-3.5" />
@@ -1056,10 +1056,10 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                     member.rank === 1
                       ? 'bg-amber-400 text-amber-950'
                       : member.rank === 2
-                      ? 'bg-slate-300 text-slate-900'
+                      ? 'bg-[#C4D1E6] text-[#0D1B2A]'
                       : member.rank === 3
                       ? 'bg-orange-400 text-orange-950'
-                      : 'bg-slate-200/80 dark:bg-[#1D2A42] text-slate-700 dark:text-slate-300';
+                      : 'bg-[#DCE7FA]/80 dark:bg-[#1D2A42] text-[#283B54] dark:text-[#B4C8E6]';
 
                   return (
                     <div
@@ -1084,7 +1084,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                           <RobiUserAvatar avatarConfig={member.avatarConfig} sizeClass="w-8 h-8" />
                           <div className="min-w-0">
                             <div className="flex items-center gap-1.5">
-                              <span className="text-xs sm:text-[13px] font-extrabold text-slate-900 dark:text-white truncate">
+                              <span className="text-xs sm:text-[13px] font-extrabold text-[#0D1B2A] dark:text-white truncate">
                                 {member.name}
                               </span>
                               {member.isOwner && (
@@ -1096,7 +1096,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                                 </span>
                               )}
                             </div>
-                            <div className="text-[10.5px] font-medium text-slate-500 dark:text-slate-400 truncate">
+                            <div className="text-[10.5px] font-medium text-[#5A6D88] dark:text-[#9FB0CC] truncate">
                               {member.username ? `@${member.username} · ` : ''}
                               {member.grade}
                               {member.section ? ` · ${member.section}` : ''}
@@ -1110,7 +1110,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                           <div className="text-xs sm:text-sm font-extrabold text-[#0B57D0] dark:text-sky-300 tabular-nums">
                             {member.totalScore} P
                           </div>
-                          <div className="text-[10px] font-semibold text-slate-500 dark:text-slate-400 hidden sm:block">
+                          <div className="text-[10px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC] hidden sm:block">
                             {member.pomodoroCount} Pom · {member.testsCompletedCount} Test
                           </div>
                         </div>
@@ -1148,7 +1148,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
               {/* Home Variant Footer Link */}
               {variant === 'home' && onOpenLeaderboard && (
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                  <span className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC]">
                     {activeMembers.length > maxVisibleMembers
                       ? `İlk ${maxVisibleMembers} üye gösteriliyor (${activeMembers.length} toplam)`
                       : `Toplam ${activeMembers.length} üye yarışıyor`}
@@ -1173,7 +1173,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                 }`}
               >
                 {chatLoading ? (
-                  <div className="py-10 flex items-center justify-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+                  <div className="py-10 flex items-center justify-center gap-2 text-xs font-bold text-[#5A6D88] dark:text-[#9FB0CC]">
                     <Loader2 className="w-4 h-4 animate-spin text-[#0B57D0]" />
                     <span>Sınıf sohbeti yükleniyor...</span>
                   </div>
@@ -1182,10 +1182,10 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                     <div className="w-10 h-10 rounded-2xl bg-sky-100 dark:bg-[#1D2A42] text-[#0B57D0] flex items-center justify-center">
                       <MessageCircle className="w-5 h-5" />
                     </div>
-                    <p className="text-xs font-extrabold text-slate-800 dark:text-slate-100">
+                    <p className="text-xs font-extrabold text-[#16263D] dark:text-[#E2EBFA]">
                       Henüz mesaj yok
                     </p>
-                    <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                    <p className="text-[11px] font-medium text-[#5A6D88] dark:text-[#9FB0CC]">
                       Sadece bu sınıf liginin üyeleri bu sohbeti görebilir. İlk selamı sen ver!
                     </p>
                   </div>
@@ -1215,7 +1215,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                           className={`group max-w-[82%] rounded-2xl px-3 py-2 border space-y-1 ${
                             isMine
                               ? 'bg-[#0B57D0] text-white border-[#0B57D0] rounded-br-md shadow-sm'
-                              : 'soft-glass-card text-slate-900 dark:text-slate-100 border-slate-200/70 dark:border-[#2D4060] rounded-bl-md'
+                              : 'soft-glass-card text-[#0D1B2A] dark:text-[#E2EBFA] border-[#C4D1E6]/70 dark:border-[#2D4060] rounded-bl-md'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2">
@@ -1244,7 +1244,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                             <div className="flex items-center gap-1 shrink-0">
                               <span
                                 className={`text-[9.5px] font-semibold tabular-nums ${
-                                  isMine ? 'text-sky-100/90' : 'text-slate-400 dark:text-slate-400'
+                                  isMine ? 'text-sky-100/90' : 'text-slate-400 dark:text-[#9FB0CC]'
                                 }`}
                               >
                                 {formatChatTime(msg.createdAt)}
@@ -1295,7 +1295,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
 
               <form
                 onSubmit={handleSendChatMessage}
-                className="p-2.5 border-t border-slate-200/70 dark:border-[#2D4060] bg-white/50 dark:bg-[#0F172A]/60 flex items-center gap-2"
+                className="p-2.5 border-t border-[#C4D1E6]/70 dark:border-[#2D4060] bg-white/50 dark:bg-[#0F172A]/60 flex items-center gap-2"
               >
                 <input
                   type="text"
@@ -1306,7 +1306,7 @@ export const ClassLeagueCard: React.FC<ClassLeagueCardProps> = ({
                   }}
                   maxLength={1000}
                   placeholder="Sınıfına mesaj yaz..."
-                  className="flex-1 h-10 px-3.5 rounded-xl bg-white/90 dark:bg-[#0F172A] border border-slate-300 dark:border-[#2D4060] text-xs font-semibold text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B57D0]"
+                  className="flex-1 h-10 px-3.5 rounded-xl bg-white/90 dark:bg-[#0F172A] border border-[#A8BBD6] dark:border-[#2D4060] text-xs font-semibold text-[#0D1B2A] dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-[#0B57D0]"
                 />
                 <button
                   type="submit"

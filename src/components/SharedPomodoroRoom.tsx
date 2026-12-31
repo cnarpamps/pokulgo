@@ -194,12 +194,12 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
       <div className="soft-glass-card rounded-[28px] p-4 sm:p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-md">
+            <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-none">
               <Users className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h2 className="text-base font-extrabold text-slate-900 dark:text-white">
+                <h2 className="text-base font-extrabold text-[#0D1B2A] dark:text-white">
                   Ortak Pomodoro Odası
                 </h2>
                 <span
@@ -213,7 +213,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                   {connected ? 'Canlı Senkron' : 'Bağlanıyor'}
                 </span>
               </div>
-              <p className="text-xs font-medium text-slate-600 dark:text-slate-300">
+              <p className="text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
                 Arkadaşlarınla aynı saniyede çalış, oda kur veya mevcut çalışma odalarına katıl.
               </p>
             </div>
@@ -223,7 +223,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
             <button
               type="button"
               onClick={fetchOpenRooms}
-              className="p-2.5 rounded-full soft-glass-sub text-slate-700 dark:text-slate-200 hover:border-[#0D84FF] hover:text-[#0D84FF] cursor-pointer transition-colors"
+              className="p-2.5 rounded-full soft-glass-sub text-[#283B54] dark:text-[#E2EBFA] hover:border-[#0D84FF] hover:text-[#0D84FF] cursor-pointer transition-colors"
               title="Odaları Yenile"
             >
               <RefreshCw className="w-4 h-4" />
@@ -231,7 +231,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
             <button
               type="button"
               onClick={() => setShowCreateForm((v) => !v)}
-              className="px-4 py-2.5 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-md"
+              className="px-4 py-2.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors shadow-none"
             >
               <Plus className="w-4 h-4" />
               <span>Yeni Oda Kur</span>
@@ -252,16 +252,16 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                   className={`px-4 py-2 rounded-3xl border text-left shrink-0 transition-colors cursor-pointer ${
                     active
                       ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF] text-[#0D84FF] dark:text-sky-400'
-                      : 'soft-glass-sub text-slate-900 dark:text-white hover:border-[#0D84FF]'
+                      : 'soft-glass-sub text-[#0D1B2A] dark:text-white hover:border-[#0D84FF]'
                   }`}
                 >
                   <div className="flex items-center gap-2 text-xs font-bold">
                     <span>{item.title}</span>
-                    <span className="px-2 py-0.5 rounded-full bg-white dark:bg-[#151F32] text-[10px] tabular-nums border border-slate-200 dark:border-[#26354E]">
+                    <span className="px-2 py-0.5 rounded-full bg-white dark:bg-[#151F32] text-[10px] tabular-nums border border-[#C4D1E6] dark:border-[#26354E]">
                       {item.participantCount} Kişi
                     </span>
                   </div>
-                  <div className="text-[10px] font-medium text-slate-600 dark:text-slate-400 tabular-nums mt-0.5">
+                  <div className="text-[10px] font-medium text-[#445369] dark:text-[#9FB0CC] tabular-nums mt-0.5">
                     Kod: {item.code} · {item.workMinutes}+{item.breakMinutes} dk
                   </div>
                 </button>
@@ -276,12 +276,12 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
               onChange={(e) => setJoinCodeInput(e.target.value.toUpperCase())}
               placeholder="Oda Kodu..."
               maxLength={10}
-              className="w-32 px-4 py-2 rounded-full soft-glass-sub text-xs font-bold uppercase text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+              className="w-32 px-4 py-2 rounded-full soft-glass-sub text-xs font-bold uppercase text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
             />
             <button
               type="button"
               onClick={() => handleJoinRoom(joinCodeInput)}
-              className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-md transition-colors"
+              className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer shadow-none transition-colors"
             >
               <DoorOpen className="w-3.5 h-3.5" />
               <span>Katıl</span>
@@ -296,7 +296,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
             className="p-4 rounded-3xl soft-glass-sub grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
           >
             <div className="sm:col-span-2">
-              <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+              <label className="block text-[11px] font-bold text-[#445369] dark:text-[#B4C8E6] mb-1">
                 Oda Adı
               </label>
               <input
@@ -304,11 +304,11 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                 value={newRoomTitle}
                 onChange={(e) => setNewRoomTitle(e.target.value)}
                 placeholder="Örn: 7-A LGS Hazırlık Masası"
-                className="w-full px-4 py-2 rounded-2xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-2 rounded-2xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-xs font-semibold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
               />
             </div>
             <div>
-              <label className="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">
+              <label className="block text-[11px] font-bold text-[#445369] dark:text-[#B4C8E6] mb-1">
                 Çalışma / Mola (dk)
               </label>
               <div className="flex items-center gap-1.5">
@@ -318,22 +318,22 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                   max={120}
                   value={newRoomWorkMin}
                   onChange={(e) => setNewRoomWorkMin(Number(e.target.value) || 25)}
-                  className="w-full px-2.5 py-2 rounded-2xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-xs font-bold text-center text-slate-900 dark:text-white"
+                  className="w-full px-2.5 py-2 rounded-2xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-xs font-bold text-center text-[#0D1B2A] dark:text-white"
                 />
-                <span className="text-xs font-bold text-slate-500">/</span>
+                <span className="text-xs font-bold text-[#5A6D88]">/</span>
                 <input
                   type="number"
                   min={1}
                   max={60}
                   value={newRoomBreakMin}
                   onChange={(e) => setNewRoomBreakMin(Number(e.target.value) || 5)}
-                  className="w-full px-2.5 py-2 rounded-2xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-xs font-bold text-center text-slate-900 dark:text-white"
+                  className="w-full px-2.5 py-2 rounded-2xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-xs font-bold text-center text-[#0D1B2A] dark:text-white"
                 />
               </div>
             </div>
             <button
               type="submit"
-              className="py-2.5 px-4 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold cursor-pointer shadow-md transition-colors"
+              className="py-2.5 px-4 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold cursor-pointer shadow-none transition-colors"
             >
               Odayı Oluştur
             </button>
@@ -361,7 +361,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
           <div className="lg:col-span-7 soft-glass-card rounded-[30px] p-6 space-y-5 text-center">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="px-3.5 py-1 rounded-full soft-glass-sub text-xs font-bold text-slate-900 dark:text-white">
+                <span className="px-3.5 py-1 rounded-full soft-glass-sub text-xs font-bold text-[#0D1B2A] dark:text-white">
                   {room.title}
                 </span>
                 <span className="px-3 py-1 rounded-full bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] dark:text-sky-400 text-[11px] font-bold tabular-nums">
@@ -386,10 +386,10 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
             </div>
 
             <div className="py-4 space-y-3">
-              <div className="text-6xl sm:text-7xl font-extrabold tracking-tight tabular-nums text-slate-900 dark:text-white hyper-num">
+              <div className="text-6xl sm:text-7xl font-extrabold tracking-tight tabular-nums text-[#0D1B2A] dark:text-white hyper-num">
                 {formatClock(room.timeLeft)}
               </div>
-              <div className="w-full max-w-md mx-auto h-3 rounded-full bg-slate-200 dark:bg-[#1D2A42] overflow-hidden">
+              <div className="w-full max-w-md mx-auto h-3 rounded-full bg-[#DCE7FA] dark:bg-[#1D2A42] overflow-hidden">
                 <div
                   className={`h-full rounded-full transition-all duration-500 ${
                     room.phase === 'work' ? 'bg-[#0D84FF]' : 'bg-emerald-500'
@@ -397,7 +397,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                   style={{ width: `${progressPct}%` }}
                 />
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-300 font-medium">
+              <p className="text-xs text-[#445369] dark:text-[#B4C8E6] font-medium">
                 {room.isRunning
                   ? 'Tüm oda aynı anda çalışıyor — odadaki herkes aynı sayacı görüyor.'
                   : 'Sayaç duraklatıldı. Odadaki herhangi bir öğrenci sayacı başlatabilir.'}
@@ -409,7 +409,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
               <button
                 type="button"
                 onClick={() => sendWs({ type: room.isRunning ? 'pomo:pause' : 'pomo:start' })}
-                className={`px-7 py-3 rounded-full font-bold text-sm text-white inline-flex items-center gap-2 cursor-pointer shadow-md transition-colors ${
+                className={`px-7 py-3 rounded-full font-bold text-sm text-white inline-flex items-center gap-2 cursor-pointer shadow-none transition-colors ${
                   room.isRunning
                     ? 'bg-amber-500 hover:bg-amber-600'
                     : 'bg-[#0D84FF] hover:bg-[#006EE6]'
@@ -431,7 +431,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
               <button
                 type="button"
                 onClick={() => sendWs({ type: 'pomo:reset' })}
-                className="px-4 py-3 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs font-bold text-slate-700 dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-4 py-3 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs font-bold text-[#283B54] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Sıfırla</span>
@@ -440,7 +440,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
               <button
                 type="button"
                 onClick={() => sendWs({ type: 'pomo:switch_phase' })}
-                className="px-4 py-3 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-xs font-bold text-slate-700 dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-4 py-3 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-xs font-bold text-[#283B54] dark:text-white inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <ArrowRightLeft className="w-4 h-4" />
                 <span>{room.phase === 'work' ? 'Molaya Geç' : 'Çalışmaya Geç'}</span>
@@ -448,7 +448,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
             </div>
 
             {/* Shared Preset Buttons */}
-            <div className="pt-3 border-t border-slate-200 dark:border-[#26354E] flex flex-wrap items-center justify-center gap-2">
+            <div className="pt-3 border-t border-[#C4D1E6] dark:border-[#26354E] flex flex-wrap items-center justify-center gap-2">
               {[
                 { w: 25, b: 5, label: '25+5 dk' },
                 { w: 40, b: 10, label: '40+10 dk' },
@@ -464,8 +464,8 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                     }
                     className={`px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer transition-colors ${
                       active
-                        ? 'bg-[#0D84FF] text-white shadow-md'
-                        : 'soft-glass-sub text-slate-700 dark:text-slate-200'
+                        ? 'bg-[#0D84FF] text-white shadow-none'
+                        : 'soft-glass-sub text-[#283B54] dark:text-[#E2EBFA]'
                     }`}
                   >
                     {p.label}
@@ -483,13 +483,13 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                   value={studyTopic}
                   onChange={(e) => setStudyTopic(e.target.value)}
                   placeholder="Şu an ne çalışıyorsun? (ör. Matematik Oran Orantı)"
-                  className="w-full bg-transparent text-xs font-semibold text-slate-900 dark:text-white focus:outline-none"
+                  className="w-full bg-transparent text-xs font-semibold text-[#0D1B2A] dark:text-white focus:outline-none"
                 />
               </div>
               <button
                 type="button"
                 onClick={() => sendWs({ type: 'pomo:update_topic', studyTopic })}
-                className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold cursor-pointer shrink-0 shadow-md transition-colors"
+                className="px-5 py-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold cursor-pointer shrink-0 shadow-none transition-colors"
               >
                 Konumu Güncelle
               </button>
@@ -501,7 +501,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
             {/* Participants */}
             <div className="soft-glass-card rounded-[28px] p-4 space-y-3">
               <div className="flex items-center justify-between">
-                <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                <h3 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                   Odadaki Öğrenciler ({room.participants.length})
                 </h3>
                 <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">Canlı</span>
@@ -522,15 +522,15 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                       <div className="flex items-center gap-2.5 min-w-0">
                         <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" />
                         <div className="min-w-0">
-                          <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                          <div className="text-xs font-bold text-[#0D1B2A] dark:text-white truncate">
                             {p.name} {isMe && '(Sen)'}
                           </div>
-                          <div className="text-[11px] font-medium text-slate-600 dark:text-slate-400 truncate">
+                          <div className="text-[11px] font-medium text-[#445369] dark:text-[#9FB0CC] truncate">
                             {p.studyTopic || 'Odaklanıyor'}
                           </div>
                         </div>
                       </div>
-                      <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] text-[10px] font-bold text-slate-700 dark:text-slate-300 shrink-0">
+                      <span className="px-2.5 py-0.5 rounded-full bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] text-[10px] font-bold text-[#283B54] dark:text-[#B4C8E6] shrink-0">
                         {p.grade}
                       </span>
                     </div>
@@ -541,7 +541,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
 
             {/* Study Room Chat */}
             <div className="soft-glass-card rounded-[28px] p-4 space-y-3">
-              <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+              <h3 className="text-sm font-extrabold text-[#0D1B2A] dark:text-white">
                 Oda Sohbeti
               </h3>
 
@@ -550,14 +550,14 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                 className="h-44 overflow-y-auto space-y-2 p-3 rounded-3xl soft-glass-sub"
               >
                 {room.messages.length === 0 ? (
-                  <div className="h-full flex items-center justify-center text-center text-xs font-medium text-slate-600 dark:text-slate-300 px-4">
+                  <div className="h-full flex items-center justify-center text-center text-xs font-medium text-[#445369] dark:text-[#B4C8E6] px-4">
                     Henüz mesaj yok. Arkadaşlarına selam verip odaklanma hedefini paylaşabilirsin!
                   </div>
                 ) : (
                   room.messages.map((m) => (
                     <div
                       key={m.id}
-                      className="rounded-2xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] px-3 py-2 text-xs"
+                      className="rounded-2xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#26354E] px-3 py-2 text-xs"
                     >
                       <div className="flex items-center justify-between gap-2 mb-0.5">
                         <span className="font-bold text-[#0D84FF] dark:text-sky-400">
@@ -570,7 +570,7 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                           })}
                         </span>
                       </div>
-                      <p className="font-medium text-slate-800 dark:text-slate-200 leading-snug">{m.text}</p>
+                      <p className="font-medium text-[#16263D] dark:text-[#E2EBFA] leading-snug">{m.text}</p>
                     </div>
                   ))
                 )}
@@ -583,12 +583,12 @@ export const SharedPomodoroRoom: React.FC<SharedPomodoroRoomProps> = ({ user, on
                   onChange={(e) => setChatInput(e.target.value)}
                   placeholder="Kısa bir mesaj yaz..."
                   maxLength={240}
-                  className="flex-1 px-4 py-2.5 rounded-full soft-glass-sub text-xs font-semibold text-slate-900 dark:text-white focus:outline-none focus:border-[#0D84FF]"
+                  className="flex-1 px-4 py-2.5 rounded-full soft-glass-sub text-xs font-semibold text-[#0D1B2A] dark:text-white focus:outline-none focus:border-[#0D84FF]"
                 />
                 <button
                   type="submit"
                   aria-label="Mesaj Gönder"
-                  className="p-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white cursor-pointer shrink-0 shadow-md transition-colors"
+                  className="p-2.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white cursor-pointer shrink-0 shadow-none transition-colors"
                 >
                   <Send className="w-4 h-4" />
                 </button>

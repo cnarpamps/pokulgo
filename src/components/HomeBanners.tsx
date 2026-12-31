@@ -456,7 +456,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
             </div>
 
             {/* Center crisp folder icon badge */}
-            <div className="relative z-10 w-13 h-13 rounded-2xl bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] shadow-[0_8px_20px_-6px_rgba(11,105,227,0.45)] border border-white/60 dark:border-white/30 flex items-center justify-center">
+            <div className="relative z-10 w-13 h-13 rounded-2xl bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center">
               <FolderOpen className="w-6.5 h-6.5" />
             </div>
           </div>
@@ -483,7 +483,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
             </div>
 
             {/* Pen orb */}
-            <div className="absolute -right-0.5 bottom-0.5 w-9 h-9 rounded-full bg-[#0284C7] dark:bg-[#7DD3FC] text-white dark:text-[#062C47] shadow-md border-2 border-white dark:border-[#0E2849] flex items-center justify-center">
+            <div className="absolute -right-0.5 bottom-0.5 w-9 h-9 rounded-full bg-[#0284C7] dark:bg-[#7DD3FC] text-white dark:text-[#062C47] shadow-none border-2 border-white dark:border-[#0E2849] flex items-center justify-center">
               <PenTool className="w-4 h-4" />
             </div>
 
@@ -521,7 +521,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
               </div>
             </div>
 
-            <div className="absolute right-2 bottom-0 w-9 h-9 rounded-full bg-[#2563EB] dark:bg-[#93C5FD] text-white dark:text-[#0C2461] shadow-md border-2 border-white dark:border-[#0E2849] flex items-center justify-center">
+            <div className="absolute right-2 bottom-0 w-9 h-9 rounded-full bg-[#2563EB] dark:bg-[#93C5FD] text-white dark:text-[#0C2461] shadow-none border-2 border-white dark:border-[#0E2849] flex items-center justify-center">
               <Camera className="w-4 h-4" />
             </div>
             <div className="absolute left-2.5 top-0 w-6.5 h-6.5 rounded-full bg-white/95 dark:bg-[#173366] text-amber-500 shadow-sm border border-amber-200/80 dark:border-amber-300/25 flex items-center justify-center">
@@ -539,7 +539,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
             <div className="w-9 h-9 rounded-xl bg-white/90 dark:bg-[#232B5C]/90 border border-indigo-200/80 dark:border-indigo-300/25 shadow-sm -rotate-12 mr-1 flex items-center justify-center text-amber-500">
               <Trophy className="w-4.5 h-4.5" />
             </div>
-            <div className="relative z-10 w-13 h-13 rounded-2xl bg-[#4E5BA6] dark:bg-[#C1CAFF] text-white dark:text-[#1B2259] shadow-[0_8px_20px_-6px_rgba(78,91,166,0.45)] border border-white/60 dark:border-white/30 flex items-center justify-center">
+            <div className="relative z-10 w-13 h-13 rounded-2xl bg-[#0842A0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center">
               <Gamepad2 className="w-6.5 h-6.5" />
             </div>
             <div className="w-9 h-9 rounded-xl bg-white/90 dark:bg-[#232B5C]/90 border border-indigo-200/80 dark:border-indigo-300/25 shadow-sm rotate-12 ml-1 flex flex-col items-center justify-center">
@@ -585,7 +585,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
             <div className="absolute left-4 bottom-0.5 w-7 h-7 rounded-full bg-white/92 dark:bg-[#163366]/92 border border-white dark:border-[#82BFFF]/25 shadow-sm flex items-center justify-center text-[#0284C7] dark:text-[#7DD3FC]">
               <Atom className="w-3.5 h-3.5" />
             </div>
-            <div className="relative z-10 w-13 h-13 rounded-2xl bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] shadow-[0_8px_20px_-6px_rgba(11,105,227,0.45)] border border-white/60 flex items-center justify-center">
+            <div className="relative z-10 w-13 h-13 rounded-2xl bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center">
               <BookOpen className="w-6.5 h-6.5" />
             </div>
             <div className="absolute right-2 top-2 w-8 h-8 rounded-full bg-white/92 dark:bg-[#163366]/92 border border-white dark:border-[#82BFFF]/25 shadow-sm flex items-center justify-center text-[#3B55C4] dark:text-[#ADC6FF]">
@@ -658,7 +658,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
                 </div>
               </div>
             </div>
-            <div className="absolute right-3 bottom-0.5 w-9 h-9 rounded-full bg-[#3B55C4] dark:bg-[#ADC6FF] text-white dark:text-[#11235E] shadow-md border-2 border-white dark:border-[#10204A] flex items-center justify-center">
+            <div className="absolute right-3 bottom-0.5 w-9 h-9 rounded-full bg-[#3B55C4] dark:bg-[#ADC6FF] text-white dark:text-[#11235E] shadow-none border-2 border-white dark:border-[#10204A] flex items-center justify-center">
               <GraduationCap className="w-4.5 h-4.5" />
             </div>
           </div>
@@ -670,7 +670,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
       return (
         <div className="relative flex items-center justify-center w-full h-full select-none" aria-hidden="true">
           <div className="relative flex items-center justify-center w-[152px] h-[74px]">
-            <div className="w-12 h-12 rounded-2xl bg-[#0073B8] dark:bg-[#7CCBFF] text-white dark:text-[#042B47] shadow-md border border-white/60 flex items-center justify-center mr-1.5">
+            <div className="w-12 h-12 rounded-2xl bg-[#0073B8] dark:bg-[#7CCBFF] text-white dark:text-[#042B47] shadow-none border border-white/60 flex items-center justify-center mr-1.5">
               <Sun className="w-6.5 h-6.5" />
             </div>
             <div className="w-[54px] h-[54px] rotate-6 rounded-xl bg-white/92 dark:bg-[#10385E]/92 border border-sky-200 dark:border-sky-300/25 shadow-sm overflow-hidden flex flex-col">
@@ -706,7 +706,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
                 450+
               </text>
             </svg>
-            <div className="absolute right-2 top-1 w-11 h-11 rounded-2xl bg-[#0B5AC7] dark:bg-[#8CC2FF] text-white dark:text-[#052459] shadow-md border border-white/60 flex items-center justify-center rotate-12">
+            <div className="absolute right-2 top-1 w-11 h-11 rounded-2xl bg-[#0B5AC7] dark:bg-[#8CC2FF] text-white dark:text-[#052459] shadow-none border border-white/60 flex items-center justify-center rotate-12">
               <Rocket className="w-5.5 h-5.5" />
             </div>
           </div>
@@ -736,7 +736,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
               ))}
             </div>
           </div>
-          <div className="absolute right-3 bottom-0.5 w-9 h-9 rounded-full bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] shadow-md border-2 border-white dark:border-[#0D2146] flex items-center justify-center">
+          <div className="absolute right-3 bottom-0.5 w-9 h-9 rounded-full bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] shadow-none border-2 border-white dark:border-[#0D2146] flex items-center justify-center">
             <Download className="w-4 h-4" />
           </div>
         </div>
@@ -799,15 +799,15 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
           </button>
         </div>
 
-        {/* Hairline Liquid Glass auto-progress rail */}
+        {/* Flat Material 3 Expressive auto-progress rail */}
         <div
           aria-hidden="true"
-          className="relative z-10 h-[2.5px] w-full bg-white/30 dark:bg-white/8 overflow-hidden"
+          className="relative z-10 h-[3px] w-full bg-[#C4D1E6] dark:bg-[#2E4163] overflow-hidden"
         >
           <div
             key={`${currentSlide.id}-${safeIndex}`}
             className={`h-full w-full lg-banner-progress-bar ${isPaused ? 'lg-banner-progress-paused' : ''}`}
-            style={{ backgroundColor: currentSlide.progressColor, opacity: 0.78 }}
+            style={{ backgroundColor: currentSlide.progressColor }}
           />
         </div>
       </div>

@@ -51,10 +51,10 @@ export const MebCurriculumGuide: React.FC<MebCurriculumGuideProps> = ({
           <BookOpen className="w-4 h-4" />
           <span>Türkiye Yüzyılı Maarif Modeli (TYMM)</span>
         </div>
-        <h1 className="hyper-title text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
+        <h1 className="hyper-title text-2xl sm:text-4xl font-extrabold text-[#0D1B2A] dark:text-white">
           Maarif Modeli Müfredat Konuları (5–8. Sınıf)
         </h1>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl font-medium">
+        <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] max-w-2xl font-medium">
           Millî Eğitim Bakanlığı Türkiye Yüzyılı Maarif Modeli güncel tema, öğrenme alanı ve ünite yapısına göre hazırlanmış ders rehberi.
         </p>
       </div>
@@ -69,8 +69,8 @@ export const MebCurriculumGuide: React.FC<MebCurriculumGuideProps> = ({
               onClick={() => setSelectedGrade(g)}
               className={`px-4 py-2 text-xs font-semibold rounded-full transition-all whitespace-nowrap shrink-0 cursor-pointer ${
                 selectedGrade === g
-                  ? 'bg-[#0D84FF] text-white shadow-md'
-                  : 'text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                  ? 'bg-[#0D84FF] text-white shadow-none'
+                  : 'text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
               }`}
             >
               {g}
@@ -82,18 +82,18 @@ export const MebCurriculumGuide: React.FC<MebCurriculumGuideProps> = ({
           <button
             type="button"
             onClick={onOpenAuth}
-            className="px-4 py-2 rounded-full soft-glass-sub text-xs font-semibold text-[#0D84FF] dark:text-sky-400 inline-flex items-center gap-1.5 cursor-pointer hover:bg-slate-200 dark:hover:bg-[#26354E] transition-colors"
+            className="px-4 py-2 rounded-full soft-glass-sub text-xs font-semibold text-[#0D84FF] dark:text-sky-400 inline-flex items-center gap-1.5 cursor-pointer hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] transition-colors"
           >
             <Lock className="w-3.5 h-3.5" />
             <span>Konu oyunlarını sınıfına özel açmak için giriş yap</span>
           </button>
         ) : canPlaySelectedGrade ? (
-          <span className="text-xs font-semibold text-white bg-emerald-600 px-4 py-2 rounded-full shadow-md inline-flex items-center gap-1.5">
+          <span className="text-xs font-semibold text-white bg-emerald-600 px-4 py-2 rounded-full shadow-none inline-flex items-center gap-1.5">
             <Gamepad2 className="w-4 h-4" />
             <span>{selectedGrade} hesabına özel tüm konu oyunları aktif!</span>
           </span>
         ) : (
-          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-[#445369] dark:text-[#B4C8E6]">
             <span className="inline-flex items-center gap-1.5">
               <Lock className="w-3.5 h-3.5" />
               <span>Oyunlar yalnızca kayıtlı olduğun {userGradeKey} için açıktır.</span>
@@ -103,7 +103,7 @@ export const MebCurriculumGuide: React.FC<MebCurriculumGuideProps> = ({
                 type="button"
                 disabled={changingGrade}
                 onClick={() => onChangeGrade(normalizeGradeKey(selectedGrade))}
-                className="rounded-full px-4 py-2 bg-[#0D84FF] hover:bg-[#006EE6] shadow-md text-white text-xs font-semibold cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-all"
+                className="rounded-full px-4 py-2 bg-[#0D84FF] hover:bg-[#006EE6] shadow-none text-white text-xs font-semibold cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-all"
               >
                 {changingGrade ? 'Güncelleniyor...' : `Sınıfımı ${selectedGrade} Yap`}
               </button>
@@ -119,22 +119,22 @@ export const MebCurriculumGuide: React.FC<MebCurriculumGuideProps> = ({
             key={subj.name}
             className="soft-glass-card p-5 rounded-[28px] space-y-3.5 hover:border-[#0D84FF] transition-colors"
           >
-            <div className="flex items-center justify-between border-b border-slate-200 dark:border-[#26354E] pb-3">
+            <div className="flex items-center justify-between border-b border-[#C4D1E6] dark:border-[#26354E] pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-10 h-10 rounded-2xl soft-glass-sub text-[#0D84FF] dark:text-sky-400 flex items-center justify-center">
                   <BookOpen className="w-4 h-4" />
                 </div>
-                <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="text-base font-bold text-[#0D1B2A] dark:text-white">
                   {subj.name}
                 </h3>
               </div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase">
+              <span className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC] uppercase">
                 {selectedGrade}
               </span>
             </div>
 
             <div>
-              <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2.5">
+              <span className="text-[11px] font-semibold text-[#5A6D88] dark:text-[#9FB0CC] uppercase tracking-wider block mb-2.5">
                 Maarif Modeli Temaları ve Üniteleri:
               </span>
               <ul className="space-y-2">
@@ -146,7 +146,7 @@ export const MebCurriculumGuide: React.FC<MebCurriculumGuideProps> = ({
                   return (
                     <li
                       key={idx}
-                      className="text-xs font-medium text-slate-700 dark:text-slate-300 flex items-start justify-between gap-2 leading-snug"
+                      className="text-xs font-medium text-[#283B54] dark:text-[#B4C8E6] flex items-start justify-between gap-2 leading-snug"
                     >
                       <div className="flex items-start gap-2 min-w-0">
                         <CheckCircle2 className="w-4 h-4 text-[#0D84FF] shrink-0 mt-0.5" />
@@ -175,7 +175,7 @@ export const MebCurriculumGuide: React.FC<MebCurriculumGuideProps> = ({
             </div>
 
             {selectedGrade === '7. Sınıf' && (
-              <div className="pt-2 border-t border-slate-200 dark:border-[#26354E]">
+              <div className="pt-2 border-t border-[#C4D1E6] dark:border-[#26354E]">
                 <button
                   type="button"
                   onClick={() => handleOpenStudioSubject(subj.name)}
@@ -199,16 +199,16 @@ export const MebCurriculumGuide: React.FC<MebCurriculumGuideProps> = ({
       )}
 
       {/* Special Note */}
-      <div className="bg-amber-50 dark:bg-[#2B2010] text-slate-800 dark:text-slate-200 rounded-[28px] p-5 border border-amber-200 dark:border-amber-700 space-y-1.5 shadow-sm">
+      <div className="bg-amber-50 dark:bg-[#2B2010] text-[#16263D] dark:text-[#E2EBFA] rounded-[28px] p-5 border border-amber-200 dark:border-amber-700 space-y-1.5 shadow-sm">
         <div className="flex items-center gap-2 text-amber-700 dark:text-amber-400">
           <GraduationCap className="w-5 h-5" />
-          <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+          <h3 className="text-sm sm:text-base font-bold text-[#0D1B2A] dark:text-white">
             {selectedGrade.includes('8')
               ? '8. Sınıf LGS & Maarif Dönüşüm Rehberi'
               : `${selectedGrade} Maarif Modeli Çalışma Notu`}
           </h3>
         </div>
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-normal">
+        <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] leading-relaxed font-normal">
           {selectedGrade.includes('8')
             ? 'LGS sınavında Matematik ve Fen Bilimleri katsayısı yüksek derslerdir. Günlük paragraf ve yeni nesil soru çözümünün ardından yapılamayan soruların analiz defterine işlenmesi başarıyı doğrudan artırır.'
             : 'Türkiye Yüzyılı Maarif Modeli kapsamında dersler ezber yerine beceri, tema ve öğrenme çıktısı odaklı işlenir. Okulda işlenen temayı aynı gün kısa bir tekrar ve konu oyunuyla pekiştirmek kalıcı öğrenme sağlar.'}

@@ -199,7 +199,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-[#26354E] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full soft-glass-sub text-xs font-bold text-[#283B54] dark:text-[#E2EBFA] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Geri Dön</span>
@@ -219,7 +219,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
           <button
             type="button"
             onClick={() => setMuted((m) => !m)}
-            className="p-2.5 rounded-full soft-glass-sub text-slate-500 dark:text-slate-300 cursor-pointer"
+            className="p-2.5 rounded-full soft-glass-sub text-[#5A6D88] dark:text-[#B4C8E6] cursor-pointer"
           >
             {muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
           </button>
@@ -228,7 +228,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
 
       {/* SETUP PHASE: Select Subject, Topic & Character */}
       {phase === 'SETUP' && (
-        <div className="soft-glass-card rounded-[30px] p-6 sm:p-9 space-y-7 text-slate-900 dark:text-white">
+        <div className="soft-glass-card rounded-[30px] p-6 sm:p-9 space-y-7 text-[#0D1B2A] dark:text-white">
           <div className="text-center space-y-2 max-w-xl mx-auto">
             <span className="px-3.5 py-1 rounded-full bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] text-[#0D84FF] dark:text-sky-400 text-xs font-bold uppercase tracking-wider">
               ⚽ Kupi &amp; Kurbi Gol Ligi
@@ -236,7 +236,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
             <h1 className="hyper-title text-2xl sm:text-4xl font-bold tracking-tight">
               Ders, Konu ve Maskotunu Seç
             </h1>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium leading-relaxed">
               Soruları doğru bil, seçtiğin maskot (Kupi veya Kurbi) şutu çekip topu ağlara yollasın ve GOL olsun!
             </p>
           </div>
@@ -244,13 +244,13 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-2xl mx-auto">
             {/* Subject Selector */}
             <div className="space-y-2.5">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] uppercase tracking-wider">
                 1. Ders Seçimi
               </label>
               <select
                 value={selectedSubject}
                 onChange={(e) => handleSubjectChange(e.target.value as MaarifSubjectName)}
-                className="w-full px-4 py-3 rounded-2xl soft-glass-sub text-xs sm:text-sm font-bold text-slate-900 dark:text-white border border-slate-200 dark:border-[#2D4060] focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-3 rounded-2xl soft-glass-sub text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white border border-[#C4D1E6] dark:border-[#2D4060] focus:outline-none focus:border-[#0D84FF]"
               >
                 {subjects.map((subj) => (
                   <option key={subj} value={subj} className="bg-white dark:bg-[#151F32]">
@@ -262,13 +262,13 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
 
             {/* Topic Selector */}
             <div className="space-y-2.5">
-              <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+              <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] uppercase tracking-wider">
                 2. Konu Seçimi
               </label>
               <select
                 value={selectedTopic}
                 onChange={(e) => setSelectedTopic(e.target.value)}
-                className="w-full px-4 py-3 rounded-2xl soft-glass-sub text-xs sm:text-sm font-bold text-slate-900 dark:text-white border border-slate-200 dark:border-[#2D4060] focus:outline-none focus:border-[#0D84FF]"
+                className="w-full px-4 py-3 rounded-2xl soft-glass-sub text-xs sm:text-sm font-bold text-[#0D1B2A] dark:text-white border border-[#C4D1E6] dark:border-[#2D4060] focus:outline-none focus:border-[#0D84FF]"
               >
                 {topics.map((t) => (
                   <option key={t} value={t} className="bg-white dark:bg-[#151F32]">
@@ -281,7 +281,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
 
           {/* Character Picker: Kupi vs Kurbi */}
           <div className="space-y-3 max-w-2xl mx-auto">
-            <label className="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider text-center">
+            <label className="block text-xs font-bold text-[#283B54] dark:text-[#B4C8E6] uppercase tracking-wider text-center">
               3. Karakterini Seç (Golcü Maskot)
             </label>
             <div className="grid grid-cols-2 gap-6 max-w-md mx-auto">
@@ -292,7 +292,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
                 className={`p-3 rounded-[28px] transition-all cursor-pointer flex flex-col items-center justify-center ${
                   chosenCharacter === 'kupi'
                     ? 'ring-4 ring-rose-500 bg-rose-50 dark:bg-[#3A1624] scale-105'
-                    : 'bg-slate-100 dark:bg-[#1D2A42] hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                    : 'bg-[#E8F0FE] dark:bg-[#1D2A42] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                 }`}
               >
                 <div className="w-24 h-24 flex items-center justify-center">
@@ -311,7 +311,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
                 className={`p-3 rounded-[28px] transition-all cursor-pointer flex flex-col items-center justify-center ${
                   chosenCharacter === 'kurbi'
                     ? 'ring-4 ring-emerald-500 bg-emerald-50 dark:bg-[#133227] scale-105'
-                    : 'bg-slate-100 dark:bg-[#1D2A42] hover:bg-slate-200 dark:hover:bg-[#26354E]'
+                    : 'bg-[#E8F0FE] dark:bg-[#1D2A42] hover:bg-[#D0DFF7] dark:hover:bg-[#26354E]'
                 }`}
               >
                 <div className="w-24 h-24 flex items-center justify-center">
@@ -329,7 +329,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
             <button
               type="button"
               onClick={handleStartGame}
-              className="px-9 py-4 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white font-extrabold text-sm sm:text-base inline-flex items-center gap-2.5 shadow-lg cursor-pointer transition-colors"
+              className="px-9 py-4 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white font-extrabold text-sm sm:text-base inline-flex items-center gap-2.5 shadow-none cursor-pointer transition-colors"
             >
               <Play className="w-5 h-5 fill-current" />
               <span>Maçı Başlat (Sahaya Çık!)</span>
@@ -340,7 +340,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
 
       {/* FOOTBALL PITCH PLAYING & GOAL CELEBRATION PHASE */}
       {(phase === 'PLAYING' || phase === 'GOAL_CELEBRATION') && currentQ && (
-        <div className="rounded-[32px] bg-emerald-800 border-2 border-emerald-500 shadow-2xl p-5 sm:p-8 space-y-6 relative overflow-hidden text-white">
+        <div className="rounded-[32px] bg-emerald-800 border-2 border-emerald-500 shadow-none p-5 sm:p-8 space-y-6 relative overflow-hidden text-white">
           {/* Football Pitch Turf Background Overlay */}
           <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
             <svg viewBox="0 0 600 300" className="w-full h-full">
@@ -356,7 +356,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
           {/* Goal Celebration Overlay */}
           {phase === 'GOAL_CELEBRATION' && (
             <div className="absolute inset-0 z-30 bg-emerald-950 flex flex-col items-center justify-center text-center p-6 space-y-5 animate-bounce">
-              <div className="px-8 py-3 rounded-full bg-amber-400 text-slate-900 font-black text-2xl sm:text-4xl shadow-2xl tracking-wider uppercase">
+              <div className="px-8 py-3 rounded-full bg-amber-400 text-[#0D1B2A] font-black text-2xl sm:text-4xl shadow-none tracking-wider uppercase">
                 ⚽ G O L ! AĞLARI DELDİ! ⚽
               </div>
               <div className="flex items-center gap-5">
@@ -412,7 +412,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
           )}
 
           {/* Question Prompt Card */}
-          <div className="relative z-10 p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#2D4060] shadow-lg text-sm sm:text-base font-extrabold text-slate-900 dark:text-white leading-relaxed space-y-2">
+          <div className="relative z-10 p-5 sm:p-6 rounded-3xl bg-white dark:bg-[#151F32] border border-[#C4D1E6] dark:border-[#2D4060] shadow-none text-sm sm:text-base font-extrabold text-[#0D1B2A] dark:text-white leading-relaxed space-y-2">
             {currentQ.matchSituation && (
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-50 dark:bg-[#133227] text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700">
                 {currentQ.matchSituation}
@@ -427,10 +427,10 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
               const isSelected = selectedOption === idx;
               const isCorrectOpt = idx === currentQ.correctIndex;
 
-              let btnStyle = 'bg-white dark:bg-[#151F32] hover:bg-slate-100 dark:hover:bg-[#1D2A42] text-slate-900 dark:text-white border-slate-200 dark:border-[#2D4060]';
+              let btnStyle = 'bg-white dark:bg-[#151F32] hover:bg-[#DCE7FA] dark:hover:bg-[#1D2A42] text-[#0D1B2A] dark:text-white border-[#C4D1E6] dark:border-[#2D4060]';
               if (selectedOption !== null) {
                 if (isCorrectOpt) {
-                  btnStyle = 'bg-emerald-600 text-white border-emerald-400 shadow-lg';
+                  btnStyle = 'bg-emerald-600 text-white border-emerald-400 shadow-none';
                 } else if (isSelected) {
                   btnStyle = 'bg-rose-600 text-white border-rose-400';
                 }
@@ -487,15 +487,15 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
       {/* GAME OVER PHASE */}
       {phase === 'GAME_OVER' && (
         <div className="soft-glass-card rounded-[30px] p-7 sm:p-10 text-center space-y-6">
-          <div className="w-20 h-20 rounded-full bg-amber-50 dark:bg-[#2B2010] border-2 border-amber-400 flex items-center justify-center mx-auto text-amber-500 shadow-xl">
+          <div className="w-20 h-20 rounded-full bg-amber-50 dark:bg-[#2B2010] border-2 border-amber-400 flex items-center justify-center mx-auto text-amber-500 shadow-none">
             <Trophy className="w-10 h-10" />
           </div>
 
           <div className="space-y-2">
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0D1B2A] dark:text-white">
               Maç Sona Erdi! Tebrikler {studentName}!
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 font-medium">
+            <p className="text-xs sm:text-sm text-[#445369] dark:text-[#B4C8E6] font-medium">
               {charName} ile çıktığın {selectedSubject} ({selectedTopic}) Gol Ligi maçında toplam <strong className="text-[#0D84FF] dark:text-sky-400">{score} Puan</strong> kazandın.
             </p>
           </div>
@@ -504,7 +504,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
             <button
               type="button"
               onClick={() => setPhase('SETUP')}
-              className="px-6 py-3 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-800 dark:text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
+              className="px-6 py-3 rounded-full soft-glass-sub hover:bg-[#D0DFF7] dark:hover:bg-[#26354E] text-[#16263D] dark:text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Yeniden Maç Yap</span>
@@ -512,7 +512,7 @@ export const MascotGoalGamePanel: React.FC<MascotGoalGamePanelProps> = ({
             <button
               type="button"
               onClick={onBack}
-              className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors shadow-md"
+              className="px-6 py-3 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs sm:text-sm font-bold inline-flex items-center gap-2 cursor-pointer transition-colors shadow-none"
             >
               <Trophy className="w-4 h-4" />
               <span>Oyunlara Dön</span>
