@@ -98,27 +98,27 @@ function getCategoryStyle(category: AchievementBadge['category'] | 'league') {
       return {
         label: 'Seri',
         pill: 'bg-orange-500/15 text-orange-600 dark:text-orange-300 border-orange-400/30',
-        iconBg: 'bg-gradient-to-br from-orange-500 to-amber-500 text-white',
+        iconBg: 'bg-orange-600 text-white',
       };
     case 'exam':
     case 'league':
       return {
         label: 'Sınav & Lig',
-        pill: 'bg-violet-500/15 text-violet-600 dark:text-violet-300 border-violet-400/30',
-        iconBg: 'bg-gradient-to-br from-violet-500 to-indigo-600 text-white',
+        pill: 'bg-[#D3E3FD] text-[#0B57D0] dark:bg-[#0842A0] dark:text-[#D3E3FD] border-[#A8C7FA]',
+        iconBg: 'bg-[#0B57D0] text-white',
       };
     case 'social':
       return {
         label: 'Sosyal',
         pill: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border-emerald-400/30',
-        iconBg: 'bg-gradient-to-br from-emerald-500 to-teal-500 text-white',
+        iconBg: 'bg-emerald-600 text-white',
       };
     case 'study':
     default:
       return {
         label: 'Çalışma',
-        pill: 'bg-[#0D84FF]/15 text-[#0D84FF] dark:text-sky-300 border-[#0D84FF]/30',
-        iconBg: 'bg-gradient-to-br from-[#0D84FF] to-sky-500 text-white',
+        pill: 'bg-[#C2E7FF] text-[#00639B] dark:bg-[#004A77] dark:text-[#C2E7FF] border-[#7FCFFF]',
+        iconBg: 'bg-[#00639B] text-white',
       };
   }
 }

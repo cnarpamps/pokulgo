@@ -49,7 +49,7 @@ interface RightProgressSidebarProps {
 const AVATAR_GRADIENTS = [
   'bg-[#0B57D0]',
   'bg-[#435E91]',
-  'bg-[#5E5699]',
+  'bg-[#1A5FD0]',
   'bg-[#0842A0]',
 ];
 
@@ -276,7 +276,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
           <div className="flex items-center gap-3">
             <M3ScallopedIcon
               sizeClass="w-12 h-12"
-              polyClass="rounded-full"
+              shape="circle"
               outerClass={
                 isCompletedToday
                   ? 'bg-[#FFDEAA] dark:bg-[#5E4200]'
@@ -353,7 +353,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
           <M3WavyCircularProgress
             percent={goalPercent}
             sizeClass="w-[144px] h-[144px]"
-            activeColor={goalPercent >= 75 ? '#5E5699' : '#0B57D0'}
+            activeColor={goalPercent >= 75 ? '#1A5FD0' : '#0B57D0'}
             strokeWidth={10}
             waves={12}
             amplitude={4.2}
@@ -365,7 +365,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
               <span className="hyper-num text-[32px] font-extrabold text-[#191C22] dark:text-[#E1E2EA] leading-none my-0.5 tabular-nums tracking-tight">
                 {goalPercent}%
               </span>
-              <span className={`text-[10.5px] font-extrabold ${goalPercent >= 75 ? 'text-[#463E7F] dark:text-[#C9BFFF]' : 'text-[#0842A0] dark:text-[#A8C7FA]'}`}>
+              <span className={`text-[10.5px] font-extrabold ${goalPercent >= 75 ? 'text-[#463E7F] dark:text-[#A8C7FA]' : 'text-[#0842A0] dark:text-[#A8C7FA]'}`}>
                 Tamamlandı
               </span>
             </div>
@@ -406,7 +406,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                   ? 'text-[#7D5700] dark:text-[#F4BF50]'
                   : entry.rank === 2
                   ? 'text-[#44474F] dark:text-[#E1E2EA]'
-                  : 'text-[#5E5699] dark:text-[#C9BFFF]';
+                  : 'text-[#1A5FD0] dark:text-[#A8C7FA]';
 
               return (
                 <button
@@ -508,7 +508,7 @@ export const RightProgressSidebar: React.FC<RightProgressSidebarProps> = ({
                       ? '#0B57D0'
                       : q.metric === 'stars'
                       ? '#7D5700'
-                      : '#5E5699'
+                      : '#1A5FD0'
                   }
                 />
               </button>

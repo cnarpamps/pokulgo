@@ -60,7 +60,7 @@ export const NoteTopicAnalysisCard: React.FC<NoteTopicAnalysisCardProps> = ({
   }, 0);
 
   return (
-    <div className="rounded-[26px] border border-sky-200/90 dark:border-[#2D4060] bg-gradient-to-br from-sky-50/90 via-white/80 to-indigo-50/80 dark:from-[#152238] dark:via-[#111C2E] dark:to-[#1B1E38] p-5 space-y-5 shadow-sm">
+    <div className="rounded-[28px] border border-[#C4D1E6] dark:border-[#445369] bg-[#E8F0FE] dark:bg-[#162136] p-5 space-y-5">
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-sky-200/70 dark:border-[#2D4060] pb-4">
         <div className="flex items-center gap-3 min-w-0">

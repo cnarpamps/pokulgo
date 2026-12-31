@@ -751,24 +751,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
       onMouseLeave={() => setIsPaused(false)}
       className="space-y-2"
     >
-      {/* Balanced Liquid Glass Hero Banner (just under half screen height) */}
-      <div className="liquid-hero-sheen relative rounded-[26px] overflow-hidden soft-glass-gradient bg-gradient-to-br from-white/76 via-[#E2F1FF]/56 to-[#BEDEFF]/48 dark:from-[#16386F]/66 dark:via-[#0F2752]/52 dark:to-[#091836]/58 border border-white/88 dark:border-[#82BFFF]/26 shadow-[inset_0_1px_0_rgba(255,255,255,0.96),0_14px_34px_-16px_rgba(11,105,227,0.24)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_16px_34px_-16px_rgba(0,0,0,0.56)]">
-        {/* Drifting optical glass halos */}
-        <div
-          aria-hidden="true"
-          className="lg-orb-a pointer-events-none absolute z-0 -top-20 -right-14 w-64 h-64 rounded-full"
-          style={{
-            background: `radial-gradient(circle at center, ${currentSlide.orbPrimary} 0%, transparent 70%)`,
-          }}
-        />
-        <div
-          aria-hidden="true"
-          className="lg-orb-b pointer-events-none absolute z-0 -bottom-24 -left-14 w-60 h-60 rounded-full"
-          style={{
-            background: `radial-gradient(circle at center, ${currentSlide.orbSecondary} 0%, transparent 70%)`,
-          }}
-        />
-
+      <div className="relative rounded-[28px] overflow-hidden bg-[#D3E3FD] dark:bg-[#1D2A44] border border-[#A8C7FA] dark:border-[#445369]">
         {/* Responsive content: stacked showcase on mobile, spacious 2-col hero on desktop */}
         <div
           key={currentSlide.id}
@@ -793,10 +776,10 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
               <button
                 type="button"
                 onClick={handleCtaClick}
-                className={`group inline-flex items-center gap-2 max-w-full pl-4 pr-1.5 py-1.5 text-[12px] sm:text-[12.5px] font-bold cursor-pointer rounded-full border border-white/45 shadow-[inset_0_1px_0_rgba(255,255,255,0.45),0_8px_18px_-8px_rgba(11,105,227,0.38)] transition-transform active:scale-95 ${currentSlide.ctaBgClass}`}
+                className={`group inline-flex items-center gap-2 max-w-full pl-4 pr-1.5 py-1.5 text-[12px] sm:text-[12.5px] font-bold cursor-pointer rounded-2xl transition-transform active:scale-95 ${currentSlide.ctaBgClass}`}
               >
                 <span className="whitespace-nowrap">{currentSlide.ctaLabel}</span>
-                <span className="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5">
+                <span className="w-6 h-6 rounded-xl bg-white/25 flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5">
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </span>
               </button>
@@ -808,7 +791,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
             type="button"
             onClick={handleCtaClick}
             aria-label={currentSlide.ctaLabel}
-            className="shrink-0 flex items-center justify-center w-full sm:w-[220px] md:w-[256px] h-[120px] sm:h-[144px] md:h-[158px] rounded-[22px] overflow-hidden bg-white/44 dark:bg-white/6 border border-white/70 dark:border-white/14 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] cursor-pointer transition-transform duration-300 hover:scale-[1.015] active:scale-[0.99]"
+            className="shrink-0 flex items-center justify-center w-full sm:w-[220px] md:w-[256px] h-[120px] sm:h-[144px] md:h-[158px] rounded-[22px] overflow-hidden bg-[#EFF4FF] dark:bg-[#162136] border border-[#A8C7FA] dark:border-[#445369] cursor-pointer transition-transform duration-200 hover:scale-[1.015] active:scale-[0.99]"
           >
             <div className="w-[164px] h-[78px] flex items-center justify-center scale-[1.2] sm:scale-[1.2] md:scale-[1.34] origin-center shrink-0">
               {renderBannerScene()}
@@ -843,16 +826,16 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
                   title={slide.tabLabel}
                   aria-label={`${slide.tabLabel} duyurusunu göster`}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer shrink-0 ${
+                  className={`h-1.5 rounded-sm transition-all duration-300 cursor-pointer shrink-0 ${
                     isActive
-                      ? 'w-5 bg-[#0B69E3] dark:bg-[#82BFFF]'
-                      : 'w-1.5 bg-[#0B69E3]/22 dark:bg-[#82BFFF]/26 hover:bg-[#0B69E3]/45 dark:hover:bg-[#82BFFF]/50'
+                      ? 'w-5 bg-[#0B57D0] dark:bg-[#A8C7FA]'
+                      : 'w-1.5 bg-[#0B57D0]/25 dark:bg-[#A8C7FA]/25 hover:bg-[#0B57D0]/50 dark:hover:bg-[#A8C7FA]/50'
                   }`}
                 />
               );
             })}
           </div>
-          <span className="text-[11px] font-semibold text-[#415572] dark:text-[#B4C8E6] whitespace-nowrap shrink-0">
+          <span className="text-[11px] font-semibold text-[#445369] dark:text-[#C4D1E6] whitespace-nowrap shrink-0">
             {currentSlide.tabLabel}
           </span>
         </div>
@@ -862,7 +845,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
             type="button"
             onClick={() => setIsPaused((prev) => !prev)}
             aria-label={isPaused ? 'Otomatik geçişi başlat' : 'Otomatik geçişi duraklat'}
-            className="w-7.5 h-7.5 rounded-full hyper-capsule-glass flex items-center justify-center text-[#0F1E36] dark:text-[#EAF2FF] cursor-pointer"
+            className="w-7.5 h-7.5 rounded-xl hyper-capsule-glass flex items-center justify-center text-[#0D1B2A] dark:text-[#D0DFF7] cursor-pointer"
           >
             {isPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
           </button>
@@ -870,7 +853,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
             type="button"
             onClick={handlePrev}
             aria-label="Önceki Duyuru"
-            className="w-7.5 h-7.5 rounded-full hyper-capsule-glass flex items-center justify-center text-[#0F1E36] dark:text-[#EAF2FF] cursor-pointer"
+            className="w-7.5 h-7.5 rounded-xl hyper-capsule-glass flex items-center justify-center text-[#0D1B2A] dark:text-[#D0DFF7] cursor-pointer"
           >
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
@@ -878,7 +861,7 @@ export const HomeBanners: React.FC<HomeBannersProps> = ({
             type="button"
             onClick={handleNext}
             aria-label="Sonraki Duyuru"
-            className="w-7.5 h-7.5 rounded-full hyper-capsule-glass flex items-center justify-center text-[#0F1E36] dark:text-[#EAF2FF] cursor-pointer"
+            className="w-7.5 h-7.5 rounded-xl hyper-capsule-glass flex items-center justify-center text-[#0D1B2A] dark:text-[#D0DFF7] cursor-pointer"
           >
             <ChevronRight className="w-3.5 h-3.5" />
           </button>

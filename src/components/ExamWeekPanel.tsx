@@ -717,14 +717,14 @@ export const ExamWeekPanel: React.FC<ExamWeekPanelProps> = ({ user, onStreakTouc
               </span>
             </div>
 
-            <div className="rounded-[24px] bg-[#E5DEFF] dark:bg-[#463E7F] border border-white/70 dark:border-indigo-300/20 p-4 space-y-1 min-w-0">
-              <span className="text-[11px] font-bold text-[#463E7F] dark:text-[#E5DEFF] block leading-tight">
+            <div className="rounded-[24px] bg-[#D8E4F8] dark:bg-[#463E7F] border border-white/70 dark:border-indigo-300/20 p-4 space-y-1 min-w-0">
+              <span className="text-[11px] font-bold text-[#463E7F] dark:text-[#D8E4F8] block leading-tight">
                 2. Dönem Ort.
               </span>
               <span className="hyper-num text-2xl sm:text-3xl font-extrabold text-[#1A124F] dark:text-white tabular-nums block">
                 {gradeStats.avg2 !== null ? formatAvgTr(gradeStats.avg2) : '—'}
               </span>
-              <span className="text-[10.5px] font-semibold text-[#463E7F] dark:text-[#E5DEFF] block leading-snug">
+              <span className="text-[10.5px] font-semibold text-[#463E7F] dark:text-[#D8E4F8] block leading-snug">
                 {grades.filter((g) => g.term === '2. Dönem').length} not girildi
               </span>
             </div>

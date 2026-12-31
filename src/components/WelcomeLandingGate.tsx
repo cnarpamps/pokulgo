@@ -372,7 +372,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
 
             <div className="rounded-[28px] soft-glass-card border p-7 sm:p-8 flex flex-col justify-between gap-6">
               <div className="space-y-4">
-                <div className="w-13 h-13 rounded-full bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767] flex items-center justify-center font-black">
+                <div className="w-13 h-13 rounded-full bg-[#1A5FD0] dark:bg-[#A8C7FA] text-white dark:text-[#2F2767] flex items-center justify-center font-black">
                   02
                 </div>
                 <h3 className="text-xl font-extrabold text-[#0F1E36] dark:text-[#EAF2FF]">Kitap &amp; Optik AI Analiz</h3>
@@ -380,7 +380,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
                   Deneme sınavı optik formlarının fotoğrafını yükle; doğru/yanlış analizini, netlerini ve eksik konu raporunu anında çıkar.
                 </p>
               </div>
-              <div className="pt-4 border-t border-white/60 dark:border-white/15 flex items-center justify-between text-xs font-bold text-[#5E5699] dark:text-[#C9BFFF]">
+              <div className="pt-4 border-t border-white/60 dark:border-white/15 flex items-center justify-between text-xs font-bold text-[#1A5FD0] dark:text-[#A8C7FA]">
                 <span>Anlık Net Raporu</span>
                 <ScanLine className="w-4 h-4" />
               </div>
@@ -420,7 +420,7 @@ export const WelcomeLandingGate: React.FC<WelcomeLandingGateProps> = ({
               const badgeTints = [
                 'bg-[#D3E3FD] text-[#041E49] dark:bg-[#0842A0] dark:text-[#D3E3FD]',
                 'bg-[#D8E2FF] text-[#001A41] dark:bg-[#2B4678] dark:text-[#D8E2FF]',
-                'bg-[#E5DEFF] text-[#1A124F] dark:bg-[#463E7F] dark:text-[#E5DEFF]',
+                'bg-[#D8E4F8] text-[#1A124F] dark:bg-[#463E7F] dark:text-[#D8E4F8]',
                 'bg-[#FFDEAA] text-[#281800] dark:bg-[#5E4200] dark:text-[#FFDEAA]',
               ];
               return (

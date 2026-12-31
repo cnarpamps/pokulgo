@@ -275,7 +275,7 @@ function renderAuraOverlay(aura: RobiAvatarAuraId) {
     case 'rainbow':
       return (
         <span
-          className="absolute -inset-0.5 rounded-full bg-gradient-to-tr from-sky-400/25 via-fuchsia-400/20 to-amber-300/25 border border-white/60 pointer-events-none"
+          className="absolute -inset-0.5 rounded-full bg-[#D3E3FD]/50 dark:bg-[#0842A0]/50 border border-[#A8C7FA] dark:border-[#0B57D0] pointer-events-none"
           aria-hidden="true"
         />
       );

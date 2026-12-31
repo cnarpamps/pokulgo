@@ -107,7 +107,7 @@ function renderFormattedLine(line: string, keyPrefix: string) {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={`${keyPrefix}-b-${idx}`} className="font-bold text-[#0D84FF] dark:text-sky-400">
+        <strong key={`${keyPrefix}-b-${idx}`} className="font-bold text-[#0B57D0] dark:text-sky-400">
           {part.slice(2, -2)}
         </strong>
       );
@@ -127,7 +127,7 @@ function FormattedRobiReply({ text }: { text: string }) {
         }
         if (line.startsWith('### ')) {
           return (
-            <h4 key={`h3-${idx}`} className="font-extrabold text-base sm:text-lg text-[#0D84FF] dark:text-sky-300 pt-1">
+            <h4 key={`h3-${idx}`} className="font-extrabold text-base sm:text-lg text-[#0B57D0] dark:text-sky-300 pt-1">
               {line.slice(4)}
             </h4>
           );
@@ -142,7 +142,7 @@ function FormattedRobiReply({ text }: { text: string }) {
         if (line.startsWith('- ') || line.startsWith('* ')) {
           return (
             <div key={`li-${idx}`} className="flex items-start gap-2.5 pl-1.5">
-              <span className="text-[#0D84FF] dark:text-sky-400 font-extrabold leading-5 select-none">•</span>
+              <span className="text-[#0B57D0] dark:text-sky-400 font-extrabold leading-5 select-none">•</span>
               <span className="flex-1">{renderFormattedLine(line.slice(2), `li-${idx}`)}</span>
             </div>
           );
@@ -152,7 +152,7 @@ function FormattedRobiReply({ text }: { text: string }) {
           if (numMatch) {
             return (
               <div key={`num-${idx}`} className="flex items-start gap-2.5 pl-1.5">
-                <span className="text-[#0D84FF] dark:text-sky-400 font-extrabold text-xs px-1.5 py-0.5 rounded bg-sky-100 dark:bg-[#1D2A42] shrink-0 mt-0.5">
+                <span className="text-[#0B57D0] dark:text-sky-400 font-extrabold text-xs px-1.5 py-0.5 rounded bg-sky-100 dark:bg-[#1D2A42] shrink-0 mt-0.5">
                   {numMatch[1]}
                 </span>
                 <span className="flex-1">{renderFormattedLine(numMatch[2], `num-${idx}`)}</span>
@@ -475,7 +475,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
           <div className="flex items-center gap-4 sm:gap-5 min-w-0">
             {/* Interactive Robi Mascot Avatar */}
             <div className="relative shrink-0">
-              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-sky-400/20 via-sky-500/10 to-transparent p-2 border border-sky-300/40 dark:border-sky-500/30 flex items-center justify-center shadow-lg">
+              <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] p-2 border border-[#A8C7FA] dark:border-[#0B57D0] flex items-center justify-center">
                 <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-16 h-16 sm:w-20 sm:h-20 robi-float" />
               </div>
               <span className="absolute -bottom-1 -right-1 flex h-4 w-4">
@@ -488,7 +488,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
               <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2">
                   <span>Robi</span>
-                  <span className="text-[#0D84FF] dark:text-sky-400 text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060]">
+                  <span className="text-[#0B57D0] dark:text-sky-400 text-xs sm:text-sm font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060]">
                     Yapay Zekâ Asistanı
                   </span>
                 </h1>
@@ -507,7 +507,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
             <button
               type="button"
               onClick={() => setIsVoiceSelectorOpen(true)}
-              className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 transition-all shadow-sm hover:scale-[1.02] cursor-pointer"
+              className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0B57D0] text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 transition-all shadow-sm hover:scale-[1.02] cursor-pointer"
             >
               <span>{activeVoiceConfig.emoji}</span>
               <span>Sesi Değiştir</span>
@@ -517,9 +517,9 @@ export const RobiPage: React.FC<RobiPageProps> = ({
               <button
                 type="button"
                 onClick={onOpenAvatarStudio}
-                className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0D84FF] text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 transition-all shadow-sm hover:scale-[1.02] cursor-pointer"
+                className="px-3.5 py-2 rounded-2xl soft-glass-sub hover:border-[#0B57D0] text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 transition-all shadow-sm hover:scale-[1.02] cursor-pointer"
               >
-                <Palette className="w-4 h-4 text-[#0D84FF]" />
+                <Palette className="w-4 h-4 text-[#0B57D0]" />
                 <span>Robi&apos;yi Giydir</span>
               </button>
             )}
@@ -543,7 +543,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
       </div>
 
       {/* Robi Live (Gemini Live Style Voice Experience) Featured Hero Banner */}
-      <div className="relative overflow-hidden rounded-[30px] p-4 sm:p-5 bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-700 text-white shadow-xl flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-white/20">
+      <div className="relative overflow-hidden rounded-[30px] p-4 sm:p-5 bg-[#0B57D0] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border border-[#7E67BC]">
         <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
           <div className="relative shrink-0">
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/18 border border-white/25 flex items-center justify-center shadow-md">
@@ -597,7 +597,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
       <div className="space-y-2.5">
         <div className="flex items-center justify-between px-1">
           <div className="flex items-center gap-2">
-            <Compass className="w-4 h-4 text-[#0D84FF]" />
+            <Compass className="w-4 h-4 text-[#0B57D0]" />
             <h2 className="text-xs sm:text-sm font-extrabold text-slate-800 dark:text-slate-200 uppercase tracking-wider">
               Robi Yetenekleri &amp; Hızlı Araçlar
             </h2>
@@ -611,9 +611,9 @@ export const RobiPage: React.FC<RobiPageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('solver')}
-            className="p-3 rounded-2xl soft-glass-card hover:border-[#0D84FF] text-left transition-all hover:-translate-y-0.5 group cursor-pointer flex flex-col justify-between min-h-[96px]"
+            className="p-3 rounded-2xl soft-glass-card hover:border-[#0B57D0] text-left transition-all hover:-translate-y-0.5 group cursor-pointer flex flex-col justify-between min-h-[96px]"
           >
-            <div className="w-8 h-8 rounded-xl bg-sky-100 dark:bg-[#1D2A42] text-[#0D84FF] flex items-center justify-center group-hover:bg-[#0D84FF] group-hover:text-white transition-colors">
+            <div className="w-8 h-8 rounded-xl bg-sky-100 dark:bg-[#1D2A42] text-[#0B57D0] flex items-center justify-center group-hover:bg-[#0B57D0] group-hover:text-white transition-colors">
               <Camera className="w-4 h-4" />
             </div>
             <div>
@@ -713,7 +713,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
                     onClick={() => setActiveCategoryTab(cat.id)}
                     className={`px-3 py-1.5 rounded-full text-xs font-bold inline-flex items-center gap-1.5 transition-all shrink-0 cursor-pointer ${
                       isSelected
-                        ? 'bg-[#0D84FF] text-white shadow-sm'
+                        ? 'bg-[#0B57D0] text-white shadow-sm'
                         : 'soft-glass-sub text-slate-700 dark:text-slate-300 hover:bg-slate-200/60 dark:hover:bg-slate-800/80'
                     }`}
                   >
@@ -766,7 +766,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
                 <div
                   className={`max-w-[88%] sm:max-w-[80%] rounded-3xl p-4 sm:p-5 shadow-sm space-y-2.5 ${
                     isUser
-                      ? 'bg-gradient-to-r from-[#0D84FF] to-[#006EE6] text-white rounded-tr-none'
+                      ? 'bg-[#0B57D0] text-white rounded-tr-sm'
                       : msg.isError
                       ? 'bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-900 text-rose-800 dark:text-rose-200 rounded-tl-none'
                       : 'bg-white/75 dark:bg-[#0E2042]/76 border border-white/80 dark:border-[#82BFFF]/22 rounded-tl-none'
@@ -832,7 +832,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
                             </>
                           ) : (
                             <>
-                              <BookmarkPlus className="w-3.5 h-3.5 text-[#0D84FF]" />
+                              <BookmarkPlus className="w-3.5 h-3.5 text-[#0B57D0]" />
                               <span>Robi Notes&apos;a Aktar</span>
                             </>
                           )}
@@ -856,9 +856,9 @@ export const RobiPage: React.FC<RobiPageProps> = ({
                 <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-7 h-7" />
               </div>
               <div className="bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 rounded-3xl rounded-tl-none p-4 flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-[#0D84FF] animate-bounce" style={{ animationDelay: '0ms' }} />
-                <div className="w-2 h-2 rounded-full bg-[#0D84FF] animate-bounce" style={{ animationDelay: '150ms' }} />
-                <div className="w-2 h-2 rounded-full bg-[#0D84FF] animate-bounce" style={{ animationDelay: '300ms' }} />
+                <div className="w-2 h-2 rounded-full bg-[#0B57D0] animate-bounce" style={{ animationDelay: '0ms' }} />
+                <div className="w-2 h-2 rounded-full bg-[#0B57D0] animate-bounce" style={{ animationDelay: '150ms' }} />
+                <div className="w-2 h-2 rounded-full bg-[#0B57D0] animate-bounce" style={{ animationDelay: '300ms' }} />
                 <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 ml-1">
                   Robi düşünüyor ve hazırlıyor...
                 </span>
@@ -895,7 +895,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
                     ? 'Dinleniyor... Lütfen konuşun'
                     : 'Robi’ye soru sor, konu özeti iste veya taktik öğren...'
                 }
-                className={`w-full rounded-2xl bg-white/90 dark:bg-slate-950/80 border px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0D84FF] resize-none transition-all ${
+                className={`w-full rounded-2xl bg-white/90 dark:bg-slate-950/80 border px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0B57D0] resize-none transition-all ${
                   isListening
                     ? 'border-rose-500 ring-2 ring-rose-400/50 bg-rose-50/20'
                     : 'border-slate-300 dark:border-slate-700'
@@ -919,7 +919,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
               className={`p-3 rounded-2xl transition-all cursor-pointer ${
                 isListening
                   ? 'bg-rose-500 text-white animate-pulse shadow-md'
-                  : 'soft-glass-sub hover:border-[#0D84FF] text-slate-700 dark:text-slate-200'
+                  : 'soft-glass-sub hover:border-[#0B57D0] text-slate-700 dark:text-slate-200'
               }`}
             >
               {isListening ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
@@ -931,7 +931,7 @@ export const RobiPage: React.FC<RobiPageProps> = ({
               disabled={!inputValue.trim() || isSending}
               className={`p-3 rounded-2xl transition-all cursor-pointer shadow-md flex items-center justify-center shrink-0 ${
                 inputValue.trim() && !isSending
-                  ? 'bg-[#0D84FF] hover:bg-[#006EE6] text-white hover:scale-105 active:scale-95'
+                  ? 'bg-[#0B57D0] hover:bg-[#0842A0] text-white hover:scale-105 active:scale-95'
                   : 'bg-slate-200 dark:bg-slate-800 text-slate-400 cursor-not-allowed opacity-60'
               }`}
             >

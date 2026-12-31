@@ -113,7 +113,7 @@ export const AddMemberModal: React.FC<AddMemberModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget && !submitting) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/70 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/75"
     >
       <div className="w-full max-w-lg ultra-solid-panel rounded-[28px] border shadow-2xl overflow-hidden max-h-[92vh] flex flex-col">
         <div className="px-6 py-4 border-b border-slate-200/80 dark:border-[#26354E] flex items-center justify-between gap-3">

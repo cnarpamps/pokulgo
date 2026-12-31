@@ -124,27 +124,27 @@ export const ROBI_FRAME_OPTIONS: Array<{
 }> = [
   {
     id: 'glass',
-    label: 'Soft Glass',
+    label: 'M3 Tonal',
     frameClass:
-      'bg-white/75 dark:bg-[#162238]/85 border border-white/80 dark:border-white/15 backdrop-blur-md',
+      'bg-[#E8F0FE] dark:bg-[#1D2A44] border border-[#C4D1E6] dark:border-[#445369]',
   },
   {
     id: 'aurora',
-    label: 'Aurora Cam',
+    label: 'Leylak',
     frameClass:
-      'bg-gradient-to-br from-sky-200/80 via-indigo-100/75 to-emerald-100/80 dark:from-sky-500/30 dark:via-indigo-500/25 dark:to-emerald-500/25 border border-white/75 dark:border-sky-400/40 backdrop-blur-md',
+      'bg-[#D3E3FD] dark:bg-[#0842A0] border border-[#A8C7FA] dark:border-[#0B57D0]',
   },
   {
     id: 'gold',
     label: 'Altın Pro',
     frameClass:
-      'bg-gradient-to-br from-amber-100/90 via-yellow-50/85 to-orange-100/90 dark:from-amber-500/30 dark:via-yellow-500/20 dark:to-orange-500/30 border-2 border-amber-400/80 backdrop-blur-md',
+      'bg-[#FFE8A3] dark:bg-[#4E380B] border-2 border-[#E5C66B] dark:border-[#9E7822]',
   },
   {
     id: 'neon',
-    label: 'Neon Halka',
+    label: 'Gül M3',
     frameClass:
-      'bg-gradient-to-br from-fuchsia-100/80 via-sky-100/80 to-cyan-100/80 dark:from-fuchsia-600/30 dark:via-sky-500/25 dark:to-cyan-500/30 border-2 border-[#0D84FF] dark:border-cyan-400 backdrop-blur-md',
+      'bg-[#C2E7FF] dark:bg-[#004A77] border-2 border-[#00639B] dark:border-[#7FCFFF]',
   },
 ];
 

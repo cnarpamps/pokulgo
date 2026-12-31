@@ -103,25 +103,14 @@ function drawRoundedRect(
   ctx.closePath();
 }
 
-function drawRoundedPoly(
+function drawCleanCircle(
   ctx: CanvasRenderingContext2D,
   cx: number,
   cy: number,
-  outerR: number,
-  lobes: number,
-  amplitude: number,
-  rotation = 0
+  radius: number
 ) {
-  const steps = Math.max(48, lobes * 12);
   ctx.beginPath();
-  for (let i = 0; i <= steps; i++) {
-    const theta = (i / steps) * Math.PI * 2 + rotation;
-    const r = outerR * (1 - amplitude + amplitude * Math.cos(lobes * (theta - rotation)));
-    const x = cx + r * Math.cos(theta);
-    const y = cy + r * Math.sin(theta);
-    if (i === 0) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-  }
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
   ctx.closePath();
 }
 
@@ -187,20 +176,20 @@ function renderStreakCardBlob(params: {
 
     const fontStack = `'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif`;
 
-    // Soft Glass okulGO Blue hero canvas
-    ctx.fillStyle = '#0D84FF';
+    // Flat Material 3 Expressive solid M3 Blue hero canvas (zero gradients)
+    ctx.fillStyle = '#0B57D0';
     ctx.fillRect(0, 0, W, H);
 
-    // Subtle tonal deep cobalt & warm sun-yellow geometric motifs
-    drawRoundedPoly(ctx, W - 70, 120, 260, 12, 0.08, 0.15);
+    // Subtle tonal geometric circle & rounded-square motifs
+    drawCleanCircle(ctx, W - 70, 120, 230);
     ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
     ctx.fill();
 
-    drawRoundedPoly(ctx, 80, H - 110, 290, 8, 0.09, 0.35);
-    ctx.fillStyle = 'rgba(0, 56, 130, 0.28)';
+    drawRoundedRect(ctx, -110, H - 300, 400, 400, 100);
+    ctx.fillStyle = 'rgba(4, 30, 73, 0.28)';
     ctx.fill();
 
-    drawRoundedPoly(ctx, 115, 200, 110, 10, 0.1, 0.2);
+    drawCleanCircle(ctx, 115, 200, 96);
     ctx.fillStyle = 'rgba(255, 212, 59, 0.28)';
     ctx.fill();
 
@@ -226,9 +215,9 @@ function renderStreakCardBlob(params: {
     ctx.stroke();
     ctx.restore();
 
-    // Giant Sun-Yellow 12-lobe polygon badge with crisp vector flame
+    // Giant Sun-Yellow circular badge with crisp vector flame
     ctx.save();
-    drawRoundedPoly(ctx, W / 2, 368, 106, 12, 0.07, 0.08);
+    drawCleanCircle(ctx, W / 2, 368, 102);
     ctx.fillStyle = '#FFD43B';
     ctx.fill();
     drawVectorFlame(ctx, W / 2, 366, 1.08, '#3B2A00', '#FFF2B8');
@@ -297,9 +286,9 @@ function renderStreakCardBlob(params: {
       ctx.textAlign = 'center';
       ctx.fillText(day.shortDay, dx + itemW / 2, stripY + 38);
 
-      // Rounded polygon indicator
-      drawRoundedPoly(ctx, dx + itemW / 2, stripY + 95, 30, 8, 0.08, 0.2);
-      ctx.fillStyle = day.completed ? '#FFD43B' : day.frozen ? '#0D84FF' : '#C2D5EE';
+      // Clean circular indicator
+      drawCleanCircle(ctx, dx + itemW / 2, stripY + 95, 28);
+      ctx.fillStyle = day.completed ? '#FFD43B' : day.frozen ? '#0B57D0' : '#C2D5EE';
       ctx.fill();
 
       if (day.completed) {
@@ -541,14 +530,13 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
           <X className="w-4 h-4" />
         </button>
 
-        {/* Soft Glass Hero Card */}
-        <div className="bg-gradient-to-br from-[#0D84FF]/88 via-[#0B69E3]/84 to-[#0842A0]/88 text-white px-6 pt-7 pb-6 text-center space-y-3.5 relative overflow-hidden">
-          {/* Subtle Soft Glass ambient radial glow */}
+        {/* Flat Material 3 Expressive Hero Header */}
+        <div className="bg-[#0B57D0] text-white px-6 pt-7 pb-6 text-center space-y-3.5 relative overflow-hidden">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.22)_0%,transparent_70%)]"
+            className="pointer-events-none absolute -right-12 -top-12 w-48 h-48 rounded-full bg-white/10"
           />
-          <div className="pointer-events-none absolute -left-8 -bottom-10 w-28 h-28 rounded-[28%] bg-[#A8C7FA]/20" />
+          <div className="pointer-events-none absolute -left-8 -bottom-10 w-28 h-28 rounded-full bg-[#A8C7FA]/20" />
 
           <div className="relative z-10 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#FFDEAA] text-[#281800] text-[11px] font-extrabold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
@@ -559,7 +547,7 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
             <div className="mb-2">
               <M3ScallopedIcon
                 sizeClass="w-24 h-24"
-                polyClass="rounded-full"
+                shape="circle"
                 outerClass="bg-white/20"
                 innerClass="bg-[#FFDEAA] text-[#281800]"
               >
@@ -651,9 +639,9 @@ export const OkulGoStreakShareModal: React.FC<OkulGoStreakShareModalProps> = ({
               type="button"
               onClick={handleDownloadPng}
               disabled={sharingImage}
-              className="py-2.5 px-2 rounded-full hyper-capsule-glass hover:border-[#5E5699]/45 text-[#0F1E36] dark:text-[#EAF2FF] text-[11px] font-extrabold flex flex-col items-center gap-1 cursor-pointer transition-colors"
+              className="py-2.5 px-2 rounded-full hyper-capsule-glass hover:border-[#1A5FD0]/45 text-[#0F1E36] dark:text-[#EAF2FF] text-[11px] font-extrabold flex flex-col items-center gap-1 cursor-pointer transition-colors"
             >
-              <span className="w-8 h-8 rounded-full bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767] flex items-center justify-center">
+              <span className="w-8 h-8 rounded-full bg-[#1A5FD0] dark:bg-[#A8C7FA] text-white dark:text-[#2F2767] flex items-center justify-center">
                 <Download className="w-4 h-4" />
               </span>
               <span>PNG İndir</span>

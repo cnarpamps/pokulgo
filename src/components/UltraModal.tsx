@@ -87,7 +87,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                   </>
                 ) : (
                   <>
-                    <Moon className="w-3.5 h-3.5 text-[#0D84FF]" />
+                    <Moon className="w-3.5 h-3.5 text-[#0B57D0]" />
                     <span>Koyu Mod</span>
                   </>
                 )}
@@ -104,12 +104,12 @@ export const UltraModal: React.FC<UltraModalProps> = ({
           </div>
 
           <div className="flex items-center gap-4">
-            <div className="px-3.5 h-12 rounded-3xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 whitespace-nowrap shadow-md">
+            <div className="px-3.5 h-12 rounded-3xl bg-[#0B57D0] text-white flex items-center justify-center shrink-0 whitespace-nowrap shadow-md">
               <span className="text-sm font-extrabold tracking-tight">Super okulGO</span>
             </div>
 
             <div className="min-w-0 pr-24">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0D84FF] dark:text-sky-400 block">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-[#0B57D0] dark:text-sky-400 block">
                 okulGO Yönetim
               </span>
               <h2 id="ultra-modal-title" className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -127,7 +127,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
           {isUltra ? (
             <div className="space-y-4">
               <div className="p-4 rounded-3xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] flex items-center gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-sm">
+                <div className="w-11 h-11 rounded-2xl bg-[#0B57D0] text-white flex items-center justify-center shrink-0 shadow-sm">
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div className="min-w-0">
@@ -168,7 +168,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
             <>
               <div className="rounded-3xl soft-glass-sub p-4 space-y-1.5">
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-900 dark:text-white">
-                  <Sparkles className="w-4 h-4 text-[#0D84FF]" />
+                  <Sparkles className="w-4 h-4 text-[#0B57D0]" />
                   <span>Super okulGO Nedir?</span>
                 </div>
                 <p className="text-xs font-medium text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -199,7 +199,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                     Super okulGO Aktivasyon Kodu
                   </label>
                   <div className="relative">
-                    <KeyRound className="w-4 h-4 text-[#0D84FF] absolute left-4 top-3.5" />
+                    <KeyRound className="w-4 h-4 text-[#0B57D0] absolute left-4 top-3.5" />
                     <input
                       id="ultra-passcode-input"
                       type="password"
@@ -208,7 +208,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                       value={passcode}
                       onChange={(e) => setPasscode(e.target.value)}
                       placeholder="Super okulGO kodunu giriniz"
-                      className="w-full pl-11 pr-4 py-3 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#2D4060] rounded-2xl focus:border-[#0D84FF] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
+                      className="w-full pl-11 pr-4 py-3 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#2D4060] rounded-2xl focus:border-[#0B57D0] focus:outline-none text-slate-900 dark:text-white placeholder:text-slate-400"
                     />
                   </div>
                 </div>
@@ -216,7 +216,7 @@ export const UltraModal: React.FC<UltraModalProps> = ({
                 <button
                   type="submit"
                   disabled={loading || !passcode.trim()}
-                  className="w-full py-3.5 px-5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-sm font-bold transition-colors disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 cursor-pointer flex items-center justify-center gap-2 shadow-md"
+                  className="w-full py-3.5 px-5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-sm font-bold transition-colors disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 cursor-pointer flex items-center justify-center gap-2 shadow-md"
                 >
                   {loading ? (
                     <>

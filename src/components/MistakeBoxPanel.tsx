@@ -1577,7 +1577,7 @@ export const MistakeBoxPanel: React.FC<MistakeBoxPanelProps> = ({
       {/* Lightbox Modal for Photo Zoom */}
       {zoomedPhoto && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm p-4 flex items-center justify-center"
+          className="fixed inset-0 z-50 bg-[#0B1220]/90 p-4 flex items-center justify-center"
           onClick={() => setZoomedPhoto(null)}
         >
           <div

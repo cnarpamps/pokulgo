@@ -443,7 +443,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
             {/* Desktop Clean Scannable Table (No Horizontal Overflow) */}
             <div className="hidden md:block max-h-[560px] overflow-y-auto">
               <table className="w-full text-left border-collapse table-fixed">
-                <thead className="sticky top-0 z-10 bg-white/95 dark:bg-[#121B2E]/95 backdrop-blur-md border-b border-slate-200 dark:border-[#26354E]">
+                <thead className="sticky top-0 z-10 bg-[#E8F0FE] dark:bg-[#162136] border-b border-[#C4D1E6] dark:border-[#445369]">
                   <tr className="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     <th className="py-3 px-4 w-[38%]">Üye &amp; İletişim</th>
                     <th className="py-3 px-4 w-[20%]">Sınıf / Okul</th>
@@ -752,7 +752,7 @@ export const RegisteredUsersTable: React.FC<RegisteredUsersTableProps> = ({
               setResetTarget(null);
             }
           }}
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#070B14]/75 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0B1220]/80"
         >
           <div className="w-full max-w-md ultra-solid-panel rounded-[28px] border shadow-2xl p-6 space-y-4">
             <div className="flex items-center justify-between gap-2">

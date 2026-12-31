@@ -38,7 +38,7 @@ function renderFormattedLine(line: string, keyPrefix: string) {
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
       return (
-        <strong key={`${keyPrefix}-b-${idx}`} className="font-bold text-[#0D84FF] dark:text-sky-400">
+        <strong key={`${keyPrefix}-b-${idx}`} className="font-bold text-[#0B57D0] dark:text-sky-400">
           {part.slice(2, -2)}
         </strong>
       );
@@ -59,7 +59,7 @@ function FormattedRobiText({ text }: { text: string }) {
         if (line.startsWith('- ') || line.startsWith('* ')) {
           return (
             <div key={`li-${idx}`} className="flex items-start gap-2 pl-1">
-              <span className="text-[#0D84FF] dark:text-sky-400 font-bold leading-5">•</span>
+              <span className="text-[#0B57D0] dark:text-sky-400 font-bold leading-5">•</span>
               <span className="flex-1">{renderFormattedLine(line.slice(2), `li-${idx}`)}</span>
             </div>
           );
@@ -186,7 +186,7 @@ export const RobiChatWidget: React.FC<RobiChatWidgetProps> = ({
         className="fixed inset-x-2.5 bottom-20 lg:inset-x-auto lg:bottom-6 lg:right-6 z-50 w-auto lg:w-[400px] h-[min(74dvh,580px)] lg:h-[min(78vh,590px)] rounded-[32px] ultra-solid-panel border shadow-2xl flex flex-col overflow-hidden text-slate-900 dark:text-white"
       >
           {/* Header */}
-          <div className="bg-[#0D84FF] text-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">
+          <div className="bg-[#0B57D0] text-white px-4 py-3.5 flex items-center justify-between gap-3 shrink-0">
             <div className="flex items-center gap-3 min-w-0">
               <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0 overflow-hidden shadow-sm">
                 <RobiMascotIcon className="w-8 h-8" />
@@ -252,7 +252,7 @@ export const RobiChatWidget: React.FC<RobiChatWidgetProps> = ({
                   <div
                     className={`max-w-[82%] px-4 py-2.5 ${
                       isUser
-                        ? 'bg-[#0D84FF] text-white rounded-3xl rounded-br-md text-[13px] font-medium leading-relaxed shadow-md'
+                        ? 'bg-[#0B57D0] text-white rounded-3xl rounded-br-md text-[13px] font-medium leading-relaxed shadow-md'
                         : msg.isError
                         ? 'bg-rose-100 dark:bg-[#3A1624] border border-rose-300 dark:border-rose-700 text-rose-700 dark:text-rose-300 rounded-3xl rounded-bl-md font-medium'
                         : 'soft-glass-card text-slate-800 dark:text-slate-100 rounded-3xl rounded-bl-md'
@@ -276,7 +276,7 @@ export const RobiChatWidget: React.FC<RobiChatWidgetProps> = ({
             {showQuickPrompts && (
               <div className="pt-1 space-y-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5 pl-1">
-                  <MessageCircleQuestion className="w-3.5 h-3.5 text-[#0D84FF]" />
+                  <MessageCircleQuestion className="w-3.5 h-3.5 text-[#0B57D0]" />
                   <span>Hızlı sorular:</span>
                 </span>
                 <div className="flex flex-col gap-2">
@@ -285,7 +285,7 @@ export const RobiChatWidget: React.FC<RobiChatWidgetProps> = ({
                       key={q}
                       type="button"
                       onClick={() => sendMessage(q)}
-                      className="text-left text-xs px-4 py-2.5 rounded-3xl soft-glass-sub hover:border-[#0D84FF] hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 font-semibold transition-colors cursor-pointer"
+                      className="text-left text-xs px-4 py-2.5 rounded-3xl soft-glass-sub hover:border-[#0B57D0] hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 font-semibold transition-colors cursor-pointer"
                     >
                       {q}
                     </button>
@@ -320,13 +320,13 @@ export const RobiChatWidget: React.FC<RobiChatWidgetProps> = ({
               onChange={(e) => setInputValue(e.target.value)}
               placeholder="Robi'ye bir ders veya konu sor..."
               disabled={isSending}
-              className="flex-1 px-4 py-2.5 rounded-full soft-glass-sub focus:border-[#0D84FF] text-xs sm:text-[13px] font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none transition-colors"
+              className="flex-1 px-4 py-2.5 rounded-full soft-glass-sub focus:border-[#0B57D0] text-xs sm:text-[13px] font-medium text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none transition-colors"
             />
             <button
               type="submit"
               disabled={!inputValue.trim() || isSending}
               aria-label="Gönder"
-              className="rounded-full w-10 h-10 bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-200 dark:disabled:bg-[#1D2A42] text-white disabled:text-slate-400 flex items-center justify-center shrink-0 transition-colors cursor-pointer disabled:cursor-not-allowed shadow-md"
+              className="rounded-full w-10 h-10 bg-[#0B57D0] hover:bg-[#0842A0] disabled:bg-slate-200 dark:disabled:bg-[#1D2A42] text-white disabled:text-slate-400 flex items-center justify-center shrink-0 transition-colors cursor-pointer disabled:cursor-not-allowed shadow-md"
             >
               <Send className="w-4 h-4" />
             </button>

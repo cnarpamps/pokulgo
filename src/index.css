@@ -5,53 +5,76 @@
   --font-display: 'MiSans', 'MiSans VF', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   --font-sans: 'MiSans', 'MiSans VF', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
-  --radius-xs: 0.375rem;
-  --radius-sm: 0.75rem;
-  --radius-md: 1rem;
-  --radius-lg: 1.375rem;
-  --radius-xl: 1.625rem;
-  --radius-2xl: 1.75rem;
-  --radius-3xl: 2rem;
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.875rem;
+  --radius-md: 1.125rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 1.75rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.25rem;
 }
 
+/* ==========================================================================
+   MATERIAL 3 EXPRESSIVE COLOR ROLES (Flat Tonal — Zero Gradients, Zero Blur)
+   ========================================================================== */
 :root {
   color-scheme: light;
-  --md-sys-color-background: #E8F3FF;
-  --md-sys-color-surface: rgba(255, 255, 255, 0.44);
-  --md-sys-color-surface-container-lowest: rgba(255, 255, 255, 0.50);
-  --md-sys-color-surface-container-low: rgba(255, 255, 255, 0.32);
-  --md-sys-color-surface-container: rgba(236, 246, 255, 0.40);
-  --md-sys-color-surface-container-high: rgba(220, 237, 255, 0.48);
-  --md-sys-color-surface-container-highest: rgba(202, 226, 255, 0.56);
+  --md-sys-color-background: #F6F9FF;
+  --md-sys-color-surface: #F6F9FF;
+  --md-sys-color-surface-container-lowest: #FFFFFF;
+  --md-sys-color-surface-container-low: #EFF4FF;
+  --md-sys-color-surface-container: #E8F0FE;
+  --md-sys-color-surface-container-high: #DCE7FA;
+  --md-sys-color-surface-container-highest: #D0DFF7;
 
-  --md-sys-color-primary: #0B69E3;
-  --md-sys-color-primary-hover: #0854BA;
+  --md-sys-color-primary: #0B57D0;
+  --md-sys-color-primary-hover: #0842A0;
   --md-sys-color-on-primary: #FFFFFF;
-  --md-sys-color-primary-container: #D5E8FF;
-  --md-sys-color-on-primary-container: #052659;
+  --md-sys-color-primary-container: #D3E3FD;
+  --md-sys-color-on-primary-container: #041E49;
 
-  --md-sys-color-on-surface: #0F1E36;
-  --md-sys-color-on-surface-variant: #415572;
+  --md-sys-color-secondary: #4C5F7A;
+  --md-sys-color-secondary-container: #D8E4F8;
+  --md-sys-color-on-secondary-container: #0F223D;
+
+  --md-sys-color-tertiary: #00639B;
+  --md-sys-color-tertiary-container: #C2E7FF;
+  --md-sys-color-on-tertiary-container: #001D35;
+
+  --md-sys-color-on-surface: #0D1B2A;
+  --md-sys-color-on-surface-variant: #445369;
+  --md-sys-color-outline: #6B7D96;
+  --md-sys-color-outline-variant: #C4D1E6;
 }
 
 html.dark {
   color-scheme: dark;
-  --md-sys-color-background: #050F22;
-  --md-sys-color-surface: rgba(14, 34, 68, 0.46);
-  --md-sys-color-surface-container-lowest: rgba(14, 34, 68, 0.44);
-  --md-sys-color-surface-container-low: rgba(18, 42, 82, 0.38);
-  --md-sys-color-surface-container: rgba(22, 50, 96, 0.44);
-  --md-sys-color-surface-container-high: rgba(28, 60, 114, 0.52);
-  --md-sys-color-surface-container-highest: rgba(36, 74, 134, 0.60);
+  --md-sys-color-background: #0B1220;
+  --md-sys-color-surface: #0B1220;
+  --md-sys-color-surface-container-lowest: #080E1A;
+  --md-sys-color-surface-container-low: #111A2C;
+  --md-sys-color-surface-container: #162136;
+  --md-sys-color-surface-container-high: #1D2A44;
+  --md-sys-color-surface-container-highest: #243452;
 
-  --md-sys-color-primary: #82BFFF;
-  --md-sys-color-primary-hover: #A8D2FF;
-  --md-sys-color-on-primary: #06285A;
-  --md-sys-color-primary-container: rgba(18, 72, 158, 0.68);
-  --md-sys-color-on-primary-container: #DCEBFF;
+  --md-sys-color-primary: #A8C7FA;
+  --md-sys-color-primary-hover: #D3E3FD;
+  --md-sys-color-on-primary: #062E6F;
+  --md-sys-color-primary-container: #0842A0;
+  --md-sys-color-on-primary-container: #D3E3FD;
 
-  --md-sys-color-on-surface: #EAF2FF;
-  --md-sys-color-on-surface-variant: #B4C8E6;
+  --md-sys-color-secondary: #B4C8E6;
+  --md-sys-color-secondary-container: #253754;
+  --md-sys-color-on-secondary-container: #D8E4F8;
+
+  --md-sys-color-tertiary: #7FCFFF;
+  --md-sys-color-tertiary-container: #004A77;
+  --md-sys-color-on-tertiary-container: #C2E7FF;
+
+  --md-sys-color-on-surface: #E2EBFA;
+  --md-sys-color-on-surface-variant: #9FB0CC;
+  --md-sys-color-outline: #7084A6;
+  --md-sys-color-outline-variant: #2E4163;
 }
 
 /* ==========================================================================
@@ -83,6 +106,8 @@ h6 {
 
 body {
   font-weight: 700;
+  background-color: var(--md-sys-color-background);
+  color: var(--md-sys-color-on-surface);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -113,322 +138,291 @@ body {
 }
 
 /* ==========================================================================
-   SOFT GLASS / LIQUID GLASS ATMOSPHERE & BACKGROUNDS
+   MATERIAL 3 EXPRESSIVE FLAT TONAL VIEWPORT (No Gradients, No Blur)
    ========================================================================== */
 .soft-glass-viewport,
 .soft-glass-app,
 .glass-viewport,
-.glass-app {
-  background-color: #E8F3FF !important;
-  background-image:
-    radial-gradient(ellipse 85% 65% at 15% 10%, rgba(164, 210, 255, 0.46), transparent 65%),
-    radial-gradient(ellipse 80% 60% at 88% 18%, rgba(206, 230, 255, 0.52), transparent 68%),
-    radial-gradient(ellipse 82% 62% at 75% 88%, rgba(154, 204, 255, 0.40), transparent 68%),
-    linear-gradient(155deg, #DDEEFF 0%, #EDF6FF 38%, #F4F9FF 68%, #DFEEFF 100%) !important;
+.glass-app,
+.m3-viewport {
+  background-color: var(--md-sys-color-background) !important;
+  background-image: none !important;
 }
 
 html.dark .soft-glass-viewport,
 html.dark .soft-glass-app,
 html.dark .glass-viewport,
-html.dark .glass-app {
-  background-color: #050F22 !important;
-  background-image:
-    radial-gradient(ellipse 78% 54% at 10% 4%, rgba(28, 122, 255, 0.52), transparent 66%),
-    radial-gradient(ellipse 68% 48% at 92% 10%, rgba(98, 174, 255, 0.32), transparent 62%),
-    radial-gradient(ellipse 74% 50% at 52% 96%, rgba(16, 86, 206, 0.44), transparent 68%),
-    linear-gradient(150deg, #030A18 0%, #0A2046 46%, #05122B 100%) !important;
+html.dark .glass-app,
+html.dark .m3-viewport {
+  background-color: var(--md-sys-color-background) !important;
+  background-image: none !important;
 }
 
-/* Floating Atmospheric Gradient Orbs */
 .soft-glass-orbs,
 .glass-orbs {
-  contain: strict;
-  transform: translateZ(0);
+  display: none !important;
 }
-
-@keyframes lg-orb-drift-a {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(25px, 20px) scale(1.06); }
-}
-
-@keyframes lg-orb-drift-b {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(-20px, 25px) scale(1.05); }
-}
-
-@keyframes lg-orb-drift-c {
-  0%, 100% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(18px, -22px) scale(1.08); }
-}
-
-.lg-orb-a { animation: lg-orb-drift-a 18s ease-in-out infinite; will-change: transform; }
-.lg-orb-b { animation: lg-orb-drift-b 22s ease-in-out infinite; will-change: transform; }
-.lg-orb-c { animation: lg-orb-drift-c 26s ease-in-out infinite; will-change: transform; }
-.lg-orb-d { animation: lg-orb-drift-a 20s ease-in-out infinite reverse; will-change: transform; }
-.lg-orb-e { animation: lg-orb-drift-b 24s ease-in-out infinite reverse; will-change: transform; }
 
 /* ==========================================================================
-   HYPER DOCK: Unified Translucent Liquid Glass Bottom Navigation Bar
+   MATERIAL 3 EXPRESSIVE DOCK: Flat Tonal Bottom Navigation Bar
    ========================================================================== */
 .hyper-dock {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 248, 255, 0.86) 100%) !important;
-  backdrop-filter: blur(28px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.95) !important;
-  border-radius: 9999px !important;
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 1),
-    0 18px 42px -8px rgba(11, 105, 227, 0.22),
-    0 4px 14px rgba(0, 0, 0, 0.05) !important;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease !important;
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 8px 24px -6px rgba(13, 27, 42, 0.14) !important;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease !important;
 }
 
 html.dark .hyper-dock {
-  background: linear-gradient(160deg, rgba(14, 34, 68, 0.92) 0%, rgba(8, 20, 44, 0.88) 100%) !important;
-  backdrop-filter: blur(28px) saturate(200%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(200%) !important;
-  border: 1.5px solid rgba(148, 198, 255, 0.35) !important;
-  border-radius: 9999px !important;
-  box-shadow:
-    inset 0 1.5px 1px rgba(255, 255, 255, 0.2),
-    0 20px 48px -8px rgba(0, 0, 0, 0.70) !important;
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: 1.5rem !important;
+  box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.45) !important;
 }
 
-/* Hyper Pill Buttons inside Dock & Navigation */
+/* Pill Buttons inside Dock & Navigation */
 .hyper-pill-btn {
-  border-radius: 9999px !important;
-  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, box-shadow 0.18s ease !important;
+  border-radius: 1rem !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease !important;
   user-select: none;
 }
 
 .hyper-pill-btn:hover {
-  transform: translateY(-1.5px) scale(1.02);
+  transform: translateY(-1px);
 }
 
 .hyper-pill-btn:active {
-  transform: translateY(0.5px) scale(0.96);
+  transform: scale(0.96);
 }
 
 /* ==========================================================================
-   HYPER GLASS HEADER & NAVBAR
+   MATERIAL 3 EXPRESSIVE FLAT TOP BAR / HEADER
    ========================================================================== */
 .hyper-glass {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(235, 246, 255, 0.74) 100%) !important;
-  backdrop-filter: blur(24px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  background-color: var(--md-sys-color-surface-container) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(255, 255, 255, 0.92) !important;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.98),
-    0 8px 24px -6px rgba(11, 95, 215, 0.14) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  box-shadow: 0 2px 10px -2px rgba(13, 27, 42, 0.06) !important;
 }
 
 html.dark .hyper-glass {
-  background: linear-gradient(155deg, rgba(16, 36, 72, 0.84) 0%, rgba(9, 22, 46, 0.74) 100%) !important;
-  backdrop-filter: blur(24px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(190%) !important;
+  background-color: var(--md-sys-color-surface-container) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: rgba(148, 198, 255, 0.30) !important;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.16),
-    0 10px 28px -6px rgba(0, 0, 0, 0.60) !important;
+  border-color: var(--md-sys-color-outline-variant) !important;
+  box-shadow: 0 4px 14px -2px rgba(0, 0, 0, 0.35) !important;
 }
 
 /* ==========================================================================
-   SOFT GLASS CARDS & SURFACES
+   MATERIAL 3 EXPRESSIVE FLAT TONAL CARDS
    ========================================================================== */
 .soft-glass-card,
 .glass-card,
 .notebook-paper-bg {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 248, 255, 0.80) 100%) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  background-color: var(--md-sys-color-surface-container-low) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: var(--md-sys-color-on-surface) !important;
-  border: 1px solid rgba(255, 255, 255, 0.95) !important;
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.98),
-    0 8px 24px -6px rgba(11, 95, 215, 0.12) !important;
-  border-radius: 1.5rem;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
+  border-radius: 1.75rem;
 }
 
 html.dark .soft-glass-card,
 html.dark .glass-card,
 html.dark .notebook-paper-bg {
-  background: linear-gradient(155deg, rgba(16, 38, 76, 0.78) 0%, rgba(10, 24, 50, 0.68) 100%) !important;
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  background-color: var(--md-sys-color-surface-container-low) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: var(--md-sys-color-on-surface) !important;
-  border: 1px solid rgba(148, 198, 255, 0.28) !important;
-  box-shadow:
-    inset 0 1px 1px 0 rgba(255, 255, 255, 0.16),
-    0 10px 28px -8px rgba(0, 0, 0, 0.52) !important;
-  border-radius: 1.5rem;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
+  border-radius: 1.75rem;
 }
 
-/* Secondary Sub-Card Glass */
+/* Secondary Sub-Card Surface (Surface Container) */
 .soft-glass-sub,
 .glass-sub {
-  background: rgba(255, 255, 255, 0.65) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.88) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92) !important;
+  background-color: var(--md-sys-color-surface-container) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
 }
 
 html.dark .soft-glass-sub,
 html.dark .glass-sub {
-  background: rgba(18, 42, 84, 0.58) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(148, 198, 255, 0.26) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
 }
 
-/* Hyper Canvas (Inner recessed containers) */
+/* Hyper Canvas */
 .hyper-canvas {
-  background: rgba(255, 255, 255, 0.40) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.78) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.88) !important;
+  background-color: var(--md-sys-color-surface-container) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
 }
 
 html.dark .hyper-canvas {
-  background: rgba(6, 18, 42, 0.40) !important;
-  backdrop-filter: blur(16px) !important;
-  -webkit-backdrop-filter: blur(16px) !important;
-  border: 1px solid rgba(148, 198, 255, 0.24) !important;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  background-color: var(--md-sys-color-surface-container) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
 }
 
 /* Ultra Solid Panel (Modals, Large Drawers) */
 .ultra-solid-panel {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 248, 255, 0.88) 100%) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  background-color: var(--md-sys-color-surface-container-low) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: var(--md-sys-color-on-surface) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.98) !important;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 1),
-    0 24px 56px -12px rgba(11, 70, 165, 0.24) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: 0 12px 32px -8px rgba(13, 27, 42, 0.16) !important;
 }
 
 html.dark .ultra-solid-panel {
-  background: linear-gradient(160deg, rgba(14, 32, 64, 0.95) 0%, rgba(8, 18, 38, 0.88) 100%) !important;
-  backdrop-filter: blur(28px) saturate(190%) !important;
-  -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+  background-color: var(--md-sys-color-surface-container-low) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
   color: var(--md-sys-color-on-surface) !important;
-  border: 1.5px solid rgba(148, 198, 255, 0.35) !important;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.20),
-    0 26px 60px -12px rgba(0, 0, 0, 0.70) !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.55) !important;
 }
 
 /* ==========================================================================
-   CAPSULE GLASS & SEGMENTED CONTROLS
+   FLAT TONAL CAPSULE & SEGMENTED CONTROLS (M3 Expressive)
    ========================================================================== */
 .hyper-capsule-glass {
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(235, 246, 255, 0.60) 100%) !important;
-  backdrop-filter: blur(16px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-  border: 1px solid rgba(255, 255, 255, 0.92) !important;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.95),
-    0 4px 14px -4px rgba(11, 95, 215, 0.12) !important;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: 1.125rem !important;
+  box-shadow: none !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease !important;
 }
 
 html.dark .hyper-capsule-glass {
-  background: linear-gradient(155deg, rgba(16, 38, 76, 0.74) 0%, rgba(10, 24, 50, 0.58) 100%) !important;
-  backdrop-filter: blur(16px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(16px) saturate(180%) !important;
-  border: 1px solid rgba(148, 198, 255, 0.28) !important;
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.16),
-    0 6px 18px -4px rgba(0, 0, 0, 0.45) !important;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: 1.125rem !important;
+  box-shadow: none !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, border-color 0.18s ease !important;
 }
 
 .hyper-capsule-glass:hover {
+  background-color: var(--md-sys-color-primary-container) !important;
+  border-color: var(--md-sys-color-primary) !important;
   transform: translateY(-1px);
 }
 
-/* Capsule Track (Segmented pills container) */
+/* Capsule Track (Segmented controls container — rounded rectangle) */
 .hyper-capsule-track {
-  background: rgba(220, 235, 255, 0.65) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(255, 255, 255, 0.85) !important;
-  border-radius: 9999px !important;
-  padding: 3px !important;
-  box-shadow: inset 0 1px 2px rgba(11, 95, 215, 0.08) !important;
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: 1rem !important;
+  padding: 4px !important;
+  box-shadow: none !important;
 }
 
 html.dark .hyper-capsule-track {
-  background: rgba(12, 28, 56, 0.72) !important;
-  backdrop-filter: blur(14px) !important;
-  -webkit-backdrop-filter: blur(14px) !important;
-  border: 1px solid rgba(148, 198, 255, 0.22) !important;
-  border-radius: 9999px !important;
-  padding: 3px !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1px solid var(--md-sys-color-outline-variant) !important;
+  border-radius: 1rem !important;
+  padding: 4px !important;
+  box-shadow: none !important;
 }
 
 .hyper-capsule-btn {
-  border-radius: 9999px !important;
-  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  border-radius: 0.75rem !important;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease !important;
   font-weight: 700 !important;
 }
 
 /* ==========================================================================
-   INPUTS & FORM CONTROLS
+   INPUTS & FORM CONTROLS (M3 Expressive Solid Outlined)
    ========================================================================== */
 .soft-glass-input,
 .glass-input {
-  background: rgba(255, 255, 255, 0.78) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border: 1.5px solid rgba(255, 255, 255, 0.94) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04) !important;
-  color: #0F1E36 !important;
+  background-color: var(--md-sys-color-surface-container-lowest) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
+  color: var(--md-sys-color-on-surface) !important;
   font-weight: 700 !important;
   outline: none !important;
-  transition: all 0.2s ease !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease !important;
 }
 
 .soft-glass-input:focus,
 .glass-input:focus {
-  border-color: #0B69E3 !important;
-  background: rgba(255, 255, 255, 0.95) !important;
-  box-shadow:
-    0 0 0 3px rgba(11, 105, 227, 0.22),
-    inset 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+  border-color: var(--md-sys-color-primary) !important;
+  background-color: var(--md-sys-color-surface-container-lowest) !important;
+  box-shadow: 0 0 0 3px rgba(11, 87, 208, 0.20) !important;
 }
 
 html.dark .soft-glass-input,
 html.dark .glass-input {
-  background: rgba(14, 34, 68, 0.70) !important;
-  backdrop-filter: blur(12px) !important;
-  -webkit-backdrop-filter: blur(12px) !important;
-  border: 1.5px solid rgba(148, 198, 255, 0.28) !important;
-  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
-  color: #EEF5FF !important;
+  background-color: var(--md-sys-color-surface-container) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 1.5px solid var(--md-sys-color-outline-variant) !important;
+  box-shadow: none !important;
+  color: var(--md-sys-color-on-surface) !important;
 }
 
 html.dark .soft-glass-input:focus,
 html.dark .glass-input:focus {
-  border-color: #82BFFF !important;
-  background: rgba(18, 42, 84, 0.90) !important;
-  box-shadow:
-    0 0 0 3px rgba(130, 191, 255, 0.26),
-    inset 0 1px 2px rgba(0, 0, 0, 0.35) !important;
+  border-color: var(--md-sys-color-primary) !important;
+  background-color: var(--md-sys-color-surface-container-high) !important;
+  box-shadow: 0 0 0 3px rgba(168, 199, 250, 0.24) !important;
 }
 
-/* Soft Glass Gradient helper */
+/* Neutralized legacy gradient/blur classes for crisp flat M3 Expressive */
 .soft-glass-gradient,
 .glass-gradient {
-  backdrop-filter: blur(20px) saturate(180%) !important;
-  -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
 }
 
 /* ==========================================================================
@@ -437,13 +431,13 @@ html.dark .glass-input:focus {
 .hyper-title {
   font-family: 'MiSans', 'MiSans VF', sans-serif !important;
   font-weight: 800 !important;
-  letter-spacing: -0.035em !important;
+  letter-spacing: -0.03em !important;
 }
 
 .hyper-display {
   font-family: 'MiSans', 'MiSans VF', sans-serif !important;
   font-weight: 800 !important;
-  letter-spacing: -0.04em !important;
+  letter-spacing: -0.035em !important;
 }
 
 .hyper-num {
@@ -453,48 +447,18 @@ html.dark .glass-input:focus {
   letter-spacing: -0.02em !important;
 }
 
-/* ==========================================================================
-   LIQUID SHEEN & HIGHLIGHT ANIMATIONS
-   ========================================================================== */
+/* Legacy sheen disabled (flat M3 Expressive — no gradients or sweeps) */
 .liquid-hero-sheen,
 .liquid-sheen {
   position: relative;
   overflow: hidden;
 }
 
-.liquid-hero-sheen::after,
-.liquid-sheen::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  left: -120%;
-  width: 60%;
-  height: 200%;
-  background: linear-gradient(
-    65deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.12) 35%,
-    rgba(255, 255, 255, 0.32) 50%,
-    rgba(255, 255, 255, 0.12) 65%,
-    transparent 100%
-  );
-  transform: rotate(20deg);
-  pointer-events: none;
-  animation: liquid-sheen-sweep 7s ease-in-out infinite;
-}
-
-@keyframes liquid-sheen-sweep {
-  0% { left: -120%; opacity: 0; }
-  15% { opacity: 1; }
-  35% { left: 160%; opacity: 0; }
-  100% { left: 160%; opacity: 0; }
-}
-
-/* Entrance Animations */
+/* Entrance Animations (compositor-only, smooth M3 Expressive easing) */
 @keyframes lg-enter-fade-up {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(12px) scale(0.985);
   }
   to {
     opacity: 1;
@@ -502,13 +466,25 @@ html.dark .glass-input:focus {
   }
 }
 
-.lg-enter { animation: lg-enter-fade-up 0.36s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.lg-enter-1 { animation: lg-enter-fade-up 0.38s cubic-bezier(0.16, 1, 0.3, 1) 0.04s both; }
-.lg-enter-2 { animation: lg-enter-fade-up 0.40s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both; }
-.lg-enter-3 { animation: lg-enter-fade-up 0.42s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
-.lg-enter-4 { animation: lg-enter-fade-up 0.44s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both; }
-.lg-enter-5 { animation: lg-enter-fade-up 0.46s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both; }
+.lg-enter { animation: lg-enter-fade-up 0.26s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.lg-enter-1 { animation: lg-enter-fade-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) 0.03s both; }
+.lg-enter-2 { animation: lg-enter-fade-up 0.30s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both; }
+.lg-enter-3 { animation: lg-enter-fade-up 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.09s both; }
+.lg-enter-4 { animation: lg-enter-fade-up 0.34s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both; }
+.lg-enter-5 { animation: lg-enter-fade-up 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
 
 .lg-panel-swap {
-  animation: lg-enter-fade-up 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: lg-enter-fade-up 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-enter,
+  .lg-enter-1,
+  .lg-enter-2,
+  .lg-enter-3,
+  .lg-enter-4,
+  .lg-enter-5,
+  .lg-panel-swap {
+    animation: none !important;
+  }
 }

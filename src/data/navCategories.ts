@@ -48,7 +48,7 @@ export interface NavCategory {
 // Official Material Design 3 Tonal Icon Tokens
 const M3_PRIMARY_TINT = 'bg-[#D3E3FD] text-[#041E49] dark:bg-[#0842A0] dark:text-[#D3E3FD]';
 const M3_SECONDARY_TINT = 'bg-[#D8E2FF] text-[#001A41] dark:bg-[#2B4678] dark:text-[#D8E2FF]';
-const M3_TERTIARY_TINT = 'bg-[#E5DEFF] text-[#1A124F] dark:bg-[#463E7F] dark:text-[#E5DEFF]';
+const M3_TERTIARY_TINT = 'bg-[#D8E4F8] text-[#1A124F] dark:bg-[#463E7F] dark:text-[#D8E4F8]';
 const M3_AMBER_TINT = 'bg-[#FFDEAA] text-[#281800] dark:bg-[#5E4200] dark:text-[#FFDEAA]';
 
 export const NAV_CATEGORIES: NavCategory[] = [
@@ -155,7 +155,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
     title: 'Maarif & Oyun',
     subtitle: 'Müfredat, oyunlar, düello ve kartlar',
     icon: Gamepad2,
-    accentGradient: 'bg-[#5E5699] dark:bg-[#C9BFFF] dark:text-[#2F2767]',
+    accentGradient: 'bg-[#1A5FD0] dark:bg-[#A8C7FA] dark:text-[#2F2767]',
     items: [
       {
         id: 'resourceLesson',

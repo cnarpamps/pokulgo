@@ -78,7 +78,7 @@ function normalizeTurkishDay(str: string): string {
 
 const SLOT_TINTS = [
   'bg-[#D8EAFF]/90 dark:bg-[#0B69E3]/30 border-[#0B69E3]/28 dark:border-[#82BFFF]/35 text-[#06285A] dark:text-[#EAF2FF]',
-  'bg-[#E6E0FF]/90 dark:bg-[#5E5699]/35 border-[#5E5699]/26 dark:border-[#C9BFFF]/35 text-[#1E174E] dark:text-[#F0ECFF]',
+  'bg-[#E6E0FF]/90 dark:bg-[#1A5FD0]/35 border-[#1A5FD0]/26 dark:border-[#A8C7FA]/35 text-[#1E174E] dark:text-[#F0ECFF]',
   'bg-[#DCE7FF]/90 dark:bg-[#2B4678]/45 border-[#435E91]/26 dark:border-[#ADC6FF]/35 text-[#0B2352] dark:text-[#EAF2FF]',
 ];
 

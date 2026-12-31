@@ -374,12 +374,12 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
               : 'scale-90 opacity-65'
           }`}
           style={{
-            background:
+            backgroundColor:
               liveStatus === 'speaking'
-                ? 'radial-gradient(circle, rgba(56,189,248,0.34) 0%, rgba(37,99,235,0.22) 40%, transparent 70%)'
+                ? 'rgba(11,87,208, 0.24)'
                 : liveStatus === 'thinking'
-                ? 'radial-gradient(circle, rgba(139,92,246,0.30) 0%, rgba(56,189,248,0.18) 42%, transparent 70%)'
-                : 'radial-gradient(circle, rgba(14,165,233,0.24) 0%, rgba(29,78,216,0.14) 44%, transparent 70%)',
+                ? 'rgba(0, 99, 155, 0.22)'
+                : 'rgba(11, 87, 208, 0.18)',
           }}
         />
       </div>
@@ -457,14 +457,14 @@ export const RobiLiveModal: React.FC<RobiLiveModalProps> = ({
                   window.speechSynthesis.cancel();
                 }
               }}
-              className={`relative w-44 h-44 sm:w-56 sm:h-56 rounded-full flex items-center justify-center shadow-2xl transition-all duration-500 cursor-pointer ${
+              className={`relative w-44 h-44 sm:w-56 sm:h-56 rounded-full flex items-center justify-center transition-all duration-500 cursor-pointer ${
                 liveStatus === 'speaking'
-                  ? 'bg-gradient-to-tr from-[#0D84FF] via-sky-400 to-indigo-500 scale-105 shadow-sky-500/50'
+                  ? 'bg-[#0B57D0] scale-105'
                   : liveStatus === 'thinking'
-                  ? 'bg-gradient-to-tr from-indigo-600 via-violet-500 to-sky-400 animate-pulse shadow-indigo-500/40'
+                  ? 'bg-[#00639B] animate-pulse'
                   : liveStatus === 'listening'
-                  ? 'bg-gradient-to-tr from-cyan-600 via-sky-500 to-blue-600 shadow-cyan-500/30'
-                  : 'bg-gradient-to-tr from-slate-700 to-slate-900 border border-slate-700 shadow-slate-900'
+                  ? 'bg-[#0842A0]'
+                  : 'bg-[#1D2A44] border border-[#445369]'
               }`}
             >
               {/* Robi Mascot in the Core */}

@@ -1357,7 +1357,7 @@ export const AdminFilesPanel: React.FC<AdminFilesPanelProps> = ({
 
           <div className="flex flex-wrap items-center gap-3">
             {/* 2027 Calendar PDF Download Feature Card with Robi */}
-            <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-gradient-to-r from-sky-500/10 via-blue-500/10 to-indigo-500/10 border border-sky-300/40 dark:border-sky-800/50 shadow-sm shrink-0">
+            <div className="flex items-center gap-3 p-3.5 rounded-2xl bg-[#D3E3FD] dark:bg-[#0842A0]/50 border border-[#A8C7FA] dark:border-[#0B57D0] shrink-0">
               <div className="w-10 h-10 rounded-xl bg-[#0D84FF] text-white flex items-center justify-center shrink-0 shadow-sm">
                 <Calendar className="w-5 h-5" />
               </div>

@@ -228,7 +228,7 @@ export const RobiAvatarStudioModal: React.FC<RobiAvatarStudioModalProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget && !saving) onClose();
       }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#070B14]/75 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-4 bg-[#0B1220]/80 overflow-y-auto"
     >
       <div className="relative w-full max-w-3xl my-auto max-h-[94dvh] ultra-solid-panel rounded-[32px] border shadow-2xl flex flex-col overflow-hidden">
         {/* Studio Header */}

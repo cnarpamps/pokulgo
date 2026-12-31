@@ -520,7 +520,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             bgClass={
               registerRole === 'teacher' && mode === 'register'
                 ? 'bg-emerald-600 text-white'
-                : 'bg-[#0D84FF] text-white'
+                : 'bg-[#0B57D0] text-white'
             }
             sizeClass="w-14 h-14 mx-auto mb-3"
           >
@@ -575,7 +575,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             {pendingVerify.previewCode && (
               <div className="p-3.5 rounded-3xl bg-sky-50 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-[10.5px] font-bold text-[#0D84FF] dark:text-sky-300 uppercase tracking-wider flex items-center gap-1">
+                  <span className="text-[10.5px] font-bold text-[#0B57D0] dark:text-sky-300 uppercase tracking-wider flex items-center gap-1">
                     <Sparkles className="w-3 h-3" />
                     <span>Doğrulama Kodun</span>
                   </span>
@@ -586,7 +586,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 <button
                   type="button"
                   onClick={() => setVerifyCodeInput(pendingVerify.previewCode || '')}
-                  className="px-3.5 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold cursor-pointer shrink-0 transition-colors"
+                  className="px-3.5 py-2 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs font-bold cursor-pointer shrink-0 transition-colors"
                 >
                   Kodu Doldur
                 </button>
@@ -605,14 +605,14 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 value={verifyCodeInput}
                 onChange={(e) => setVerifyCodeInput(e.target.value.replace(/\D/g, '').slice(0, 6))}
                 placeholder="Örn: 123456"
-                className="w-full px-4 py-3 text-center text-lg font-extrabold tracking-[0.35em] soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:tracking-normal placeholder:text-sm focus:border-[#0D84FF] focus:outline-none tabular-nums"
+                className="w-full px-4 py-3 text-center text-lg font-extrabold tracking-[0.35em] soft-glass-sub rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 placeholder:tracking-normal placeholder:text-sm focus:border-[#0B57D0] focus:outline-none tabular-nums"
               />
             </div>
 
             <button
               type="submit"
               disabled={verifyBusy || verifyCodeInput.length !== 6}
-              className="w-full py-3.5 px-5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md"
+              className="w-full py-3.5 px-5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] disabled:bg-slate-400 dark:disabled:bg-slate-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-md"
             >
               <MailCheck className="w-4 h-4" />
               <span>{verifyBusy ? 'Doğrulanıyor...' : 'E-postayı Doğrula ve Devam Et'}</span>
@@ -625,7 +625,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 disabled={verifyBusy}
                 className="px-3.5 py-2 rounded-full soft-glass-sub text-xs font-bold text-slate-700 dark:text-slate-200 inline-flex items-center gap-1.5 cursor-pointer"
               >
-                <Send className="w-3.5 h-3.5 text-[#0D84FF]" />
+                <Send className="w-3.5 h-3.5 text-[#0B57D0]" />
                 <span>Tekrar Kod Gönder</span>
               </button>
 
@@ -649,7 +649,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               onClick={() => handleSwitchMode('login')}
               className={`flex-1 py-2 text-xs sm:text-sm font-bold rounded-full transition-colors cursor-pointer ${
                 mode === 'login'
-                  ? 'bg-[#0D84FF] text-white shadow-sm'
+                  ? 'bg-[#0B57D0] text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -660,7 +660,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               onClick={() => handleSwitchMode('register')}
               className={`flex-1 py-2 text-xs sm:text-sm font-bold rounded-full transition-colors cursor-pointer ${
                 mode === 'register'
-                  ? 'bg-[#0D84FF] text-white shadow-sm'
+                  ? 'bg-[#0B57D0] text-white shadow-sm'
                   : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
               }`}
             >
@@ -675,7 +675,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 onClick={() => handleSwitchRole('student')}
                 className={`min-h-[40px] py-2 px-3 rounded-full text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap ${
                   registerRole === 'student'
-                    ? 'bg-[#0D84FF] text-white shadow-sm'
+                    ? 'bg-[#0B57D0] text-white shadow-sm'
                     : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
@@ -764,7 +764,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                     }
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                    className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0B57D0] focus:outline-none"
                   />
                 </div>
               </div>
@@ -775,7 +775,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       Kullanıcı Adı (Opsiyonel · @...)
                     </label>
                     <div className="relative">
-                      <AtSign className="w-4 h-4 text-[#0D84FF] absolute left-3.5 top-3" />
+                      <AtSign className="w-4 h-4 text-[#0B57D0] absolute left-3.5 top-3" />
                       <input
                         type="text"
                         name="username"
@@ -787,7 +787,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                         placeholder="orn: ahmet_lgs8 (boş bırakırsan otomatik oluşur)"
                         value={username}
                         onChange={(e) => setUsername(normalizeUsername(e.target.value))}
-                        className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                        className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0B57D0] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -800,7 +800,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                       <select
                         value={branch}
                         onChange={(e) => setBranch(e.target.value)}
-                        className="w-full px-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                        className="w-full px-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white focus:border-[#0B57D0] focus:outline-none"
                       >
                         {TEACHER_BRANCHES.map((b) => (
                           <option key={b} value={b} className="bg-white dark:bg-[#151F32]">
@@ -825,7 +825,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                           placeholder="Örn: Atatürk Ortaokulu"
                           value={school}
                           onChange={(e) => setSchool(e.target.value)}
-                          className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                          className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0B57D0] focus:outline-none"
                         />
                       </div>
                     </div>
@@ -839,7 +839,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                           value={grade}
                           onChange={(e) => setGrade(e.target.value)}
                           aria-label="Sınıf seçimi"
-                          className="w-full px-3 py-2.5 text-xs sm:text-sm font-medium bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                          className="w-full px-3 py-2.5 text-xs sm:text-sm font-medium bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white focus:border-[#0B57D0] focus:outline-none"
                         >
                           {gradeChoices.map((g) => (
                             <option key={g.id} value={g.id} className="bg-white dark:bg-[#151F32]">
@@ -857,7 +857,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                           value={section}
                           onChange={(e) => setSection(e.target.value)}
                           aria-label="Şube seçimi"
-                          className="w-full px-3 py-2.5 text-xs sm:text-sm font-medium bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white focus:border-[#0D84FF] focus:outline-none"
+                          className="w-full px-3 py-2.5 text-xs sm:text-sm font-medium bg-white dark:bg-[#151F32] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white focus:border-[#0B57D0] focus:outline-none"
                         >
                           {sectionChoices.map((sec) => (
                             <option key={sec} value={sec} className="bg-white dark:bg-[#151F32]">
@@ -894,7 +894,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 }
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className={`w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none ${
+                className={`w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0B57D0] focus:outline-none ${
                   (mode === 'register' || (email.trim() && !email.trim().startsWith('@')))
                     ? 'masked-email-input'
                     : ''
@@ -903,7 +903,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             </div>
             {email.includes('@') && !email.trim().startsWith('@') && (
               <p className="mt-1 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                Gizli görünüm: <span className="text-[#0D84FF] dark:text-sky-400">{maskEmail(email)}</span>
+                Gizli görünüm: <span className="text-[#0B57D0] dark:text-sky-400">{maskEmail(email)}</span>
               </p>
             )}
           </div>
@@ -921,7 +921,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
                 placeholder={mode === 'register' ? 'En az 6 karakter' : '••••••••'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0D84FF] focus:outline-none"
+                className="w-full pl-10 pr-3.5 py-2.5 text-sm font-medium bg-slate-100 dark:bg-[#1D2A42] border border-slate-200 dark:border-[#26354E] rounded-2xl text-slate-900 dark:text-white placeholder:text-slate-400 focus:border-[#0B57D0] focus:outline-none"
               />
             </div>
           </div>
@@ -931,7 +931,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               type="checkbox"
               checked={rememberMe}
               onChange={(e) => setRememberMe(e.target.checked)}
-              className="mt-0.5 w-4 h-4 rounded accent-[#0D84FF] cursor-pointer"
+              className="mt-0.5 w-4 h-4 rounded accent-[#0B57D0] cursor-pointer"
             />
             <div className="leading-tight">
               <span className="text-xs font-bold text-slate-900 dark:text-white block">
@@ -944,7 +944,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           </label>
 
           <div className="p-3 bg-sky-50 dark:bg-[#1D2A42] rounded-2xl border border-sky-200 dark:border-[#2D4060] flex items-center gap-2.5">
-            <ShieldCheck className="w-5 h-5 text-[#0D84FF] dark:text-sky-400 shrink-0" />
+            <ShieldCheck className="w-5 h-5 text-[#0B57D0] dark:text-sky-400 shrink-0" />
             <p className="text-[11px] font-medium text-slate-700 dark:text-slate-300 leading-tight">
               <span className="font-bold">Güvenlik Garantisi:</span> Şifreniz ve hesap bilgileriniz endüstri standardı <strong>Bcrypt şifrelemesi</strong> ile güvenle korunmaktadır.
             </p>
@@ -956,7 +956,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
             className={`rounded-full w-full min-h-[46px] py-3.5 px-4 text-white font-bold text-sm flex items-center justify-center gap-2 transition-colors disabled:bg-slate-400 dark:disabled:bg-slate-700 cursor-pointer shadow-md ${
               mode === 'register' && registerRole === 'teacher'
                 ? 'bg-emerald-600 hover:bg-emerald-700'
-                : 'bg-[#0D84FF] hover:bg-[#006EE6]'
+                : 'bg-[#0B57D0] hover:bg-[#0842A0]'
             }`}
           >
             {loading ? (

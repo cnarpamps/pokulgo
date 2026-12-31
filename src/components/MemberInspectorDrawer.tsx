@@ -167,7 +167,7 @@ export const MemberInspectorDrawer: React.FC<MemberInspectorDrawerProps> = ({
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
-      className="fixed inset-0 z-50 flex justify-end bg-[#070B14]/65 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex justify-end bg-[#0B1220]/75"
     >
       <div className="w-full max-w-md h-full ultra-solid-panel border-l border-slate-200/80 dark:border-[#26354E] shadow-2xl flex flex-col">
         {/* Drawer Header */}

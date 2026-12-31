@@ -155,9 +155,9 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
         <div className="flex items-center gap-3 sm:gap-4 min-w-0">
           <M3ScallopedIcon
             sizeClass="w-14 h-14 sm:w-16 sm:h-16"
-            polyClass="rounded-full"
-            outerClass={isCompletedToday ? 'bg-[#FFE78F] dark:bg-[#4A3806]' : 'bg-[#DFEBFC] dark:bg-[#173B75]'}
-            innerClass={isCompletedToday ? 'bg-[#B86E00] text-[#FFF4C2]' : 'bg-[#0D84FF] text-white'}
+            shape="circle"
+            outerClass={isCompletedToday ? 'bg-[#FFE78F] dark:bg-[#4A3806]' : 'bg-[#D3E3FD] dark:bg-[#0842A0]'}
+            innerClass={isCompletedToday ? 'bg-[#B86E00] text-[#FFF4C2]' : 'bg-[#0B57D0] text-white'}
           >
             <Flame className={`w-6 h-6 sm:w-7 sm:h-7 ${isCompletedToday ? 'fill-[#FFE066]' : ''}`} />
           </M3ScallopedIcon>
@@ -201,7 +201,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
                     isNewCheckIn: false,
                   })
                 }
-                className="px-4 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006FE6] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                className="px-4 py-2 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
               >
                 <Share2 className="w-3.5 h-3.5 text-[#FFE066]" />
                 <span>Paylaş</span>
@@ -212,7 +212,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
               type="button"
               onClick={handleCheckInToday}
               disabled={checkingIn}
-              className="px-4 sm:px-5 py-2 rounded-full bg-[#0D84FF] hover:bg-[#006CE6] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-colors shadow-md"
+              className="px-4 sm:px-5 py-2 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 sm:gap-2 cursor-pointer disabled:bg-slate-400 dark:disabled:bg-slate-700 disabled:text-slate-100 transition-colors shadow-md"
             >
               <Flame className="w-3.5 h-3.5 sm:w-4 sm:h-4 fill-current" />
               <span>{checkingIn ? 'Kaydediliyor...' : 'Bugünü İşaretle'}</span>
@@ -225,7 +225,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
             onClick={handleUseFreeze}
             disabled={freezing || effective.streakFreezes <= 0}
             title="Bir gün giremediğinde serini korumak için Buz Hakkı kullan (Her 7 günde +1 hak)"
-            className="px-3.5 sm:px-4 py-2 rounded-full bg-sky-100 dark:bg-[#1D2A42] hover:bg-sky-200 dark:hover:bg-[#26354E] text-[#0D84FF] dark:text-sky-300 border border-sky-200 dark:border-[#2D4060] text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 tabular-nums transition-colors"
+            className="px-3.5 sm:px-4 py-2 rounded-full bg-[#D3E3FD] dark:bg-[#0842A0] hover:bg-[#DBCBFF] dark:hover:bg-[#5E439E] text-[#041E49] dark:text-[#D3E3FD] border border-[#C4D1E6]/50 dark:border-[#445369] text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:bg-slate-200 dark:disabled:bg-slate-800 disabled:text-slate-400 dark:disabled:text-slate-500 tabular-nums transition-colors"
           >
             <Snowflake className="w-3.5 h-3.5" />
             <span>Buz: {effective.streakFreezes}</span>
@@ -236,7 +236,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
             onClick={() => onNavigate('pomodoro')}
             className="px-3.5 sm:px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            <Clock className="w-3.5 h-3.5 text-[#0D84FF]" />
+            <Clock className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
             <span>Pomodoro</span>
           </button>
 
@@ -245,14 +245,14 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
             onClick={() => onNavigate('games')}
             className="px-3.5 sm:px-4 py-2 rounded-full soft-glass-sub hover:bg-slate-200 dark:hover:bg-[#26354E] text-slate-700 dark:text-slate-200 text-[11.5px] sm:text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
           >
-            <Gamepad2 className="w-3.5 h-3.5 text-[#0D84FF]" />
+            <Gamepad2 className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
             <span>Oyun &amp; Test</span>
           </button>
         </div>
       </div>
 
       {freezeFeedback && (
-        <div className="rounded-2xl bg-sky-100 dark:bg-[#1D2A42] border border-sky-200 dark:border-[#2D4060] px-4 py-2.5 text-xs font-bold text-[#0D84FF] dark:text-sky-300 flex items-center gap-2">
+        <div className="rounded-2xl bg-[#D3E3FD] dark:bg-[#0842A0] border border-[#C4D1E6]/50 dark:border-[#445369] px-4 py-2.5 text-xs font-bold text-[#041E49] dark:text-[#D3E3FD] flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 shrink-0" />
           <span>{freezeFeedback}</span>
         </div>
@@ -279,9 +279,9 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
                 day.completed
                   ? 'bg-orange-100 dark:bg-[#2E1E12] border-orange-300 dark:border-orange-700 text-orange-700 dark:text-orange-300'
                   : day.frozen
-                  ? 'bg-sky-100 dark:bg-[#1D2A42] border-sky-300 dark:border-[#2D4060] text-[#0D84FF] dark:text-sky-300'
+                  ? 'bg-[#D3E3FD]/70 dark:bg-[#0842A0]/50 border-[#A8C7FA] text-[#041E49] dark:text-[#D3E3FD]'
                   : day.isToday
-                  ? 'bg-sky-100 dark:bg-[#1D2A42] border-[#0D84FF] text-[#0D84FF] dark:text-sky-300'
+                  ? 'bg-[#D3E3FD]/70 dark:bg-[#0842A0]/50 border-[#0B57D0] text-[#0B57D0] dark:text-[#A8C7FA]'
                   : 'soft-glass-sub text-slate-500 dark:text-slate-400'
               }`}
             >
@@ -291,9 +291,9 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
                   day.completed
                     ? 'bg-[#FFD43B] text-[#3B2A00]'
                     : day.frozen
-                    ? 'bg-[#0D84FF] text-white'
+                    ? 'bg-[#0B57D0] text-white'
                     : day.isToday
-                    ? 'bg-[#0D84FF] text-white'
+                    ? 'bg-[#0B57D0] text-white'
                     : 'soft-glass-card text-slate-700 dark:text-slate-200'
                 }`}
               >
@@ -327,7 +327,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
           <button
             type="button"
             onClick={() => setShowAllBadges((v) => !v)}
-            className="text-xs font-bold text-[#0D84FF] dark:text-sky-400 hover:underline cursor-pointer shrink-0 whitespace-nowrap"
+            className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] hover:underline cursor-pointer shrink-0 whitespace-nowrap"
           >
             {showAllBadges ? 'Daha Az Göster' : `Tümünü Gör (${badges.length})`}
           </button>
@@ -339,14 +339,14 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
               key={badge.id}
               className={`rounded-[26px] p-3.5 border flex items-start gap-3 transition-colors ${
                 badge.unlocked
-                  ? 'bg-gradient-to-br from-[#FFF4D6]/85 to-[#FFE7AF]/68 dark:from-[#4E380B]/70 dark:to-[#3A2807]/58 border-white/85 dark:border-[#F4BF50]/35 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]'
+                  ? 'bg-[#FFE8A3] dark:bg-[#4E380B] border-[#E5C66B] dark:border-[#9E7822]'
                   : 'hyper-capsule-glass !rounded-[26px]'
               }`}
             >
               <div
                 className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border border-white/60 dark:border-white/15 ${
                   badge.unlocked
-                    ? 'bg-[#0B69E3] text-white shadow-sm'
+                    ? 'bg-[#0B57D0] text-white shadow-sm'
                     : 'bg-white/60 dark:bg-[#1B335E]/70 text-[#415572] dark:text-[#B4C8E6]'
                 }`}
               >
@@ -376,7 +376,7 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
                     <button
                       type="button"
                       onClick={() => onShareAchievement(badge)}
-                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0D84FF]/15 hover:bg-[#0D84FF] text-[#0D84FF] hover:text-white dark:text-sky-300 text-[10px] font-bold cursor-pointer transition-colors"
+                      className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#0B57D0]/15 hover:bg-[#0B57D0] text-[#0B57D0] hover:text-white dark:text-[#A8C7FA] text-[10px] font-bold cursor-pointer transition-colors"
                     >
                       <Share2 className="w-2.5 h-2.5" />
                       <span>Paylaş</span>
@@ -392,11 +392,11 @@ export const DailyStreakCard: React.FC<DailyStreakCardProps> = ({
       {/* Footer note */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-500 dark:text-slate-400">
         <span className="inline-flex items-center gap-1.5">
-          <Calendar className="w-3.5 h-3.5 text-[#0D84FF]" />
+          <Calendar className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
           <span>Pomodoro, test, oyun, soru veya optik analiz eklediğinde serin otomatik uzar.</span>
         </span>
         <span className="inline-flex items-center gap-1 font-bold text-slate-700 dark:text-slate-200 tabular-nums">
-          <Snowflake className="w-3.5 h-3.5 text-[#0D84FF]" />
+          <Snowflake className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
           <span>Her 7 günlük seride +1 Buz Hakkı kazanırsın</span>
         </span>
       </div>

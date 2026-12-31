@@ -36,7 +36,9 @@ import {
   BookOpenCheck,
   HelpCircle,
   Info,
+  MessageSquareHeart,
 } from 'lucide-react';
+import { ScallopBadge } from './components/ScallopBadge';
 import { NAV_CATEGORIES } from './data/navCategories';
 import { Navbar } from './components/Navbar';
 import type { AccountSecurityTab } from './components/AccountSecurityModal';
@@ -698,14 +700,14 @@ export default function App() {
               </button>
             </div>
           ) : pendingClassInviteCode && !user ? (
-            <div className="rounded-full border border-[#0D84FF]/60 px-4 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2.5 hyper-glass shadow-lg">
+            <div className="rounded-full border border-[#0B57D0]/60 px-4 py-2.5 text-xs font-bold flex flex-wrap items-center justify-between gap-2.5 hyper-glass shadow-lg">
               <span className="text-slate-900 dark:text-white">
-                Sınıf Ligi davetin hazır (<strong className="text-[#0D84FF] dark:text-sky-300">{pendingClassInviteCode}</strong>). Katılmak için giriş yap!
+                Sınıf Ligi davetin hazır (<strong className="text-[#0B57D0] dark:text-[#A8C7FA]">{pendingClassInviteCode}</strong>). Katılmak için giriş yap!
               </span>
               <button
                 type="button"
                 onClick={() => openAuthModalWith('login', 'student')}
-                className="px-4 py-1.5 rounded-full bg-[#0D84FF] hover:bg-[#006EE6] text-white text-xs font-bold cursor-pointer shadow-sm"
+                className="px-4 py-1.5 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] text-white text-xs font-bold cursor-pointer shadow-sm"
               >
                 Giriş Yap ve Katıl
               </button>
@@ -723,7 +725,7 @@ export default function App() {
         >
           <aside
             aria-label="Ana Gezinme Çubuğu"
-            className="flex flex-col w-full p-2.5 rounded-[28px] soft-glass-card border border-white/85 dark:border-[#82BFFF]/22 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_30px_-16px_rgba(11,105,227,0.16)] gap-1 max-h-[calc(100vh-92px)] overflow-y-auto no-scrollbar"
+            className="flex flex-col w-full p-2.5 rounded-[28px] soft-glass-card border border-white/85 dark:border-[#A8C7FA]/22 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_12px_30px_-16px_rgba(11,87,208,0.18)] gap-1 max-h-[calc(100vh-92px)] overflow-y-auto no-scrollbar"
           >
             {/* Calm Sidebar Brand / Collapse Header */}
             <div className={`flex items-center ${navRailCollapsed ? 'justify-center' : 'justify-between px-2'} pb-1.5`}>
@@ -731,7 +733,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => navigateToTab('home')}
-                  className="text-[17px] font-extrabold tracking-tight text-[#0B69E3] dark:text-[#82BFFF] cursor-pointer"
+                  className="text-[17px] font-extrabold tracking-tight text-[#0B57D0] dark:text-[#A8C7FA] cursor-pointer"
                 >
                   okulGO
                 </button>
@@ -776,8 +778,8 @@ export default function App() {
                         : 'flex items-center gap-3 px-3 py-2 text-left'
                     } ${
                       isActive
-                        ? 'bg-[#D8EAFF]/90 dark:bg-[#0B69E3]/30 text-[#0B69E3] dark:text-[#82BFFF] font-extrabold shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]'
-                        : 'hover:bg-white/55 dark:hover:bg-white/8 text-[#1E2E47] dark:text-[#D9E6FA] font-semibold'
+                        ? 'bg-[#D3E3FD] dark:bg-[#0842A0]/70 text-[#041E49] dark:text-[#D3E3FD] font-extrabold shadow-[inset_0_1px_0_rgba(255,255,255,0.75)]'
+                        : 'hover:bg-[#D3E3FD]/40 dark:hover:bg-white/8 text-[#0D1B2A] dark:text-[#D0DFF7] font-semibold'
                     }`}
                   >
                     <Icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'stroke-[2.3]' : 'stroke-[1.9]'}`} />
@@ -790,7 +792,7 @@ export default function App() {
                 );
               })}
 
-              <div className="h-px bg-[#0B69E3]/10 dark:bg-white/10 my-2 mx-2" />
+              <div className="h-px bg-[#0B57D0]/15 dark:bg-white/10 my-2 mx-2" />
 
               {(
                 [
@@ -818,8 +820,8 @@ export default function App() {
                         : 'flex items-center gap-3 px-3 py-1.5 text-left'
                     } ${
                       isActive
-                        ? 'bg-[#D8EAFF]/90 dark:bg-[#0B69E3]/30 text-[#0B69E3] dark:text-[#82BFFF] font-extrabold'
-                        : 'hover:bg-white/55 dark:hover:bg-white/8 text-[#293A54] dark:text-[#C7D8F2] font-medium'
+                        ? 'bg-[#D3E3FD] dark:bg-[#0842A0]/70 text-[#041E49] dark:text-[#D3E3FD] font-extrabold'
+                        : 'hover:bg-[#D3E3FD]/40 dark:hover:bg-white/8 text-[#445369] dark:text-[#C4D1E6] font-medium'
                     }`}
                   >
                     <Icon className={`w-[17px] h-[17px] shrink-0 ${isActive ? 'stroke-[2.3]' : 'stroke-[1.85]'}`} />
@@ -832,7 +834,7 @@ export default function App() {
                 );
               })}
 
-              <div className="h-px bg-[#0B69E3]/10 dark:bg-white/10 my-2 mx-2" />
+              <div className="h-px bg-[#0B57D0]/15 dark:bg-white/10 my-2 mx-2" />
 
               {(
                 [
@@ -857,8 +859,8 @@ export default function App() {
                         : 'flex items-center gap-3 px-3 py-1.5 text-left'
                     } ${
                       isActive
-                        ? 'bg-[#D8EAFF]/90 dark:bg-[#0B69E3]/30 text-[#0B69E3] dark:text-[#82BFFF] font-extrabold'
-                        : 'hover:bg-white/55 dark:hover:bg-white/8 text-[#415572] dark:text-[#AFC4E3] font-medium'
+                        ? 'bg-[#D3E3FD] dark:bg-[#0842A0]/70 text-[#041E49] dark:text-[#D3E3FD] font-extrabold'
+                        : 'hover:bg-[#D3E3FD]/40 dark:hover:bg-white/8 text-[#445369] dark:text-[#C4D1E6] font-medium'
                     }`}
                   >
                     <Icon className={`w-[16.5px] h-[16.5px] shrink-0 ${isActive ? 'stroke-[2.3]' : 'stroke-[1.8]'}`} />
@@ -1301,9 +1303,9 @@ export default function App() {
               isRobi: true,
             },
             {
-              id: 'pomodoro' as const,
-              label: 'Odak',
-              icon: Clock,
+              id: 'social' as const,
+              label: 'DM',
+              icon: MessageSquareHeart,
             },
             {
               id: 'more' as const,
@@ -1311,15 +1313,15 @@ export default function App() {
               icon: LayoutGrid,
               badge: mistakeSummary.totalDue > 0 ? mistakeSummary.totalDue : 0,
             },
-          ].map((item) => {
+          ].map((item, index) => {
             const Icon = item.icon;
             const isMore = item.id === 'more';
             const isActive = isMore
               ? mobileSheetOpen
-              : !openCategoryId && activeTab === item.id;
+              : !openCategoryId && activeTab === item.id && (item.label !== 'DM' || activeTab === 'social');
             return (
               <button
-                key={item.id}
+                key={`${item.id}-${index}`}
                 type="button"
                 onClick={() => {
                   if (isMore) {
@@ -1331,27 +1333,31 @@ export default function App() {
                 aria-label={item.isRobi ? 'Robi AI' : item.label}
                 className="relative flex flex-col items-center justify-center h-[56px] min-h-[48px] w-full min-w-0 px-0.5 rounded-2xl hyper-pill-btn cursor-pointer"
               >
-                {/* Bubble Container */}
-                <div
-                  className={`w-[34px] h-[34px] rounded-full flex items-center justify-center transition-all duration-200 ${
-                    isActive
-                      ? 'bg-gradient-to-b from-[#0B69E3] to-[#0854BA] text-white shadow-[0_4px_12px_rgba(11,105,227,0.38)] border border-white/50 scale-105'
-                      : 'bg-[#EBF4FF]/85 dark:bg-[#163666]/60 text-[#223654] dark:text-[#C4D6F2] border border-white/75 dark:border-[#82BFFF]/20 hover:scale-105 hover:bg-white dark:hover:bg-[#1C437E]'
-                  }`}
-                >
-                  {item.isRobi ? (
-                    <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-[22px] h-[22px] shrink-0" />
-                  ) : (
-                    Icon && <Icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'stroke-[2.5]' : 'stroke-[2]'}`} />
-                  )}
-                </div>
+                {/* Bubble Container: Rounded Square when active or inactive */}
+                {isActive ? (
+                  <ScallopBadge variant="primaryBlue" size="md" shape="square">
+                    {item.isRobi ? (
+                      <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-[20px] h-[20px] shrink-0" />
+                    ) : (
+                      Icon && <Icon className="w-[17px] h-[17px] shrink-0 stroke-[2.5]" />
+                    )}
+                  </ScallopBadge>
+                ) : (
+                  <div className="w-[34px] h-[34px] rounded-xl flex items-center justify-center bg-[#D3E3FD]/50 dark:bg-[#0842A0]/50 text-[#445369] dark:text-[#C4D1E6] border border-[#A8C7FA] dark:border-[#0B57D0] hover:bg-[#D3E3FD] transition-colors">
+                    {item.isRobi ? (
+                      <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-[22px] h-[22px] shrink-0" />
+                    ) : (
+                      Icon && <Icon className="w-[18px] h-[18px] shrink-0 stroke-[2]" />
+                    )}
+                  </div>
+                )}
 
                 {/* Text Label */}
                 <span
                   className={`text-[10px] leading-tight mt-1 whitespace-nowrap select-none ${
                     isActive
-                      ? 'font-extrabold text-[#0B69E3] dark:text-[#82BFFF]'
-                      : 'font-bold text-[#415572] dark:text-[#A0B8D9]'
+                      ? 'font-extrabold text-[#0B57D0] dark:text-[#A8C7FA]'
+                      : 'font-bold text-[#445369] dark:text-[#C4D1E6]'
                   }`}
                 >
                   {item.label}
@@ -1486,7 +1492,7 @@ export default function App() {
                     id: 'robi',
                     label: 'Robi AI',
                     icon: Bot,
-                    tint: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
+                    tint: 'bg-[#D8E4F8] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#D8E4F8]',
                     onClick: () => navigateToTab('robi'),
                   },
                   {
@@ -1500,7 +1506,7 @@ export default function App() {
                     id: 'avatar',
                     label: 'Robi Avatar',
                     icon: Palette,
-                    tint: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
+                    tint: 'bg-[#D8E4F8] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#D8E4F8]',
                     onClick: () => {
                       setMobileSheetOpen(false);
                       setIsAvatarStudioOpen(true);
@@ -1715,7 +1721,7 @@ export default function App() {
                               onClick={() => navigateToTab(item.id)}
                               className={`w-full min-h-[54px] p-2.5 pr-3.5 rounded-full text-left flex items-center gap-3 cursor-pointer group transition-colors ${
                                 isCurrent
-                                  ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] border border-white/45'
+                                  ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49] border border-white/45'
                                   : 'hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF]'
                               }`}
                             >
@@ -1779,25 +1785,25 @@ export default function App() {
                   id: 'creator' as const,
                   label: 'Program Kur',
                   icon: Plus,
-                  cls: 'bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD]',
+                  cls: 'bg-[#D3E3FD] hover:bg-[#DBCBFF] dark:bg-[#0842A0] dark:hover:bg-[#5E439E] text-[#041E49] dark:text-[#D3E3FD]',
                 },
                 {
                   id: 'robi' as const,
                   label: "Robi AI'ya Sor",
                   icon: Sparkles,
-                  cls: 'bg-[#E5DEFF] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF]',
+                  cls: 'bg-[#C2E7FF] hover:bg-[#F8C8D6] dark:bg-[#004A77] dark:hover:bg-[#784657] text-[#001D35] dark:text-[#C2E7FF]',
                 },
                 {
                   id: 'solver' as const,
                   label: 'Fotoğraflı Soru Çöz',
                   icon: Camera,
-                  cls: 'bg-[#D8E2FF] hover:bg-[#C6D5FA] dark:bg-[#2B4678] dark:hover:bg-[#385791] text-[#001A41] dark:text-[#D8E2FF]',
+                  cls: 'bg-[#D8E4F8] hover:bg-[#D9CDE9] dark:bg-[#253754] dark:hover:bg-[#585168] text-[#0F223D] dark:text-[#D8E4F8]',
                 },
                 {
                   id: 'pomodoro' as const,
                   label: 'Odak Pomodoro',
                   icon: Clock,
-                  cls: 'bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA]',
+                  cls: 'bg-[#FFDBCF] hover:bg-[#F7C6B8] dark:bg-[#7D2C15] dark:hover:bg-[#96371B] text-[#380D00] dark:text-[#FFDBCF]',
                 },
               ].map((action) => {
                 const ActionIcon = action.icon;
@@ -1810,7 +1816,7 @@ export default function App() {
                       setFabMenuOpen(false);
                       navigateToTab(action.id);
                     }}
-                    className={`rounded-full h-11 px-4 flex items-center gap-2.5 text-xs font-extrabold cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_8px_20px_-6px_rgba(11,105,227,0.22)] border border-white/70 dark:border-[#82BFFF]/25 ${action.cls}`}
+                    className={`rounded-full h-11 px-4 flex items-center gap-2.5 text-xs font-extrabold cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_8px_20px_-6px_rgba(11,87,208,0.22)] border border-white/70 dark:border-[#A8C7FA]/25 ${action.cls}`}
                   >
                     <ActionIcon className="w-4 h-4 shrink-0" />
                     <span>{action.label}</span>
@@ -1827,10 +1833,10 @@ export default function App() {
             aria-haspopup="menu"
             aria-label={fabMenuOpen ? 'Hızlı işlemler menüsünü kapat' : 'Hızlı işlemler menüsünü aç'}
             title="Hızlı İşlemler"
-            className={`w-14 h-14 rounded-full flex items-center justify-center cursor-pointer border border-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.58),0_10px_24px_-6px_rgba(11,105,227,0.34)] transition-all duration-200 ${
+            className={`w-14 h-14 rounded-full flex items-center justify-center cursor-pointer border border-white/55 shadow-[inset_0_1px_0_rgba(255,255,255,0.58),0_10px_24px_-6px_rgba(11,87,208,0.34)] transition-all duration-200 ${
               fabMenuOpen
-                ? 'bg-[#435E91] hover:bg-[#354C78] dark:bg-[#ADC6FF] dark:hover:bg-[#C4D6FF] text-white dark:text-[#112F60]'
-                : 'bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A]'
+                ? 'bg-[#0842A0] hover:bg-[#3E2973] dark:bg-[#D3E3FD] dark:hover:bg-[#F4EBFF] text-white dark:text-[#041E49]'
+                : 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#D3E3FD] text-white dark:text-[#041E49]'
             }`}
           >
             {fabMenuOpen ? (

@@ -259,7 +259,7 @@ export const ACTIVE_RECAP_FEATURES: ActiveRecapFeature[] = [
     targetTab: 'flashcards',
     actionType: 'tab',
     icon: Layers,
-    accentClass: 'bg-violet-100 text-violet-600 dark:bg-[#231B3E] dark:text-violet-400',
+    accentClass: 'bg-[#D3E3FD] text-[#0B57D0] dark:bg-[#0842A0] dark:text-[#A8C7FA]',
   },
   {
     id: 'feat-robi-chat',
@@ -342,7 +342,7 @@ export const ACTIVE_RECAP_FEATURES: ActiveRecapFeature[] = [
     targetTab: 'home',
     actionType: 'tab',
     icon: Palette,
-    accentClass: 'bg-violet-100 text-violet-600 dark:bg-[#231B3E] dark:text-violet-400',
+    accentClass: 'bg-[#D3E3FD] text-[#0B57D0] dark:bg-[#0842A0] dark:text-[#A8C7FA]',
   },
   {
     id: 'feat-google-pwa',
@@ -366,7 +366,7 @@ export const ACTIVE_RECAP_FEATURES: ActiveRecapFeature[] = [
     targetTab: 'beta',
     actionType: 'tab',
     icon: FlaskConical,
-    accentClass: 'bg-violet-100 text-violet-600 dark:bg-[#231B3E] dark:text-violet-400',
+    accentClass: 'bg-[#D3E3FD] text-[#0B57D0] dark:bg-[#0842A0] dark:text-[#A8C7FA]',
   },
 ];
 
@@ -467,50 +467,50 @@ const STORY_SLIDES: StorySlideMeta[] = [
     id: 'intro',
     shortTitle: 'Açılış',
     chapter: '01 · 2026 Wrapped',
-    gradient: 'from-[#0D84FF] via-[#4F46E5] to-[#10B981]',
+    gradient: 'bg-[#0B57D0]',
     badgeColor: 'bg-white/20 text-white border-white/30',
   },
   {
     id: 'community',
     shortTitle: 'Yeni Üyeler',
     chapter: '02 · Topluluk Dalgası',
-    gradient: 'from-[#6D28D9] via-[#7C3AED] to-[#0D84FF]',
+    gradient: 'bg-[#0842A0]',
     badgeColor: 'bg-white/20 text-white border-white/30',
   },
   {
     id: 'persona',
     shortTitle: 'Senin Ritmin',
     chapter: '03 · Çalışma Karakterin',
-    gradient: 'from-[#EC4899] via-[#F43F5E] to-[#F59E0B]',
+    gradient: 'bg-[#00639B]',
     badgeColor: 'bg-white/20 text-white border-white/30',
   },
   {
     id: 'wave',
     shortTitle: 'Aylık Büyüme',
     chapter: '04 · 2026 Yükselişi',
-    gradient: 'from-[#0891B2] via-[#0D84FF] to-[#059669]',
+    gradient: 'bg-[#4C5F7A]',
     badgeColor: 'bg-white/20 text-white border-white/30',
   },
   {
     id: 'effort',
     shortTitle: 'Büyük Efor',
     chapter: '05 · Platform Rekorları',
-    gradient: 'from-[#059669] via-[#0284C7] to-[#4338CA]',
+    gradient: 'bg-[#0842A0]',
     badgeColor: 'bg-white/20 text-white border-white/30',
   },
   {
     id: 'features',
     shortTitle: '26 Özellik',
     chapter: '06 · Süper Güçlerin',
-    gradient: 'from-[#2563EB] via-[#7C3AED] to-[#DB2777]',
+    gradient: 'bg-[#004A77]',
     badgeColor: 'bg-white/20 text-white border-white/30',
   },
   {
     id: 'poster',
     shortTitle: 'Özet Kartın',
     chapter: '07 · 2026 Özet Posterin',
-    gradient: 'from-[#0F172A] via-[#1E1B4B] to-[#065F46]',
-    badgeColor: 'bg-emerald-400/20 text-emerald-200 border-emerald-300/30',
+    gradient: 'bg-[#062E6F]',
+    badgeColor: 'bg-white/20 text-white border-white/30',
   },
 ];
 
@@ -875,7 +875,7 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
       {/* Top Toolbar Above Story Deck */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2.5 min-w-0">
-          <span className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#1DB954] via-[#0D84FF] to-[#6366F1] text-white flex items-center justify-center shrink-0 shadow-md">
+          <span className="w-10 h-10 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center shrink-0">
             <Disc3 className={`w-5 h-5 ${autoPlay ? 'animate-spin' : ''}`} style={{ animationDuration: '6s' }} />
           </span>
           <div className="min-w-0">
@@ -932,16 +932,15 @@ export const Recap2026Panel: React.FC<Recap2026PanelProps> = ({
             else prevSlide();
           }
         }}
-        className={`relative overflow-hidden rounded-[34px] hyper-vivid-glass bg-gradient-to-br ${activeMeta.gradient} border border-white/30 text-white shadow-2xl transition-colors duration-500`}
+        className="relative overflow-hidden rounded-[34px] bg-[#0842A0] border border-[#0B57D0] text-white transition-colors duration-300"
       >
-        {/* Kinetic Wrapped Background Orbs */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 -right-20 w-72 h-72 rounded-full bg-white/15 blur-2xl"
+          className="pointer-events-none absolute -top-24 -right-20 w-72 h-72 rounded-full bg-white/10"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-black/20 blur-2xl"
+          className="pointer-events-none absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-black/15"
         />
         <div
           aria-hidden="true"

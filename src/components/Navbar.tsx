@@ -305,44 +305,44 @@ export const Navbar: React.FC<NavbarProps> = ({
   const dynamicCapsuleClass = showPomodoroIsland
     ? livePomodoro.isRunning
       ? isDarkMode
-        ? 'soft-glass-gradient bg-gradient-to-r from-[#0F5223]/72 via-[#124B42]/64 to-[#0F3360]/64 text-[#C4EED0] border-[#88D99B]/45'
-        : 'soft-glass-gradient bg-gradient-to-r from-[#C4EED0]/68 via-[#E2F7E9]/64 to-white/62 text-[#072711] border-white/85'
+        ? 'bg-[#1D3525] text-[#C4EED0] border-[#386B46]'
+        : 'bg-[#D7F5DF] text-[#072711] border-[#A7DFB7]'
       : isDarkMode
-      ? 'soft-glass-gradient bg-gradient-to-r from-[#5E4200]/72 via-[#49380D]/62 to-[#19305C]/62 text-[#FFDEAA] border-[#F4BF50]/45'
-      : 'soft-glass-gradient bg-gradient-to-r from-[#FFDEAA]/74 via-[#FFF1D6]/68 to-white/62 text-[#281800] border-white/85'
+      ? 'bg-[#3D2E0F] text-[#FFDEAA] border-[#74571C]'
+      : 'bg-[#FFEBBE] text-[#281800] border-[#E6C77E]'
     : isNewYearMode
     ? isDarkMode
-      ? 'bg-[#3D1519]/68 text-[#FFDAD6] border-[#FFB4AB]/35'
-      : 'bg-[#FFDAD6]/62 text-[#410002] border-[#B3261E]/25'
+      ? 'bg-[#3D1519] text-[#FFDAD6] border-[#6E2C30]'
+      : 'bg-[#FFDAD6] text-[#410002] border-[#E8B2AC]'
     : isDarkMode
-    ? 'soft-glass-gradient bg-gradient-to-r from-[#1A3B72]/54 via-[#142F5E]/46 to-[#0E2449]/50 text-[#EAF2FF] border-[#82BFFF]/32'
-    : 'soft-glass-gradient bg-gradient-to-r from-white/58 via-[#EAF4FF]/48 to-[#D8EAFF]/46 text-[#0F1E36] border-white/85';
+    ? 'bg-[#1D2A44] text-[#D0DFF7] border-[#445369]'
+    : 'bg-[#E8F0FE] text-[#0D1B2A] border-[#C4D1E6]';
 
   const brandGoClass = isNewYearMode
     ? isDarkMode
       ? 'text-[#FFB4AB]'
       : 'text-[#B3261E]'
     : isDarkMode
-    ? 'text-[#82BFFF]'
-    : 'text-[#0B69E3]';
+    ? 'text-[#A8C7FA]'
+    : 'text-[#0B57D0]';
 
   const shortUserName = user
     ? (user.name || user.username || 'Öğrenci').trim().split(/\s+/)[0]
     : '';
 
   return (
-    <header className="sticky top-0 z-40 w-full hyper-glass border-b print:hidden">
-      <div className="max-w-[1440px] mx-auto h-[56px] sm:h-[62px] px-2.5 sm:px-5 flex items-center justify-between gap-2 sm:gap-4">
+    <header className="sticky top-2 sm:top-3 z-40 w-full px-2.5 sm:px-4 print:hidden pointer-events-none">
+      <div className="pointer-events-auto max-w-[500px] lg:max-w-5xl mx-auto h-[56px] sm:h-[60px] px-2.5 sm:px-3.5 rounded-2xl hyper-glass border border-[#C4D1E6] dark:border-[#445369] flex items-center justify-between gap-1.5 sm:gap-3">
         {/* Left Zone: Classic okulGO Brand + Desktop Primary Nav Links */}
         <div className="flex items-center gap-4 lg:gap-6 shrink-0 min-w-0">
           <button
             type="button"
             onClick={() => handleNavigate('home')}
-            className="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 rounded-full py-1 pr-1.5 hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 cursor-pointer whitespace-nowrap shrink-0 rounded-xl py-1 pr-1.5 hover:opacity-90 transition-opacity"
             aria-label="okulGO Ana Sayfa"
           >
             <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
-            <span className="okulgo-logo-font text-[20px] sm:text-[22px] tracking-[-0.04em] font-extrabold text-[#0B1B33] dark:text-[#EEF5FF] select-none inline-flex items-baseline">
+            <span className="okulgo-logo-font text-[20px] sm:text-[22px] tracking-[-0.04em] font-extrabold text-[#0D1B2A] dark:text-[#D0DFF7] select-none inline-flex items-baseline">
               okul<span className={`${brandGoClass} font-black`}>GO</span>
             </span>
           </button>
@@ -351,10 +351,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => handleNavigate('home')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 activeTab === 'home'
                   ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
-                  : 'hyper-capsule-glass text-[#223654] dark:text-[#C4D6F2]'
+                  : 'hyper-capsule-glass text-[#445369] dark:text-[#C4D1E6]'
               }`}
             >
               Ana Sayfa
@@ -362,10 +362,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => handleNavigate(hasSchedule ? 'view' : 'creator')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
                 activeTab === 'creator' || activeTab === 'view'
                   ? 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
-                  : 'hyper-capsule-glass text-[#223654] dark:text-[#C4D6F2]'
+                  : 'hyper-capsule-glass text-[#445369] dark:text-[#C4D1E6]'
               }`}
             >
               {hasSchedule ? 'Programım' : 'Program Kur'}
@@ -374,7 +374,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <button
                 type="button"
                 onClick={onOpenOtherPanel}
-                className="px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer hyper-capsule-glass text-[#223654] dark:text-[#C4D6F2] transition-colors"
+                className="px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer hyper-capsule-glass text-[#223654] dark:text-[#C4D6F2] transition-colors"
               >
                 Tüm Araçlar
               </button>
@@ -385,7 +385,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Center Zone: The Dynamic Part (Interactive Dynamic Island Capsule + Drawer) */}
         <div
           ref={islandRef}
-          className="relative flex-1 flex justify-center min-w-0 max-w-[215px] sm:max-w-[300px] lg:max-w-[340px]"
+          className="hidden sm:flex relative flex-1 justify-center min-w-0 max-w-[215px] sm:max-w-[300px] lg:max-w-[340px]"
         >
           <button
             type="button"
@@ -396,8 +396,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ? 'Dinamik Ada menüsünü kapat'
                 : 'Dinamik Ada arama ve canlı kontrolleri aç'
             }
-            className={`w-full h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-full border inline-flex items-center justify-between gap-1.5 sm:gap-2.5 cursor-pointer transition-[transform,background-color,box-shadow] duration-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.78),0_4px_14px_-6px_rgba(11,105,227,0.18)] ${
-              islandExpanded ? 'ring-2 ring-[#0B69E3]/30 dark:ring-[#82BFFF]/35' : 'hover:scale-[1.015] active:scale-[0.98]'
+            className={`w-full h-9 sm:h-10 px-2.5 sm:px-3.5 rounded-xl border inline-flex items-center justify-between gap-1.5 sm:gap-2.5 cursor-pointer transition-[transform,background-color] duration-200 ${
+              islandExpanded ? 'ring-2 ring-[#0B57D0]/30 dark:ring-[#A8C7FA]/35' : 'hover:scale-[1.01] active:scale-[0.98]'
             } ${dynamicCapsuleClass}`}
           >
             {showPomodoroIsland ? (
@@ -448,8 +448,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span
                     className={`hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
                       isDarkMode
-                        ? 'bg-[#82BFFF]/18 text-[#A8D2FF]'
-                        : 'bg-[#0B69E3]/12 text-[#0B57D0]'
+                        ? 'bg-[#A8C7FA]/18 text-[#D3E3FD]'
+                        : 'bg-[#0B57D0]/12 text-[#0B57D0]'
                     }`}
                   >
                     <Sparkles className="w-2.5 h-2.5" />
@@ -495,7 +495,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="rounded-[22px] bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD] p-3 space-y-2.5">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <span className="w-8 h-8 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#062E6F] flex items-center justify-center shrink-0">
+                      <span className="w-8 h-8 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49] flex items-center justify-center shrink-0">
                         <Timer className="w-4 h-4" />
                       </span>
                       <div className="min-w-0">
@@ -527,7 +527,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setLivePomodoro(next);
                         setRemainingSeconds(computeRemainingSeconds(next));
                       }}
-                      className="flex-1 min-w-[104px] h-9 px-3 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
+                      className="flex-1 min-w-[104px] h-9 px-3 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#D3E3FD] text-white dark:text-[#041E49] text-xs font-extrabold inline-flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer"
                     >
                       {livePomodoro.isRunning ? (
                         <>
@@ -569,8 +569,8 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {/* Quick Search Input */}
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2 px-3.5 h-10 rounded-full hyper-capsule-glass border focus-within:border-[#0B69E3] dark:focus-within:border-[#82BFFF]">
-                  <Search className="w-4 h-4 shrink-0 text-[#0B69E3] dark:text-[#82BFFF]" />
+                <div className="flex items-center gap-2 px-3.5 h-10 rounded-xl hyper-capsule-glass border focus-within:border-[#0B57D0] dark:focus-within:border-[#A8C7FA]">
+                  <Search className="w-4 h-4 shrink-0 text-[#0B57D0] dark:text-[#A8C7FA]" />
                   <input
                     type="text"
                     value={searchQuery}
@@ -597,7 +597,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setIslandExpanded(false);
                         onOpenRobiChat();
                       }}
-                      className="px-2.5 py-1 rounded-full bg-[#5E5699] hover:bg-[#4A4280] dark:bg-[#C9BFFF] dark:hover:bg-[#D8D1FF] text-white dark:text-[#2F2767] text-[10.5px] font-extrabold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#D3E3FD] text-white dark:text-[#041E49] text-[10.5px] font-extrabold inline-flex items-center gap-1 shrink-0 cursor-pointer"
                     >
                       <Sparkles className="w-3 h-3" />
                       <span>Robi</span>
@@ -613,7 +613,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           key={item.id}
                           type="button"
                           onClick={() => handlePickSearchResult(item)}
-                          className="w-full px-3.5 py-2 rounded-full hyper-capsule-glass hover:border-[#0B69E3]/50 text-left flex items-center justify-between gap-2 cursor-pointer transition-colors"
+                          className="w-full px-3.5 py-2 rounded-xl hyper-capsule-glass hover:border-[#0B57D0]/50 text-left flex items-center justify-between gap-2 cursor-pointer transition-colors"
                         >
                           <div className="min-w-0">
                             <div className="text-xs font-bold truncate text-[#0F1E36] dark:text-[#EAF2FF]">
@@ -623,7 +623,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               {item.sublabel}
                             </div>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 shrink-0 text-[#0B69E3] dark:text-[#82BFFF]" />
+                          <ArrowUpRight className="w-4 h-4 shrink-0 text-[#0B57D0] dark:text-[#A8C7FA]" />
                         </button>
                       ))
                     ) : (
@@ -640,7 +640,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <button
                   type="button"
                   onClick={() => handleNavigate('creator')}
-                  className="rounded-full bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A] px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors"
+                  className="rounded-xl bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#D3E3FD] text-white dark:text-[#041E49] px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors"
                 >
                   <Rocket className="w-4 h-4 shrink-0" />
                   <span className="text-[11px] font-extrabold leading-tight truncate">Program Kur</span>
@@ -655,7 +655,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       isNewCheckIn: false,
                     });
                   }}
-                  className="rounded-full bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA] px-3 py-2 flex items-center gap-2 text-left cursor-pointer tabular-nums min-w-0 transition-colors"
+                  className="rounded-xl bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA] px-3 py-2 flex items-center gap-2 text-left cursor-pointer tabular-nums min-w-0 transition-colors"
                 >
                   <Flame className="w-4 h-4 fill-current shrink-0" />
                   <span className="text-[11px] font-extrabold leading-tight truncate">{streakCount} Gün Seri</span>
@@ -668,7 +668,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setIslandExpanded(false);
                       onOpenOtherPanel();
                     }}
-                    className="rounded-full bg-[#E5DEFF] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#E5DEFF] px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors"
+                    className="rounded-xl bg-[#D8E4F8] hover:bg-[#D5CBFF] dark:bg-[#463E7F] dark:hover:bg-[#554C96] text-[#1A124F] dark:text-[#D8E4F8] px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors"
                   >
                     <LayoutGrid className="w-4 h-4 shrink-0" />
                     <span className="text-[11px] font-extrabold leading-tight truncate">Tüm Araçlar</span>
@@ -679,7 +679,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     type="button"
                     onClick={() => handleNavigate('pomodoro')}
-                    className="rounded-full bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD] px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors"
+                    className="rounded-xl bg-[#D3E3FD] hover:bg-[#C2D7FA] dark:bg-[#0842A0] dark:hover:bg-[#0E51BD] text-[#041E49] dark:text-[#D3E3FD] px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors"
                   >
                     <Timer className="w-4 h-4 shrink-0" />
                     <span className="text-[11px] font-extrabold leading-tight truncate">Pomodoro</span>
@@ -691,7 +691,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     type="button"
                     onClick={onToggleNewYearMode}
                     aria-pressed={isNewYearMode}
-                    className={`rounded-full px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors ${
+                    className={`rounded-xl px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors ${
                       isNewYearMode
                         ? 'bg-[#C4EED0] hover:bg-[#B0E4BF] dark:bg-[#0F5223] dark:hover:bg-[#146C2E] text-[#072711] dark:text-[#C4EED0]'
                         : 'hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF]'
@@ -711,9 +711,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setIslandExpanded(false);
                       onOpenUltra();
                     }}
-                    className={`rounded-full px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors ${
+                    className={`rounded-xl px-3 py-2 flex items-center gap-2 text-left cursor-pointer min-w-0 transition-colors ${
                       isUltraActive
-                        ? 'bg-[#0B69E3] text-white dark:bg-[#82BFFF] dark:text-[#06285A]'
+                        ? 'bg-[#0B57D0] text-white dark:bg-[#A8C7FA] dark:text-[#041E49]'
                         : 'hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF]'
                     }`}
                   >
@@ -729,9 +729,9 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <button
                     type="button"
                     onClick={() => handleNavigate('home')}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full hyper-capsule-glass text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl hyper-capsule-glass text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] cursor-pointer"
                   >
-                    <Home className="w-3.5 h-3.5 text-[#0B69E3] dark:text-[#82BFFF]" />
+                    <Home className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
                     <span>Ana Sayfa</span>
                   </button>
                   <button
@@ -740,7 +740,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setIslandExpanded(false);
                       onLogout();
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFDAD6] hover:bg-[#F7C5BF] dark:bg-[#93000A] dark:hover:bg-[#B3261E] text-[#410002] dark:text-[#FFDAD6] text-xs font-extrabold cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FFDAD6] hover:bg-[#F7C5BF] dark:bg-[#93000A] dark:hover:bg-[#B3261E] text-[#410002] dark:text-[#FFDAD6] text-xs font-extrabold cursor-pointer"
                   >
                     <LogOut className="w-3.5 h-3.5" />
                     <span>Çıkış Yap</span>
@@ -751,8 +751,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           )}
         </div>
 
-        {/* Right Zone: Classic Top Bar Controls (Streak, Yılbaşı, Theme, Account/Auth) */}
-        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        {/* Right Zone: Classic Top Bar Controls (Search, Streak, Grid, Theme, Account) */}
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          {/* Quick Search Button (Visible on small screens) */}
+          <button
+            type="button"
+            onClick={() => setIslandExpanded((p) => !p)}
+            aria-label="Arama ve Hızlı Menüyü Aç"
+            className="sm:hidden w-8 h-8 rounded-xl hyper-capsule-glass text-[#0B57D0] dark:text-[#A8C7FA] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+          >
+            <Search className="w-4 h-4" />
+          </button>
+
+          {/* Streak Flame Button */}
           <button
             type="button"
             onClick={() =>
@@ -763,11 +774,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             }
             title="Çalışma Serim"
             aria-label={`Çalışma serin: ${streakCount} gün`}
-            className="hidden sm:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-full bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA] text-xs font-extrabold tabular-nums whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1 h-8 sm:h-9 px-2 sm:px-2.5 rounded-xl bg-[#FFDEAA] hover:bg-[#F5CE8D] dark:bg-[#5E4200] dark:hover:bg-[#735104] text-[#281800] dark:text-[#FFDEAA] text-xs font-extrabold tabular-nums whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Flame className={`w-3.5 h-3.5 shrink-0 ${streakActiveToday ? 'fill-current' : ''}`} />
             <span>{streakCount}</span>
           </button>
+
+          {/* Quick Tools Grid Button */}
+          {onOpenOtherPanel && (
+            <button
+              type="button"
+              onClick={onOpenOtherPanel}
+              title="Tüm Araçlar"
+              aria-label="Tüm Araçlar Menüsü"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl hyper-capsule-glass text-[#0B57D0] dark:text-[#A8C7FA] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+            >
+              <LayoutGrid className="w-4 h-4" />
+            </button>
+          )}
 
           {onToggleNewYearMode && (
             <button
@@ -776,7 +800,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-pressed={isNewYearMode}
               title={isNewYearMode ? 'Yılbaşı Modu Açık' : 'Yılbaşı Modunu Aç'}
               aria-label={isNewYearMode ? 'Yılbaşı Modu Açık' : 'Yılbaşı Modunu Aç'}
-              className={`hidden md:inline-flex w-9 h-9 rounded-full items-center justify-center shrink-0 cursor-pointer transition-colors ${
+              className={`hidden md:inline-flex w-8 h-8 sm:w-9 sm:h-9 rounded-xl items-center justify-center shrink-0 cursor-pointer transition-colors ${
                 isNewYearMode
                   ? 'bg-[#C4EED0] text-[#072711] dark:bg-[#0F5223] dark:text-[#C4EED0]'
                   : 'hyper-capsule-glass text-[#B3261E] dark:text-[#FFB4AB]'
@@ -786,45 +810,31 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           )}
 
-          {onOpenUltra && (
-            <button
-              type="button"
-              onClick={onOpenUltra}
-              title="Super okulGO"
-              aria-label="Super okulGO"
-              className={`hidden xl:inline-flex w-9 h-9 rounded-full items-center justify-center shrink-0 cursor-pointer transition-colors ${
-                isUltraActive
-                  ? 'bg-[#0B57D0] text-white dark:bg-[#A8C7FA] dark:text-[#062E6F]'
-                  : 'hyper-capsule-glass text-[#0B57D0] dark:text-[#A8C7FA]'
-              }`}
-            >
-              <ShieldCheck className="w-4 h-4" />
-            </button>
-          )}
-
+          {/* Dark / Light Toggle */}
           <button
             type="button"
             onClick={onToggleDarkMode}
             title={isDarkMode ? 'Açık Moda Geç' : 'Koyu Moda Geç'}
             aria-label={isDarkMode ? 'Açık Moda Geç' : 'Koyu Moda Geç'}
-            className="w-9 h-9 sm:w-9 sm:h-9 rounded-full hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+            className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl hyper-capsule-glass text-[#0F1E36] dark:text-[#EAF2FF] flex items-center justify-center shrink-0 cursor-pointer transition-colors"
           >
             {isDarkMode ? (
-              <Sun className="w-4 h-4 text-[#F4BF50]" />
+              <Sun className="w-3.5 h-3.5 text-[#F4BF50]" />
             ) : (
-              <Moon className="w-4 h-4 text-[#0B69E3]" />
+              <Moon className="w-3.5 h-3.5 text-[#0B57D0]" />
             )}
           </button>
 
+          {/* User Profile Avatar */}
           {user ? (
             <button
               type="button"
               onClick={() => onOpenProfile?.(user.id)}
               aria-label="Profilimi Aç"
-              className="h-9 sm:h-10 pl-1 pr-1 sm:pr-3 rounded-full hyper-capsule-glass flex items-center gap-2 cursor-pointer transition-colors shrink-0 max-w-[160px]"
+              className="h-8 sm:h-9 pl-1 pr-1 sm:pr-2.5 rounded-xl hyper-capsule-glass flex items-center gap-1.5 cursor-pointer transition-colors shrink-0 max-w-[140px]"
             >
-              <RobiUserAvatar user={user} sizeClass="w-7 h-7 sm:w-8 sm:h-8 rounded-full" />
-              <span className="hidden sm:inline text-xs font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] truncate whitespace-nowrap">
+              <RobiUserAvatar user={user} sizeClass="w-7 h-7 rounded-lg" />
+              <span className="hidden md:inline text-xs font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] truncate whitespace-nowrap">
                 {shortUserName}
               </span>
             </button>
@@ -832,11 +842,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenAuth}
-              className="h-9 px-3 sm:px-4 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F] text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
+              className="h-8 sm:h-9 px-2.5 sm:px-3.5 rounded-xl bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#D8E4F8] text-white dark:text-[#062E6F] text-xs font-extrabold inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer transition-colors"
             >
-              <UserCircle2 className="w-4 h-4 shrink-0" />
-              <span className="hidden sm:inline">Giriş Yap</span>
-              <span className="sm:hidden">Giriş</span>
+              <UserCircle2 className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden sm:inline">Giriş</span>
             </button>
           )}
         </div>

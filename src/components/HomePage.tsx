@@ -34,7 +34,10 @@ import {
   ChevronUp,
   BarChart3,
   Users,
+  Pin,
+  SlidersHorizontal,
 } from 'lucide-react';
+import { ScallopBadge } from './ScallopBadge';
 import { HomeBanners, type BannerPresetPayload } from './HomeBanners';
 import { DailyStreakCard } from './DailyStreakCard';
 import { ProgressDashboard } from './ProgressDashboard';
@@ -287,21 +290,21 @@ export const HomePage: React.FC<HomePageProps> = ({
       hint: 'Matematik',
       title: 'Matematik',
       topic: getSubjectFirstTopic('Matematik', 'Rasyonel Sayılar'),
-      orbCls: 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]',
+      orbCls: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49]',
       node: <span className="text-base font-extrabold leading-none">π</span>,
     },
     {
       hint: 'Fen',
       title: 'Fen Bilimleri',
       topic: getSubjectFirstTopic('Fen', 'Uzay Çağı ve Enerji'),
-      orbCls: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#001A41] dark:text-[#D8E2FF]',
+      orbCls: 'bg-[#D8E4F8] dark:bg-[#253754] text-[#0F223D] dark:text-[#D8E4F8]',
       node: <Atom className="w-[18px] h-[18px]" />,
     },
     {
       hint: 'Türkçe',
       title: 'Türkçe',
       topic: getSubjectFirstTopic('Türkçe', 'Ekler ve Zaman Yapıları'),
-      orbCls: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
+      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
       node: <BookOpen className="w-[18px] h-[18px]" />,
     },
     {
@@ -311,14 +314,14 @@ export const HomePage: React.FC<HomePageProps> = ({
         activeGrade.includes('8.') ? 'İnkılap' : 'Sosyal',
         'Birlikte Yaşamak'
       ),
-      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
+      orbCls: 'bg-[#C2E7FF] dark:bg-[#004A77] text-[#001D35] dark:text-[#C2E7FF]',
       node: <Globe className="w-[18px] h-[18px]" />,
     },
     {
       hint: 'İngilizce',
       title: 'İngilizce',
       topic: getSubjectFirstTopic('İngilizce', 'School Life & Education'),
-      orbCls: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]',
+      orbCls: 'bg-[#D8E4F8] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#D8E4F8]',
       node: <Languages className="w-[18px] h-[18px]" />,
     },
     {
@@ -341,7 +344,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       label: 'Pomodoro',
       subtitle: `${user?.pomodoroCount || 0} oturum · ${formatStudyDuration(totalStudyMinutes)}`,
       icon: Clock,
-      orbCls: 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]',
+      orbCls: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49]',
       onClick: () => onNavigate('pomodoro'),
     },
     {
@@ -359,21 +362,21 @@ export const HomePage: React.FC<HomePageProps> = ({
       label: 'Ödevler',
       subtitle: pendingHomeworksCount > 0 ? `${pendingHomeworksCount} bekleyen` : 'Hepsi güncel',
       icon: BookOpenCheck,
-      orbCls: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#5E5699] dark:text-[#C9BFFF]',
+      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
       onClick: () => onNavigate('teacher'),
     },
     {
       label: 'Haftalık Lig',
       subtitle: `${myScore} P · ${myLeague.shortName}`,
       icon: Trophy,
-      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA]',
+      orbCls: 'bg-[#C2E7FF] dark:bg-[#004A77] text-[#001D35] dark:text-[#C2E7FF]',
       onClick: () => onNavigate('leaderboard'),
     },
     {
       label: 'Soru Çözücü',
       subtitle: 'Fotoğraftan çözüm',
       icon: Camera,
-      orbCls: 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]',
+      orbCls: 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49]',
       onClick: () => onNavigate('solver'),
     },
     {
@@ -387,14 +390,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       label: 'Soru & Net Takibi',
       subtitle: 'Günlük gelişim',
       icon: Target,
-      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA]',
+      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
       onClick: () => onNavigate('tracker'),
     },
     {
       label: 'Sınav Notları',
       subtitle: 'Ortalama & takvim',
       icon: CalendarClock,
-      orbCls: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#5E5699] dark:text-[#C9BFFF]',
+      orbCls: 'bg-[#D8E4F8] dark:bg-[#253754] text-[#0F223D] dark:text-[#D8E4F8]',
       onClick: () => onNavigate('exams'),
     },
   ];
@@ -410,7 +413,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       label: 'Robi STL',
       subtitle: 'Source to Lesson · 2 PDF',
       icon: FileUp,
-      orbCls: 'bg-[#5E5699] dark:bg-[#C9BFFF] text-white dark:text-[#2F2767]',
+      orbCls: 'bg-[#1A5FD0] dark:bg-[#A8C7FA] text-white dark:text-[#2F2767]',
       onClick: () => onNavigate('resourceLesson'),
     },
     {
@@ -431,7 +434,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       label: 'Optik AI',
       subtitle: 'Fotoğraflı net okuma',
       icon: ScanLine,
-      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B69E3] dark:text-[#82BFFF]',
+      orbCls: 'bg-[#D8E4F8] dark:bg-[#253754] text-[#0B57D0] dark:text-[#A8C7FA]',
       onClick: () => onNavigate('optical'),
     },
     {
@@ -441,28 +444,28 @@ export const HomePage: React.FC<HomePageProps> = ({
           ? `${userGradeGames.length} eğitici oyun`
           : 'Eğitici oyunlar',
       icon: Gamepad2,
-      orbCls: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#5E5699] dark:text-[#C9BFFF]',
+      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
       onClick: () => (user ? onNavigate('games') : onOpenAuth?.()),
     },
     {
       label: 'Bilgi Düellosu',
       subtitle: 'Arkadaşınla yarış',
       icon: Swords,
-      orbCls: 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#5E5699] dark:text-[#C9BFFF]',
+      orbCls: 'bg-[#C2E7FF] dark:bg-[#004A77] text-[#001D35] dark:text-[#C2E7FF]',
       onClick: () => (onOpenDuel ? onOpenDuel() : onNavigate('games')),
     },
     {
       label: 'Robi Notes',
       subtitle: 'El yazısı & notlar',
       icon: NotebookPen,
-      orbCls: 'bg-[#D8E2FF] dark:bg-[#2B4678] text-[#0B69E3] dark:text-[#82BFFF]',
+      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA]',
       onClick: () => onNavigate('notes'),
     },
     {
       label: 'Öğretmen Panosu',
       subtitle: 'Ödev & paylaşımlar',
       icon: BookOpenCheck,
-      orbCls: 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]',
+      orbCls: 'bg-[#D8E4F8] dark:bg-[#253754] text-[#0F223D] dark:text-[#D8E4F8]',
       onClick: () => onNavigate('teacher'),
     },
     {
@@ -475,93 +478,210 @@ export const HomePage: React.FC<HomePageProps> = ({
   ];
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-5 sm:py-6 space-y-6">
-      {/* 1. Calm Overview Header */}
-      <header className="lg-enter lg-enter-1 flex items-center justify-between gap-3 px-0.5">
-        <div className="min-w-0">
-          <h1 className="text-[26px] sm:text-[30px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight tracking-tight">
-            Genel Bakış
-          </h1>
-          <p className="text-[12.5px] sm:text-[13px] font-medium text-[#415572] dark:text-[#B4C8E6] mt-0.5 truncate">
-            {isNewYearMode
-              ? `Mutlu Yıllar${greetingName ? ` ${greetingName}` : ''} · ${activeGrade}`
-              : `Merhaba${greetingName ? ` ${greetingName}` : ''} · ${activeGrade}`}
-          </p>
-        </div>
+    <div className="max-w-4xl mx-auto px-3.5 sm:px-6 py-3 sm:py-5 space-y-5">
+      {/* 1. Robi Greeting Capsule Card (Material 3 Expressive) */}
+      <section className="lg-enter lg-enter-1 rounded-[32px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 p-4.5 sm:p-6 shadow-[0_8px_32px_rgba(11,87,208,0.08)]">
+        <div className="flex items-center gap-3.5 sm:gap-4">
+          <div className="relative w-14 h-14 sm:w-16 sm:h-16 shrink-0 flex items-center justify-center">
+            <ScallopBadge variant="blue" size="xl" shape="circle">
+              <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-9 h-9 sm:w-11 sm:h-11" />
+            </ScallopBadge>
+          </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+          <div className="min-w-0">
+            <div className="inline-flex items-center gap-1.5 text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA]">
+              <span className="w-2 h-2 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA]" />
+              <span>Robi · Asistan</span>
+            </div>
+            <h1 className="text-[19px] sm:text-[23px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] leading-snug tracking-tight mt-0.5">
+              Merhaba {greetingName || 'Öğrenci'},<br className="hidden sm:inline" /> bugün ne yapıyoruz?
+            </h1>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. "📌 Hızlı Mini Kartlarım" (2x2 Grid of 4 Expressive Capsule Cards) */}
+      <section aria-label="Hızlı Mini Kartlarım" className="lg-enter lg-enter-2 space-y-3">
+        <div className="flex items-center justify-between gap-2 px-1">
+          <div className="flex items-center gap-1.5">
+            <Pin className="w-4 h-4 text-[#0B57D0] dark:text-[#A8C7FA] stroke-[2.5]" />
+            <h2 className="text-[16px] sm:text-[18px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+              Hızlı Mini Kartlarım
+            </h2>
+          </div>
+
           <button
             type="button"
             onClick={() => onNavigate(hasSchedule ? 'view' : 'creator')}
-            className="hidden sm:inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-full hyper-capsule-glass text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] hover:border-[#0B69E3]/45 cursor-pointer whitespace-nowrap"
+            className="px-3.5 py-1.5 rounded-full hyper-capsule-glass hover:border-[#0B57D0]/45 text-xs font-bold text-[#0D1B2A] dark:text-[#D0DFF7] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-sm transition-colors"
           >
-            <Calendar className="w-3.5 h-3.5 text-[#0B69E3] dark:text-[#82BFFF]" />
-            <span>
-              {hasSchedule && savedCount > 0
-                ? `Program (${savedCount})`
-                : hasSchedule
-                ? 'Programım'
-                : 'Plan Kur'}
-            </span>
+            <SlidersHorizontal className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA]" />
+            <span>Kartları Düzenle</span>
           </button>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
+          {/* Pomodoro */}
+          <button
+            type="button"
+            onClick={() => onNavigate('pomodoro')}
+            className="p-4 sm:p-5 rounded-[28px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 shadow-[0_6px_24px_rgba(11,87,208,0.08)] text-left hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#C4D1E6]">
+                Pomodoro
+              </span>
+              <ScallopBadge variant="blue" size="md" shape="square">
+                <Clock className="w-4 h-4 stroke-[2.5]" />
+              </ScallopBadge>
+            </div>
+            <div className="mt-3">
+              <div className="text-[18px] sm:text-[22px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+                {user?.pomodoroCount || 0} Oturum
+              </div>
+              <div className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] mt-0.5">
+                25 dk · Odaklan
+              </div>
+            </div>
+          </button>
+
+          {/* okulGO Streak */}
+          <button
+            type="button"
+            onClick={() =>
+              triggerOkulGoStreakShareModal({
+                streakCount: Math.max(0, effectiveStreak.currentStreak),
+                isNewCheckIn: false,
+              })
+            }
+            className="p-4 sm:p-5 rounded-[28px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 shadow-[0_6px_24px_rgba(11,87,208,0.08)] text-left hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#C4D1E6]">
+                okulGO Streak
+              </span>
+              <ScallopBadge variant="yellow" size="md" shape="square">
+                <Flame className="w-4 h-4 text-[#B27B00] dark:text-[#F4BF50] stroke-[2.5]" />
+              </ScallopBadge>
+            </div>
+            <div className="mt-3">
+              <div className="text-[18px] sm:text-[22px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+                {effectiveStreak.currentStreak} Gün
+              </div>
+              <div className="text-xs font-bold text-[#445369] dark:text-[#C4D1E6] mt-0.5">
+                Rekor: {effectiveStreak.longestStreak} Gün
+              </div>
+            </div>
+          </button>
+
+          {/* Öğretmen Ödevleri */}
+          <button
+            type="button"
+            onClick={() => onNavigate('teacher')}
+            className="p-4 sm:p-5 rounded-[28px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 shadow-[0_6px_24px_rgba(11,87,208,0.08)] text-left hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#C4D1E6]">
+                Öğretmen Ödevleri
+              </span>
+              <ScallopBadge variant="rose" size="md" shape="square">
+                <BookOpen className="w-4 h-4 stroke-[2.5]" />
+              </ScallopBadge>
+            </div>
+            <div className="mt-3">
+              <div className="text-[18px] sm:text-[22px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+                {pendingHomeworksCount} Bekleyen
+              </div>
+              <div className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] mt-0.5">
+                {pendingHomeworksCount === 0 ? 'Hepsi güncel' : 'Teslim bekliyor'}
+              </div>
+            </div>
+          </button>
+
+          {/* Ligim */}
+          <button
+            type="button"
+            onClick={() => onNavigate('leaderboard')}
+            className="p-4 sm:p-5 rounded-[28px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 shadow-[0_6px_24px_rgba(11,87,208,0.08)] text-left hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer group"
+          >
+            <div className="flex items-start justify-between gap-2">
+              <span className="text-xs sm:text-[13px] font-bold text-[#445369] dark:text-[#C4D1E6]">
+                Ligim
+              </span>
+              <ScallopBadge variant="amber" size="md" shape="square">
+                <Trophy className="w-4 h-4 text-[#9E6A00] dark:text-[#F4BF50] stroke-[2.5]" />
+              </ScallopBadge>
+            </div>
+            <div className="mt-3">
+              <div className="text-[18px] sm:text-[22px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight">
+                {myLeague.name}
+              </div>
+              <div className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] mt-0.5">
+                {myScore} Puan · +45 p
+              </div>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      {/* 3. "İstatistikler" Capsule Card */}
+      <section className="lg-enter lg-enter-3 rounded-[32px] soft-glass-card border border-[#D0DFF7] dark:border-[#445369]/40 p-4.5 sm:p-5 shadow-[0_8px_32px_rgba(11,87,208,0.08)] space-y-3.5">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 min-w-0">
+            <ScallopBadge variant="primaryBlue" size="md" shape="square">
+              <BarChart3 className="w-4 h-4 stroke-[2.5]" />
+            </ScallopBadge>
+            <div>
+              <h2 className="text-[16px] sm:text-[17px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] tracking-tight leading-tight">
+                İstatistikler
+              </h2>
+              <p className="text-xs font-medium text-[#445369] dark:text-[#C4D1E6] mt-0.5">
+                Bugün: {totalStudyMinutes} dk çalışma
+              </p>
+            </div>
+          </div>
 
           <button
             type="button"
-            onClick={() => (onOpenRobiChat ? onOpenRobiChat() : onNavigate('robi'))}
-            className="inline-flex items-center gap-1.5 h-9.5 px-3.5 rounded-full bg-[#0B69E3] hover:bg-[#0854BA] dark:bg-[#82BFFF] dark:hover:bg-[#A8D2FF] text-white dark:text-[#06285A] text-xs font-extrabold cursor-pointer shadow-[0_6px_16px_-6px_rgba(11,105,227,0.45)] transition-colors whitespace-nowrap"
+            onClick={() => onNavigate('tracker')}
+            className="px-3.5 py-1.5 rounded-full bg-[#D3E3FD] hover:bg-[#A8C7FA] dark:bg-[#0842A0] dark:hover:bg-[#0949B5] text-xs font-extrabold text-[#041E49] dark:text-[#D3E3FD] inline-flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
           >
-            <Sparkles className="w-3.5 h-3.5" />
-            <span>Robi&apos;ye Sor</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => (onOpenAvatarStudio ? onOpenAvatarStudio() : onNavigate('robi'))}
-            title="Robi Avatarını Özelleştir"
-            className="w-10 h-10 rounded-full bg-[#D8EAFF] dark:bg-[#0B69E3]/30 border border-white/80 dark:border-[#82BFFF]/30 flex items-center justify-center shrink-0 cursor-pointer transition-transform hover:scale-105"
-          >
-            <RobiMascotIcon useUserAvatar={false} className="w-6.5 h-6.5 mt-0.5" />
+            <span>Tümü</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
-      </header>
 
-      {/* 2. Calm Haftalık Rapor Card (School Planner inspired, Liquid Glass blue) */}
-      <button
-        type="button"
-        onClick={() => {
-          setDetailTab('progress');
-          onNavigate(hasSchedule ? 'view' : 'tracker');
-        }}
-        className="lg-enter lg-enter-2 w-full text-left liquid-hero-sheen rounded-[26px] soft-glass-gradient bg-gradient-to-br from-white/78 via-[#EDF5FF]/64 to-[#D8EAFF]/54 dark:from-[#16386F]/64 dark:via-[#0F2752]/50 dark:to-[#091836]/56 border border-white/88 dark:border-[#82BFFF]/24 px-5 py-4.5 sm:px-6 sm:py-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),0_12px_28px_-16px_rgba(11,105,227,0.2)] flex items-center justify-between gap-4 cursor-pointer group transition-transform active:scale-[0.995]"
-      >
-        <div className="min-w-0 space-y-2.5">
-          <div className="inline-flex items-center gap-2.5">
-            <span className="w-8 h-8 rounded-full bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] flex items-center justify-center shrink-0 shadow-[0_4px_12px_-4px_rgba(11,105,227,0.45)]">
-              <BarChart3 className="w-4 h-4" />
-            </span>
-            <span className="text-[14px] font-extrabold text-[#0B69E3] dark:text-[#82BFFF] tracking-tight">
-              Haftalık Rapor
-            </span>
+        {/* 2 Stats Pills */}
+        <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+          <div className="px-3 sm:px-3.5 py-2.5 rounded-full bg-[#E8F0FE] dark:bg-[#1D2A44] border border-[#D0DFF7] dark:border-[#445369]/35 flex items-center gap-2.5 min-w-0">
+            <ScallopBadge variant="yellow" size="sm" shape="circle">
+              <Flame className="w-3.5 h-3.5 text-[#B27B00] dark:text-[#F4BF50] stroke-[2.5]" />
+            </ScallopBadge>
+            <div className="min-w-0">
+              <div className="text-[13.5px] sm:text-[14px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] leading-tight">
+                {effectiveStreak.currentStreak} Gün
+              </div>
+              <div className="text-[10px] sm:text-[10.5px] font-medium text-[#445369] dark:text-[#C4D1E6] leading-none mt-0.5 truncate">
+                Seri · Rekor {effectiveStreak.longestStreak}
+              </div>
+            </div>
           </div>
 
-          <div>
-            <h2 className="text-[18px] sm:text-[21px] font-extrabold text-[#0F1E36] dark:text-[#EAF2FF] leading-tight tracking-tight">
-              {pendingTotalCount === 0
-                ? 'Yaklaşan etkinlik yok'
-                : `${pendingTotalCount} bekleyen etkinlik`}
-            </h2>
-            <p className="text-[12.5px] sm:text-[13px] font-medium text-[#415572] dark:text-[#B4C8E6] mt-0.5">
-              {pendingTotalCount === 0
-                ? 'Haftanın tadını çıkarın'
-                : `${effectiveStreak.currentStreak} gün seri · ${formatStudyDuration(totalStudyMinutes)} çalışma · ${completedQuestsCount}/${todayQuests.length} görev`}
-            </p>
+          <div className="px-3 sm:px-3.5 py-2.5 rounded-full bg-[#E8F0FE] dark:bg-[#1D2A44] border border-[#D0DFF7] dark:border-[#445369]/35 flex items-center gap-2.5 min-w-0">
+            <ScallopBadge variant="blue" size="sm" shape="circle">
+              <Clock className="w-3.5 h-3.5 stroke-[2.5]" />
+            </ScallopBadge>
+            <div className="min-w-0">
+              <div className="text-[13.5px] sm:text-[14px] font-black text-[#0D1B2A] dark:text-[#D0DFF7] leading-tight">
+                {totalStudyMinutes > 0 ? `${totalStudyMinutes} dk` : '25 dk'}
+              </div>
+              <div className="text-[10px] sm:text-[10.5px] font-medium text-[#445369] dark:text-[#C4D1E6] leading-none mt-0.5 truncate">
+                {user?.pomodoroCount || 0} Pomodoro
+              </div>
+            </div>
           </div>
         </div>
-
-        <div className="shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-[22px] bg-white/55 dark:bg-white/8 border border-white/80 dark:border-[#82BFFF]/20 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-          <CheckCircle2 className="w-8 h-8 sm:w-10 sm:h-10 text-[#0B69E3] dark:text-[#82BFFF] stroke-[1.8]" />
-        </div>
-      </button>
+      </section>
 
       {/* 3. Liquid Glass Feature Carousel */}
       <div className="lg-enter lg-enter-2">
@@ -584,13 +704,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           </span>
         </div>
 
-        <div className="rounded-[26px] soft-glass-card border border-white/85 dark:border-[#82BFFF]/22 p-4 sm:p-5 space-y-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_10px_24px_-16px_rgba(11,105,227,0.16)]">
+        <div className="rounded-[26px] soft-glass-card border border-white/85 dark:border-[#A8C7FA]/22 p-4 sm:p-5 space-y-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_10px_24px_-16px_rgba(11,87,208,0.18)]">
           <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2.5 min-w-0">
-              <span className="w-8 h-8 rounded-full bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A] flex items-center justify-center shrink-0">
+              <span className="w-8 h-8 rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49] flex items-center justify-center shrink-0">
                 <ListTodo className="w-4 h-4" />
               </span>
-              <span className="text-[14px] font-extrabold text-[#0B69E3] dark:text-[#82BFFF] truncate">
+              <span className="text-[14px] font-extrabold text-[#0B57D0] dark:text-[#A8C7FA] truncate">
                 Bekleyen Etkinlikler
               </span>
             </div>
@@ -607,12 +727,12 @@ export const HomePage: React.FC<HomePageProps> = ({
                 className="w-full rounded-[18px] bg-white/55 dark:bg-white/6 hover:bg-white/80 dark:hover:bg-white/10 border border-white/75 dark:border-white/12 px-3.5 py-2.5 flex items-center justify-between gap-3 text-left cursor-pointer transition-colors"
               >
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <BookOpenCheck className="w-4 h-4 text-[#0B69E3] dark:text-[#82BFFF] shrink-0" />
+                  <BookOpenCheck className="w-4 h-4 text-[#0B57D0] dark:text-[#A8C7FA] shrink-0" />
                   <span className="text-[13px] font-bold text-[#0F1E36] dark:text-[#EAF2FF] truncate">
                     {pendingHomeworksCount} bekleyen öğretmen ödevi
                   </span>
                 </div>
-                <ArrowRight className="w-3.5 h-3.5 text-[#0B69E3] dark:text-[#82BFFF] shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#0B57D0] dark:text-[#A8C7FA] shrink-0" />
               </button>
             )}
 
@@ -628,7 +748,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <span
                     className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
                       quest.completed
-                        ? 'bg-[#D8EAFF] dark:bg-[#0B69E3]/35 text-[#0B69E3] dark:text-[#82BFFF]'
+                        ? 'bg-[#D3E3FD] dark:bg-[#0842A0]/70 text-[#041E49] dark:text-[#D3E3FD]'
                         : 'bg-[#EEF5FF] dark:bg-white/10 text-[#415572] dark:text-[#B4C8E6]'
                     }`}
                   >
@@ -656,7 +776,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <M3WavyLinearProgress
                       percent={pct}
                       completed={quest.completed}
-                      activeColor={quest.completed ? '#435E91' : '#0B69E3'}
+                      activeColor={quest.completed ? '#435E91' : '#0B57D0'}
                     />
                   </span>
                 </button>
@@ -675,7 +795,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('curriculum')}
-            className="text-xs font-bold text-[#0B69E3] dark:text-[#82BFFF] hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+            className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
           >
             <span>Tüm Müfredat</span>
             <ArrowRight className="w-3.5 h-3.5" />
@@ -688,7 +808,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               key={subj.title}
               type="button"
               onClick={() => handleOpenSubjectCard(subj.hint)}
-              className="liquid-sheen rounded-full hyper-capsule-glass hover:border-[#0B69E3]/45 px-3.5 py-2.5 flex items-center gap-3 text-left cursor-pointer group min-w-0"
+              className="rounded-full hyper-capsule-glass hover:border-[#0B57D0]/45 px-3.5 py-2.5 flex items-center gap-3 text-left cursor-pointer group min-w-0"
             >
               <span
                 className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 border border-white/55 dark:border-white/15 ${subj.orbCls}`}
@@ -703,7 +823,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {subj.topic}
                 </span>
               </span>
-              <ArrowRight className="w-3.5 h-3.5 text-[#415572]/70 dark:text-[#B4C8E6]/70 group-hover:text-[#0B69E3] dark:group-hover:text-[#82BFFF] group-hover:translate-x-0.5 transition-all shrink-0" />
+              <ArrowRight className="w-3.5 h-3.5 text-[#415572]/70 dark:text-[#B4C8E6]/70 group-hover:text-[#0B57D0] dark:group-hover:text-[#A8C7FA] group-hover:translate-x-0.5 transition-all shrink-0" />
             </button>
           ))}
         </div>
@@ -719,7 +839,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             type="button"
             onClick={() => setShowMoreTools((prev) => !prev)}
             aria-expanded={showMoreTools}
-            className="text-xs font-bold text-[#0B69E3] dark:text-[#82BFFF] hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
+            className="text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] hover:underline inline-flex items-center gap-1 cursor-pointer whitespace-nowrap"
           >
             <span>{showMoreTools ? 'Daha az' : 'Tüm araçlar'}</span>
             {showMoreTools ? (
@@ -738,7 +858,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                 key={tool.label}
                 type="button"
                 onClick={tool.onClick}
-                className={`liquid-sheen px-3.5 py-2.5 rounded-full hyper-capsule-glass hover:border-[#0B69E3]/45 text-left flex items-center gap-2.5 cursor-pointer min-w-0 ${
+                className={`px-3.5 py-2.5 rounded-full hyper-capsule-glass hover:border-[#0B57D0]/45 text-left flex items-center gap-2.5 cursor-pointer min-w-0 ${
                   idx >= primaryTools.length ? 'lg-panel-swap' : ''
                 }`}
               >
@@ -786,7 +906,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     'mobileOnly' in tab && tab.mobileOnly ? 'xl:hidden' : ''
                   } ${
                     active
-                      ? 'bg-[#0B69E3] dark:bg-[#82BFFF] text-white dark:text-[#06285A]'
+                      ? 'bg-[#0B57D0] dark:bg-[#A8C7FA] text-white dark:text-[#041E49]'
                       : 'bg-transparent text-[#223654] dark:text-[#C4D6F2] hover:bg-white/50 dark:hover:bg-white/10'
                   }`}
                 >
@@ -847,7 +967,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate(pendingHomeworksCount > 0 ? 'teacher' : 'view')}
-                className="px-3.5 py-1.5 rounded-full hyper-capsule-glass text-xs font-bold text-[#0B69E3] dark:text-[#82BFFF] whitespace-nowrap cursor-pointer"
+                className="px-3.5 py-1.5 rounded-full hyper-capsule-glass text-xs font-bold text-[#0B57D0] dark:text-[#A8C7FA] whitespace-nowrap cursor-pointer"
               >
                 {pendingHomeworksCount > 0 ? `${pendingHomeworksCount} Ödev` : 'Program'}
               </button>
@@ -866,7 +986,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                       className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
                         quest.completed || quest.metric === 'stars'
                           ? 'bg-[#FFDEAA] dark:bg-[#5E4200] text-[#7D5700] dark:text-[#F4BF50]'
-                          : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#0B57D0] dark:text-[#A8C7FA]'
+                          : 'bg-[#D3E3FD] dark:bg-[#0842A0] text-[#041E49] dark:text-[#D3E3FD]'
                       }`}
                     >
                       {quest.completed ? (
@@ -901,10 +1021,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                           quest.completed
                             ? '#435E91'
                             : quest.metric === 'pomodoros'
-                            ? '#0B69E3'
+                            ? '#0B57D0'
                             : quest.metric === 'stars'
                             ? '#7D5700'
-                            : '#5E5699'
+                            : '#0B57D0'
                         }
                       />
                     </span>
@@ -921,27 +1041,27 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={onOpenTemplateFromBanner}
-                className="px-4 py-2.5 rounded-full hyper-capsule-glass hover:border-[#0B69E3]/45 text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
+                className="px-4 py-2.5 rounded-full hyper-capsule-glass hover:border-[#0B57D0]/45 text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] inline-flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
-                <FileText className="w-4 h-4 text-[#0B69E3] dark:text-[#82BFFF]" />
+                <FileText className="w-4 h-4 text-[#0B57D0] dark:text-[#A8C7FA]" />
                 <span>PDF Şablonu</span>
               </button>
               <button
                 type="button"
                 onClick={handleOptikFormDownload}
                 disabled={exportingOptik}
-                className="px-4 py-2.5 rounded-full hyper-capsule-glass hover:border-[#0B69E3]/45 text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                className="px-4 py-2.5 rounded-full hyper-capsule-glass hover:border-[#0B57D0]/45 text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 whitespace-nowrap"
               >
-                <ClipboardCheck className="w-4 h-4 text-[#0B69E3] dark:text-[#82BFFF]" />
+                <ClipboardCheck className="w-4 h-4 text-[#0B57D0] dark:text-[#A8C7FA]" />
                 <span>{exportingOptik ? 'Hazırlanıyor...' : '2×15 Optik Form'}</span>
               </button>
               <button
                 type="button"
                 onClick={handleDeneme20Download}
                 disabled={exportingDeneme20}
-                className="px-4 py-2.5 rounded-full hyper-capsule-glass hover:border-[#5E5699]/45 text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                className="px-4 py-2.5 rounded-full hyper-capsule-glass hover:border-[#0B57D0]/45 text-xs font-bold text-[#0F1E36] dark:text-[#EAF2FF] inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 whitespace-nowrap"
               >
-                <ClipboardCheck className="w-4 h-4 text-[#5E5699] dark:text-[#C9BFFF]" />
+                <ClipboardCheck className="w-4 h-4 text-[#0B57D0] dark:text-[#A8C7FA]" />
                 <span>{exportingDeneme20 ? 'Hazırlanıyor...' : '20 Soruluk Optik Form'}</span>
               </button>
             </div>
@@ -949,7 +1069,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigate('recap')}
-                className="inline-flex items-center gap-1.5 text-[#0B69E3] dark:text-[#82BFFF] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-[#0B57D0] dark:text-[#A8C7FA] hover:underline cursor-pointer"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>2026 Recap</span>

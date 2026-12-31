@@ -1017,7 +1017,7 @@ export const NotebookPanel: React.FC<NotebookPanelProps> = ({ user }) => {
                     onClick={() => handleRunRobiTopicAnalysis()}
                     disabled={analyzingTopicNoteId === selectedNote.id}
                     title="Notunu Robi AI ile konu bazlı analiz et ve mini test çöz"
-                    className="px-3.5 py-2 rounded-full bg-gradient-to-r from-[#0D84FF] to-indigo-600 hover:from-[#006EE6] hover:to-indigo-700 shadow-sm text-white text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
+                    className="px-3.5 py-2 rounded-full bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#D8E4F8] text-white dark:text-[#062E6F] text-xs font-bold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
                   >
                     {analyzingTopicNoteId === selectedNote.id ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />

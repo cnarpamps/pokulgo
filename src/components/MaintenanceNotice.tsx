@@ -27,7 +27,7 @@ export const MaintenanceNotice: React.FC<MaintenanceNoticeProps> = ({
       >
         <M3ScallopedIcon
           sizeClass="w-20 h-20 sm:w-24 sm:h-24"
-          polyClass="rounded-full"
+          shape="square"
           outerClass="bg-[#FFDEAA] dark:bg-[#5E4200]"
           innerClass="bg-[#7D5700] dark:bg-[#F4BF50] text-white dark:text-[#281800]"
         >
@@ -68,9 +68,9 @@ export const MaintenanceNotice: React.FC<MaintenanceNoticeProps> = ({
           <button
             type="button"
             onClick={() => onNavigate('robi')}
-            className="h-11 px-5 rounded-full hyper-capsule-glass hover:border-[#5E5699]/45 text-[#0F1E36] dark:text-[#EAF2FF] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
+            className="h-11 px-5 rounded-full hyper-capsule-glass hover:border-[#1A5FD0]/45 text-[#0F1E36] dark:text-[#EAF2FF] text-sm font-extrabold inline-flex items-center gap-2 cursor-pointer"
           >
-            <Sparkles className="w-4 h-4 text-[#5E5699] dark:text-[#C9BFFF]" />
+            <Sparkles className="w-4 h-4 text-[#1A5FD0] dark:text-[#A8C7FA]" />
             <span>Robi AI</span>
           </button>
         </div>

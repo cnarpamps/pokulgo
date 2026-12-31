@@ -103,45 +103,27 @@ const M3_PDF = {
   inkVariant: [68, 82, 104] as [number, number, number],        // #445268
 };
 
-// Draws a crisp vector rounded-corner scalloped polygon emblem for PDF exports
+// Draws a crisp vector circle emblem for PDF exports
 function drawM3RoundedPoly(
   doc: jsPDF,
   cx: number,
   cy: number,
   outerR: number,
   innerR: number,
-  lobes: number,
+  _lobes: number,
   fillRgb: [number, number, number],
-  rotationOffset = 0,
+  _rotationOffset = 0,
   strokeRgb?: [number, number, number],
   strokeWidth = 0.25
 ) {
-  const safeLobes = Math.max(4, Math.round(lobes));
-  const totalSteps = safeLobes * 8;
-  const midR = (outerR + innerR) / 2;
-  const amp = (outerR - innerR) / 2;
-  const points: Array<[number, number]> = [];
-
-  for (let i = 0; i < totalSteps; i++) {
-    const theta = (i / totalSteps) * Math.PI * 2 + rotationOffset;
-    const wave = Math.cos(safeLobes * (theta - rotationOffset));
-    const r = midR + amp * wave;
-    points.push([cx + Math.cos(theta) * r, cy + Math.sin(theta) * r]);
-  }
-
-  const start = points[0];
-  const relSegments: Array<[number, number]> = [];
-  for (let i = 1; i < points.length; i++) {
-    relSegments.push([points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]]);
-  }
-
+  const radius = (outerR + innerR) / 2;
   doc.setFillColor(fillRgb[0], fillRgb[1], fillRgb[2]);
   if (strokeRgb) {
     doc.setDrawColor(strokeRgb[0], strokeRgb[1], strokeRgb[2]);
     doc.setLineWidth(strokeWidth);
-    doc.lines(relSegments, start[0], start[1], [1, 1], 'FD', true);
+    doc.circle(cx, cy, radius, 'FD');
   } else {
-    doc.lines(relSegments, start[0], start[1], [1, 1], 'F', true);
+    doc.circle(cx, cy, radius, 'F');
   }
 }
 

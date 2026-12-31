@@ -77,7 +77,7 @@ export const AndroidSplashScreen: React.FC<AndroidSplashScreenProps> = ({
       <div className="relative z-10 w-full max-w-[210px] flex flex-col items-center gap-2.5 pb-safe">
         <div className="w-full h-2.5 rounded-full bg-white/45 dark:bg-[#0D234A]/65 border border-white/75 dark:border-sky-300/25 overflow-hidden p-0.5 shadow-inner">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-[#0B69E3] via-[#3B9BFF] to-[#82C4FF] splash-progress-fill"
+            className="h-full rounded-full bg-[#0B57D0] dark:bg-[#A8C7FA] splash-progress-fill"
             style={{ animationDuration: `${Math.max(900, durationMs - 200)}ms` }}
           />
         </div>

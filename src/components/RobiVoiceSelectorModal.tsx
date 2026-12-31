@@ -148,7 +148,7 @@ export const RobiVoiceSelectorModal: React.FC<RobiVoiceSelectorModalProps> = ({
             onClick={() => handleTestVoice(activeConfig, 'preview_active')}
             className={`px-4 py-2.5 rounded-full text-xs font-extrabold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0 ${
               isPlayingId === 'preview_active'
-                ? 'bg-[#E5DEFF] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#E5DEFF]'
+                ? 'bg-[#D8E4F8] dark:bg-[#463E7F] text-[#1A124F] dark:text-[#D8E4F8]'
                 : 'bg-[#0B57D0] hover:bg-[#0842A0] dark:bg-[#A8C7FA] dark:hover:bg-[#C2D9FF] text-white dark:text-[#062E6F]'
             }`}
           >
