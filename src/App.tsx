@@ -1278,47 +1278,37 @@ export default function App() {
         </div>
       </footer>
 
-      {/* Unified Mobile Soft Glass Bottom Navigation Bar (< lg) */}
+      {/* Unified Soft Glass Liquid Bottom Navigation Bar */}
       <nav
-        aria-label="Mobil Alt Gezinme Çubuğu"
-        className="lg:hidden fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 z-50 print:hidden flex justify-center pointer-events-none"
+        aria-label="Alt Gezinme Çubuğu"
+        className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] left-3 right-3 z-50 print:hidden flex justify-center pointer-events-none"
       >
-        <div className="pointer-events-auto hyper-dock w-full max-w-[440px] h-[64px] px-1.5 sm:px-2 grid grid-cols-5 items-center gap-0.5 sm:gap-1">
+        <div className="pointer-events-auto hyper-dock w-full max-w-[440px] sm:max-w-[460px] h-[68px] px-2 sm:px-3 grid grid-cols-5 items-center gap-1 sm:gap-1.5">
           {[
             {
               id: 'home' as const,
               label: 'Ana Sayfa',
               icon: Home,
-              activeBg:
-                'bg-gradient-to-b from-[#D8EAFF]/90 to-[#B7D7FF]/75 dark:from-[#1658BF]/80 dark:to-[#0C3B8B]/72 border border-white/90 dark:border-[#82BFFF]/45 text-[#041E49] dark:text-[#EAF2FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_12px_-3px_rgba(11,105,227,0.28)]',
             },
             {
               id: 'social' as const,
               label: 'Sosyal',
               icon: Users,
-              activeBg:
-                'bg-gradient-to-b from-[#EAE4FF]/90 to-[#D4C9FF]/75 dark:from-[#574DA6]/80 dark:to-[#3E3580]/72 border border-white/90 dark:border-[#C9BFFF]/40 text-[#1A124F] dark:text-[#F0ECFF] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_12px_-3px_rgba(94,86,153,0.28)]',
             },
             {
               id: 'robi' as const,
               label: 'Robi',
               isRobi: true,
-              activeBg:
-                'bg-gradient-to-b from-[#1A84FF]/92 to-[#095AD1]/86 dark:from-[#96CBFF]/90 dark:to-[#6FAFF8]/82 border border-white/75 text-white dark:text-[#06285A] shadow-[inset_0_1px_0_rgba(255,255,255,0.65),0_6px_16px_-4px_rgba(11,105,227,0.38)]',
             },
             {
               id: 'pomodoro' as const,
               label: 'Odak',
               icon: Clock,
-              activeBg:
-                'bg-gradient-to-b from-[#D8EAFF]/90 to-[#B7D7FF]/75 dark:from-[#1658BF]/80 dark:to-[#0C3B8B]/72 border border-white/90 dark:border-[#82BFFF]/45 text-[#041E49] dark:text-[#EAF2FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_12px_-3px_rgba(11,105,227,0.28)]',
             },
             {
               id: 'more' as const,
               label: 'Diğer',
               icon: LayoutGrid,
-              activeBg:
-                'bg-gradient-to-b from-[#D8EAFF]/90 to-[#B7D7FF]/75 dark:from-[#1658BF]/80 dark:to-[#0C3B8B]/72 border border-white/90 dark:border-[#82BFFF]/45 text-[#041E49] dark:text-[#EAF2FF] shadow-[inset_0_1px_0_rgba(255,255,255,0.92),0_4px_12px_-3px_rgba(11,105,227,0.28)]',
               badge: mistakeSummary.totalDue > 0 ? mistakeSummary.totalDue : 0,
             },
           ].map((item) => {
@@ -1339,22 +1329,34 @@ export default function App() {
                   }
                 }}
                 aria-label={item.isRobi ? 'Robi AI' : item.label}
-                className={`relative flex flex-col items-center justify-center h-[50px] min-h-[44px] w-full min-w-0 px-0.5 rounded-full hyper-pill-btn cursor-pointer transition-[transform,background-color,box-shadow] ${
-                  isActive
-                    ? item.activeBg
-                    : item.isRobi
-                    ? 'border border-transparent hover:border-white/75 dark:hover:border-[#82BFFF]/25 text-[#0B69E3] dark:text-[#82BFFF] hover:bg-white/55 dark:hover:bg-white/10'
-                    : 'border border-transparent hover:border-white/75 dark:hover:border-[#82BFFF]/25 text-[#223654] dark:text-[#C4D6F2] hover:bg-white/55 dark:hover:bg-white/10'
-                }`}
+                className="relative flex flex-col items-center justify-center h-[56px] min-h-[48px] w-full min-w-0 px-0.5 rounded-2xl hyper-pill-btn cursor-pointer"
               >
-                {item.isRobi ? (
-                  <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-[22px] h-[22px] shrink-0" />
-                ) : (
-                  Icon && <Icon className={`w-[19px] h-[19px] shrink-0 ${isActive ? 'stroke-[2.4]' : 'stroke-[2]'}`} />
-                )}
-                <span className="text-[9.5px] sm:text-[10px] leading-tight mt-0.5 whitespace-nowrap font-bold">
+                {/* Bubble Container */}
+                <div
+                  className={`w-[34px] h-[34px] rounded-full flex items-center justify-center transition-all duration-200 ${
+                    isActive
+                      ? 'bg-gradient-to-b from-[#0B69E3] to-[#0854BA] text-white shadow-[0_4px_12px_rgba(11,105,227,0.38)] border border-white/50 scale-105'
+                      : 'bg-[#EBF4FF]/85 dark:bg-[#163666]/60 text-[#223654] dark:text-[#C4D6F2] border border-white/75 dark:border-[#82BFFF]/20 hover:scale-105 hover:bg-white dark:hover:bg-[#1C437E]'
+                  }`}
+                >
+                  {item.isRobi ? (
+                    <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-[22px] h-[22px] shrink-0" />
+                  ) : (
+                    Icon && <Icon className={`w-[18px] h-[18px] shrink-0 ${isActive ? 'stroke-[2.5]' : 'stroke-[2]'}`} />
+                  )}
+                </div>
+
+                {/* Text Label */}
+                <span
+                  className={`text-[10px] leading-tight mt-1 whitespace-nowrap select-none ${
+                    isActive
+                      ? 'font-extrabold text-[#0B69E3] dark:text-[#82BFFF]'
+                      : 'font-bold text-[#415572] dark:text-[#A0B8D9]'
+                  }`}
+                >
                   {item.label}
                 </span>
+
                 {item.badge && item.badge > 0 ? (
                   <span className="absolute top-0.5 right-2 px-1 min-w-[16px] h-[16px] rounded-full text-[9px] font-extrabold flex items-center justify-center tabular-nums border-2 border-white dark:border-[#272A33] bg-[#7D5700] text-white dark:bg-[#F4BF50] dark:text-[#281800]">
                     {item.badge > 9 ? '9+' : item.badge}

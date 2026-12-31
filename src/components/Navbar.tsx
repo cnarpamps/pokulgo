@@ -342,8 +342,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             aria-label="okulGO Ana Sayfa"
           >
             <RobiMascotIcon avatarConfig={user?.avatarConfig} className="w-7 h-7 sm:w-8 sm:h-8 shrink-0" />
-            <span className="okulgo-logo-font text-[16px] sm:text-[18px] tracking-[-0.03em] text-[#0F1E36] dark:text-[#EAF2FF]">
-              okul<span className={brandGoClass}>GO</span>
+            <span className="okulgo-logo-font text-[20px] sm:text-[22px] tracking-[-0.04em] font-extrabold text-[#0B1B33] dark:text-[#EEF5FF] select-none inline-flex items-baseline">
+              okul<span className={`${brandGoClass} font-black`}>GO</span>
             </span>
           </button>
 
