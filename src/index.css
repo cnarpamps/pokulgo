@@ -5,14 +5,14 @@
   --font-display: 'Quicksand', 'MiSans VF', system-ui, sans-serif;
   --font-sans: 'Quicksand', 'MiSans VF', system-ui, sans-serif;
 
-  /* Material 3 Expressive Squircle & Rounded Rectangle Radiuses */
-  --radius-xs: 0.5rem;
-  --radius-sm: 0.875rem;
-  --radius-md: 1.25rem;
-  --radius-lg: 1.75rem;
-  --radius-xl: 2.25rem;
-  --radius-2xl: 2.75rem;
-  --radius-3xl: 3.25rem;
+  /* Material 3 Expressive Dynamic Morphing Radiuses */
+  --radius-xs: 0.75rem;
+  --radius-sm: 1.25rem;
+  --radius-md: 1.75rem;
+  --radius-lg: 2.25rem;
+  --radius-xl: 2.75rem;
+  --radius-2xl: 3.25rem;
+  --radius-3xl: 4rem;
 
   --color-m3-primary: var(--md-sys-color-primary);
   --color-m3-on-primary: var(--md-sys-color-on-primary);
@@ -24,31 +24,40 @@
 
 :root {
   color-scheme: light;
-  --md-sys-color-background: #F4F8FF;
+  /* Material 3 Expressive Vibrant Theme (Deep Amethyst & High-Chroma Tonal Palettes) */
+  --md-sys-color-background: #FAF8FD;
   --md-sys-color-surface: #FFFFFF;
-  --md-sys-color-primary: #0B69E3;
-  --md-sys-color-primary-hover: #0854BA;
+  --md-sys-color-primary: #523996;
+  --md-sys-color-primary-hover: #3E2B7A;
   --md-sys-color-on-primary: #FFFFFF;
-  --md-sys-color-primary-container: #D5E8FF;
-  --md-sys-color-on-primary-container: #052659;
-  --md-sys-color-on-surface: #0F1E36;
-  --md-sys-color-on-surface-variant: #415572;
+  --md-sys-color-primary-container: #E9DDFF;
+  --md-sys-color-on-primary-container: #1D0053;
+  --md-sys-color-secondary-container: #E8DEF8;
+  --md-sys-color-on-secondary-container: #1D192B;
+  --md-sys-color-tertiary-container: #FFD8EC;
+  --md-sys-color-on-tertiary-container: #31111D;
+  --md-sys-color-on-surface: #1C1B1F;
+  --md-sys-color-on-surface-variant: #49454F;
 }
 
 html.dark {
   color-scheme: dark;
-  --md-sys-color-background: #040D1E;
-  --md-sys-color-surface: #101B2E;
-  --md-sys-color-primary: #82BFFF;
-  --md-sys-color-primary-hover: #A8D2FF;
-  --md-sys-color-on-primary: #06285A;
-  --md-sys-color-primary-container: #12489E;
-  --md-sys-color-on-primary-container: #DCEBFF;
-  --md-sys-color-on-surface: #EAF2FF;
-  --md-sys-color-on-surface-variant: #B4C8E6;
+  --md-sys-color-background: #121016;
+  --md-sys-color-surface: #1B1821;
+  --md-sys-color-primary: #CFBCFF;
+  --md-sys-color-primary-hover: #E9DDFF;
+  --md-sys-color-on-primary: #381E72;
+  --md-sys-color-primary-container: #4F378B;
+  --md-sys-color-on-primary-container: #EADDFF;
+  --md-sys-color-secondary-container: #4A4458;
+  --md-sys-color-on-secondary-container: #E8DEF8;
+  --md-sys-color-tertiary-container: #633B48;
+  --md-sys-color-on-tertiary-container: #FFD8EC;
+  --md-sys-color-on-surface: #E6E1E5;
+  --md-sys-color-on-surface-variant: #CAC4D0;
 }
 
-/* Material 3 Expressive Squircle Globals */
+/* Material 3 Expressive Fluid Surfaces & Spring Physics */
 .soft-glass-viewport,
 .soft-glass-app {
   background-color: var(--md-sys-color-background) !important;
@@ -56,13 +65,13 @@ html.dark {
 
 .hyper-canvas {
   background: var(--md-sys-color-surface) !important;
-  border-radius: 2rem !important;
-  border: 2px solid #D2E3FC !important;
+  border-radius: 2.5rem !important;
+  border: 2px solid var(--md-sys-color-primary-container) !important;
 }
 
 html.dark .hyper-canvas {
   background: var(--md-sys-color-surface) !important;
-  border-color: #263856 !important;
+  border-color: #4A4458 !important;
 }
 
 .hyper-glass,
@@ -72,9 +81,10 @@ html.dark .hyper-canvas {
 .soft-glass-sub {
   background: #FFFFFF !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-radius: 1.625rem !important;
-  border: 1.5px solid #D2E3FC !important;
-  box-shadow: 0 2px 6px rgba(11, 105, 227, 0.06) !important;
+  border-radius: 2rem !important;
+  border: 2px solid #EEEDF2 !important;
+  box-shadow: 0 4px 16px rgba(82, 57, 150, 0.08) !important;
+  transition: transform 300ms cubic-bezier(0.32, 1.4, 0.56, 1), box-shadow 300ms ease;
   transform: none !important;
 }
 
@@ -83,22 +93,23 @@ html.dark .soft-glass-card,
 html.dark .notebook-paper-bg,
 html.dark .ultra-solid-panel,
 html.dark .soft-glass-sub {
-  background: #142138 !important;
+  background: #232029 !important;
   color: var(--md-sys-color-on-surface) !important;
-  border-color: #2D446B !important;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+  border-color: #383342 !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45) !important;
+  transform: none !important;
 }
 
-/* Global utility overrides for rounded rectangles (squircle feel) */
+/* Expressive Shape Scale (Squircle / Morphing Radiuses) */
 .rounded-full {
-  border-radius: 1.25rem !important;
+  border-radius: 1.5rem !important;
 }
 .rounded-3xl {
-  border-radius: 2rem !important;
+  border-radius: 2.5rem !important;
 }
 .rounded-[28px],
 .rounded-[30px],
 .rounded-[26px],
 .rounded-[24px] {
-  border-radius: 1.875rem !important;
+  border-radius: 2.25rem !important;
 }
