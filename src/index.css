@@ -2,8 +2,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-display: 'MiSans', 'MiSans VF', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-sans: 'MiSans', 'MiSans VF', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-sans: 'Google Sans Flex', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 
   --radius-xs: 0.5rem;
   --radius-sm: 0.875rem;
@@ -78,10 +78,11 @@ html.dark {
 }
 
 /* ==========================================================================
-   GLOBAL TYPOGRAPHY: MiSans Bold Everywhere
+   GLOBAL TYPOGRAPHY: Google Sans Flex Rounded (ROND 100) Everywhere
    ========================================================================== */
 *, ::before, ::after {
-  font-family: 'MiSans', 'MiSans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-variation-settings: 'ROND' 100;
 }
 
 html,
@@ -101,11 +102,12 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'MiSans', 'MiSans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-variation-settings: 'ROND' 100;
 }
 
 body {
-  font-weight: 700;
+  font-weight: 600;
   background-color: var(--md-sys-color-background);
   color: var(--md-sys-color-on-surface);
   -webkit-font-smoothing: antialiased;
@@ -114,7 +116,7 @@ body {
 
 .font-normal,
 .font-medium {
-  font-weight: 600 !important;
+  font-weight: 500 !important;
 }
 
 .font-semibold,
@@ -129,7 +131,8 @@ body {
 
 /* okulGO Brand Logo Font */
 .okulgo-logo-font {
-  font-family: 'MiSans', 'MiSans VF', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-family: 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+  font-variation-settings: 'ROND' 100;
   font-weight: 800 !important;
   letter-spacing: -0.04em !important;
   display: inline-flex !important;
@@ -429,19 +432,22 @@ html.dark .glass-input:focus {
    DISPLAY & TABULAR NUMERICAL TYPOGRAPHY
    ========================================================================== */
 .hyper-title {
-  font-family: 'MiSans', 'MiSans VF', sans-serif !important;
+  font-family: 'Google Sans Flex', sans-serif !important;
+  font-variation-settings: 'ROND' 100;
   font-weight: 800 !important;
   letter-spacing: -0.03em !important;
 }
 
 .hyper-display {
-  font-family: 'MiSans', 'MiSans VF', sans-serif !important;
+  font-family: 'Google Sans Flex', sans-serif !important;
+  font-variation-settings: 'ROND' 100;
   font-weight: 800 !important;
   letter-spacing: -0.035em !important;
 }
 
 .hyper-num {
-  font-family: 'MiSans', 'MiSans VF', sans-serif !important;
+  font-family: 'Google Sans Flex', sans-serif !important;
+  font-variation-settings: 'ROND' 100;
   font-weight: 800 !important;
   font-variant-numeric: tabular-nums !important;
   letter-spacing: -0.02em !important;

@@ -174,7 +174,7 @@ function renderStreakCardBlob(params: {
       return;
     }
 
-    const fontStack = `'MiSans VF', 'MiSans', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif`;
+    const fontStack = `'Google Sans Flex', system-ui, -apple-system, sans-serif`;
 
     // Flat Material 3 Expressive solid M3 Blue hero canvas (zero gradients)
     ctx.fillStyle = '#0B57D0';
